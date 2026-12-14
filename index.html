@@ -876,7 +876,7 @@
               <button type="button" class="chip-btn metro-subdiv-btn" data-subdiv="quarter" role="radio" aria-checked="false" title="四分音符">♩</button>
               <button type="button" class="chip-btn metro-subdiv-btn" data-subdiv="eighth" role="radio" aria-checked="false" title="八分音符">♪</button>
               <button type="button" class="chip-btn metro-subdiv-btn" data-subdiv="triplet" role="radio" aria-checked="false" title="三連音">³</button>
-              <button type="button" class="chip-btn metro-subdiv-btn" data-subdiv="sixteenth" role="radio" aria-checked="false" title="十六分音符">♬</button>
+              <button type="button" class="chip-btn metro-subdiv-btn" data-subdiv="sixteenth" role="radio" aria-checked="false" title="十六分音符（人聲數 1 e &amp; a）">♬</button>
             </div>
           </div>
 
@@ -890,6 +890,18 @@
               <button type="button" class="chip-btn metro-sync-btn" data-sync="shuffle" role="radio" aria-checked="false" title="藍調 Shuffle 三連音強切分律動">Shuffle</button>
             </div>
           </div>
+        </div>
+
+        <div id="metro-row-4" class="deck-row deck-row-between">
+          <div class="deck-row">
+            <span class="mini-label" id="metro-sound-label">音源</span>
+            <div id="metro-sound-group" class="chip-group" role="radiogroup" aria-labelledby="metro-sound-label">
+              <button type="button" class="chip-btn metro-sound-btn" data-sound="click" role="radio" aria-checked="false" title="清脆木魚節拍音">木魚</button>
+              <button type="button" class="chip-btn metro-sound-btn" data-sound="voice" role="radio" aria-checked="false" title="離線真人語音數拍（16分音符數 1 e &amp; a）">人聲數拍</button>
+              <button type="button" class="chip-btn metro-sound-btn" data-sound="both" role="radio" aria-checked="false" title="木魚底拍＋真人語音數拍">混合</button>
+            </div>
+          </div>
+          <span id="metro-voice-hint" class="mini-label">切至 ♬ 可聽 1 e &amp; a</span>
         </div>
       </div>
     </div>
@@ -951,6 +963,7 @@
   <!-- 浮動通知提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="./voice-samples.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

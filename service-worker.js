@@ -1,11 +1,12 @@
 // 吉他三和弦練習器 iPad PWA - Cache-First Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號
-const CACHE_NAME = 'triads-pwa-v35';
+const CACHE_NAME = 'triads-pwa-v36';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './style.css',
+  './voice-samples.js',
   './app.js',
   './manifest.json',
   './icons/icon.svg'

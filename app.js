@@ -636,6 +636,7 @@
         timeSignature: '4/4', // '2/4' | '3/4' | '4/4' | '6/8'
         subdivision: 'quarter', // 'quarter' | 'eighth' | 'triplet' | 'sixteenth'
         syncopation: 'straight', // 'straight' | 'offbeat' | 'dotted' | 'swing' | 'shuffle'
+        soundMode: 'click', // 'click' | 'voice' | 'both'
         beatStates: ['strong', 'normal', 'normal', 'normal']
       },
       circle: {
@@ -686,6 +687,9 @@
     const syncopation = ['straight', 'offbeat', 'dotted', 'swing', 'shuffle'].includes(rawMetro?.syncopation)
       ? rawMetro.syncopation
       : 'straight';
+    const soundMode = ['click', 'voice', 'both'].includes(rawMetro?.soundMode)
+      ? rawMetro.soundMode
+      : 'click';
 
     let beatStates = createDefaultBeatStates(timeSignature);
     if (Array.isArray(rawMetro?.beatStates) && rawMetro.beatStates.length === beatCount) {
@@ -694,7 +698,7 @@
       );
     }
 
-    return { bpm, timeSignature, subdivision, syncopation, beatStates };
+    return { bpm, timeSignature, subdivision, syncopation, soundMode, beatStates };
   }
 
   function clampFretRange(minVal, maxVal, totalFrets) {
@@ -1423,6 +1427,46 @@
     let stallGraceUntil = 0; // 啟動／恢復後的時鐘偵測寬限期
     let clockProbeCtx = 0;
     let clockProbePerf = 0;
+    let voiceBuffers = new Map();
+    let voiceDecodeCtx = null;
+
+    function base64ToArrayBuffer(b64) {
+      const binStr = window.atob(b64);
+      const len = binStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binStr.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    function ensureVoiceBuffers(ctx) {
+      if (!ctx || ctx.state === 'closed') return;
+      if (voiceDecodeCtx === ctx && voiceBuffers.size > 0) return;
+      const rawMap = window.TRIAD_VOICE_SAMPLES;
+      if (!rawMap || typeof rawMap !== 'object') return;
+
+      voiceDecodeCtx = ctx;
+      voiceBuffers = new Map();
+
+      Object.entries(rawMap).forEach(([key, b64]) => {
+        if (typeof b64 !== 'string' || !b64) return;
+        try {
+          const arrayBuf = base64ToArrayBuffer(b64);
+          ctx.decodeAudioData(
+            arrayBuf,
+            (decoded) => {
+              if (voiceDecodeCtx === ctx) {
+                voiceBuffers.set(key, decoded);
+              }
+            },
+            () => {}
+          );
+        } catch (_err) {
+          // 忽略單一取樣解碼失敗，自動退回木魚音色
+        }
+      });
+    }
 
     const LOOKAHEAD_MS = 25;
     const SCHEDULE_AHEAD_SEC = 0.12;
@@ -1502,6 +1546,7 @@
 
       audioCtx = freshCtx;
       bindAudioStateListener(audioCtx);
+      ensureVoiceBuffers(audioCtx);
       ctxNeedsRebuild = false;
       resetClockProbe();
       // 播放中重建（例如計時器觸發解鎖）時，轉換到新音訊時間軸，避免下一拍落在遠方永遠等不到
@@ -1533,6 +1578,7 @@
       if (audioCtx.state !== 'running') {
         audioCtx.resume().catch(() => {});
       }
+      ensureVoiceBuffers(audioCtx);
 
       if (fromUserGesture) {
         playSilentUnlockBuffer(audioCtx);
@@ -1676,6 +1722,47 @@
       osc.stop(time + duration + 0.01);
     }
 
+    // 播放預先解碼的離線真人語音取樣（AudioBuffer 精準排程，高速時自動微調速率防重疊）
+    function playVoice(time, voiceKey, kind, slotDurationSec) {
+      if (!audioCtx || audioCtx.state === 'closed') return false;
+      const buffer = voiceBuffers.get(voiceKey);
+      if (!buffer) return false;
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+
+      const maxPlayDur = Math.max(0.08, slotDurationSec * 0.94);
+      let rate = 1.0;
+      if (buffer.duration > maxPlayDur) {
+        rate = Math.min(1.35, buffer.duration / maxPlayDur);
+      }
+      src.playbackRate.setValueAtTime(rate, time);
+
+      const playDur = Math.min(maxPlayDur, buffer.duration / rate);
+      const gain = audioCtx.createGain();
+
+      let peakGain = 0.78;
+      if (kind === 'strong') peakGain = 0.96;
+      else if (kind === 'normal') peakGain = 0.8;
+      else if (kind === 'sync') peakGain = 0.86;
+      else if (kind === 'soft') peakGain = 0.52;
+      else peakGain = 0.58;
+
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(peakGain, time + 0.004);
+      if (playDur > 0.025) {
+        gain.gain.setValueAtTime(peakGain, time + playDur - 0.018);
+      }
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + playDur);
+
+      src.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      src.start(time);
+      src.stop(time + playDur + 0.01);
+      return true;
+    }
+
     // Multi Timer 到點溫和提示音（C5 → E5 → G5 柔和分解和弦鐘聲）
     function playTimerDoneChime() {
       const ctx = ensureAudioContext(false);
@@ -1698,85 +1785,86 @@
       });
     }
 
-    // 計算單一拍內的所有音符與切分時間偏移（相對於該拍起始點 0..1 比例）
-    function buildBeatEvents(beatState, subdivision, syncopation) {
+    // 計算單一拍內的所有音符與切分時間偏移（相對於該拍起始點 0..1 比例）及對應人聲數拍標籤
+    function buildBeatEvents(beatState, subdivision, syncopation, beatIdx = 0) {
       if (beatState === 'rest') return [];
 
       const events = [];
       const baseKind = beatState === 'strong' ? 'strong' : 'normal';
+      const beatNumKey = String((beatIdx % 6) + 1);
 
       if (syncopation === 'offbeat') {
         // 反拍切分：正拍輕底拍（強拍稍清亮），後半拍 50% 發出鮮明切分強調音
-        events.push({ frac: 0, kind: beatState === 'strong' ? 'normal' : 'soft' });
-        events.push({ frac: 0.5, kind: 'sync' });
+        events.push({ frac: 0, kind: beatState === 'strong' ? 'normal' : 'soft', voiceKey: beatNumKey });
+        events.push({ frac: 0.5, kind: 'sync', voiceKey: 'and' });
         if (subdivision === 'sixteenth') {
-          events.push({ frac: 0.25, kind: 'sub' });
-          events.push({ frac: 0.75, kind: 'sub' });
+          events.push({ frac: 0.25, kind: 'sub', voiceKey: 'e' });
+          events.push({ frac: 0.75, kind: 'sub', voiceKey: 'a' });
         } else if (subdivision === 'triplet') {
-          events.push({ frac: 1 / 3, kind: 'sub' });
-          events.push({ frac: 2 / 3, kind: 'sub' });
+          events.push({ frac: 1 / 3, kind: 'sub', voiceKey: 'trip' });
+          events.push({ frac: 2 / 3, kind: 'sub', voiceKey: 'let' });
         }
         return events;
       }
 
       if (syncopation === 'dotted') {
         // 附點切分：0% 正拍 + 75%（附點八分後之十六分切分點）清脆強調
-        events.push({ frac: 0, kind: baseKind });
-        events.push({ frac: 0.75, kind: 'sync' });
+        events.push({ frac: 0, kind: baseKind, voiceKey: beatNumKey });
+        events.push({ frac: 0.75, kind: 'sync', voiceKey: 'a' });
         if (subdivision === 'sixteenth') {
-          events.push({ frac: 0.25, kind: 'sub' });
-          events.push({ frac: 0.5, kind: 'sub' });
+          events.push({ frac: 0.25, kind: 'sub', voiceKey: 'e' });
+          events.push({ frac: 0.5, kind: 'sub', voiceKey: 'and' });
         } else if (subdivision === 'eighth') {
-          events.push({ frac: 0.5, kind: 'soft' });
+          events.push({ frac: 0.5, kind: 'soft', voiceKey: 'and' });
         }
         return events;
       }
 
       if (syncopation === 'swing') {
         // Swing 搖擺：2:1 三連音搖擺（0% + 66.67% 延後反拍）
-        events.push({ frac: 0, kind: baseKind });
-        events.push({ frac: 2 / 3, kind: beatState === 'sync' ? 'sync' : 'normal' });
+        events.push({ frac: 0, kind: baseKind, voiceKey: beatNumKey });
+        events.push({ frac: 2 / 3, kind: beatState === 'sync' ? 'sync' : 'normal', voiceKey: 'let' });
         if (subdivision === 'triplet') {
-          events.push({ frac: 1 / 3, kind: 'soft' });
+          events.push({ frac: 1 / 3, kind: 'soft', voiceKey: 'trip' });
         }
         return events;
       }
 
       if (syncopation === 'shuffle') {
         // Shuffle（藍調／搖滾跳動律動）：0% 沉穩正拍＋66.67% 鮮明切分強調反拍，帶出強烈推進感
-        events.push({ frac: 0, kind: baseKind });
+        events.push({ frac: 0, kind: baseKind, voiceKey: beatNumKey });
         if (subdivision === 'triplet') {
           // 搭配三連音細分：1/3 補輕柔鬼音（Ghost note）
-          events.push({ frac: 1 / 3, kind: 'soft' });
-          events.push({ frac: 2 / 3, kind: 'sync' });
+          events.push({ frac: 1 / 3, kind: 'soft', voiceKey: 'trip' });
+          events.push({ frac: 2 / 3, kind: 'sync', voiceKey: 'let' });
         } else if (subdivision === 'sixteenth') {
           // 搭配十六分細分：加入細碎切分推進
-          events.push({ frac: 1 / 3, kind: 'sub' });
-          events.push({ frac: 2 / 3, kind: 'sync' });
-          events.push({ frac: 5 / 6, kind: 'soft' });
+          events.push({ frac: 1 / 3, kind: 'sub', voiceKey: 'trip' });
+          events.push({ frac: 2 / 3, kind: 'sync', voiceKey: 'let' });
+          events.push({ frac: 5 / 6, kind: 'soft', voiceKey: 'a' });
         } else {
-          events.push({ frac: 2 / 3, kind: 'sync' });
+          events.push({ frac: 2 / 3, kind: 'sync', voiceKey: 'let' });
         }
         return events;
       }
 
       // straight（直拍）：若個別拍點被設為「切分 (sync)」，則該拍正拍柔和＋後半拍 50% 強調
       if (beatState === 'sync') {
-        events.push({ frac: 0, kind: 'soft' });
-        events.push({ frac: 0.5, kind: 'sync' });
+        events.push({ frac: 0, kind: 'soft', voiceKey: beatNumKey });
+        events.push({ frac: 0.5, kind: 'sync', voiceKey: 'and' });
       } else {
-        events.push({ frac: 0, kind: baseKind });
+        events.push({ frac: 0, kind: baseKind, voiceKey: beatNumKey });
       }
 
       if (subdivision === 'eighth') {
-        if (beatState !== 'sync') events.push({ frac: 0.5, kind: 'sub' });
+        if (beatState !== 'sync') events.push({ frac: 0.5, kind: 'sub', voiceKey: 'and' });
       } else if (subdivision === 'triplet') {
-        events.push({ frac: 1 / 3, kind: 'sub' });
-        events.push({ frac: 2 / 3, kind: 'sub' });
+        events.push({ frac: 1 / 3, kind: 'sub', voiceKey: 'trip' });
+        events.push({ frac: 2 / 3, kind: 'sub', voiceKey: 'let' });
       } else if (subdivision === 'sixteenth') {
-        events.push({ frac: 0.25, kind: 'sub' });
-        if (beatState !== 'sync') events.push({ frac: 0.5, kind: 'sub' });
-        events.push({ frac: 0.75, kind: 'sub' });
+        events.push({ frac: 0.25, kind: 'sub', voiceKey: 'e' });
+        if (beatState !== 'sync') events.push({ frac: 0.5, kind: 'sub', voiceKey: 'and' });
+        events.push({ frac: 0.75, kind: 'sub', voiceKey: 'a' });
       }
 
       return events;
@@ -1785,10 +1873,25 @@
     function scheduleBeat(beatIdx, beatTime, metroState) {
       const beatDuration = 60 / metroState.bpm;
       const beatState = metroState.beatStates[beatIdx] || 'normal';
-      const events = buildBeatEvents(beatState, metroState.subdivision, metroState.syncopation);
+      const events = buildBeatEvents(beatState, metroState.subdivision, metroState.syncopation, beatIdx);
+      const soundMode = metroState.soundMode || 'click';
+      const wantClick = soundMode === 'click' || soundMode === 'both';
+      const wantVoice = soundMode === 'voice' || soundMode === 'both';
+      const subdivDivisor =
+        metroState.subdivision === 'sixteenth' ? 4 :
+        metroState.subdivision === 'triplet' ? 3 :
+        metroState.subdivision === 'eighth' ? 2 : 1;
+      const slotDurationSec = beatDuration / subdivDivisor;
 
       events.forEach((ev) => {
-        playTone(beatTime + ev.frac * beatDuration, ev.kind);
+        const evTime = beatTime + ev.frac * beatDuration;
+        let playedVoice = false;
+        if (wantVoice && ev.voiceKey) {
+          playedVoice = playVoice(evTime, ev.voiceKey, ev.kind, slotDurationSec);
+        }
+        if (wantClick || (wantVoice && !playedVoice)) {
+          playTone(evTime, ev.kind);
+        }
       });
 
       // 精準排程視覺拍點閃爍（對齊音訊時鐘）
@@ -1862,6 +1965,7 @@
       if (audioCtx.state !== 'running') {
         audioCtx.resume().catch(() => {});
       }
+      ensureVoiceBuffers(audioCtx);
 
       const probeCtx = audioCtx;
       const t0 = probeCtx.currentTime;
@@ -2569,6 +2673,13 @@
           StateStore.update((s) => {
             if (['straight', 'offbeat', 'dotted', 'swing', 'shuffle'].includes(payload)) {
               s.metronome.syncopation = payload;
+            }
+          });
+          break;
+        case 'SET_METRO_SOUND_MODE':
+          StateStore.update((s) => {
+            if (['click', 'voice', 'both'].includes(payload)) {
+              s.metronome.soundMode = payload;
             }
           });
           break;
@@ -3860,6 +3971,8 @@
   const metroSigButtons = Array.from(document.querySelectorAll('.metro-sig-btn'));
   const metroSubdivButtons = Array.from(document.querySelectorAll('.metro-subdiv-btn'));
   const metroSyncButtons = Array.from(document.querySelectorAll('.metro-sync-btn'));
+  const metroSoundButtons = Array.from(document.querySelectorAll('.metro-sound-btn'));
+  const elMetroVoiceHint = document.getElementById('metro-voice-hint');
 
   const elBtnPresetFull = document.getElementById('btn-preset-full');
   const elBtnMinDec = document.getElementById('btn-min-dec');
@@ -4267,6 +4380,26 @@
       btn.classList.toggle('is-metro-active', active);
       btn.setAttribute('aria-checked', String(active));
     });
+
+    const curSoundMode = metro.soundMode || 'click';
+    metroSoundButtons.forEach((btn) => {
+      const active = btn.dataset.sound === curSoundMode;
+      btn.classList.toggle('is-metro-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+
+    if (elMetroVoiceHint) {
+      const subdivCountLabels = {
+        quarter: '目前：1 · 2 · 3 · 4（點 ♬ 切 16 分音符）',
+        eighth: '目前：1 & 2 & 3 & 4 &',
+        triplet: '目前：1 trip let 2 trip let...',
+        sixteenth: '目前：1 e & a 2 e & a 3 e & a 4 e & a'
+      };
+      elMetroVoiceHint.textContent =
+        curSoundMode === 'click'
+          ? '切換「人聲數拍」可用語音數 1 e & a'
+          : subdivCountLabels[metro.subdivision] || '1 e & a';
+    }
 
     const count = metro.beatStates.length;
 
@@ -5679,6 +5812,12 @@
     metroSyncButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         inputModule.dispatchAction('SET_METRO_SYNC', btn.dataset.sync);
+      });
+    });
+
+    metroSoundButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        inputModule.dispatchAction('SET_METRO_SOUND_MODE', btn.dataset.sound);
       });
     });
 
