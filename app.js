@@ -4076,6 +4076,7 @@
   let autoplayTimer = null;
   let lastAutoScrollKey = null;
   let activeVisualBeat = -1;
+  let suppressFretboardTapUntil = 0;
   const circleAutoProgress = {
     seenFirstBeat: false,
     completedCycles: 0
@@ -5458,6 +5459,7 @@
       activeVoicingId: activeVoicing ? activeVoicing.id : null,
       selectedCellKey,
       onVoicingTap: (vIdx, shouldRerender = true) => {
+        if (performance.now() < suppressFretboardTapUntil) return;
         const matchedStep = sequence.findIndex((item) => item.voicingIndex === vIdx);
         if (matchedStep !== -1 && matchedStep !== state.voicing.stepIndex) {
           if (shouldRerender) selectedCellKey = null;
@@ -5465,6 +5467,7 @@
         }
       },
       onNoteTap: (hit) => {
+        if (performance.now() < suppressFretboardTapUntil) return;
         selectedCellKey = hit.cellKey;
         const fretDesc = hit.fret === 0 ? '空弦（第 0 格）' : `第 ${hit.fret} 格`;
         const extra = hit.voicing
@@ -5820,6 +5823,117 @@
         inputModule.dispatchAction('SET_METRO_SOUND_MODE', btn.dataset.sound);
       });
     });
+
+    // 指板上下滑動快速切換相鄰弦組（1-2-3 ↔ 2-3-4 ↔ 3-4-5 ↔ 4-5-6）
+    if (elFretboardScroll) {
+      const SWIPE_STRING_SETS = ['1-2-3', '2-3-4', '3-4-5', '4-5-6'];
+      const SWIPE_THRESHOLD_PX = 38;
+      let swipePointerId = null;
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeStartScrollLeft = 0;
+      let swipeTriggered = false;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      const stepStringSetBySwipe = (delta) => {
+        const state = StateStore.getState();
+        const curRaw = state.filters.stringSet;
+        const curEffective =
+          curRaw === 'all' && state.voicing.traversalEnabled && state.voicing.direction !== 'crossing'
+            ? '1-2-3'
+            : curRaw;
+
+        let nextSet = null;
+        if (curEffective === 'all') {
+          nextSet = delta > 0 ? '1-2-3' : '4-5-6';
+        } else {
+          const curIdx = SWIPE_STRING_SETS.indexOf(curEffective);
+          if (curIdx === -1) {
+            nextSet = '1-2-3';
+          } else {
+            const nextIdx = curIdx + delta;
+            if (nextIdx < 0) {
+              showToast('已達最上側 1-2-3 弦');
+              return;
+            }
+            if (nextIdx >= SWIPE_STRING_SETS.length) {
+              showToast('已達最下側 4-5-6 弦');
+              return;
+            }
+            nextSet = SWIPE_STRING_SETS[nextIdx];
+          }
+        }
+
+        if (nextSet && nextSet !== curRaw) {
+          selectedCellKey = null;
+          inputModule.dispatchAction('SET_STRING_SET', nextSet);
+          const dirIcon = delta > 0 ? '↓' : '↑';
+          showToast(`弦組：${MusicTheory.STRING_SETS[nextSet].label} ${dirIcon}`);
+        }
+      };
+
+      const resetSwipe = () => {
+        swipePointerId = null;
+        swipeTriggered = false;
+      };
+
+      elFretboardScroll.addEventListener('pointerdown', (e) => {
+        if (e.isPrimary === false) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        swipePointerId = e.pointerId;
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+        swipeStartScrollLeft = elFretboardScroll.scrollLeft;
+        swipeTriggered = false;
+      });
+
+      elFretboardScroll.addEventListener('pointermove', (e) => {
+        if (swipePointerId === null || e.pointerId !== swipePointerId || swipeTriggered) return;
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        if (
+          Math.abs(dy) >= SWIPE_THRESHOLD_PX &&
+          Math.abs(dy) > Math.abs(dx) * 1.35 &&
+          Math.abs(elFretboardScroll.scrollLeft - swipeStartScrollLeft) < 14
+        ) {
+          swipeTriggered = true;
+          suppressFretboardTapUntil = performance.now() + 280;
+          stepStringSetBySwipe(dy > 0 ? 1 : -1);
+        }
+      });
+
+      elFretboardScroll.addEventListener('pointerup', (e) => {
+        if (e.pointerId === swipePointerId) resetSwipe();
+      });
+      elFretboardScroll.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === swipePointerId) resetSwipe();
+      });
+
+      // iPadOS Safari：垂直滑動切換弦組時防止整頁跟隨上下彈動，同時保留水平滑動 22 格
+      elFretboardScroll.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+      elFretboardScroll.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+    }
 
     // 註冊 M-VAVE Chocolate Plus（固定 Bank 1 + 長按 C/D 鍵 0.6 秒雙向切換 Layer 1 / 2 / 3）與實體鍵盤控制模組
     inputModule.registerCustomInput('m-vave-chocolate-plus', ({ dispatchAction, getState }) => {

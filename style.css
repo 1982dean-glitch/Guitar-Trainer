@@ -2185,6 +2185,7 @@ body.is-focus-mode .fretboard-stage.is-standard {
   align-items: center;
   overflow-x: auto;
   overflow-y: hidden;
+  touch-action: pan-x;
   -webkit-overflow-scrolling: touch;
   padding: 2px 0 4px;
   scrollbar-color: var(--border-strong) transparent;
