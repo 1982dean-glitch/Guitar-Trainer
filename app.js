@@ -594,7 +594,8 @@
       autoEnabled: Boolean(rawCircle?.autoEnabled),
       direction,
       triggerMode,
-      cyclesPerChange
+      cyclesPerChange,
+      playChordOnAuto: Boolean(rawCircle?.playChordOnAuto)
     };
   }
 
@@ -612,7 +613,8 @@
         accidentalPref: 'auto', // 'auto' | 'sharp' | 'flat'
         showCircleOfFifths: false,
         focusMode: false,
-        largeChordTones: true
+        largeChordTones: true,
+        playChordOnChange: false
       },
       fretboard: {
         maxFrets: 15 // 總格數：15 | 22
@@ -771,7 +773,8 @@
         largeChordTones:
           typeof raw.display?.largeChordTones === 'boolean'
             ? raw.display.largeChordTones
-            : base.display.largeChordTones
+            : base.display.largeChordTones,
+        playChordOnChange: Boolean(raw.display?.playChordOnChange)
       },
       fretboard: {
         maxFrets: totalFrets
@@ -1429,6 +1432,8 @@
     let clockProbePerf = 0;
     let voiceBuffers = new Map();
     let voiceDecodeCtx = null;
+    let auditionMasterGain = null;
+    let auditionOscs = [];
 
     function base64ToArrayBuffer(b64) {
       const binStr = window.atob(b64);
@@ -1720,6 +1725,121 @@
 
       osc.start(time);
       osc.stop(time + duration + 0.01);
+    }
+
+    function stopChordAudition() {
+      if (auditionMasterGain && audioCtx && audioCtx.state !== 'closed') {
+        try {
+          const now = audioCtx.currentTime;
+          auditionMasterGain.gain.cancelScheduledValues(now);
+          auditionMasterGain.gain.setValueAtTime(auditionMasterGain.gain.value, now);
+          auditionMasterGain.gain.linearRampToValueAtTime(0.0001, now + 0.02);
+        } catch (_err) {
+          // 忽略
+        }
+      }
+      auditionOscs.forEach((osc) => {
+        try {
+          osc.stop((audioCtx?.currentTime || 0) + 0.025);
+        } catch (_err) {
+          // 忽略
+        }
+      });
+      auditionOscs = [];
+      auditionMasterGain = null;
+    }
+
+    function schedulePluckedTone(ctx, master, midi, startTime, durationSec, peakGain) {
+      const freq = 440 * Math.pow(2, (midi - 69) / 12);
+      const oscMain = ctx.createOscillator();
+      const oscHarm = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const noteGain = ctx.createGain();
+
+      oscMain.type = 'triangle';
+      oscMain.frequency.setValueAtTime(freq, startTime);
+
+      oscHarm.type = 'sawtooth';
+      oscHarm.frequency.setValueAtTime(freq, startTime);
+
+      const harmGain = ctx.createGain();
+      harmGain.gain.setValueAtTime(0.28, startTime);
+
+      // 模擬吉他撥弦亮度自然衰減的低通濾波包絡
+      filter.type = 'lowpass';
+      filter.Q.setValueAtTime(1.2, startTime);
+      filter.frequency.setValueAtTime(Math.min(6000, freq * 5), startTime);
+      filter.frequency.exponentialRampToValueAtTime(
+        Math.max(240, freq * 1.45),
+        startTime + Math.min(0.42, durationSec * 0.65)
+      );
+
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.008);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+      oscMain.connect(filter);
+      oscHarm.connect(harmGain);
+      harmGain.connect(filter);
+      filter.connect(noteGain);
+      noteGain.connect(master);
+
+      oscMain.start(startTime);
+      oscHarm.start(startTime);
+      oscMain.stop(startTime + durationSec + 0.02);
+      oscHarm.stop(startTime + durationSec + 0.02);
+      auditionOscs.push(oscMain, oscHarm);
+    }
+
+    /**
+     * 依當前 BPM 彈奏 4 拍三和弦試聽樂句：
+     * 第 1 拍：根音 (R)｜第 2 拍：三音 (3)｜第 3 拍：五音 (5)｜第 4 拍：三音同時齊奏
+     */
+    function playTriadAudition(triad, bpm, options = {}) {
+      if (!triad || !triad.type || !Array.isArray(triad.type.intervals)) return;
+      const { immediateOnCurrentBeat = false, fromUserGesture = true } = options;
+      const ctx = ensureAudioContext(fromUserGesture);
+      if (!ctx || ctx.state === 'closed') return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+
+      stopChordAudition();
+
+      const safeBpm = Math.max(40, Math.min(240, Number(bpm) || 100));
+      const beatSec = 60 / safeBpm;
+      const now = ctx.currentTime;
+
+      let t0 = now + 0.015;
+      if (isPlaying) {
+        if (immediateOnCurrentBeat) {
+          t0 = now + 0.005;
+        } else if (nextBeatTime > now + 0.02 && nextBeatTime < now + beatSec + 0.25) {
+          t0 = nextBeatTime;
+        }
+      }
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.85, t0);
+      master.connect(ctx.destination);
+      auditionMasterGain = master;
+
+      // 鎖定於溫暖清晰的吉他中音域（G3 = 55 至 F#4 = 66，例如 C4=60, E4=64, G4=67）
+      const rootMidi = 55 + ((triad.rootPc - 7 + 12) % 12);
+      const midis = triad.type.intervals.map((iv) => rootMidi + iv);
+      const arpDur = Math.max(0.28, Math.min(1.35, beatSec * 1.15));
+      const chordDur = Math.max(0.45, Math.min(1.85, beatSec * 1.65));
+
+      // 第 1、2、3 拍：依序單音琶音（R → 3 → 5）
+      midis.forEach((midi, idx) => {
+        schedulePluckedTone(ctx, master, midi, t0 + idx * beatSec, arpDur, 0.34);
+      });
+
+      // 第 4 拍：三個音同時齊奏完整三和弦
+      const chordTime = t0 + 3 * beatSec;
+      midis.forEach((midi) => {
+        schedulePluckedTone(ctx, master, midi, chordTime, chordDur, 0.22);
+      });
     }
 
     // 播放預先解碼的離線真人語音取樣（AudioBuffer 精準排程，高速時自動微調速率防重疊）
@@ -2069,6 +2189,7 @@
         schedulerTimer = null;
       }
       clearVisualTimers();
+      stopChordAudition();
       WakeLockManager.syncWakeLock();
       if (typeof onVisualBeatCb === 'function') onVisualBeatCb(-1);
       if (typeof onPlayStateChangeCb === 'function') onPlayStateChangeCb(false);
@@ -2111,6 +2232,8 @@
       tapTempo,
       unlockFromGesture,
       playTimerDoneChime,
+      playTriadAudition,
+      stopChordAudition,
       isPlaying: () => isPlaying,
       isAwaitingGestureResume: () => awaitingGestureResume,
       onVisualBeat: (fn) => {
@@ -2418,6 +2541,26 @@
   const inputModule = (() => {
     const customInputs = new Map();
 
+    function triggerChordAudition(options = {}) {
+      const { source = 'manual', immediateOnCurrentBeat = false } = options;
+      const latest = StateStore.getState();
+      const shouldPlay =
+        source === 'auto-circle'
+          ? Boolean(latest.circle?.playChordOnAuto)
+          : Boolean(latest.display?.playChordOnChange);
+      if (!shouldPlay) return;
+
+      const triad = MusicTheory.buildTriad(
+        latest.chord.rootPc,
+        latest.chord.triadType,
+        latest.display.accidentalPref
+      );
+      MetronomeEngine.playTriadAudition(triad, latest.metronome.bpm, {
+        immediateOnCurrentBeat,
+        fromUserGesture: source !== 'auto-circle'
+      });
+    }
+
     function dispatchAction(actionType, payload) {
       switch (actionType) {
         case 'SET_ROOT':
@@ -2425,24 +2568,33 @@
             s.chord.rootPc = ((Number(payload) || 0) % 12 + 12) % 12;
             s.voicing.stepIndex = 0;
           });
+          triggerChordAudition({ source: 'manual' });
           break;
         case 'STEP_ROOT_SEMITONE':
           StateStore.update((s) => {
             s.chord.rootPc = ((s.chord.rootPc + (Number(payload) || 1)) % 12 + 12) % 12;
             s.voicing.stepIndex = 0;
           });
+          triggerChordAudition({ source: 'manual' });
           break;
-        case 'STEP_CIRCLE_OF_FIFTHS':
+        case 'STEP_CIRCLE_OF_FIFTHS': {
+          const isObj = payload && typeof payload === 'object';
+          const stepVal = isObj ? Number(payload.step) || 1 : Number(payload) || 1;
+          const source = isObj && payload.source === 'auto-circle' ? 'auto-circle' : 'manual';
+          const immediateOnCurrentBeat = Boolean(isObj && payload.immediateOnCurrentBeat);
           StateStore.update((s) => {
-            s.chord.rootPc = MusicTheory.stepCircleOfFifths(s.chord.rootPc, Number(payload) || 1);
+            s.chord.rootPc = MusicTheory.stepCircleOfFifths(s.chord.rootPc, stepVal);
             s.voicing.stepIndex = 0;
           });
+          triggerChordAudition({ source, immediateOnCurrentBeat });
           break;
+        }
         case 'SET_TRIAD_TYPE':
           StateStore.update((s) => {
             s.chord.triadType = String(payload);
             s.voicing.stepIndex = 0;
           });
+          triggerChordAudition({ source: 'manual' });
           break;
         case 'SET_DISPLAY_MODE':
           StateStore.update((s) => {
@@ -2471,6 +2623,17 @@
             s.display.largeChordTones =
               typeof payload === 'boolean' ? payload : !s.display.largeChordTones;
           });
+          break;
+        case 'TOGGLE_PLAY_CHORD_ON_CHANGE':
+          StateStore.update((s) => {
+            s.display.playChordOnChange =
+              typeof payload === 'boolean' ? payload : !s.display.playChordOnChange;
+          });
+          if (StateStore.getState().display.playChordOnChange) {
+            triggerChordAudition({ source: 'manual' });
+          } else {
+            MetronomeEngine.stopChordAudition();
+          }
           break;
         case 'SET_MAX_FRETS':
           StateStore.update((s) => {
@@ -2718,6 +2881,12 @@
             },
             { touchTimestamp: false }
           );
+          break;
+        case 'SET_CIRCLE_PLAY_CHORD_ON_AUTO':
+          StateStore.update((s) => {
+            s.circle.playChordOnAuto =
+              typeof payload === 'boolean' ? payload : !s.circle.playChordOnAuto;
+          });
           break;
         case 'SET_ACTIVE_TAB':
           StateStore.update(
@@ -3918,7 +4087,10 @@
   const elCircleCyclesValue = document.getElementById('circle-cycles-value');
   const elCircleAutoUnit = document.getElementById('circle-auto-unit');
   const elCircleAutoNextPill = document.getElementById('circle-auto-next-pill');
+  const elToggleCircleAutoAudition = document.getElementById('toggle-circle-auto-audition');
   const elBtnCircleAutoToggle = document.getElementById('btn-circle-auto-toggle');
+  const elBtnRailChordAudition = document.getElementById('btn-rail-chord-audition');
+  const elRailChordAuditionText = document.getElementById('rail-chord-audition-text');
 
   const elRootSelector = document.getElementById('root-selector');
 
@@ -4140,6 +4312,9 @@
     if (elCircleAutoNextPill) {
       elCircleAutoNextPill.textContent = `下調 ${nextKey}`;
     }
+    if (elToggleCircleAutoAudition) {
+      elToggleCircleAutoAudition.checked = Boolean(circle.playChordOnAuto);
+    }
 
     if (elBtnCircleAutoToggle) {
       const enabled = Boolean(circle.autoEnabled);
@@ -4348,7 +4523,11 @@
             circleAutoProgress.completedCycles = 0;
             const step = state.circle.direction === 'fourth' ? -1 : 1;
             selectedCellKey = null;
-            inputModule.dispatchAction('STEP_CIRCLE_OF_FIFTHS', step);
+            inputModule.dispatchAction('STEP_CIRCLE_OF_FIFTHS', {
+              step,
+              source: 'auto-circle',
+              immediateOnCurrentBeat: true
+            });
           } else {
             refreshCircleTurntablesOnly(state);
           }
@@ -5043,7 +5222,11 @@
             circleAutoProgress.completedCycles = 0;
             const step = latest.circle.direction === 'fourth' ? -1 : 1;
             selectedCellKey = null;
-            inputModule.dispatchAction('STEP_CIRCLE_OF_FIFTHS', step);
+            inputModule.dispatchAction('STEP_CIRCLE_OF_FIFTHS', {
+              step,
+              source: 'auto-circle',
+              immediateOnCurrentBeat: false
+            });
             return;
           }
           stepVoicing(1);
@@ -5157,6 +5340,15 @@
     if (elBtnLargeTones) {
       elBtnLargeTones.classList.toggle('is-active', isLargeTones);
       elBtnLargeTones.setAttribute('aria-pressed', String(isLargeTones));
+    }
+
+    const isAuditionOn = Boolean(state.display.playChordOnChange);
+    if (elBtnRailChordAudition) {
+      elBtnRailChordAudition.classList.toggle('is-active', isAuditionOn);
+      elBtnRailChordAudition.setAttribute('aria-pressed', String(isAuditionOn));
+    }
+    if (elRailChordAuditionText) {
+      elRailChordAuditionText.textContent = isAuditionOn ? '換調試聽：開' : '換調試聽：關';
     }
 
     const isVoicingDrawerOpen = Boolean(state.voicing.drawerOpen);
@@ -6496,6 +6688,24 @@
     });
 
     elBtnCircleAutoToggle?.addEventListener('click', toggleCircleAutoCycle);
+
+    elBtnRailChordAudition?.addEventListener('click', () => {
+      inputModule.dispatchAction('TOGGLE_PLAY_CHORD_ON_CHANGE');
+      const enabled = StateStore.getState().display.playChordOnChange;
+      showToast(enabled ? '已開啟換調試聽（4 拍琶音＋齊奏）' : '已關閉換調試聽');
+    });
+
+    elToggleCircleAutoAudition?.addEventListener('change', () => {
+      inputModule.dispatchAction(
+        'SET_CIRCLE_PLAY_CHORD_ON_AUTO',
+        Boolean(elToggleCircleAutoAudition.checked)
+      );
+      showToast(
+        elToggleCircleAutoAudition.checked
+          ? '自動換調時將同步彈出新和弦'
+          : '自動換調時已設為靜音'
+      );
+    });
 
     typeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {

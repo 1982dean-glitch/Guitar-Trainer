@@ -1657,6 +1657,16 @@ button:focus-visible {
   min-width: 0;
 }
 
+.circle-audition-toggle {
+  min-height: var(--touch-min);
+  padding: 6px 10px;
+  border-radius: 9px;
+  background-color: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
 .circle-auto-count-row {
   gap: 5px;
 }
@@ -2849,6 +2859,25 @@ body.is-fretboard-tab .tab-view.is-active {
   background-color: var(--tone-third);
   border-color: #7dd3fc;
   color: #ffffff;
+}
+
+.rail-audition-btn {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid #263654;
+  background-color: #162238;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.rail-audition-btn.is-active {
+  background-color: rgba(14, 165, 233, 0.18);
+  border-color: #38bdf8;
+  color: #e0f2fe;
 }
 
 /* 左側極簡節拍器卡 */

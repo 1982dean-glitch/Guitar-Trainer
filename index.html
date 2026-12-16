@@ -138,6 +138,17 @@
                 <button type="button" class="chip-btn type-btn rail-type-btn" data-type="diminished" role="radio" aria-checked="false">Dim</button>
                 <button type="button" class="chip-btn type-btn rail-type-btn" data-type="augmented" role="radio" aria-checked="false">Aug</button>
               </div>
+
+              <button
+                type="button"
+                id="btn-rail-chord-audition"
+                class="btn rail-audition-btn"
+                aria-pressed="false"
+                title="切換主音或和弦時依 BPM 彈奏 4 拍（R → 3 → 5 → 齊奏）"
+              >
+                <span aria-hidden="true">🔊</span>
+                <span id="rail-chord-audition-text">換調試聽：關</span>
+              </button>
             </div>
 
             <!-- 左側極簡節拍器模組 -->
@@ -741,6 +752,11 @@
               <span id="circle-auto-unit" class="circle-auto-label">小節換調</span>
               <span id="circle-auto-next-pill" class="circle-next-pill">下調 F</span>
             </div>
+
+            <label class="toggle-row circle-audition-toggle" for="toggle-circle-auto-audition">
+              <input type="checkbox" id="toggle-circle-auto-audition">
+              <span>自動換調時同時彈出新和弦（R → 3 → 5 → 齊奏）</span>
+            </label>
 
             <button
               type="button"
