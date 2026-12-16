@@ -127,6 +127,10 @@
                 <button type="button" class="seg-btn hanon-ex-btn" data-hanon-ex="ex2" role="radio" aria-checked="false">EX-2</button>
               </div>
 
+              <button type="button" id="btn-hanon-courses" class="btn hanon-toggle-btn" title="開啟哈農課程目錄（EX-1 ～ EX-8）">
+                <span>📚 課程目錄</span>
+              </button>
+
               <div id="hanon-pos-wrap" class="hanon-pos-wrap" aria-label="把位切換">
                 <button type="button" id="btn-hanon-pos-prev" class="btn btn-nudge-sm hanon-nudge" aria-label="上一個把位">◀</button>
                 <span id="hanon-pos-label" class="hanon-pos-label">把位 1/8 (0–3)</span>
@@ -147,6 +151,9 @@
                 </button>
                 <button type="button" id="btn-hanon-toggle-fb" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏 6 弦指板">
                   <span>🎹 指板</span>
+                </button>
+                <button type="button" id="btn-hanon-toggle-blank-bar" class="btn hanon-toggle-btn" aria-pressed="false" title="每小節結束後插入一小節純節拍器計數（不額外繪製譜面）">
+                  <span>⏱ 插入空白節拍器小節</span>
                 </button>
               </div>
 
@@ -1025,6 +1032,18 @@
         </div>
       </div>
     </div>
+
+    <!-- 4. 哈農課程目錄彈窗 -->
+    <div id="pop-hanon-courses" class="pop-sheet pop-sheet-filter" role="dialog" aria-modal="true" aria-label="哈農課程目錄" hidden>
+      <div class="pop-header">
+        <div>
+          <h2 class="pop-title">📚 哈農課程目錄（EX-1 ～ EX-8）</h2>
+          <span class="pop-sub">點選課程立即切換完整視譜練習</span>
+        </div>
+        <button type="button" class="btn btn-icon-only pop-close-btn" aria-label="關閉面板">✕</button>
+      </div>
+      <div id="hanon-course-list" class="pop-filter-body" role="list" aria-label="哈農課程清單"></div>
+    </div>
   </div>
 
   <!-- 新增／編輯計時器彈窗 -->
@@ -1084,6 +1103,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./voice-samples.js" defer></script>
+  <script src="./hanon-courses.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
