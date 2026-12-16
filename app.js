@@ -657,6 +657,7 @@
       hanon: {
         exercise: 'ex1', // 'ex1' | 'ex2'
         posIndex: 0, // 0..7
+        bars: 2, // 2 | 8
         showTab: true,
         showFingering: true,
         showFretboard: true
@@ -811,6 +812,7 @@
       hanon: {
         exercise: raw.hanon?.exercise === 'ex2' ? 'ex2' : 'ex1',
         posIndex: Math.max(0, Math.min(7, Math.floor(Number(raw.hanon?.posIndex) || 0))),
+        bars: Number(raw.hanon?.bars) === 8 ? 8 : 2,
         showTab: typeof raw.hanon?.showTab === 'boolean' ? raw.hanon.showTab : true,
         showFingering:
           typeof raw.hanon?.showFingering === 'boolean' ? raw.hanon.showFingering : true,
@@ -2934,6 +2936,11 @@
           StateStore.update((s) => {
             const delta = Number(payload) || 0;
             s.hanon.posIndex = (s.hanon.posIndex + delta + 8) % 8;
+          });
+          break;
+        case 'SET_HANON_BARS':
+          StateStore.update((s) => {
+            s.hanon.bars = Number(payload) === 8 ? 8 : 2;
           });
           break;
         case 'TOGGLE_HANON_TAB':
@@ -7038,12 +7045,14 @@
     const elBtnMetroPop = document.getElementById('btn-hanon-metro-pop');
     const elBtnToTriads = document.getElementById('btn-hanon-to-triads');
     const elBtnToSettings = document.getElementById('btn-hanon-to-settings');
+    const elBtnStageToHanon = document.getElementById('btn-stage-to-hanon');
     const elNoteReadout = document.getElementById('hanon-note-readout');
     const elModeBadge = document.getElementById('hanon-mode-badge');
     const elScoreStage = document.getElementById('hanon-score-stage');
     const elFbCard = document.getElementById('hanon-fb-card');
     const elFbStage = document.getElementById('hanon-fb-stage');
     const exButtons = Array.from(document.querySelectorAll('.hanon-ex-btn'));
+    const barsButtons = Array.from(document.querySelectorAll('.hanon-bars-btn'));
     const bpmButtons = Array.from(document.querySelectorAll('.hanon-bpm-btn'));
 
     let activeNoteIndex = -1;
@@ -7074,6 +7083,7 @@
           fg,
           pk: idx % 2 === 0 ? '⊓' : '∨',
           midi,
+          pc,
           noteName: NOTE_NAMES_BY_PC[pc] || 'C',
           step: midiToTrebleStaffStep(midi)
         };
@@ -7186,76 +7196,155 @@
     };
 
     function getActiveData(state) {
-      const h = state.hanon || { exercise: 'ex1', posIndex: 0, showTab: true, showFretboard: true };
-      if (h.exercise === 'ex2') return EX2_DATA;
-      return EX1_POSITIONS[h.posIndex % EX1_POSITIONS.length];
+      const h = state.hanon || { exercise: 'ex1', posIndex: 0, bars: 2, showTab: true, showFretboard: true };
+      const bars = Number(h.bars) === 8 ? 8 : 2;
+
+      if (h.exercise === 'ex2') {
+        if (bars === 2) {
+          return {
+            label: EX2_DATA.label,
+            minFret: EX2_DATA.minFret,
+            maxFret: EX2_DATA.maxFret,
+            notes: EX2_DATA.notes,
+            rows: [
+              { notes: EX2_DATA.notes.slice(0, 16), pos: EX2_DATA },
+              { notes: EX2_DATA.notes.slice(16, 32), pos: EX2_DATA }
+            ]
+          };
+        }
+        const rows = [];
+        const allNotes = [];
+        for (let r = 0; r < 8; r++) {
+          const slice = r % 2 === 0 ? EX2_DATA.notes.slice(0, 16) : EX2_DATA.notes.slice(16, 32);
+          rows.push({ notes: slice, pos: EX2_DATA });
+          allNotes.push(...slice);
+        }
+        return {
+          label: `${EX2_DATA.label} · 8小節`,
+          minFret: EX2_DATA.minFret,
+          maxFret: EX2_DATA.maxFret,
+          notes: allNotes,
+          rows
+        };
+      }
+
+      if (bars === 2) {
+        const pos = EX1_POSITIONS[h.posIndex % EX1_POSITIONS.length];
+        return {
+          label: pos.label.replace('格)', ')'),
+          minFret: pos.minFret,
+          maxFret: pos.maxFret,
+          notes: pos.notes,
+          rows: [
+            { notes: pos.notes.slice(0, 16), pos },
+            { notes: pos.notes.slice(16, 32), pos }
+          ]
+        };
+      }
+
+      // 8 小節模式：從目前把位起始，連續展開 4 個把位（4 × 2 小節 = 8 小節）
+      const startPos = Math.floor((h.posIndex % EX1_POSITIONS.length) / 4) * 4;
+      const rows = [];
+      const allNotes = [];
+      for (let i = 0; i < 4; i++) {
+        const pos = EX1_POSITIONS[(startPos + i) % EX1_POSITIONS.length];
+        rows.push({ notes: pos.notes.slice(0, 16), pos });
+        rows.push({ notes: pos.notes.slice(16, 32), pos });
+        allNotes.push(...pos.notes);
+      }
+      const activeRowIdx = activeNoteIndex >= 0 ? Math.floor(activeNoteIndex / 16) : 0;
+      const curPos = rows[activeRowIdx]?.pos || EX1_POSITIONS[startPos];
+      return {
+        label: `把位 ${startPos + 1}–${startPos + 4} (8小節)`,
+        minFret: curPos.minFret,
+        maxFret: curPos.maxFret,
+        notes: allNotes,
+        rows,
+        activePos: curPos
+      };
     }
 
     function renderScore(state, data) {
       if (!elScoreStage) return;
       const showTab = Boolean(state.hanon?.showTab);
       const showFingering = state.hanon?.showFingering !== false;
-      const notes = data.notes;
       const w = 960;
-      const rowHeight = showTab ? (showFingering ? 192 : 172) : (showFingering ? 128 : 108);
-      const totalH = rowHeight * 2 + 6;
+      const leftX = 64;
+      const rightX = w - 18;
+      const stepH = 4.6;
+      const tabGap = 12;
 
       const svg = createSvg('svg', {
-        viewBox: `0 0 ${w} ${totalH}`,
+        viewBox: `0 0 ${w} 200`,
         class: 'hanon-score-svg',
         role: 'img',
         'aria-label': `${data.label} 五線譜與六線譜`
       });
 
-      const leftX = 64;
-      const rightX = w - 20;
-      const stepH = 4.5;
+      let curY = 8;
 
-      // 兩行小節（每行 16 個十六分音符）
-      for (let row = 0; row < 2; row++) {
-        const rowNotes = notes.slice(row * 16, (row + 1) * 16);
-        const yOffset = row * rowHeight;
-        const staffTop = yOffset + 28;
+      // 依每一行音高動態計算上下留白，徹底避免加減線與上一行 TAB / 運指重疊
+      data.rows.forEach((rowObj, rowIdx) => {
+        const rowNotes = rowObj.notes;
+        const minStep = Math.min(2, ...rowNotes.map((n) => n.step));
+        const maxStep = Math.max(10, ...rowNotes.map((n) => n.step));
+        const aboveStaffSteps = Math.max(0, maxStep - 10);
+        const belowStaffSteps = Math.max(0, 2 - minStep);
+
+        const topMargin = 38 + aboveStaffSteps * stepH;
+        const staffTop = curY + topMargin;
         const getStaffY = (step) => staffTop + (10 - step) * stepH;
-        const tabTop = yOffset + 106;
-        const tabGap = 12;
-        const stepW = (rightX - leftX) / 16;
+        const staffBottomY = getStaffY(2);
+        const lowestStaffVisualY = staffBottomY + belowStaffSteps * stepH + 26;
+
+        const tabTop = lowestStaffVisualY + 8;
+        const tabBottom = tabTop + 5 * tabGap;
+        const fgY = showTab ? tabBottom + 18 : lowestStaffVisualY + 14;
+
+        // 小節編號標籤
+        const barLbl = createSvg('text', {
+          x: 16,
+          y: staffTop - 10,
+          fill: '#38bdf8',
+          'font-size': 11.5,
+          'font-weight': 800
+        });
+        barLbl.textContent = `第 ${rowIdx + 1} 小節`;
+        svg.appendChild(barLbl);
 
         // 五線譜 5 線
         [2, 4, 6, 8, 10].forEach((st) => {
-          const y = getStaffY(st);
           svg.appendChild(createSvg('line', {
-            x1: 16, y1: y, x2: rightX, y2: y,
+            x1: 16, y1: getStaffY(st), x2: rightX, y2: getStaffY(st),
             stroke: '#475569', 'stroke-width': 1.1
           }));
         });
 
-        // 高音譜號與拍號 C
         const clef = createSvg('text', {
           x: 24, y: getStaffY(4) + 7,
-          fill: '#e2e8f0', 'font-size': 32, 'font-family': 'serif'
+          fill: '#e2e8f0', 'font-size': 30, 'font-family': 'serif'
         });
         clef.textContent = '𝄞';
         svg.appendChild(clef);
 
-        if (row === 0) {
+        if (rowIdx === 0) {
           const meter = createSvg('text', {
             x: 46, y: getStaffY(6) + 5,
-            fill: '#94a3b8', 'font-size': 16, 'font-weight': 700, 'font-family': 'serif'
+            fill: '#94a3b8', 'font-size': 15, 'font-weight': 700, 'font-family': 'serif'
           });
           meter.textContent = 'C';
           svg.appendChild(meter);
         }
 
-        const endLineY = showTab ? tabTop + 5 * tabGap : getStaffY(2);
+        const endLineY = showTab ? tabBottom : staffBottomY;
         svg.appendChild(createSvg('line', { x1: 16, y1: getStaffY(10), x2: 16, y2: endLineY, stroke: '#64748b', 'stroke-width': 1.6 }));
-        svg.appendChild(createSvg('line', { x1: rightX, y1: getStaffY(10), x2: rightX, y2: endLineY, stroke: '#64748b', 'stroke-width': row === 1 ? 2.4 : 1.6 }));
+        svg.appendChild(createSvg('line', { x1: rightX, y1: getStaffY(10), x2: rightX, y2: endLineY, stroke: '#64748b', 'stroke-width': rowIdx === data.rows.length - 1 ? 2.4 : 1.6 }));
 
         if (showTab) {
           ['T', 'A', 'B'].forEach((ch, idx) => {
             const t = createSvg('text', {
-              x: 30, y: tabTop + 20 + idx * 19,
-              'text-anchor': 'middle', fill: '#64748b', 'font-size': 12.5, 'font-weight': 700
+              x: 30, y: tabTop + 17 + idx * 17,
+              'text-anchor': 'middle', fill: '#64748b', 'font-size': 11.5, 'font-weight': 700
             });
             t.textContent = ch;
             svg.appendChild(t);
@@ -7264,94 +7353,94 @@
             const y = tabTop + (s - 1) * tabGap;
             svg.appendChild(createSvg('line', {
               x1: 16, y1: y, x2: rightX, y2: y,
-              stroke: '#334155', 'stroke-width': s >= 4 ? 1.5 : 1.1
+              stroke: '#334155', 'stroke-width': s >= 4 ? 1.4 : 1
             }));
           }
         }
 
-        // 每 4 音一組畫橫槓
+        const stepW = (rightX - leftX) / 16;
+        const rowVisualBottom = showTab ? (showFingering ? fgY + 14 : tabBottom + 10) : (showFingering ? fgY + 14 : lowestStaffVisualY + 6);
+
         for (let g = 0; g < rowNotes.length; g += 4) {
           const group = rowNotes.slice(g, g + 4);
           const avgStep = group.reduce((acc, n) => acc + n.step, 0) / group.length;
           const stemUp = avgStep < 6;
           const beamY = stemUp
-            ? Math.min(...group.map((n) => getStaffY(n.step))) - 22
-            : Math.max(...group.map((n) => getStaffY(n.step))) + 22;
+            ? Math.min(...group.map((n) => getStaffY(n.step))) - 20
+            : Math.max(...group.map((n) => getStaffY(n.step))) + 20;
 
           const x1 = leftX + g * stepW + stepW / 2 + (stemUp ? 4.5 : -4.5);
           const x2 = leftX + (g + group.length - 1) * stepW + stepW / 2 + (stemUp ? 4.5 : -4.5);
-          const bOff = stemUp ? 5 : -5;
+          const bOff = stemUp ? 4.5 : -4.5;
 
-          svg.appendChild(createSvg('line', { x1, y1: beamY, x2, y2: beamY, stroke: '#cbd5e1', 'stroke-width': 2.6 }));
-          svg.appendChild(createSvg('line', { x1, y1: beamY + bOff, x2, y2: beamY + bOff, stroke: '#cbd5e1', 'stroke-width': 2.6 }));
+          svg.appendChild(createSvg('line', { x1, y1: beamY, x2, y2: beamY, stroke: '#94a3b8', 'stroke-width': 2.4 }));
+          svg.appendChild(createSvg('line', { x1, y1: beamY + bOff, x2, y2: beamY + bOff, stroke: '#94a3b8', 'stroke-width': 2.4 }));
 
           group.forEach((nt, subIdx) => {
-            const globalIdx = row * 16 + g + subIdx;
+            const globalIdx = rowIdx * 16 + g + subIdx;
             const cx = leftX + (g + subIdx) * stepW + stepW / 2;
             const cy = getStaffY(nt.step);
             const isNow = globalIdx === activeNoteIndex;
+            const isRootC = nt.pc === 0;
+            const noteColor = isNow ? '#38bdf8' : isRootC ? '#fb7185' : '#fde047';
 
-            // 下加線 / 上加線
             for (let ls = 0; ls >= nt.step; ls -= 2) {
-              const ly = getStaffY(ls);
-              svg.appendChild(createSvg('line', { x1: cx - 8, y1: ly, x2: cx + 8, y2: ly, stroke: '#64748b', 'stroke-width': 1.1 }));
+              svg.appendChild(createSvg('line', { x1: cx - 8, y1: getStaffY(ls), x2: cx + 8, y2: getStaffY(ls), stroke: '#64748b', 'stroke-width': 1.1 }));
             }
             for (let ls = 12; ls <= nt.step; ls += 2) {
-              const ly = getStaffY(ls);
-              svg.appendChild(createSvg('line', { x1: cx - 8, y1: ly, x2: cx + 8, y2: ly, stroke: '#64748b', 'stroke-width': 1.1 }));
+              svg.appendChild(createSvg('line', { x1: cx - 8, y1: getStaffY(ls), x2: cx + 8, y2: getStaffY(ls), stroke: '#64748b', 'stroke-width': 1.1 }));
             }
 
-            // 撥弦符號
+            const pkY = stemUp
+              ? beamY - 8
+              : Math.min(getStaffY(10), ...group.map((n) => getStaffY(n.step))) - 10;
             const pk = createSvg('text', {
-              x: cx, y: yOffset + 15,
-              'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 12
+              x: cx, y: pkY,
+              'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 11
             });
             pk.textContent = nt.pk;
             svg.appendChild(pk);
 
-            // 符桿
             const sx = cx + (stemUp ? 4.5 : -4.5);
             svg.appendChild(createSvg('line', {
               x1: sx, y1: cy, x2: sx, y2: beamY,
-              stroke: isNow ? '#38bdf8' : '#cbd5e1', 'stroke-width': 1.3
+              stroke: isNow ? '#38bdf8' : '#cbd5e1', 'stroke-width': 1.25
             }));
 
-            // 互動點擊區域
             const hitGroup = createSvg('g', { cursor: 'pointer' });
             hitGroup.appendChild(createSvg('rect', {
-              x: cx - stepW / 2, y: yOffset, width: stepW, height: rowHeight - 8,
-              fill: isNow ? 'rgba(56, 189, 248, 0.1)' : 'transparent'
+              x: cx - stepW / 2, y: curY, width: stepW, height: rowVisualBottom - curY,
+              fill: isNow ? 'rgba(56, 189, 248, 0.14)' : 'transparent'
             }));
 
             hitGroup.appendChild(createSvg('ellipse', {
               cx, cy, rx: 5.2, ry: 3.7,
               transform: `rotate(-18 ${cx} ${cy})`,
-              fill: isNow ? '#38bdf8' : '#f8fafc'
+              fill: noteColor
             }));
 
             if (showTab) {
               const ty = tabTop + (nt.s - 1) * tabGap;
               hitGroup.appendChild(createSvg('rect', {
-                x: cx - 9.5, y: ty - 7.5, width: 19, height: 15, rx: 4,
+                x: cx - 9.5, y: ty - 7, width: 19, height: 14, rx: 3.5,
                 fill: isNow ? '#0ea5e9' : '#0f172a'
               }));
               const ft = createSvg('text', {
-                x: cx, y: ty + 4.2,
+                x: cx, y: ty + 4,
                 'text-anchor': 'middle',
-                fill: isNow ? '#ffffff' : '#e2e8f0',
-                'font-size': 12.5, 'font-weight': 800, 'font-family': 'monospace'
+                fill: isNow ? '#ffffff' : isRootC ? '#fda4af' : '#fef08a',
+                'font-size': 12, 'font-weight': 800, 'font-family': 'monospace'
               });
               ft.textContent = String(nt.f);
               hitGroup.appendChild(ft);
             }
 
             if (showFingering) {
-              const fgY = showTab ? tabTop + 5 * tabGap + 22 : getStaffY(2) + 28;
               const fg = createSvg('text', {
                 x: cx, y: fgY,
                 'text-anchor': 'middle',
                 fill: isNow ? '#38bdf8' : '#94a3b8',
-                'font-size': 12.5, 'font-weight': 600
+                'font-size': 12, 'font-weight': 600
               });
               fg.textContent = nt.fg;
               hitGroup.appendChild(fg);
@@ -7361,15 +7450,18 @@
               activeNoteIndex = globalIdx;
               MetronomeEngine.playHanonPluck(nt.midi, 0.45);
               if (elNoteReadout) {
-                elNoteReadout.textContent = `第 ${nt.s} 弦 ${nt.f} 格 · 音名 ${nt.noteName} · 指法「${nt.fg}」(${nt.pk === '⊓' ? '下撥' : '上撥'})`;
+                elNoteReadout.textContent = `第 ${rowIdx + 1} 小節 · 第 ${nt.s} 弦 ${nt.f} 格 (${nt.noteName}) · 指法「${nt.fg}」(${nt.pk === '⊓' ? '下撥' : '上撥'})`;
               }
               render(StateStore.getState());
             });
             svg.appendChild(hitGroup);
           });
         }
-      }
 
+        curY = rowVisualBottom + 8;
+      });
+
+      svg.setAttribute('viewBox', `0 0 ${w} ${curY + 4}`);
       elScoreStage.innerHTML = '';
       elScoreStage.appendChild(svg);
     }
@@ -7441,19 +7533,26 @@
         }));
       });
 
-      // 把位音點
+      // 把位音點（高對比：C 根音珊瑚紅、其餘音亮金黃）
+      const fbNotes = data.activePos ? data.activePos.notes : data.notes;
       const seen = new Set();
-      data.notes.forEach((nt) => {
+      fbNotes.forEach((nt) => {
         const key = `${nt.s}-${nt.f}`;
         if (seen.has(key)) return;
         seen.add(key);
         const cx = getFretX(nt.f);
         const cy = topY + (nt.s - 1) * strGap;
+        const isRootC = nt.pc === 0;
         svg.appendChild(createSvg('circle', {
-          cx, cy, r: 8.5, fill: '#1e293b', stroke: '#38bdf8', 'stroke-width': 1.4
+          cx, cy, r: 8.5,
+          fill: isRootC ? '#be123c' : '#1e293b',
+          stroke: isRootC ? '#fda4af' : '#fde047',
+          'stroke-width': 1.5
         }));
         const tx = createSvg('text', {
-          x: cx, y: cy + 4, 'text-anchor': 'middle', fill: '#e2e8f0', 'font-size': 11, 'font-weight': 700
+          x: cx, y: cy + 4, 'text-anchor': 'middle',
+          fill: isRootC ? '#ffffff' : '#fef08a',
+          'font-size': 11, 'font-weight': 800
         });
         tx.textContent = nt.noteName;
         svg.appendChild(tx);
@@ -7479,11 +7578,17 @@
     }
 
     function render(state) {
-      const h = state.hanon || { exercise: 'ex1', posIndex: 0, showTab: true, showFretboard: true };
+      const h = state.hanon || { exercise: 'ex1', posIndex: 0, bars: 2, showTab: true, showFretboard: true };
       const data = getActiveData(state);
 
       exButtons.forEach((btn) => {
         const active = btn.dataset.hanonEx === h.exercise;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+
+      barsButtons.forEach((btn) => {
+        const active = Number(btn.dataset.hanonBars) === (Number(h.bars) === 8 ? 8 : 2);
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-checked', String(active));
       });
@@ -7520,7 +7625,7 @@
       }
 
       if (elBpmValue) {
-        elBpmValue.textContent = `${state.metronome.bpm} BPM`;
+        elBpmValue.textContent = String(state.metronome.bpm);
       }
 
       renderScore(state, data);
@@ -7539,7 +7644,7 @@
         elBtnPlay.setAttribute('aria-pressed', 'false');
       }
       if (elPlayIcon) elPlayIcon.textContent = '▶';
-      if (elPlayText) elPlayText.textContent = '開始練習';
+      if (elPlayText) elPlayText.textContent = '開始';
       render(StateStore.getState());
     }
 
@@ -7551,7 +7656,7 @@
         elBtnPlay.setAttribute('aria-pressed', 'true');
       }
       if (elPlayIcon) elPlayIcon.textContent = '⏹';
-      if (elPlayText) elPlayText.textContent = '停止練習';
+      if (elPlayText) elPlayText.textContent = '停止';
 
       const stepTick = () => {
         const state = StateStore.getState();
@@ -7580,6 +7685,13 @@
         btn.addEventListener('click', () => {
           stopPlay();
           inputModule.dispatchAction('SET_HANON_EXERCISE', btn.dataset.hanonEx);
+        });
+      });
+
+      barsButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopPlay();
+          inputModule.dispatchAction('SET_HANON_BARS', Number(btn.dataset.hanonBars));
         });
       });
 
@@ -7625,6 +7737,9 @@
       elBtnToSettings?.addEventListener('click', () => {
         stopPlay();
         inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-settings');
+      });
+      elBtnStageToHanon?.addEventListener('click', () => {
+        inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-hanon');
       });
     }
 

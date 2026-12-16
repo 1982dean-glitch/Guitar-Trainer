@@ -113,31 +113,29 @@
       <!-- 吉他哈農與五線譜視譜主畫面（feat/hanon-sightreading 分支主舞台） -->
       <section id="view-hanon" class="tab-view is-active" aria-labelledby="tab-btn-hanon">
         <div class="hanon-shell">
-          <!-- 頂部標題與統一控制列（iPad 橫向最佳化，觸控目標 >= 44px） -->
-          <div class="hanon-toolbar">
-            <div class="hanon-header-row">
-              <div class="hanon-brand">
-                <img src="./icons/icon.svg" alt="" width="22" height="22">
-                <h2 class="hanon-title">吉他哈農視譜</h2>
-                <span id="hanon-subtitle" class="hanon-subtitle">EX-1 · C 大調音階把位練習（把位 1/8 · 0–3 格）</span>
-              </div>
-
-              <div class="hanon-nav-pills">
-                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn" title="切換至三和弦指板">🎸 和弦</button>
-                <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
-              </div>
-            </div>
-
+          <!-- 方案三：頂部單列極簡工具列（最大化譜面垂直空間，觸控目標 >= 44px） -->
+          <div class="hanon-toolbar hanon-toolbar-compact">
             <div class="hanon-controls-row">
+              <div class="hanon-brand">
+                <img src="./icons/icon.svg" alt="" width="20" height="20">
+                <h2 class="hanon-title">哈農</h2>
+                <span id="hanon-subtitle" class="sr-only">EX-1 · C 大調音階把位練習</span>
+              </div>
+
               <div class="segmented-group hanon-ex-group" role="radiogroup" aria-label="哈農練習曲目">
-                <button type="button" class="seg-btn hanon-ex-btn is-active" data-hanon-ex="ex1" role="radio" aria-checked="true">EX-1 音階把位</button>
-                <button type="button" class="seg-btn hanon-ex-btn" data-hanon-ex="ex2" role="radio" aria-checked="false">EX-2 標準哈農</button>
+                <button type="button" class="seg-btn hanon-ex-btn is-active" data-hanon-ex="ex1" role="radio" aria-checked="true">EX-1</button>
+                <button type="button" class="seg-btn hanon-ex-btn" data-hanon-ex="ex2" role="radio" aria-checked="false">EX-2</button>
               </div>
 
               <div id="hanon-pos-wrap" class="hanon-pos-wrap" aria-label="把位切換">
                 <button type="button" id="btn-hanon-pos-prev" class="btn btn-nudge-sm hanon-nudge" aria-label="上一個把位">◀</button>
-                <span id="hanon-pos-label" class="hanon-pos-label">把位 1/8 (0–3格)</span>
+                <span id="hanon-pos-label" class="hanon-pos-label">把位 1/8 (0–3)</span>
                 <button type="button" id="btn-hanon-pos-next" class="btn btn-nudge-sm hanon-nudge" aria-label="下一個把位">▶</button>
+              </div>
+
+              <div class="segmented-group hanon-bars-group" role="radiogroup" aria-label="顯示小節數">
+                <button type="button" class="seg-btn hanon-bars-btn is-active" data-hanon-bars="2" role="radio" aria-checked="true">2小節</button>
+                <button type="button" class="seg-btn hanon-bars-btn" data-hanon-bars="8" role="radio" aria-checked="false">8小節</button>
               </div>
 
               <div class="hanon-switch-group" role="group" aria-label="譜面與指板顯示開關">
@@ -155,16 +153,21 @@
               <div class="hanon-transport">
                 <button type="button" id="btn-hanon-play" class="btn metro-play-btn hanon-play-btn" aria-pressed="false">
                   <span id="hanon-play-icon" aria-hidden="true">▶</span>
-                  <span id="hanon-play-text">開始練習</span>
+                  <span id="hanon-play-text">開始</span>
                 </button>
                 <div class="hanon-bpm-stepper" aria-label="練習速度 BPM">
-                  <button type="button" class="btn metro-bpm-step hanon-bpm-btn" data-bpm-delta="-5" aria-label="BPM 減 5">−5</button>
-                  <span id="hanon-bpm-value" class="hanon-bpm-val">72 BPM</span>
-                  <button type="button" class="btn metro-bpm-step hanon-bpm-btn" data-bpm-delta="5" aria-label="BPM 加 5">+5</button>
+                  <button type="button" class="btn metro-bpm-step hanon-bpm-btn" data-bpm-delta="-5" aria-label="BPM 減 5">−</button>
+                  <span id="hanon-bpm-value" class="hanon-bpm-val">72</span>
+                  <button type="button" class="btn metro-bpm-step hanon-bpm-btn" data-bpm-delta="5" aria-label="BPM 加 5">+</button>
                 </div>
                 <button type="button" id="btn-hanon-metro-pop" class="btn hanon-icon-btn" title="進階節拍器（含人聲 1 e &amp; a）" aria-label="開啟節拍器設定">
                   ⏱
                 </button>
+              </div>
+
+              <div class="hanon-nav-pills">
+                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn" title="切換至三和弦指板">🎸 和弦</button>
+                <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
               </div>
             </div>
           </div>
@@ -350,6 +353,16 @@
                   <span class="status-dot" aria-hidden="true"></span>
                 </button>
               </div>
+
+              <button
+                type="button"
+                id="btn-stage-to-hanon"
+                class="btn stage-hanon-btn"
+                title="切換至吉他哈農視譜練習"
+              >
+                <span aria-hidden="true">🎼</span>
+                <span>哈農視譜</span>
+              </button>
             </div>
 
             <!-- 中央黃金視覺區：特大組成音＋居中 6 弦指板 -->
