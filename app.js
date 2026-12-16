@@ -811,7 +811,7 @@
       },
       hanon: {
         exercise: raw.hanon?.exercise === 'ex2' ? 'ex2' : 'ex1',
-        posIndex: Math.max(0, Math.min(7, Math.floor(Number(raw.hanon?.posIndex) || 0))),
+        posIndex: Math.max(0, Math.min(10, Math.floor(Number(raw.hanon?.posIndex) || 0))),
         bars: Number(raw.hanon?.bars) === 8 ? 8 : 2,
         showTab: typeof raw.hanon?.showTab === 'boolean' ? raw.hanon.showTab : true,
         showFingering:
@@ -2932,10 +2932,15 @@
             s.hanon.exercise = payload === 'ex2' ? 'ex2' : 'ex1';
           });
           break;
+        case 'SET_HANON_POS_INDEX':
+          StateStore.update((s) => {
+            s.hanon.posIndex = Math.max(0, Math.min(10, Math.floor(Number(payload) || 0)));
+          });
+          break;
         case 'STEP_HANON_POS':
           StateStore.update((s) => {
             const delta = Number(payload) || 0;
-            s.hanon.posIndex = (s.hanon.posIndex + delta + 8) % 8;
+            s.hanon.posIndex = (s.hanon.posIndex + delta + 11) % 11;
           });
           break;
         case 'SET_HANON_BARS':
@@ -7051,6 +7056,7 @@
     const elScoreStage = document.getElementById('hanon-score-stage');
     const elFbCard = document.getElementById('hanon-fb-card');
     const elFbStage = document.getElementById('hanon-fb-stage');
+    const elBarsWrap = document.querySelector('.hanon-bars-group');
     const exButtons = Array.from(document.querySelectorAll('.hanon-ex-btn'));
     const barsButtons = Array.from(document.querySelectorAll('.hanon-bars-btn'));
     const bpmButtons = Array.from(document.querySelectorAll('.hanon-bpm-btn'));
@@ -7093,7 +7099,7 @@
     // EX-1：C 大調音階 8 個把位（每個把位兩小節上行＋下行）
     const EX1_POSITIONS = [
       {
-        label: '把位 1/8 (0–3格)',
+        label: '把位 1/11 (0–3格)',
         minFret: 0,
         maxFret: 3,
         notes: enrichNotes([
@@ -7104,7 +7110,7 @@
         ])
       },
       {
-        label: '把位 2/8 (1–5格)',
+        label: '把位 2/11 (1–5格)',
         minFret: 1,
         maxFret: 5,
         notes: enrichNotes([
@@ -7115,7 +7121,7 @@
         ])
       },
       {
-        label: '把位 3/8 (3–7格)',
+        label: '把位 3/11 (3–7格)',
         minFret: 3,
         maxFret: 7,
         notes: enrichNotes([
@@ -7126,7 +7132,7 @@
         ])
       },
       {
-        label: '把位 4/8 (5–8格)',
+        label: '把位 4/11 (5–8格)',
         minFret: 5,
         maxFret: 8,
         notes: enrichNotes([
@@ -7137,7 +7143,7 @@
         ])
       },
       {
-        label: '把位 5/8 (7–10格)',
+        label: '把位 5/11 (7–10格)',
         minFret: 7,
         maxFret: 10,
         notes: enrichNotes([
@@ -7148,7 +7154,7 @@
         ])
       },
       {
-        label: '把位 6/8 (8–12格)',
+        label: '把位 6/11 (8–12格)',
         minFret: 8,
         maxFret: 12,
         notes: enrichNotes([
@@ -7159,9 +7165,9 @@
         ])
       },
       {
-        label: '把位 7/8 (10–13格)',
+        label: '把位 7/11 (10–14格)',
         minFret: 10,
-        maxFret: 13,
+        maxFret: 14,
         notes: enrichNotes([
           [6,10,'食'],[6,12,'無'],[6,13,'小'],[5,10,'食'],[5,12,'無'],[5,14,'小'],[4,10,'食'],[4,12,'無'],
           [3,9,'食'],[3,10,'中'],[3,12,'小'],[2,10,'食'],[2,12,'無'],[2,13,'小'],[1,10,'食'],[1,12,'無'],
@@ -7170,7 +7176,7 @@
         ])
       },
       {
-        label: '把位 8/8 (12–15格)',
+        label: '把位 8/11 (12–15格)',
         minFret: 12,
         maxFret: 15,
         notes: enrichNotes([
@@ -7179,19 +7185,68 @@
           [1,15,'小'],[1,13,'中'],[1,12,'食'],[2,15,'小'],[2,13,'中'],[2,12,'食'],[3,14,'無'],[3,12,'食'],
           [4,15,'小'],[4,14,'無'],[4,12,'食'],[5,15,'小'],[5,14,'無'],[5,12,'食'],[6,15,'小'],[6,13,'中']
         ])
+      },
+      {
+        label: '把位 9/11 (13–17格)',
+        minFret: 13,
+        maxFret: 17,
+        notes: enrichNotes([
+          [6,13,'食'],[6,15,'無'],[6,17,'小'],[5,14,'食'],[5,15,'中'],[5,17,'小'],[4,14,'食'],[4,15,'中'],
+          [4,17,'小'],[3,14,'食'],[3,16,'無'],[3,17,'小'],[2,15,'食'],[2,17,'無'],[1,13,'食'],[1,15,'無'],
+          [1,17,'小'],[1,15,'無'],[1,13,'食'],[2,17,'無'],[2,15,'食'],[3,17,'小'],[3,16,'無'],[3,14,'食'],
+          [4,17,'小'],[4,15,'中'],[4,14,'食'],[5,17,'小'],[5,15,'中'],[5,14,'食'],[6,17,'小'],[6,15,'無']
+        ])
+      },
+      {
+        label: '把位 10/11 (15–19格)',
+        minFret: 15,
+        maxFret: 19,
+        notes: enrichNotes([
+          [6,15,'食'],[6,17,'無'],[6,19,'小'],[5,15,'食'],[5,17,'中'],[5,19,'小'],[4,15,'食'],[4,17,'中'],
+          [4,19,'小'],[3,16,'食'],[3,17,'中'],[3,19,'小'],[2,15,'食'],[2,17,'無'],[2,18,'小'],[1,15,'食'],
+          [1,17,'無'],[1,19,'小'],[1,17,'無'],[1,15,'食'],[2,18,'小'],[2,17,'無'],[2,15,'食'],[3,19,'小'],
+          [3,17,'中'],[3,16,'食'],[4,19,'小'],[4,17,'中'],[4,15,'食'],[5,19,'小'],[5,17,'中'],[5,15,'食']
+        ])
+      },
+      {
+        label: '把位 11/11 (17–22格)',
+        minFret: 17,
+        maxFret: 22,
+        notes: enrichNotes([
+          [6,17,'食'],[6,19,'無'],[6,20,'小'],[5,17,'食'],[5,19,'無'],[5,20,'小'],[4,17,'食'],[4,19,'無'],
+          [3,17,'食'],[3,19,'無'],[2,17,'食'],[2,18,'中'],[2,20,'小'],[1,17,'食'],[1,19,'無'],[1,20,'小'],
+          [1,22,'小'],[1,20,'無'],[1,19,'中'],[1,17,'食'],[2,20,'小'],[2,18,'中'],[2,17,'食'],[3,19,'無'],
+          [3,17,'食'],[4,19,'無'],[4,17,'食'],[5,20,'小'],[5,19,'無'],[5,17,'食'],[6,20,'小'],[6,19,'無']
+        ])
       }
     ];
 
-    // EX-2：C 大調標準哈農（從 6 弦 8 格 C 起跳三度級進，第 7–10 把位）
+    // EX-2：C 大調標準哈農（8 小節完整不重複：6 弦 8 格上行跳三度模進至 1 弦高音，再下行折返）
     const EX2_DATA = {
-      label: '第 6 弦 8 格起 (7–10格)',
+      label: '標準哈農完整 8 小節 (7–12格)',
       minFret: 7,
-      maxFret: 10,
+      maxFret: 12,
       notes: enrichNotes([
+        // 小節 1-2：6弦→5弦→4弦上行
         [6,8,'中'],[5,7,'食'],[5,8,'中'],[5,10,'小'],[4,7,'食'],[5,10,'小'],[5,8,'中'],[5,7,'食'],
         [6,10,'小'],[5,8,'中'],[5,10,'小'],[4,7,'食'],[4,9,'無'],[4,7,'食'],[5,10,'小'],[5,8,'中'],
         [5,7,'食'],[5,10,'小'],[4,7,'食'],[4,9,'無'],[4,10,'小'],[4,9,'無'],[4,7,'食'],[5,10,'小'],
-        [5,8,'中'],[4,7,'食'],[4,9,'無'],[4,10,'小'],[3,7,'食'],[4,10,'小'],[4,9,'無'],[4,7,'食']
+        [5,8,'中'],[4,7,'食'],[4,9,'無'],[4,10,'小'],[3,7,'食'],[4,10,'小'],[4,9,'無'],[4,7,'食'],
+        // 小節 3-4：4弦→3弦→2弦→1弦上行至頂
+        [5,10,'小'],[4,9,'無'],[4,10,'小'],[3,7,'食'],[3,9,'無'],[3,7,'食'],[4,10,'小'],[4,9,'無'],
+        [4,7,'食'],[4,10,'小'],[3,7,'食'],[3,9,'無'],[3,10,'小'],[3,9,'無'],[3,7,'食'],[4,10,'小'],
+        [4,9,'無'],[3,7,'食'],[3,9,'無'],[3,10,'小'],[2,8,'食'],[3,10,'小'],[3,9,'無'],[3,7,'食'],
+        [4,10,'小'],[3,9,'無'],[3,10,'小'],[2,8,'食'],[2,10,'無'],[2,8,'食'],[3,10,'小'],[3,9,'無'],
+        // 小節 5-6：1弦高音折返下行
+        [1,12,'小'],[1,8,'食'],[2,10,'無'],[2,8,'食'],[3,10,'小'],[2,8,'食'],[2,10,'無'],[1,8,'食'],
+        [1,10,'無'],[2,10,'無'],[2,8,'食'],[3,10,'小'],[3,9,'無'],[3,10,'小'],[2,8,'食'],[2,10,'無'],
+        [1,8,'食'],[2,8,'食'],[3,10,'小'],[3,9,'無'],[3,7,'食'],[3,9,'無'],[3,10,'小'],[2,8,'食'],
+        [2,10,'無'],[3,10,'小'],[3,9,'無'],[3,7,'食'],[4,10,'小'],[3,7,'食'],[3,9,'無'],[3,10,'小'],
+        // 小節 7-8：中低音弦下行回 6 弦 8 格 C
+        [2,8,'食'],[3,9,'無'],[3,7,'食'],[4,10,'小'],[4,9,'無'],[4,10,'小'],[3,7,'食'],[3,9,'無'],
+        [3,10,'小'],[3,7,'食'],[4,10,'小'],[4,9,'無'],[4,7,'食'],[4,9,'無'],[4,10,'小'],[3,7,'食'],
+        [3,9,'無'],[4,10,'小'],[4,9,'無'],[4,7,'食'],[5,10,'小'],[4,7,'食'],[4,9,'無'],[4,10,'小'],
+        [3,7,'食'],[4,9,'無'],[4,7,'食'],[5,10,'小'],[5,8,'中'],[5,7,'食'],[6,10,'小'],[6,8,'中']
       ])
     };
 
@@ -7200,30 +7255,15 @@
       const bars = Number(h.bars) === 8 ? 8 : 2;
 
       if (h.exercise === 'ex2') {
-        if (bars === 2) {
-          return {
-            label: EX2_DATA.label,
-            minFret: EX2_DATA.minFret,
-            maxFret: EX2_DATA.maxFret,
-            notes: EX2_DATA.notes,
-            rows: [
-              { notes: EX2_DATA.notes.slice(0, 16), pos: EX2_DATA },
-              { notes: EX2_DATA.notes.slice(16, 32), pos: EX2_DATA }
-            ]
-          };
-        }
         const rows = [];
-        const allNotes = [];
         for (let r = 0; r < 8; r++) {
-          const slice = r % 2 === 0 ? EX2_DATA.notes.slice(0, 16) : EX2_DATA.notes.slice(16, 32);
-          rows.push({ notes: slice, pos: EX2_DATA });
-          allNotes.push(...slice);
+          rows.push({ notes: EX2_DATA.notes.slice(r * 16, (r + 1) * 16), pos: EX2_DATA });
         }
         return {
-          label: `${EX2_DATA.label} · 8小節`,
+          label: EX2_DATA.label,
           minFret: EX2_DATA.minFret,
           maxFret: EX2_DATA.maxFret,
-          notes: allNotes,
+          notes: EX2_DATA.notes,
           rows
         };
       }
@@ -7242,12 +7282,12 @@
         };
       }
 
-      // 8 小節模式：從目前把位起始，連續展開 4 個把位（4 × 2 小節 = 8 小節）
-      const startPos = Math.floor((h.posIndex % EX1_POSITIONS.length) / 4) * 4;
+      // 8 小節模式：從目前把位起連續 4 個不重複把位（最多延伸至 11/11 第 22 格）
+      const startPos = Math.min(EX1_POSITIONS.length - 4, Math.floor((h.posIndex % EX1_POSITIONS.length) / 4) * 4);
       const rows = [];
       const allNotes = [];
       for (let i = 0; i < 4; i++) {
-        const pos = EX1_POSITIONS[(startPos + i) % EX1_POSITIONS.length];
+        const pos = EX1_POSITIONS[startPos + i];
         rows.push({ notes: pos.notes.slice(0, 16), pos });
         rows.push({ notes: pos.notes.slice(16, 32), pos });
         allNotes.push(...pos.notes);
@@ -7474,7 +7514,7 @@
 
       const w = 960;
       const h = 138;
-      const totalFrets = 15;
+      const totalFrets = data.maxFret > 15 ? 22 : 15;
       const leftPad = 48;
       const openW = 40;
       const fretW = (w - leftPad - openW - 20) / totalFrets;
@@ -7594,6 +7634,7 @@
       });
 
       if (elPosWrap) elPosWrap.hidden = h.exercise === 'ex2';
+      if (elBarsWrap) elBarsWrap.hidden = h.exercise === 'ex2';
       if (elPosLabel) elPosLabel.textContent = data.label;
       if (elSubtitle) {
         elSubtitle.textContent =
