@@ -3937,24 +3937,87 @@ body.is-hanon-tab .app-header {
 }
 
 .hanon-bpm-btn {
-  min-width: 40px;
+  min-width: 34px;
   min-height: 40px;
-  font-size: 13px;
+  padding: 0 6px;
+  font-size: 12.5px;
 }
 
 .hanon-bpm-val {
-  min-width: 46px;
+  min-width: 38px;
   text-align: center;
   font-size: 13.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
+.hanon-course-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.hanon-beat-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  min-height: var(--touch-min);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+}
+
+.hanon-beat-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  background-color: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  transition: transform 0.08s ease, background-color 0.08s ease, color 0.08s ease, box-shadow 0.08s ease;
+}
+
+.hanon-beat-dot.is-beat-now {
+  background-color: #0ea5e9;
+  border-color: #7dd3fc;
+  color: #ffffff;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+}
+
+.hanon-beat-dot.is-blank-beat {
+  background-color: #f59e0b;
+  border-color: #fde68a;
+  color: #0f172a;
+  transform: scale(1.14);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+}
+
+.hanon-subdiv-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hanon-subdiv-btn {
+  min-width: 38px;
+  min-height: var(--touch-min);
+  padding: 0 8px;
+  font-size: 16px;
+}
+
 .hanon-icon-btn,
 .hanon-nav-btn {
   min-height: var(--touch-min);
   min-width: var(--touch-min);
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-control);
@@ -3968,8 +4031,8 @@ body.is-hanon-tab .app-header {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 6px;
+  padding: 8px 10px;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -3995,25 +4058,85 @@ body.is-hanon-tab .app-header {
   overflow-x: auto;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  scroll-behavior: smooth;
+  display: block;
 }
 
 .hanon-score-stage {
   width: 100%;
-  min-width: 720px;
+  min-width: 0;
 }
 
+.hanon-score-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.hanon-bar-card {
+  background-color: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(71, 85, 105, 0.35);
+  border-radius: 10px;
+  padding: 4px 4px 2px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.hanon-bar-card.is-current-bar {
+  border-color: rgba(56, 189, 248, 0.85);
+  background-color: rgba(14, 165, 233, 0.08);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.hanon-bar-card.is-next-bar {
+  border-color: rgba(245, 158, 11, 0.85);
+  border-style: dashed;
+  background-color: rgba(245, 158, 11, 0.08);
+}
+
+.hanon-bar-svg,
 .hanon-score-svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
+/* 音符高效能高亮（透過 class 切換，避免播放中重繪整個 SVG 打斷自動捲動） */
+.hanon-note-group.is-now .hanon-hit-bg {
+  fill: rgba(56, 189, 248, 0.16);
+}
+.hanon-note-group.is-now .hanon-stem {
+  stroke: #38bdf8;
+}
+.hanon-note-group.is-now .hanon-notehead-solid {
+  fill: #38bdf8;
+}
+.hanon-note-group.is-now .hanon-notehead-hollow {
+  stroke: #38bdf8;
+}
+.hanon-note-group.is-now .hanon-acc {
+  fill: #38bdf8;
+}
+.hanon-note-group.is-now .hanon-tab-bg {
+  fill: #0ea5e9;
+}
+.hanon-note-group.is-now .hanon-tab-text {
+  fill: #ffffff;
+}
+.hanon-note-group.is-now .hanon-fg-text {
+  fill: #38bdf8;
+}
+.hanon-note-group.is-now .hanon-cs-circle {
+  stroke: #38bdf8;
+}
+.hanon-note-group.is-now .hanon-cs-text {
+  fill: #38bdf8;
+}
+
 .hanon-fb-card {
   flex: 0 0 auto;
-  padding: 8px 14px;
+  padding: 6px 12px;
   background-color: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -4038,59 +4161,16 @@ body.is-hanon-tab .app-header {
 }
 
 /* ==========================================================================
- * 4K 桌機大螢幕（>= 1600px）哈農雙欄／多列自適應排版（保留 < 1600px iPad 原狀）
+ * Windows 桌機／4K 大螢幕自適應多欄譜面（依寬度自動 2 欄或 4 欄；保留 < 1400px iPad 單欄）
  * ========================================================================== */
-@media (min-width: 1600px) {
+@media (min-width: 1400px) {
   #view-hanon.tab-view {
-    max-width: min(2800px, 100%);
+    max-width: min(3600px, 100%);
   }
 
-  .hanon-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 14px;
-    align-items: stretch;
-  }
-
-  .hanon-toolbar {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    min-width: 0;
-  }
-
-  .hanon-score-card {
-    grid-column: 1;
-    grid-row: 2;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .hanon-fb-card {
-    grid-column: 2;
-    grid-row: 2;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .hanon-fb-card:not([hidden]) {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .hanon-fb-card[hidden] {
-    display: none;
-  }
-
-  .hanon-shell:has(.hanon-fb-card[hidden]) .hanon-score-card {
-    grid-column: 1 / -1;
-  }
-
-  .hanon-score-stage {
-    min-width: 0;
-    max-width: 1680px;
-    margin: 0 auto;
+  .hanon-score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
   }
 
   .hanon-fb-stage {
@@ -4099,5 +4179,12 @@ body.is-hanon-tab .app-header {
 
   .hanon-fb-scroll {
     overflow-x: visible;
+  }
+}
+
+@media (min-width: 2400px) {
+  .hanon-score-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
 }

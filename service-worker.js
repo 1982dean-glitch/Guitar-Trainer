@@ -1,6 +1,6 @@
-// 吉他三和弦練習器 iPad PWA - Cache-First Service Worker
+// 吉他三和弦與哈農視譜練習器 iPad PWA - Network-First 離線可用 Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號
-const CACHE_NAME = 'triads-pwa-v45';
+const CACHE_NAME = 'triads-pwa-v46';
 
 const PRECACHE_ASSETS = [
   './',
@@ -13,7 +13,7 @@ const PRECACHE_ASSETS = [
   './icons/icon.svg'
 ];
 
-// 安裝階段：預先快取所有靜態資源
+// 安裝階段：預先快取所有靜態資源並立即接管
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
@@ -39,7 +39,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// 攔截請求：採用 Cache-First 離線優先策略
+// 攔截請求：採用 Network-First 策略（有網路優先取最新版避免新舊檔混載，離線退回快取）
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
@@ -50,31 +50,25 @@ self.addEventListener('fetch', (event) => {
   if (requestUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(request)
-        .then((networkResponse) => {
-          // 僅快取有效的同源成功回應
-          if (
-            !networkResponse ||
-            networkResponse.status !== 200 ||
-            networkResponse.type !== 'basic'
-          ) {
-            return networkResponse;
-          }
-
+    fetch(request, { cache: 'no-cache' })
+      .then((networkResponse) => {
+        if (
+          networkResponse &&
+          networkResponse.status === 200 &&
+          networkResponse.type === 'basic'
+        ) {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(request, responseToCache);
           });
-
-          return networkResponse;
-        })
-        .catch(() => {
-          // 離線導覽時回傳快取的首頁
+        }
+        return networkResponse;
+      })
+      .catch(() =>
+        caches.match(request).then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
           if (request.mode === 'navigate') {
             return caches.match('./index.html');
           }
@@ -83,7 +77,7 @@ self.addEventListener('fetch', (event) => {
             statusText: 'Service Unavailable',
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
           });
-        });
-    })
+        })
+      )
   );
 });

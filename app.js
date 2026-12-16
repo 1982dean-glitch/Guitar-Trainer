@@ -4617,6 +4617,15 @@
         pad.classList.toggle('is-beat-now', idx === beatIdx);
       });
     }
+    if (window.TriadTrainer?.HanonModule && !window.TriadTrainer.HanonModule.getPlaybackState().isPlaying) {
+      const hanonBeatDots = document.getElementById('hanon-beat-dots');
+      if (hanonBeatDots) {
+        hanonBeatDots.querySelectorAll('.hanon-beat-dot').forEach((dot, idx) => {
+          dot.classList.toggle('is-beat-now', idx === beatIdx);
+          dot.classList.remove('is-blank-beat');
+        });
+      }
+    }
 
     // 節拍器小節自動換調：於每個小節第 1 拍（beatIdx === 0）累計並於達到循環次數時自動旋轉五度圈
     if (beatIdx === 0) {
@@ -5937,11 +5946,21 @@
       return;
     }
 
+    let hasReloadedForSw = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hasReloadedForSw) return;
+      hasReloadedForSw = true;
+      window.location.reload();
+    });
+
     window.addEventListener('load', () => {
       navigator.serviceWorker
         .register('./service-worker.js', { scope: './' })
         .then((reg) => {
           elSummarySwStatus.textContent = reg.active ? '已就緒（離線可用）' : '已註冊（啟用中）';
+          if (typeof reg.update === 'function') {
+            reg.update().catch(() => {});
+          }
           reg.addEventListener('updatefound', () => {
             const installing = reg.installing;
             if (!installing) return;
@@ -7092,13 +7111,9 @@
     const SUBDIVS_PER_BEAT = 4;
     const BLANK_BAR_TICKS = 16;
 
-    const elHanonTitle = document.querySelector('#view-hanon .hanon-title');
     const elSubtitle = document.getElementById('hanon-subtitle');
-    const elPosWrap = document.getElementById('hanon-pos-wrap');
-    const elPosLabel = document.getElementById('hanon-pos-label');
-    const elBtnPosPrev = document.getElementById('btn-hanon-pos-prev');
-    const elBtnPosNext = document.getElementById('btn-hanon-pos-next');
     const elBtnCourses = document.getElementById('btn-hanon-courses');
+    const elCourseBtnLabel = document.getElementById('hanon-course-btn-label');
     const elCourseList = document.getElementById('hanon-course-list');
     const elBtnToggleTab = document.getElementById('btn-hanon-toggle-tab');
     const elBtnToggleFingering = document.getElementById('btn-hanon-toggle-fingering');
@@ -7107,19 +7122,16 @@
     const elBtnPlay = document.getElementById('btn-hanon-play');
     const elPlayIcon = document.getElementById('hanon-play-icon');
     const elPlayText = document.getElementById('hanon-play-text');
+    const elBeatDots = document.getElementById('hanon-beat-dots');
     const elBpmValue = document.getElementById('hanon-bpm-value');
     const elBtnMetroPop = document.getElementById('btn-hanon-metro-pop');
     const elBtnToTriads = document.getElementById('btn-hanon-to-triads');
     const elBtnToSettings = document.getElementById('btn-hanon-to-settings');
     const elBtnStageToHanon = document.getElementById('btn-stage-to-hanon');
-    const elNoteReadout = document.getElementById('hanon-note-readout');
-    const elModeBadge = document.getElementById('hanon-mode-badge');
+    const elScoreScroll = document.getElementById('hanon-score-scroll');
     const elScoreStage = document.getElementById('hanon-score-stage');
     const elFbCard = document.getElementById('hanon-fb-card');
     const elFbStage = document.getElementById('hanon-fb-stage');
-    const elBarsWrap = document.querySelector('.hanon-bars-group');
-    const exButtons = Array.from(document.querySelectorAll('.hanon-ex-btn'));
-    const barsButtons = Array.from(document.querySelectorAll('.hanon-bars-btn'));
     const bpmButtons = Array.from(document.querySelectorAll('.hanon-bpm-btn'));
 
     let activeNoteIndex = -1;
@@ -7133,6 +7145,8 @@
     let currentTickInBar = -1;
     let resumeBarIndex = 0;
     let playingExerciseId = null;
+    let lastScoreSignature = '';
+    let lastScrolledBarIndex = -1;
 
     function createSvg(tag, attrs = {}) {
       const node = document.createElementNS(SVG_NS, tag);
@@ -7280,14 +7294,66 @@
       };
     }
 
+    function updateBeatDots(beatIdx, isBlank = false) {
+      if (!elBeatDots) return;
+      elBeatDots.querySelectorAll('.hanon-beat-dot').forEach((dot, idx) => {
+        const isHit = beatIdx >= 0 && idx === beatIdx;
+        dot.classList.toggle('is-beat-now', isHit && !isBlank);
+        dot.classList.toggle('is-blank-beat', isHit && isBlank);
+      });
+    }
+
+    function scrollToBar(barIdx, force = false) {
+      if (!elScoreScroll || !elScoreStage) return;
+      if (!force && barIdx === lastScrolledBarIndex) return;
+      const card = elScoreStage.querySelector(`.hanon-bar-card[data-bar-index="${barIdx}"]`);
+      if (!card) return;
+      lastScrolledBarIndex = barIdx;
+      const scrollRect = elScoreScroll.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const relativeTop = cardRect.top - scrollRect.top + elScoreScroll.scrollTop;
+      const desiredOffset = Math.max(8, Math.round(elScoreScroll.clientHeight * 0.14));
+      const targetTop = Math.max(0, relativeTop - desiredOffset);
+      elScoreScroll.scrollTo({
+        top: targetTop,
+        behavior: 'smooth'
+      });
+    }
+
+    function syncScoreHighlights() {
+      if (!elScoreStage) return;
+      elScoreStage.querySelectorAll('.hanon-note-group.is-now').forEach((el) => {
+        el.classList.remove('is-now');
+      });
+      if (activeNoteIndex >= 0) {
+        const activeGroup = elScoreStage.querySelector(`.hanon-note-group[data-global-idx="${activeNoteIndex}"]`);
+        if (activeGroup) activeGroup.classList.add('is-now');
+      }
+      elScoreStage.querySelectorAll('.hanon-bar-card').forEach((card) => {
+        const idx = Number(card.dataset.barIndex);
+        card.classList.toggle('is-current-bar', isHanonPlaying && !inBlankBar && idx === currentBarIndex);
+        card.classList.toggle('is-next-bar', isHanonPlaying && inBlankBar && idx === resumeBarIndex);
+      });
+    }
+
     function renderScore(state, data) {
       if (!elScoreStage) return;
       if (!data.bars || !data.bars.length) {
+        lastScoreSignature = '';
         elScoreStage.innerHTML = '<p class="hanon-note-readout">課程資料載入中…</p>';
         return;
       }
       const showTab = Boolean(state.hanon?.showTab);
       const showFingering = state.hanon?.showFingering !== false;
+      const signature = `${data.id}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}`;
+
+      if (signature === lastScoreSignature && elScoreStage.querySelector('.hanon-score-grid')) {
+        syncScoreHighlights();
+        return;
+      }
+      lastScoreSignature = signature;
+      lastScrolledBarIndex = -1;
+
       const w = 960;
       const leftX = 64;
       const rightX = w - 18;
@@ -7295,16 +7361,11 @@
       const tabGap = 12;
       const tickW = (rightX - leftX) / 16;
 
-      const svg = createSvg('svg', {
-        viewBox: `0 0 ${w} 200`,
-        class: 'hanon-score-svg',
-        role: 'img',
-        'aria-label': `${data.label} 五線譜與六線譜`
-      });
+      const grid = document.createElement('div');
+      grid.className = 'hanon-score-grid';
+      grid.setAttribute('aria-label', `${data.label} 五線譜與六線譜`);
 
-      let curY = 8;
-
-      // 依每一小節音高、和弦標記與終止弦號動態計算上下留白
+      // 每一小節獨立繪製成單一卡片 SVG，供桌機 2/4 欄響應式排列與播放自動捲動跟隨
       data.bars.forEach((bar, barIdx) => {
         const barNotes = bar.notes;
         const minStep = Math.min(2, ...barNotes.map((n) => n.step));
@@ -7312,7 +7373,6 @@
         const aboveStaffSteps = Math.max(0, maxStep - 10);
         const belowStaffSteps = Math.max(0, 2 - minStep);
 
-        // 整理小節和弦／調性標記（支援 bar.chord、bar.chords 與單音 nt.chord）
         const chordMarkers = [];
         const seenChordTicks = new Set();
         if (Array.isArray(bar.chords) && bar.chords.length > 0) {
@@ -7338,11 +7398,12 @@
           (n) => n.circledString !== null && n.circledString !== undefined
         );
 
-        const topMargin = (hasBarChords ? 68 : 48) + aboveStaffSteps * stepH;
+        const curY = 4;
+        const topMargin = (hasBarChords ? 64 : 46) + aboveStaffSteps * stepH;
         const staffTop = curY + topMargin;
         const getStaffY = (step) => staffTop + (10 - step) * stepH;
         const staffBottomY = getStaffY(2);
-        const lowestStaffVisualY = staffBottomY + belowStaffSteps * stepH + 26;
+        const lowestStaffVisualY = staffBottomY + belowStaffSteps * stepH + 24;
 
         const tabTop = lowestStaffVisualY + 8;
         const tabBottom = tabTop + 5 * tabGap;
@@ -7353,25 +7414,41 @@
             ? tabBottom + 18
             : lowestStaffVisualY + 16;
 
-        // 小節編號標籤（固定於左上方，避免與和弦或高音符重疊）
+        const baseBottom = showTab
+          ? (showFingering ? fgY + 12 : tabBottom + 10)
+          : (showFingering ? fgY + 12 : lowestStaffVisualY + 6);
+        const rowVisualBottom = hasCircledString ? circledY + 12 : baseBottom;
+
+        const card = document.createElement('div');
+        card.className = 'hanon-bar-card';
+        card.dataset.barIndex = String(barIdx);
+
+        const svg = createSvg('svg', {
+          viewBox: `0 0 ${w} ${rowVisualBottom + 4}`,
+          class: 'hanon-bar-svg',
+          role: 'img',
+          'aria-label': `第 ${bar.barNumber || barIdx + 1} 小節`
+        });
+
+        // 小節編號標籤
         const barLbl = createSvg('text', {
           x: 16,
           y: curY + 16,
           fill: '#38bdf8',
-          'font-size': 11.5,
+          'font-size': 12,
           'font-weight': 800
         });
         barLbl.textContent = `第 ${bar.barNumber || barIdx + 1} 小節`;
         svg.appendChild(barLbl);
 
-        // 和弦／調性標記（避開左側「第 N 小節」文字）
+        // 和弦／調性標記
         chordMarkers.forEach((marker) => {
           const chX = Math.max(92, leftX + marker.tick * tickW);
           const chEl = createSvg('text', {
             x: chX,
             y: curY + 16,
             fill: '#fbbf24',
-            'font-size': 13,
+            'font-size': 13.5,
             'font-weight': 800
           });
           chEl.textContent = marker.label;
@@ -7429,11 +7506,6 @@
             }));
           }
         }
-
-        const baseBottom = showTab
-          ? (showFingering ? fgY + 14 : tabBottom + 10)
-          : (showFingering ? fgY + 14 : lowestStaffVisualY + 6);
-        const rowVisualBottom = hasCircledString ? circledY + 14 : baseBottom;
 
         // 依拍子（0..3）為短時值音符（durationTicks <= 2）建立橫樑配置
         const beamLayoutByIdx = new Map();
@@ -7513,7 +7585,6 @@
                 }
               }
             } else {
-              // 單拍內孤立的單一短音（1-tick 或 2-tick）：繪製短橫樑（beamlet）
               const solo = run[0];
               const sx = getStemX(solo);
               const stubDir = solo.startTickInBar % 4 >= 2 ? -1 : 1;
@@ -7536,11 +7607,10 @@
         barNotes.forEach((nt) => {
           const cx = leftX + nt.startTickInBar * tickW + tickW / 2;
           const cy = getStaffY(nt.step);
-          const isNow = nt.globalIdx === activeNoteIndex;
           const isTonic = nt.pc === tonicPc;
-          const noteColor = isNow ? '#38bdf8' : isTonic ? '#fb7185' : '#fde047';
+          const baseColor = isTonic ? '#fb7185' : '#fde047';
 
-          // 加線（需繪製於符頭下方，避免穿透空心符頭）
+          // 加線（繪製於符頭下方，避免穿透空心符頭）
           for (let ls = 0; ls >= nt.step; ls -= 2) {
             svg.appendChild(createSvg('line', {
               x1: cx - 8, y1: getStaffY(ls), x2: cx + 8, y2: getStaffY(ls),
@@ -7559,31 +7629,46 @@
           const isHollow = isWhole || isHalf;
           const beamInfo = beamLayoutByIdx.get(nt.globalIdx);
 
+          const hitGroup = createSvg('g', {
+            class: 'hanon-note-group',
+            'data-global-idx': nt.globalIdx,
+            cursor: 'pointer'
+          });
+
+          hitGroup.appendChild(createSvg('rect', {
+            class: 'hanon-hit-bg',
+            x: leftX + nt.startTickInBar * tickW,
+            y: curY,
+            width: nt.durationTicks * tickW,
+            height: rowVisualBottom - curY,
+            fill: 'transparent'
+          }));
+
           let pkY;
           if (beamInfo) {
             const stemUp = beamInfo.stemUp;
             const sx = cx + (stemUp ? 4.5 : -4.5);
-            svg.appendChild(createSvg('line', {
+            hitGroup.appendChild(createSvg('line', {
+              class: 'hanon-stem',
               x1: sx, y1: cy, x2: sx, y2: beamInfo.beamY,
-              stroke: isNow ? '#38bdf8' : '#cbd5e1', 'stroke-width': 1.25
+              stroke: '#cbd5e1', 'stroke-width': 1.25
             }));
             pkY = stemUp
               ? beamInfo.beamY - 8
               : Math.min(getStaffY(10), cy) - 12;
           } else if (!isWhole) {
-            // 四分音符 / 二分音符：僅繪製符桿、不繪製橫樑，pkY 不依賴 beamY
             const stemUp = nt.step < 6;
             const sx = cx + (stemUp ? 4.5 : -4.5);
             const stemEndY = stemUp ? cy - 22 : cy + 22;
-            svg.appendChild(createSvg('line', {
+            hitGroup.appendChild(createSvg('line', {
+              class: 'hanon-stem',
               x1: sx, y1: cy, x2: sx, y2: stemEndY,
-              stroke: isNow ? '#38bdf8' : '#cbd5e1', 'stroke-width': 1.25
+              stroke: '#cbd5e1', 'stroke-width': 1.25
             }));
             pkY = stemUp
               ? Math.min(getStaffY(10), stemEndY) - 8
               : Math.min(getStaffY(10), cy) - 12;
           } else {
-            // 全音符：無符桿、無橫樑，pkY 獨立計算
             pkY = Math.min(getStaffY(10), cy) - 12;
           }
 
@@ -7592,57 +7677,53 @@
             'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 11
           });
           pk.textContent = nt.pk;
-          svg.appendChild(pk);
+          hitGroup.appendChild(pk);
 
           if (nt.accidental) {
             const accEl = createSvg('text', {
+              class: 'hanon-acc',
               x: cx - 9, y: cy + 4,
               'text-anchor': 'middle',
-              fill: isNow ? '#38bdf8' : '#e2e8f0',
+              fill: '#e2e8f0',
               'font-size': 12,
               'font-weight': 700
             });
             accEl.textContent = nt.accidental;
-            svg.appendChild(accEl);
+            hitGroup.appendChild(accEl);
           }
-
-          const hitGroup = createSvg('g', { cursor: 'pointer' });
-          hitGroup.appendChild(createSvg('rect', {
-            x: leftX + nt.startTickInBar * tickW,
-            y: curY,
-            width: nt.durationTicks * tickW,
-            height: rowVisualBottom - curY,
-            fill: isNow ? 'rgba(56, 189, 248, 0.14)' : 'transparent'
-          }));
 
           if (isHollow) {
             hitGroup.appendChild(createSvg('ellipse', {
+              class: 'hanon-notehead-hollow',
               cx, cy,
               rx: isWhole ? 5.8 : 5.2,
               ry: isWhole ? 3.9 : 3.7,
               ...(isWhole ? {} : { transform: `rotate(-18 ${cx} ${cy})` }),
               fill: '#0f172a',
-              stroke: noteColor,
+              stroke: baseColor,
               'stroke-width': 1.8
             }));
           } else {
             hitGroup.appendChild(createSvg('ellipse', {
+              class: 'hanon-notehead-solid',
               cx, cy, rx: 5.2, ry: 3.7,
               transform: `rotate(-18 ${cx} ${cy})`,
-              fill: noteColor
+              fill: baseColor
             }));
           }
 
           if (showTab) {
             const ty = tabTop + (nt.s - 1) * tabGap;
             hitGroup.appendChild(createSvg('rect', {
+              class: 'hanon-tab-bg',
               x: cx - 9.5, y: ty - 7, width: 19, height: 14, rx: 3.5,
-              fill: isNow ? '#0ea5e9' : '#0f172a'
+              fill: '#0f172a'
             }));
             const ft = createSvg('text', {
+              class: 'hanon-tab-text',
               x: cx, y: ty + 4,
               'text-anchor': 'middle',
-              fill: isNow ? '#ffffff' : isTonic ? '#fda4af' : '#fef08a',
+              fill: isTonic ? '#fda4af' : '#fef08a',
               'font-size': 12, 'font-weight': 800, 'font-family': 'monospace'
             });
             ft.textContent = String(nt.f);
@@ -7651,29 +7732,31 @@
 
           if (showFingering) {
             const fg = createSvg('text', {
+              class: 'hanon-fg-text',
               x: cx, y: fgY,
               'text-anchor': 'middle',
-              fill: isNow ? '#38bdf8' : '#94a3b8',
+              fill: '#94a3b8',
               'font-size': 12, 'font-weight': 600
             });
             fg.textContent = nt.fg;
             hitGroup.appendChild(fg);
           }
 
-          // 圓圈終止弦號（含 0 亦必須渲染）
           if (nt.circledString !== null && nt.circledString !== undefined) {
             const csStr = String(nt.circledString);
             hitGroup.appendChild(createSvg('circle', {
+              class: 'hanon-cs-circle',
               cx, cy: circledY,
               r: csStr.length >= 2 ? 9.5 : 8.2,
               fill: '#0f172a',
-              stroke: isNow ? '#38bdf8' : '#94a3b8',
+              stroke: '#94a3b8',
               'stroke-width': 1.3
             }));
             const csText = createSvg('text', {
+              class: 'hanon-cs-text',
               x: cx, y: circledY + 3.6,
               'text-anchor': 'middle',
-              fill: isNow ? '#38bdf8' : '#e2e8f0',
+              fill: '#e2e8f0',
               'font-size': csStr.length >= 2 ? 9.5 : 10.5,
               'font-weight': 700
             });
@@ -7689,20 +7772,19 @@
             const curBpm = StateStore.getState().metronome.bpm || 72;
             const sustainSec = Math.max(0.45, (nt.durationTicks * (60 / curBpm / 4)) * 0.92);
             MetronomeEngine.playHanonPluck(nt.midi, sustainSec);
-            if (elNoteReadout) {
-              elNoteReadout.textContent = `第 ${barIdx + 1} 小節 · 第 ${nt.s} 弦 ${nt.f} 格 (${nt.noteName}) · 指法「${nt.fg}」(${nt.pk === '⊓' ? '下撥' : '上撥'})`;
-            }
-            render(StateStore.getState());
+            syncScoreHighlights();
+            renderFretboard(StateStore.getState(), getActiveData(StateStore.getState()));
           });
           svg.appendChild(hitGroup);
         });
 
-        curY = rowVisualBottom + 8;
+        card.appendChild(svg);
+        grid.appendChild(card);
       });
 
-      svg.setAttribute('viewBox', `0 0 ${w} ${curY + 4}`);
       elScoreStage.innerHTML = '';
-      elScoreStage.appendChild(svg);
+      elScoreStage.appendChild(grid);
+      syncScoreHighlights();
     }
 
     function renderFretboard(state, data) {
@@ -7874,33 +7956,16 @@
       const h = state.hanon || { exercise: 'ex1', showTab: true, showFretboard: true };
       const data = getActiveData(state);
 
-      exButtons.forEach((btn) => {
-        const active = btn.dataset.hanonEx === h.exercise;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-checked', String(active));
-      });
-
-      if (elBtnCourses) {
-        elBtnCourses.classList.toggle('is-active', !['ex1', 'ex2'].includes(h.exercise));
-      }
-
-      // 強制隱藏舊有把位與 2/8 小節控制項（覆蓋 style.css inline-flex / inline-grid 權重）
-      if (elPosWrap) {
-        elPosWrap.hidden = true;
-        elPosWrap.style.display = 'none';
-      }
-      if (elBarsWrap) {
-        elBarsWrap.hidden = true;
-        elBarsWrap.style.display = 'none';
-      }
-
       const barCount = data.bars.length || (COURSE_META_FALLBACK[data.id]?.barCount ?? 15);
       const courseLabel = `${data.code} · ${data.title}`;
       if (elSubtitle) {
         elSubtitle.textContent = `${courseLabel}（${barCount} 小節）`;
       }
-      if (elHanonTitle) {
-        elHanonTitle.textContent = `哈農 · ${data.code}`;
+      if (elCourseBtnLabel) {
+        elCourseBtnLabel.textContent = `${data.code} ▾`;
+      }
+      if (elBtnCourses) {
+        elBtnCourses.title = `目前課程：${courseLabel}（${barCount} 小節）· 點擊切換課程`;
       }
 
       if (elBtnToggleTab) {
@@ -7920,15 +7985,6 @@
       if (elBtnToggleBlankBar) {
         elBtnToggleBlankBar.classList.toggle('is-active', blankBarOn);
         elBtnToggleBlankBar.setAttribute('aria-pressed', String(blankBarOn));
-      }
-
-      if (elModeBadge) {
-        const parts = [`${barCount} 小節`, '五線譜'];
-        if (h.showTab) parts.push('六線譜');
-        if (h.showFingering !== false) parts.push('運指');
-        if (h.showFretboard) parts.push('指板');
-        if (blankBarOn) parts.push('空白節拍小節');
-        elModeBadge.textContent = `${courseLabel} · ${parts.join(' ＋ ')}`;
       }
 
       if (!isHanonPlaying && elScoreStage) {
@@ -7960,15 +8016,14 @@
       currentTickInBar = -1;
       resumeBarIndex = 0;
       playingExerciseId = null;
+      lastScrolledBarIndex = -1;
       if (elBtnPlay) {
         elBtnPlay.classList.remove('is-playing');
         elBtnPlay.setAttribute('aria-pressed', 'false');
       }
       if (elPlayIcon) elPlayIcon.textContent = '▶';
       if (elPlayText) elPlayText.textContent = '開始';
-      if (elNoteReadout) {
-        elNoteReadout.textContent = '點擊音符或按「開始練習」依節拍跟彈';
-      }
+      updateBeatDots(-1, false);
       if (elScoreStage) {
         elScoreStage.dataset.hanonPhase = 'idle';
         elScoreStage.dataset.hanonBlankBeat = '0';
@@ -8020,7 +8075,6 @@
 
         if (inBlankBar) {
           if (!insertBlankBar) {
-            // 播放中途關閉空白節拍器小節：立即對齊並從 resumeBarIndex 第 0 tick 開始演奏
             inBlankBar = false;
             blankTickIndex = -1;
             currentBarIndex = resumeBarIndex % data.bars.length;
@@ -8028,25 +8082,21 @@
           } else if (blankTickIndex < BLANK_BAR_TICKS - 1) {
             blankTickIndex += 1;
             activeNoteIndex = -1;
-            const beatNum = Math.floor(blankTickIndex / SUBDIVS_PER_BEAT) + 1;
+            const beatZeroIdx = Math.floor(blankTickIndex / SUBDIVS_PER_BEAT);
+            const beatNum = beatZeroIdx + 1;
             if (blankTickIndex % SUBDIVS_PER_BEAT === 0) {
               if (!MetronomeEngine.isPlaying()) {
                 MetronomeEngine.playClick('normal');
               }
-              const safeCompletedBar = Math.min(data.bars.length - 1, Math.max(0, completedBarIndex));
-              const safeNextBar = resumeBarIndex % data.bars.length;
-              if (elNoteReadout) {
-                elNoteReadout.textContent = `空白節拍器小節（第 ${safeCompletedBar + 1} 小節後）· 第 ${beatNum}/4 拍（僅節拍器計數，準備接續第 ${safeNextBar + 1} 小節）`;
-              }
+              updateBeatDots(beatZeroIdx, true);
             }
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
               elScoreStage.dataset.hanonBlankBeat = String(beatNum);
             }
-            render(state);
+            syncScoreHighlights();
             return;
           } else {
-            // 空白節拍器小節滿 16 個十六分音符（4 拍）結束，立即播放接續小節第 0 tick
             inBlankBar = false;
             blankTickIndex = -1;
             currentBarIndex = resumeBarIndex % data.bars.length;
@@ -8055,7 +8105,6 @@
         } else if (currentTickInBar >= NOTES_PER_BAR - 1) {
           const nextBarIndex = (currentBarIndex + 1) % data.bars.length;
           if (insertBlankBar) {
-            // 每小節（含第 15 小節循環回第 1 小節前）結束後插入 1 小節純節拍器計數
             completedBarIndex = Math.min(data.bars.length - 1, Math.max(0, currentBarIndex));
             resumeBarIndex = nextBarIndex;
             resumeNoteIndex = data.bars[nextBarIndex]?.startNoteIndex ?? 0;
@@ -8065,14 +8114,14 @@
             if (!MetronomeEngine.isPlaying()) {
               MetronomeEngine.playClick('strong');
             }
-            if (elNoteReadout) {
-              elNoteReadout.textContent = `空白節拍器小節（第 ${completedBarIndex + 1} 小節後）· 第 1/4 拍（僅節拍器計數，準備接續第 ${resumeBarIndex + 1} 小節）`;
-            }
+            updateBeatDots(0, true);
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
               elScoreStage.dataset.hanonBlankBeat = '1';
             }
-            render(state);
+            syncScoreHighlights();
+            scrollToBar(resumeBarIndex);
+            renderFretboard(state, data);
             return;
           }
           currentBarIndex = nextBarIndex;
@@ -8082,14 +8131,16 @@
         }
 
         const bar = data.bars[currentBarIndex];
+        const beatZeroIdx = Math.floor(currentTickInBar / SUBDIVS_PER_BEAT);
+        if (currentTickInBar % SUBDIVS_PER_BEAT === 0) {
+          updateBeatDots(beatZeroIdx, false);
+        }
+
         const hitNote = bar.notes.find((n) => n.startTickInBar === currentTickInBar);
         if (hitNote) {
           activeNoteIndex = hitNote.globalIdx;
           const sustainSec = Math.max(0.32, (hitNote.durationTicks * intervalMs / 1000) * 0.92);
           MetronomeEngine.playHanonPluck(hitNote.midi, sustainSec);
-          if (elNoteReadout) {
-            elNoteReadout.textContent = `第 ${currentBarIndex + 1} 小節 · 第 ${hitNote.s} 弦 ${hitNote.f} 格 · 音名 ${hitNote.noteName} · 指法「${hitNote.fg}」(${hitNote.pk === '⊓' ? '下撥' : '上撥'})`;
-          }
         } else {
           const sustainNote = bar.notes.find(
             (n) => n.startTickInBar < currentTickInBar && currentTickInBar < n.endTickInBar
@@ -8103,7 +8154,9 @@
           elScoreStage.dataset.hanonPhase = 'score';
           elScoreStage.dataset.hanonBlankBeat = '0';
         }
-        render(state);
+        syncScoreHighlights();
+        scrollToBar(currentBarIndex);
+        renderFretboard(state, data);
       };
 
       stepTick();
@@ -8111,32 +8164,8 @@
     }
 
     function bind() {
-      exButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stopPlay();
-          inputModule.dispatchAction('SET_HANON_EXERCISE', btn.dataset.hanonEx);
-        });
-      });
-
       elBtnCourses?.addEventListener('click', () => {
         openPopover('hanonCourses');
-      });
-
-      barsButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stopPlay();
-          inputModule.dispatchAction('SET_HANON_BARS', Number(btn.dataset.hanonBars));
-        });
-      });
-
-      elBtnPosPrev?.addEventListener('click', () => {
-        stopPlay();
-        inputModule.dispatchAction('STEP_HANON_POS', -1);
-      });
-
-      elBtnPosNext?.addEventListener('click', () => {
-        stopPlay();
-        inputModule.dispatchAction('STEP_HANON_POS', 1);
       });
 
       elBtnToggleTab?.addEventListener('click', () => {
@@ -8156,8 +8185,8 @@
         const enabled = Boolean(StateStore.getState().hanon?.insertBlankBar);
         showToast(
           enabled
-            ? '已開啟「插入空白節拍器小節」：每小節結束後插入 1 小節純節拍器計數'
-            : '已關閉「插入空白節拍器小節」'
+            ? '已開啟「空小節」：每小節結束後插入 1 小節純節拍器計數'
+            : '已關閉「空小節」'
         );
       });
 
