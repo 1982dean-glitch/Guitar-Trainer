@@ -601,7 +601,7 @@
 
   function createDefaultAppState() {
     return {
-      app: 'Guitar Triad Trainer',
+      app: 'Guitar Trainer',
       schemaVersion: 5,
       updatedAt: new Date().toISOString(),
       chord: {
