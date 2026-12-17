@@ -175,6 +175,50 @@ export class TimerEngine {
   }
 
   /**
+   * 跳轉至指定輪次與段落（供橫向流程卡片點擊直接選擇）
+   * @param {number} repeatIndex 1-based 輪次
+   * @param {number} intervalIndex 0-based 間隔索引
+   */
+  jumpTo(repeatIndex, intervalIndex) {
+    if (!this._preset || !this._preset.intervals || this._preset.intervals.length === 0) {
+      return;
+    }
+    const len = this._preset.intervals.length;
+    const maxRepeat = Number(this._preset.repeatCount) || 0;
+    const safeIdx = Math.max(0, Math.min(len - 1, parseInt(intervalIndex, 10) || 0));
+    let safeRep = Math.max(1, parseInt(repeatIndex, 10) || 1);
+    if (maxRepeat > 0) {
+      safeRep = Math.min(maxRepeat, safeRep);
+    }
+
+    const wasRunning = this._state === TIMER_STATES.RUNNING;
+    this._repeatIndex = safeRep;
+    this._intervalIndex = safeIdx;
+    this._lastWholeSecond = null;
+
+    const target = this._getCurrentInterval();
+    this._remainingMs = target
+      ? Math.max(1, Number(target.durationSec ?? target.duration) || 1) * 1000
+      : 0;
+
+    if (wasRunning) {
+      this._endTime = Date.now() + this._remainingMs;
+      this._startLoop();
+      if (this._onIntervalStart && target) {
+        this._onIntervalStart(target, { isAutoTransition: false });
+      }
+    } else {
+      this._stopLoop();
+      this._endTime = 0;
+      if (this._state === TIMER_STATES.COMPLETED || this._state === TIMER_STATES.WAITING_NEXT) {
+        this._state = TIMER_STATES.IDLE;
+      }
+    }
+
+    this._emitChange();
+  }
+
+  /**
    * 重設回第一段 IDLE 狀態
    */
   reset() {

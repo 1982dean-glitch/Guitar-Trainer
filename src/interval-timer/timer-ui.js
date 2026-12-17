@@ -84,9 +84,9 @@ function calcTotalRemainingSec(snapshot) {
 }
 
 /**
- * 建構未來流程卡片佇列（最多 maxCards 張），供橫向 Timeline 渲染
+ * 建構未來流程卡片佇列（有限輪次展開全部剩餘輪次，上限 80 張；無限循環展開 30 張）
  */
-function buildTimelineCards(snapshot, maxCards = 5) {
+function buildTimelineCards(snapshot) {
   const preset = snapshot?.preset;
   if (!preset || !Array.isArray(preset.intervals) || preset.intervals.length === 0) {
     return [];
@@ -94,6 +94,7 @@ function buildTimelineCards(snapshot, maxCards = 5) {
 
   const intervals = preset.intervals;
   const repeatCount = Number(preset.repeatCount) || 0; // 0 = 無限循環
+  const maxCards = repeatCount === 0 ? 30 : 80;
   const cards = [];
 
   let idx = snapshot.intervalIndex;
@@ -499,11 +500,12 @@ export class IntervalTimerUI {
       return;
     }
 
-    const cards = buildTimelineCards(snapshot, 5);
+    const cards = buildTimelineCards(snapshot);
     track.innerHTML = cards
       .map((card) => {
         const label = card.item.label ?? card.item.name;
         const durSec = card.item.durationSec ?? card.item.duration;
+        const cardColor = card.item.color || '#10b981';
         const isCurrent = card.step === 0;
         const isNext = card.step === 1;
 
@@ -523,10 +525,10 @@ export class IntervalTimerUI {
             pillHtml = '<span class="it-tl-pill it-tl-pill-amber">已暫停</span>';
           } else if (state === TIMER_STATES.RUNNING) {
             cardClass += ' it-tl-current';
-            pillHtml = '<span class="it-tl-pill it-tl-pill-green">進行中</span>';
+            pillHtml = '<span class="it-tl-pill it-tl-pill-current">進行中</span>';
           } else {
             cardClass += ' it-tl-current it-tl-idle';
-            pillHtml = '<span class="it-tl-pill it-tl-pill-green">目前段落</span>';
+            pillHtml = '<span class="it-tl-pill it-tl-pill-current">目前段落</span>';
           }
         } else if (isNext && autoPause) {
           cardClass += ' it-tl-waiting';
@@ -543,9 +545,16 @@ export class IntervalTimerUI {
           }
         }
 
+        const jumpAttrs = isCurrent
+          ? ''
+          : `data-it-jump-rep="${card.repeatIndex}" data-it-jump-idx="${card.intervalIndex}" role="button" tabindex="0" title="點擊跳至此段：${escapeHtml(label)}"`;
+
         return `
-          <div class="${cardClass}">
-            ${pillHtml}
+          <div class="${cardClass}" style="--it-card-color:${escapeHtml(cardColor)}" ${jumpAttrs}>
+            <div class="it-tl-head">
+              ${pillHtml}
+              <span class="it-tl-color-dot" aria-hidden="true"></span>
+            </div>
             <div class="it-tl-body">
               <div class="it-tl-text">
                 <div class="it-tl-name" title="${escapeHtml(label)}">${escapeHtml(label)}</div>
@@ -557,6 +566,7 @@ export class IntervalTimerUI {
         `;
       })
       .join('');
+    track.scrollLeft = 0;
   }
 
   _getSoundLabel(soundId) {
@@ -585,6 +595,25 @@ export class IntervalTimerUI {
       this._storage.savePresets(this._presets);
       this._audio.unlock();
       this._audio.playSound(nextSoundId);
+    });
+
+    // 橫向流程卡片點擊跳轉（區分水平滑動與輕點，避免滑動誤觸）
+    let tlDownX = 0;
+    let tlDownY = 0;
+    this._els.timelineTrack.addEventListener('pointerdown', (e) => {
+      tlDownX = e.clientX;
+      tlDownY = e.clientY;
+    });
+    this._els.timelineTrack.addEventListener('click', (e) => {
+      if (Math.hypot(e.clientX - tlDownX, e.clientY - tlDownY) > 10) return;
+      const jumpCard = e.target.closest('[data-it-jump-idx]');
+      if (!jumpCard) return;
+      const rep = parseInt(jumpCard.dataset.itJumpRep, 10);
+      const idx = parseInt(jumpCard.dataset.itJumpIdx, 10);
+      if (!Number.isNaN(rep) && !Number.isNaN(idx)) {
+        this._audio.unlock();
+        this._engine.jumpTo(rep, idx);
+      }
     });
 
     this._els.root.addEventListener('click', (e) => {
