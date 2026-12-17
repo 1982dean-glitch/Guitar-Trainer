@@ -660,7 +660,7 @@
         activeTab: 'view-hanon'
       },
       hanon: {
-        exercise: 'ex1', // 'ex1' .. 'ex8'
+        exercise: 'ex1', // 'ex1' .. 'ex8', 'ex10'
         posIndex: 0, // 0..7
         bars: 2, // 2 | 8
         showTab: true,
@@ -7228,7 +7228,7 @@
     };
     const DIATONIC_PC_TO_STEP = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6 };
     const DIATONIC_LETTER_TO_STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
-    const COURSE_ORDER = ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8'];
+    const COURSE_ORDER = ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex10'];
     const COURSE_META_FALLBACK = {
       ex1: { id: 'ex1', code: 'EX-1', title: 'C 大調音階把位練習', tempoHint: '♩=60~108', barCount: 17 },
       ex2: { id: 'ex2', code: 'EX-2', title: 'C 大調音階的標準哈農', tempoHint: '♩=60~108', barCount: 15 },
@@ -7237,7 +7237,8 @@
       ex5: { id: 'ex5', code: 'EX-5', title: '十二個調的大調音階哈農', tempoHint: '♩=60~108', barCount: 15 },
       ex6: { id: 'ex6', code: 'EX-6', title: 'A 自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 },
       ex7: { id: 'ex7', code: 'EX-7', title: '包含把位移動的哈農', tempoHint: '♩=60~108', barCount: 15 },
-      ex8: { id: 'ex8', code: 'EX-8', title: '十二個調的自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 }
+      ex8: { id: 'ex8', code: 'EX-8', title: '十二個調的自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 },
+      ex10: { id: 'ex10', code: 'EX-10', title: '調性和弦分解和弦哈農', tempoHint: '♩=60~108', barCount: 16 }
     };
     const NOTES_PER_BAR = 16;
     const SUBDIVS_PER_BEAT = 4;

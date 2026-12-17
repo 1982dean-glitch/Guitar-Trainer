@@ -1,4 +1,4 @@
-// 吉他哈農視譜練習課程資料庫（EX-1 ～ EX-8）
+// 吉他哈農視譜練習課程資料庫（EX-1 ～ EX-8、EX-10）
 // 純前端靜態資料，掛載於 window.HANON_COURSES（於 app.js 之前以 defer 載入）
 (function (global) {
   'use strict';
@@ -2907,6 +2907,336 @@
           "maxFret": 5,
           "notes": [
             {"s": 6, "f": 5, "fg": "食", "durationTicks": 16, "noteName": "A", "accidental": "", "circledString": 5}
+          ]
+        }
+      ]
+    },
+    "ex10": {
+      "id": "ex10",
+      "code": "EX-10",
+      "title": "調性和弦分解和弦哈農",
+      "description": "以C大調上的調性和弦組成連續兩個八度的分解和弦練習。這是在爵士及融合樂風中不可或缺的樂句元素，一定要確實掌握各音的位置。",
+      "tempoHint": "♩=60~108",
+      "bars": [
+        {
+          "barNumber": 1,
+          "tonicPc": 0,
+          "minFret": 7,
+          "maxFret": 10,
+          "chords": [
+            {"tick": 0, "label": "CM7"}
+          ],
+          "notes": [
+            {"s": 6, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 5, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 5, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 4, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 4, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 3, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 2, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 1, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 1, "f": 8, "fg": "中", "durationTicks": 8, "noteName": "C", "accidental": "", "circledString": 8}
+          ]
+        },
+        {
+          "barNumber": 2,
+          "tonicPc": 2,
+          "minFret": 10,
+          "maxFret": 13,
+          "chords": [
+            {"tick": 0, "label": "Dm7"}
+          ],
+          "notes": [
+            {"s": 6, "f": 10, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 6, "f": 13, "fg": "小", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 5, "f": 12, "fg": "無", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 4, "f": 10, "fg": "食", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 12, "fg": "無", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 3, "f": 10, "fg": "食", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 2, "f": 10, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 2, "f": 13, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 1, "f": 10, "fg": "食", "durationTicks": 8, "noteName": "D", "accidental": "", "circledString": 10}
+          ]
+        },
+        {
+          "barNumber": 3,
+          "tonicPc": 4,
+          "minFret": 12,
+          "maxFret": 15,
+          "chords": [
+            {"tick": 0, "label": "Em7"}
+          ],
+          "notes": [
+            {"s": 6, "f": 12, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 6, "f": 15, "fg": "小", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 5, "f": 14, "fg": "無", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 4, "f": 12, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 4, "f": 14, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 3, "f": 12, "fg": "食", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 2, "f": 12, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 2, "f": 15, "fg": "小", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 1, "f": 12, "fg": "食", "durationTicks": 8, "noteName": "E", "accidental": "", "circledString": 12}
+          ]
+        },
+        {
+          "barNumber": 4,
+          "tonicPc": 5,
+          "minFret": 12,
+          "maxFret": 15,
+          "chords": [
+            {"tick": 0, "label": "FM7"}
+          ],
+          "notes": [
+            {"s": 6, "f": 13, "fg": "中", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 5, "f": 12, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 5, "f": 15, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 14, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 4, "f": 15, "fg": "小", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 3, "f": 14, "fg": "無", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 2, "f": 13, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 1, "f": 12, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 1, "f": 13, "fg": "中", "durationTicks": 8, "noteName": "F", "accidental": "", "circledString": 13}
+          ]
+        },
+        {
+          "barNumber": 5,
+          "tonicPc": 7,
+          "minFret": 14,
+          "maxFret": 18,
+          "chords": [
+            {"tick": 0, "label": "G7"}
+          ],
+          "notes": [
+            {"s": 6, "f": 15, "fg": "中", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 5, "f": 14, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 5, "f": 17, "fg": "小", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 4, "f": 15, "fg": "食", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 4, "f": 17, "fg": "無", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 3, "f": 16, "fg": "中", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 2, "f": 15, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 2, "f": 18, "fg": "小", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 1, "f": 15, "fg": "食", "durationTicks": 8, "noteName": "G", "accidental": "", "circledString": 15}
+          ]
+        },
+        {
+          "barNumber": 6,
+          "tonicPc": 9,
+          "minFret": 14,
+          "maxFret": 17,
+          "chords": [
+            {"tick": 0, "label": "Am7"}
+          ],
+          "notes": [
+            {"s": 6, "f": 17, "fg": "小", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 5, "f": 15, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 14, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 4, "f": 17, "fg": "小", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 3, "f": 14, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 3, "f": 17, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 2, "f": 17, "fg": "小", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 1, "f": 15, "fg": "食", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 1, "f": 17, "fg": "無", "durationTicks": 8, "noteName": "A", "accidental": "", "circledString": 17}
+          ]
+        },
+        {
+          "barNumber": 7,
+          "tonicPc": 11,
+          "minFret": 14,
+          "maxFret": 19,
+          "chords": [
+            {"tick": 0, "label": "Bm7(♭5)"}
+          ],
+          "notes": [
+            {"s": 5, "f": 14, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 5, "f": 17, "fg": "小", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 4, "f": 15, "fg": "中", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 3, "f": 14, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 3, "f": 16, "fg": "無", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 2, "f": 15, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 2, "f": 18, "fg": "小", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 1, "f": 17, "fg": "中", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 1, "f": 19, "fg": "小", "durationTicks": 8, "noteName": "B", "accidental": "", "circledString": 19}
+          ]
+        },
+        {
+          "barNumber": 8,
+          "tonicPc": 0,
+          "minFret": 14,
+          "maxFret": 20,
+          "chords": [
+            {"tick": 0, "label": "CM7"}
+          ],
+          "notes": [
+            {"s": 5, "f": 15, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 14, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 4, "f": 17, "fg": "無", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 3, "f": 16, "fg": "中", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 3, "f": 17, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 2, "f": 17, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 2, "f": 20, "fg": "無", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 1, "f": 19, "fg": "中", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 1, "f": 20, "fg": "無", "durationTicks": 8, "noteName": "C", "accidental": "", "circledString": 20}
+          ]
+        },
+        {
+          "barNumber": 9,
+          "tonicPc": 0,
+          "minFret": 7,
+          "maxFret": 10,
+          "chords": [
+            {"tick": 0, "label": "CM7"}
+          ],
+          "notes": [
+            {"s": 1, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 1, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 2, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 3, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 4, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 5, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 5, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 6, "f": 8, "fg": "中", "durationTicks": 8, "noteName": "C", "accidental": "", "circledString": 8}
+          ]
+        },
+        {
+          "barNumber": 10,
+          "tonicPc": 11,
+          "minFret": 7,
+          "maxFret": 10,
+          "chords": [
+            {"tick": 0, "label": "Bm7(♭5)"}
+          ],
+          "notes": [
+            {"s": 1, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 2, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 3, "f": 10, "fg": "無", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 3, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 4, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 4, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 5, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 6, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 6, "f": 7, "fg": "食", "durationTicks": 8, "noteName": "B", "accidental": "", "circledString": 7}
+          ]
+        },
+        {
+          "barNumber": 11,
+          "tonicPc": 9,
+          "minFret": 5,
+          "maxFret": 8,
+          "chords": [
+            {"tick": 0, "label": "Am7"}
+          ],
+          "notes": [
+            {"s": 1, "f": 5, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 2, "f": 8, "fg": "小", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 2, "f": 5, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 3, "f": 5, "fg": "食", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 7, "fg": "無", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 4, "f": 5, "fg": "食", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 5, "f": 7, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 6, "f": 8, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 6, "f": 5, "fg": "食", "durationTicks": 8, "noteName": "A", "accidental": "", "circledString": 5}
+          ]
+        },
+        {
+          "barNumber": 12,
+          "tonicPc": 7,
+          "minFret": 2,
+          "maxFret": 6,
+          "chords": [
+            {"tick": 0, "label": "G7"}
+          ],
+          "notes": [
+            {"s": 1, "f": 3, "fg": "食", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 2, "f": 6, "fg": "小", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 2, "f": 3, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 3, "f": 4, "fg": "中", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 4, "f": 5, "fg": "無", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 4, "f": 3, "fg": "食", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 5, "f": 5, "fg": "小", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 5, "f": 2, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 6, "f": 3, "fg": "中", "durationTicks": 8, "noteName": "G", "accidental": "", "circledString": 3}
+          ]
+        },
+        {
+          "barNumber": 13,
+          "tonicPc": 5,
+          "minFret": 0,
+          "maxFret": 3,
+          "chords": [
+            {"tick": 0, "label": "FM7"}
+          ],
+          "notes": [
+            {"s": 1, "f": 1, "fg": "食", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 1, "f": 0, "fg": "空", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 2, "f": 1, "fg": "食", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 3, "f": 2, "fg": "中", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 4, "f": 3, "fg": "無", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 4, "f": 2, "fg": "中", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 5, "f": 3, "fg": "無", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 5, "f": 0, "fg": "空", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 6, "f": 1, "fg": "食", "durationTicks": 8, "noteName": "F", "accidental": "", "circledString": 1}
+          ]
+        },
+        {
+          "barNumber": 14,
+          "tonicPc": 4,
+          "minFret": 0,
+          "maxFret": 5,
+          "chords": [
+            {"tick": 0, "label": "Em7"}
+          ],
+          "notes": [
+            {"s": 2, "f": 5, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 2, "f": 3, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 3, "f": 4, "fg": "中", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 3, "f": 0, "fg": "空", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 4, "f": 5, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 4, "f": 2, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 5, "f": 5, "fg": "小", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 5, "f": 2, "fg": "食", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 6, "f": 3, "fg": "中", "durationTicks": 4, "noteName": "G", "accidental": ""},
+            {"s": 6, "f": 0, "fg": "空", "durationTicks": 4, "noteName": "E", "accidental": "", "circledString": 0}
+          ]
+        },
+        {
+          "barNumber": 15,
+          "tonicPc": 2,
+          "minFret": 7,
+          "maxFret": 10,
+          "chords": [
+            {"tick": 0, "label": "Dm7"}
+          ],
+          "notes": [
+            {"s": 1, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 1, "f": 8, "fg": "食", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 2, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 3, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 3, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "D", "accidental": ""},
+            {"s": 4, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "A", "accidental": ""},
+            {"s": 5, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "F", "accidental": ""},
+            {"s": 6, "f": 10, "fg": "小", "durationTicks": 8, "noteName": "D", "accidental": "", "circledString": 10}
+          ]
+        },
+        {
+          "barNumber": 16,
+          "tonicPc": 0,
+          "minFret": 7,
+          "maxFret": 10,
+          "chords": [
+            {"tick": 0, "label": "CM7"}
+          ],
+          "notes": [
+            {"s": 1, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 1, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 2, "f": 8, "fg": "中", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 3, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 4, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "C", "accidental": ""},
+            {"s": 4, "f": 9, "fg": "無", "durationTicks": 1, "noteName": "B", "accidental": ""},
+            {"s": 5, "f": 10, "fg": "小", "durationTicks": 1, "noteName": "G", "accidental": ""},
+            {"s": 5, "f": 7, "fg": "食", "durationTicks": 1, "noteName": "E", "accidental": ""},
+            {"s": 6, "f": 8, "fg": "中", "durationTicks": 8, "noteName": "C", "accidental": "", "circledString": 8}
           ]
         }
       ]
