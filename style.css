@@ -3955,7 +3955,33 @@ body.is-hanon-tab .app-header {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
+  max-width: clamp(120px, 24vw, 360px);
   white-space: nowrap;
+}
+
+.hanon-course-btn-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hanon-course-code {
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+.hanon-course-full {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .hanon-course-full {
+    display: none;
+  }
 }
 
 .hanon-beat-dots {

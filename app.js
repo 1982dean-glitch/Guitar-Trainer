@@ -7962,7 +7962,14 @@
         elSubtitle.textContent = `${courseLabel}（${barCount} 小節）`;
       }
       if (elCourseBtnLabel) {
-        elCourseBtnLabel.textContent = `${data.code} ▾`;
+        const elCode = elCourseBtnLabel.querySelector('.hanon-course-code');
+        const elFull = elCourseBtnLabel.querySelector('.hanon-course-full');
+        if (elCode && elFull) {
+          elCode.textContent = data.code;
+          elFull.textContent = data.title ? ` · ${data.title}` : '';
+        } else {
+          elCourseBtnLabel.textContent = `${courseLabel} ▾`;
+        }
       }
       if (elBtnCourses) {
         elBtnCourses.title = `目前課程：${courseLabel}（${barCount} 小節）· 點擊切換課程`;

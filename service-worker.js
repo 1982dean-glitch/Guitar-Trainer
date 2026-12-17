@@ -1,6 +1,6 @@
 // 吉他三和弦與哈農視譜練習器 iPad PWA - Network-First 離線可用 Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號
-const CACHE_NAME = 'triads-pwa-v46';
+const CACHE_NAME = 'triads-pwa-v47';
 
 const PRECACHE_ASSETS = [
   './',
