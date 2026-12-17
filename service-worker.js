@@ -1,6 +1,6 @@
 // 吉他三和弦與哈農視譜練習器 iPad PWA - Network-First 離線可用 Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號
-const CACHE_NAME = 'triads-pwa-v50';
+const CACHE_NAME = 'triads-pwa-v51';
 
 const PRECACHE_ASSETS = [
   './',
@@ -10,7 +10,13 @@ const PRECACHE_ASSETS = [
   './hanon-courses.js',
   './app.js',
   './manifest.json',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './src/interval-timer/timer-engine.js',
+  './src/interval-timer/timer-audio.js',
+  './src/interval-timer/timer-storage.js',
+  './src/interval-timer/timer-ui.js',
+  './src/interval-timer/timer-style.css',
+  './src/interval-timer/timer-bridge.js'
 ];
 
 // 安裝階段：預先快取所有靜態資源並立即接管

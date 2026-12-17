@@ -19,6 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon.svg">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./src/interval-timer/timer-style.css">
 </head>
 <body tabindex="-1">
   <div class="app-shell" tabindex="-1">
@@ -82,6 +83,21 @@
             <span class="tab-label">設定 / 備份</span>
           </button>
         </nav>
+
+        <button
+          type="button"
+          id="btn-header-interval-timer"
+          class="btn it-top-toggle-btn"
+          data-it-dock-toggle
+          aria-controls="interval-timer-dock"
+          aria-expanded="false"
+          aria-pressed="false"
+          title="顯示或暫時隱藏底部間隔計時器（隱藏時背景持續倒數）"
+        >
+          <span class="it-top-toggle-dot" aria-hidden="true"></span>
+          <span aria-hidden="true">⏱️</span>
+          <span class="it-top-toggle-label">計時器</span>
+        </button>
 
         <button
           type="button"
@@ -205,6 +221,20 @@
                   spellcheck="false"
                 >
                 <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn" title="切換至三和弦指板">🎸 和弦</button>
+                <button
+                  type="button"
+                  id="btn-hanon-interval-timer"
+                  class="btn it-top-toggle-btn"
+                  data-it-dock-toggle
+                  aria-controls="interval-timer-dock"
+                  aria-expanded="false"
+                  aria-pressed="false"
+                  title="顯示或暫時隱藏底部間隔計時器（隱藏時背景持續倒數）"
+                >
+                  <span class="it-top-toggle-dot" aria-hidden="true"></span>
+                  <span aria-hidden="true">⏱️</span>
+                  <span class="it-top-toggle-label">計時器</span>
+                </button>
                 <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
               </div>
             </div>
@@ -389,15 +419,31 @@
                 </button>
               </div>
 
-              <button
-                type="button"
-                id="btn-stage-to-hanon"
-                class="btn stage-hanon-btn"
-                title="切換至音階視譜練習"
-              >
-                <span aria-hidden="true">🎼</span>
-                <span>音階</span>
-              </button>
+              <div class="it-stage-right-group">
+                <button
+                  type="button"
+                  id="btn-stage-interval-timer"
+                  class="btn it-top-toggle-btn"
+                  data-it-dock-toggle
+                  aria-controls="interval-timer-dock"
+                  aria-expanded="false"
+                  aria-pressed="false"
+                  title="顯示或暫時隱藏底部間隔計時器（隱藏時背景持續倒數）"
+                >
+                  <span class="it-top-toggle-dot" aria-hidden="true"></span>
+                  <span aria-hidden="true">⏱️</span>
+                  <span class="it-top-toggle-label">計時器</span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-stage-to-hanon"
+                  class="btn stage-hanon-btn"
+                  title="切換至音階視譜練習"
+                >
+                  <span aria-hidden="true">🎼</span>
+                  <span>音階</span>
+                </button>
+              </div>
             </div>
 
             <!-- 中央黃金視覺區：特大組成音＋居中 6 弦指板 -->
@@ -847,6 +893,11 @@
         </div>
       </section>
     </main>
+
+    <!-- 底部可收合間隔計時器面板（隱藏時僅收合視覺，TimerEngine 於背景持續運行不中斷） -->
+    <section id="interval-timer-dock" class="it-dock is-collapsed" aria-label="間隔計時器面板" aria-hidden="true">
+      <div id="interval-timer-mount" class="it-dock-mount"></div>
+    </section>
   </div>
 
   <!-- 統一聚合彈窗層（點擊外部遮罩或按 Esc 立即收合） -->
@@ -1169,5 +1220,6 @@
   <script src="./voice-samples.js" defer></script>
   <script src="./hanon-courses.js" defer></script>
   <script src="./app.js" defer></script>
+  <script type="module" src="./src/interval-timer/timer-bridge.js"></script>
 </body>
 </html>

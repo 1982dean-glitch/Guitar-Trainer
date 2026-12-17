@@ -1607,6 +1607,9 @@
         nextBeatTime = audioCtx.currentTime + 0.06;
         stallGraceUntil = performance.now() + STALL_GRACE_MS;
       }
+      if (window.TriadTrainer?.intervalTimerUI?.setAudioContext) {
+        window.TriadTrainer.intervalTimerUI.setAudioContext(audioCtx);
+      }
       return audioCtx;
     }
 
@@ -2359,6 +2362,7 @@
       toggle,
       tapTempo,
       unlockFromGesture,
+      getAudioContext: (fromUserGesture = false) => ensureAudioContext(fromUserGesture),
       playTimerDoneChime,
       playTriadAudition,
       stopChordAudition,

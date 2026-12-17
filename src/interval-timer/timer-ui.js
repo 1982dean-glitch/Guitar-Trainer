@@ -1,0 +1,1015 @@
+/**
+ * timer-ui.js
+ * 自訂間隔計時器 UI 元件與控制器（底部橫向 Dock 版面，對照 Guitar Trainer 附圖設計）。
+ *
+ * 防衝突規範：
+ * - 不監聽任何全域快捷鍵（window keydown / MIDI），僅暴露公開方法：
+ *   togglePause()、nextInterval()、reset()、setAudioContext()、getSnapshot()、destroy()
+ * - 所有 DOM class 均使用 `.it-` 前綴
+ * - 支援外部注入單一共用 AudioContext（audioContext / getAudioContext）
+ */
+
+import { TimerStorage, createDefaultPresets } from './timer-storage.js';
+import { TimerAudio, BUILTIN_SOUNDS } from './timer-audio.js';
+import { TimerEngine, TIMER_STATES } from './timer-engine.js';
+
+const PRESET_COLORS = [
+  '#10b981', // 翠綠
+  '#3b82f6', // 藍
+  '#f59e0b', // 琥珀黃
+  '#8b5cf6', // 紫
+  '#ef4444', // 紅
+  '#ec4899', // 粉
+  '#14b8a6', // 青
+];
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatTimeMs(ms) {
+  const totalSec = Math.ceil(Math.max(0, ms) / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function formatSec(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
+
+/**
+ * 計算目前 Preset 的總剩餘秒數（無限循環回傳 null）
+ */
+function calcTotalRemainingSec(snapshot) {
+  const preset = snapshot?.preset;
+  if (!preset || !Array.isArray(preset.intervals) || preset.intervals.length === 0) {
+    return 0;
+  }
+  const repeatCount = Number(preset.repeatCount) || 0;
+  if (repeatCount === 0) return null; // 無限循環
+  if (snapshot.state === TIMER_STATES.COMPLETED) return 0;
+
+  let totalSec = Math.ceil(Math.max(0, snapshot.remainingMs) / 1000);
+
+  // 本輪尚未跑到的間隔
+  for (let i = snapshot.intervalIndex + 1; i < preset.intervals.length; i++) {
+    totalSec += Math.max(1, Number(preset.intervals[i].durationSec ?? preset.intervals[i].duration) || 1);
+  }
+
+  // 剩餘完整輪次
+  const remainingFullRounds = Math.max(0, repeatCount - snapshot.repeatIndex);
+  if (remainingFullRounds > 0) {
+    const oneRoundSec = preset.intervals.reduce(
+      (sum, item) => sum + Math.max(1, Number(item.durationSec ?? item.duration) || 1),
+      0
+    );
+    totalSec += remainingFullRounds * oneRoundSec;
+  }
+
+  return totalSec;
+}
+
+/**
+ * 建構未來流程卡片佇列（最多 maxCards 張），供橫向 Timeline 渲染
+ */
+function buildTimelineCards(snapshot, maxCards = 5) {
+  const preset = snapshot?.preset;
+  if (!preset || !Array.isArray(preset.intervals) || preset.intervals.length === 0) {
+    return [];
+  }
+
+  const intervals = preset.intervals;
+  const repeatCount = Number(preset.repeatCount) || 0; // 0 = 無限循環
+  const cards = [];
+
+  let idx = snapshot.intervalIndex;
+  let rep = snapshot.repeatIndex;
+
+  if (snapshot.state === TIMER_STATES.COMPLETED) {
+    return [];
+  }
+
+  for (let step = 0; step < maxCards; step++) {
+    const item = intervals[idx];
+    if (!item) break;
+
+    cards.push({
+      step, // 0 = 當前段, 1 = 下一段, 2+ = 後續段
+      intervalIndex: idx,
+      repeatIndex: rep,
+      item,
+      isNewRound: step > 0 && idx === 0,
+    });
+
+    if (idx + 1 < intervals.length) {
+      idx += 1;
+    } else if (repeatCount === 0 || rep < repeatCount) {
+      idx = 0;
+      rep += 1;
+    } else {
+      break;
+    }
+  }
+
+  return cards;
+}
+
+export class IntervalTimerUI {
+  /**
+   * @param {HTMLElement} container 掛載容器
+   * @param {Object} [options]
+   * @param {AudioContext|null} [options.audioContext=null] 外部注入的 AudioContext
+   * @param {Function|null} [options.getAudioContext=null] 動態取得共用 AudioContext 的 getter
+   * @param {Function|null} [options.onStateChange=null] 狀態變更回呼
+   */
+  constructor(container, { audioContext = null, getAudioContext = null, onStateChange = null } = {}) {
+    if (!container) {
+      throw new Error('IntervalTimerUI 需要有效的掛載容器 (container)');
+    }
+
+    this._container = container;
+    this._onStateChange = onStateChange;
+
+    this._storage = new TimerStorage();
+    this._audio = new TimerAudio({ audioContext, getAudioContext, storage: this._storage });
+
+    this._presets = this._storage.loadPresets();
+    const savedId = this._storage.loadActivePresetId();
+    this._activePresetId =
+      this._presets.find((p) => p.id === savedId)?.id || this._presets[0]?.id || null;
+
+    this._customAudios = [];
+    this._editingPreset = null;
+    this._isNewPreset = false;
+    this._showAudioModal = false;
+    this._lastTimelineKey = '';
+
+    this._engine = new TimerEngine({
+      onChange: (snapshot) => {
+        this._updateLiveStage(snapshot);
+        if (this._onStateChange) {
+          this._onStateChange(snapshot);
+        }
+      },
+      onIntervalEnd: (finishedInterval) => {
+        this._audio.playSound(finishedInterval.soundId);
+      },
+      onSecondTick: (soundId) => {
+        this._audio.play(soundId);
+      },
+      onComplete: () => {
+        // 完成時保留最後一段結束音效，不額外重複播放
+      },
+    });
+
+    this._renderShell();
+    this._bindEvents();
+    this._loadActivePreset();
+    this._refreshCustomAudios();
+  }
+
+  /* ==================== 公開控制介面 ==================== */
+
+  togglePause() {
+    this._audio.unlock();
+    this._engine.togglePause();
+  }
+
+  nextInterval() {
+    this._audio.unlock();
+    this._engine.nextInterval();
+  }
+
+  reset() {
+    this._engine.reset();
+  }
+
+  setAudioContext(ctx) {
+    this._audio.setAudioContext(ctx);
+  }
+
+  getSnapshot() {
+    return this._engine.getSnapshot();
+  }
+
+  destroy() {
+    this._engine.destroy();
+    this._container.innerHTML = '';
+  }
+
+  /* ==================== 初始化與渲染 ==================== */
+
+  _getActivePreset() {
+    return this._presets.find((p) => p.id === this._activePresetId) || this._presets[0] || null;
+  }
+
+  _loadActivePreset() {
+    const active = this._getActivePreset();
+    if (active) {
+      this._activePresetId = active.id;
+      this._storage.saveActivePresetId(active.id);
+      this._lastTimelineKey = '';
+      this._engine.loadPreset(active);
+      this._renderPresetSelect();
+      const snap = this._engine.getSnapshot();
+      this._renderSoundQuickSelect(snap);
+      this._renderTimeline(snap, true);
+    }
+  }
+
+  async _refreshCustomAudios() {
+    this._customAudios = await this._storage.listCustomAudios();
+    this._renderSoundQuickSelect(this._engine.getSnapshot());
+    if (this._editingPreset) {
+      this._renderEditorModal();
+    }
+    if (this._showAudioModal) {
+      this._renderAudioModal();
+    }
+  }
+
+  _renderShell() {
+    this._container.innerHTML = `
+      <div class="it-root it-dock-layout">
+        <!-- 左側：霓虹綠倒數環 + 任務資訊 + 課表快切 -->
+        <div class="it-left-zone">
+          <div class="it-ring-wrap" data-it-action="toggle-pause" role="button" tabindex="0" aria-label="點擊開始或暫停計時">
+            <svg class="it-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="it-ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="it-ring-progress" data-it-role="ring-progress" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <div class="it-ring-center">
+              <div class="it-time-display" data-it-role="time-display">00:00</div>
+            </div>
+          </div>
+
+          <div class="it-status-block">
+            <div class="it-status-line">
+              <span class="it-status-text" data-it-role="status-badge">準備就緒:</span>
+            </div>
+            <div class="it-interval-name" data-it-role="interval-name">--</div>
+            <div class="it-meta-line" data-it-role="repeat-meta">1/4 輪 | 總剩餘 00:00</div>
+            <div class="it-preset-inline">
+              <select class="it-select it-preset-select-sm" data-it-role="preset-select" aria-label="選擇間隔計時器課表"></select>
+              <button type="button" class="it-btn it-btn-icon" data-it-action="edit-preset" title="編輯目前計時器設定" aria-label="編輯目前計時器設定">⚙</button>
+              <button type="button" class="it-btn it-btn-icon" data-it-action="new-preset" title="新增間隔計時器" aria-label="新增間隔計時器">＋</button>
+              <button type="button" class="it-btn it-btn-icon" data-it-action="open-audio" title="自訂提示音效 (IndexedDB)" aria-label="自訂提示音效">🎵</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中央：橫向流程卡片 (Timeline) + 底部狀態提示與音效快選 -->
+        <div class="it-center-zone">
+          <div class="it-timeline-track" data-it-role="timeline-track" aria-label="間隔流程時間軸"></div>
+          <div class="it-center-footer">
+            <span class="it-autopause-hint" data-it-role="autopause-hint">間隔自動暫停已啟用，按繼續進入下一段</span>
+            <label class="it-sound-quick-wrap">
+              <span class="it-sound-quick-icon" aria-hidden="true">🔊</span>
+              <select class="it-select it-sound-quick-select" data-it-role="sound-quick-select" aria-label="目前間隔結束提示音"></select>
+            </label>
+          </div>
+        </div>
+
+        <!-- 右側：大面積觸控控制按鈕 -->
+        <div class="it-right-zone">
+          <button type="button" class="it-btn it-btn-primary it-ctrl-main" data-it-action="toggle-pause" data-it-role="btn-toggle">
+            ▶ 開始
+          </button>
+          <div class="it-ctrl-sub-row">
+            <button type="button" class="it-btn it-btn-secondary it-ctrl-sub" data-it-action="next-interval" data-it-role="btn-next">
+              ⏭ Next
+            </button>
+            <button type="button" class="it-btn it-btn-ghost it-ctrl-sub" data-it-action="reset">
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="it-modal-backdrop it-hidden" data-it-role="editor-backdrop"></div>
+        <div class="it-modal-backdrop it-hidden" data-it-role="audio-backdrop"></div>
+      </div>
+    `;
+
+    this._els = {
+      root: this._container.querySelector('.it-root'),
+      presetSelect: this._container.querySelector('[data-it-role="preset-select"]'),
+      statusBadge: this._container.querySelector('[data-it-role="status-badge"]'),
+      repeatMeta: this._container.querySelector('[data-it-role="repeat-meta"]'),
+      ringProgress: this._container.querySelector('[data-it-role="ring-progress"]'),
+      intervalName: this._container.querySelector('[data-it-role="interval-name"]'),
+      timeDisplay: this._container.querySelector('[data-it-role="time-display"]'),
+      btnToggle: this._container.querySelector('[data-it-role="btn-toggle"]'),
+      btnNext: this._container.querySelector('[data-it-role="btn-next"]'),
+      timelineTrack: this._container.querySelector('[data-it-role="timeline-track"]'),
+      autopauseHint: this._container.querySelector('[data-it-role="autopause-hint"]'),
+      soundQuickSelect: this._container.querySelector('[data-it-role="sound-quick-select"]'),
+      editorBackdrop: this._container.querySelector('[data-it-role="editor-backdrop"]'),
+      audioBackdrop: this._container.querySelector('[data-it-role="audio-backdrop"]'),
+    };
+
+    const radius = 50;
+    this._circumference = 2 * Math.PI * radius;
+    this._els.ringProgress.style.strokeDasharray = `${this._circumference}`;
+    this._els.ringProgress.style.strokeDashoffset = '0';
+  }
+
+  _renderPresetSelect() {
+    const select = this._els.presetSelect;
+    select.innerHTML = this._presets
+      .map(
+        (p) =>
+          `<option value="${escapeHtml(p.id)}" ${p.id === this._activePresetId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
+      )
+      .join('');
+  }
+
+  _renderSoundQuickSelect(snapshot) {
+    const select = this._els.soundQuickSelect;
+    if (!select) return;
+    const currentSoundId = snapshot?.currentInterval?.soundId || 'woodblock';
+
+    const builtins = BUILTIN_SOUNDS.map((s) => {
+      const shortLabel = s.label.replace(/\s*\([^)]*\)/g, '');
+      return `<option value="${escapeHtml(s.id)}" ${s.id === currentSoundId ? 'selected' : ''}>內建：${escapeHtml(shortLabel)}</option>`;
+    }).join('');
+
+    const customs = this._customAudios
+      .map(
+        (c) =>
+          `<option value="${escapeHtml(c.id)}" ${c.id === currentSoundId ? 'selected' : ''}>自訂：${escapeHtml(c.name)}</option>`
+      )
+      .join('');
+
+    select.innerHTML = builtins + (customs ? `<optgroup label="自訂音檔">${customs}</optgroup>` : '');
+    select.value = currentSoundId;
+  }
+
+  _updateLiveStage(snapshot) {
+    const {
+      preset,
+      state,
+      intervalIndex,
+      repeatIndex,
+      repeatCount,
+      currentInterval,
+      remainingMs,
+      progress,
+    } = snapshot;
+
+    // 狀態 class 切換
+    this._els.root.classList.remove(
+      'it-state-idle',
+      'it-state-running',
+      'it-state-paused',
+      'it-state-waiting',
+      'it-state-completed'
+    );
+
+    let statusText = '準備就緒:';
+    let toggleText = '▶ 開始';
+
+    switch (state) {
+      case TIMER_STATES.RUNNING:
+        this._els.root.classList.add('it-state-running');
+        statusText = '進行中:';
+        toggleText = '⏸ 暫停';
+        break;
+      case TIMER_STATES.PAUSED:
+        this._els.root.classList.add('it-state-paused');
+        statusText = '已暫停:';
+        toggleText = '▶ 繼續';
+        break;
+      case TIMER_STATES.WAITING_NEXT:
+        this._els.root.classList.add('it-state-waiting');
+        statusText = '等待中 (自動暫停):';
+        toggleText = '▶ 繼續下一段';
+        break;
+      case TIMER_STATES.COMPLETED:
+        this._els.root.classList.add('it-state-completed');
+        statusText = '練習完成:';
+        toggleText = '↺ 重新開始';
+        break;
+      case TIMER_STATES.IDLE:
+      default:
+        this._els.root.classList.add('it-state-idle');
+        statusText = '準備就緒:';
+        toggleText = '▶ 開始';
+        break;
+    }
+
+    this._els.statusBadge.textContent = statusText;
+    this._els.btnToggle.textContent = toggleText;
+
+    // 輪次與總剩餘時間
+    const totalRemSec = calcTotalRemainingSec(snapshot);
+    if (repeatCount === 0) {
+      this._els.repeatMeta.textContent = `第 ${repeatIndex} 輪 | 無限循環`;
+    } else {
+      const displayRound = Math.min(repeatIndex, repeatCount);
+      this._els.repeatMeta.textContent = `${displayRound}/${repeatCount} 輪 | 總剩餘 ${formatSec(totalRemSec)}`;
+    }
+
+    // 倒數時間與當前間隔名稱
+    const formattedNow = formatTimeMs(remainingMs);
+    this._els.timeDisplay.textContent = formattedNow;
+    this._els.intervalName.textContent =
+      state === TIMER_STATES.COMPLETED
+        ? '全部完成！'
+        : currentInterval
+          ? (currentInterval.label ?? currentInterval.name)
+          : '--';
+
+    // 進度環顏色與進度（預設霓虹綠，暫停/等待琥珀黃，完成青藍）
+    const ringColor =
+      state === TIMER_STATES.PAUSED || state === TIMER_STATES.WAITING_NEXT
+        ? '#f59e0b'
+        : state === TIMER_STATES.COMPLETED
+          ? '#38bdf8'
+          : '#22c55e';
+
+    this._els.ringProgress.style.stroke = ringColor;
+    const offset =
+      state === TIMER_STATES.COMPLETED
+        ? this._circumference
+        : this._circumference * progress;
+    this._els.ringProgress.style.strokeDashoffset = `${offset}`;
+
+    // 自動暫停提示字
+    if (preset) {
+      if (state === TIMER_STATES.WAITING_NEXT) {
+        this._els.autopauseHint.textContent = '⏸ 間隔已自動暫停，點擊「繼續下一段」進入此段倒數';
+      } else if (preset.autoPauseBetween) {
+        this._els.autopauseHint.textContent = '間隔自動暫停已啟用，段末將暫停等待點擊繼續';
+      } else {
+        this._els.autopauseHint.textContent = '連續倒數模式：段落結束後將自動進入下一段';
+      }
+      this._els.autopauseHint.classList.toggle('is-autopause-on', Boolean(preset.autoPauseBetween));
+    }
+
+    // 僅在段落／輪次／狀態改變時重建橫向卡片；倒數期間僅即時更新第一張卡的剩餘秒數
+    const timelineKey = `${preset?.id || ''}|${intervalIndex}|${repeatIndex}|${state}|${preset?.autoPauseBetween}`;
+    if (timelineKey !== this._lastTimelineKey) {
+      this._lastTimelineKey = timelineKey;
+      this._renderTimeline(snapshot, true);
+      this._renderSoundQuickSelect(snapshot);
+    } else {
+      const liveCardTime = this._els.timelineTrack.querySelector('[data-it-role="active-card-time"]');
+      if (liveCardTime) {
+        liveCardTime.textContent = formattedNow;
+      }
+    }
+  }
+
+  _renderTimeline(snapshot) {
+    const track = this._els.timelineTrack;
+    if (!track) return;
+
+    const { preset, state, remainingMs } = snapshot;
+    const autoPause = Boolean(preset?.autoPauseBetween);
+
+    if (state === TIMER_STATES.COMPLETED) {
+      track.innerHTML = `
+        <div class="it-tl-card it-tl-completed">
+          <span class="it-tl-pill it-tl-pill-done">全部完成</span>
+          <div class="it-tl-name">🎉 已完成所有輪次</div>
+          <div class="it-tl-time">點擊「重新開始」可再練一輪</div>
+        </div>
+      `;
+      return;
+    }
+
+    const cards = buildTimelineCards(snapshot, 5);
+    track.innerHTML = cards
+      .map((card) => {
+        const label = card.item.label ?? card.item.name;
+        const durSec = card.item.durationSec ?? card.item.duration;
+        const isCurrent = card.step === 0;
+        const isNext = card.step === 1;
+
+        let cardClass = 'it-tl-card';
+        let pillHtml = '';
+        let badgeRightHtml = '';
+        let timeText = formatSec(durSec);
+
+        if (isCurrent) {
+          timeText = formatTimeMs(remainingMs);
+          if (state === TIMER_STATES.WAITING_NEXT) {
+            cardClass += ' it-tl-waiting it-tl-waiting-live';
+            pillHtml = '<span class="it-tl-pill it-tl-pill-amber">等待中 (自動暫停)</span>';
+            badgeRightHtml = '<span class="it-tl-pause-badge" aria-hidden="true">⏸</span>';
+          } else if (state === TIMER_STATES.PAUSED) {
+            cardClass += ' it-tl-current it-tl-paused';
+            pillHtml = '<span class="it-tl-pill it-tl-pill-amber">已暫停</span>';
+          } else if (state === TIMER_STATES.RUNNING) {
+            cardClass += ' it-tl-current';
+            pillHtml = '<span class="it-tl-pill it-tl-pill-green">進行中</span>';
+          } else {
+            cardClass += ' it-tl-current it-tl-idle';
+            pillHtml = '<span class="it-tl-pill it-tl-pill-green">目前段落</span>';
+          }
+        } else if (isNext && autoPause) {
+          cardClass += ' it-tl-waiting';
+          pillHtml = '<span class="it-tl-pill it-tl-pill-amber">等待中 (自動暫停)</span>';
+          badgeRightHtml = '<span class="it-tl-pause-badge" aria-hidden="true">⏸</span>';
+        } else {
+          cardClass += ' it-tl-upcoming';
+          if (card.isNewRound) {
+            pillHtml = `<span class="it-tl-pill it-tl-pill-blue">第 ${card.repeatIndex} 輪</span>`;
+          } else if (isNext) {
+            pillHtml = '<span class="it-tl-pill it-tl-pill-muted">下一段</span>';
+          } else {
+            pillHtml = `<span class="it-tl-pill it-tl-pill-muted">第 ${card.repeatIndex} 輪</span>`;
+          }
+        }
+
+        return `
+          <div class="${cardClass}">
+            ${pillHtml}
+            <div class="it-tl-body">
+              <div class="it-tl-text">
+                <div class="it-tl-name" title="${escapeHtml(label)}">${escapeHtml(label)}</div>
+                <div class="it-tl-time" ${isCurrent ? 'data-it-role="active-card-time"' : ''}>${timeText}</div>
+              </div>
+              ${badgeRightHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  _getSoundLabel(soundId) {
+    const builtin = BUILTIN_SOUNDS.find((s) => s.id === soundId);
+    if (builtin) return builtin.label;
+    const custom = this._customAudios.find((c) => c.id === soundId);
+    if (custom) return `自訂：${custom.name}`;
+    return '預設音效';
+  }
+
+  /* ==================== 事件綁定 ==================== */
+
+  _bindEvents() {
+    this._els.presetSelect.addEventListener('change', (e) => {
+      this._activePresetId = e.target.value;
+      this._loadActivePreset();
+    });
+
+    this._els.soundQuickSelect.addEventListener('change', (e) => {
+      const nextSoundId = e.target.value;
+      const preset = this._getActivePreset();
+      const snap = this._engine.getSnapshot();
+      if (!preset || !preset.intervals[snap.intervalIndex]) return;
+
+      preset.intervals[snap.intervalIndex].soundId = nextSoundId;
+      this._storage.savePresets(this._presets);
+      this._audio.unlock();
+      this._audio.playSound(nextSoundId);
+    });
+
+    this._els.root.addEventListener('click', (e) => {
+      const actionEl = e.target.closest('[data-it-action]');
+      if (!actionEl) return;
+
+      const action = actionEl.dataset.itAction;
+      switch (action) {
+        case 'toggle-pause':
+          this.togglePause();
+          break;
+        case 'next-interval':
+          this.nextInterval();
+          break;
+        case 'reset':
+          this.reset();
+          break;
+        case 'new-preset':
+          this._openEditor(true);
+          break;
+        case 'edit-preset':
+          this._openEditor(false);
+          break;
+        case 'open-audio':
+          this._openAudioModal();
+          break;
+      }
+    });
+  }
+
+  /* ==================== Preset 編輯器 Modal ==================== */
+
+  _openEditor(isNew) {
+    this._isNewPreset = isNew;
+    if (isNew) {
+      this._editingPreset = {
+        id: `preset_${Date.now()}`,
+        name: '新計時器',
+        repeatCount: 3,
+        autoPauseBetween: true,
+        intervals: [
+          {
+            id: `int_${Date.now()}_1`,
+            label: '練習',
+            durationSec: 60,
+            color: '#10b981',
+            soundId: 'bell_high',
+            enableTickEverySec: false,
+            enableCountdownBeep: true,
+          },
+          {
+            id: `int_${Date.now()}_2`,
+            label: '休息',
+            durationSec: 15,
+            color: '#f59e0b',
+            soundId: 'woodblock',
+            enableTickEverySec: false,
+            enableCountdownBeep: true,
+          },
+        ],
+      };
+    } else {
+      const current = this._getActivePreset();
+      this._editingPreset = JSON.parse(JSON.stringify(current));
+    }
+    this._renderEditorModal();
+    this._els.editorBackdrop.classList.remove('it-hidden');
+  }
+
+  _closeEditor() {
+    this._editingPreset = null;
+    this._els.editorBackdrop.classList.add('it-hidden');
+    this._els.editorBackdrop.innerHTML = '';
+  }
+
+  _renderEditorModal() {
+    const p = this._editingPreset;
+    if (!p) return;
+
+    const soundOptionsHtml = (selectedId) => {
+      const builtins = BUILTIN_SOUNDS.map(
+        (s) =>
+          `<option value="${escapeHtml(s.id)}" ${s.id === selectedId ? 'selected' : ''}>${escapeHtml(s.label)}</option>`
+      ).join('');
+      const customs = this._customAudios
+        .map(
+          (c) =>
+            `<option value="${escapeHtml(c.id)}" ${c.id === selectedId ? 'selected' : ''}>自訂：${escapeHtml(c.name)}</option>`
+        )
+        .join('');
+      return builtins + (customs ? `<optgroup label="自訂上傳音效">${customs}</optgroup>` : '');
+    };
+
+    const intervalsHtml = p.intervals
+      .map(
+        (item, idx) => `
+        <div class="it-editor-row" data-it-idx="${idx}">
+          <div class="it-editor-row-main">
+            <input type="text" class="it-input it-input-name" data-it-field="label" value="${escapeHtml(item.label ?? item.name)}" placeholder="間隔名稱" />
+            <label class="it-inline-field">
+              <span>秒數</span>
+              <input type="number" class="it-input it-input-sec" data-it-field="durationSec" min="1" max="3600" value="${Number(item.durationSec ?? item.duration) || 1}" />
+            </label>
+            <div class="it-color-swatches">
+              ${PRESET_COLORS.map(
+                (col) => `
+                <button type="button" class="it-swatch ${item.color === col ? 'it-swatch-active' : ''}"
+                  style="background:${col}" data-it-editor-action="pick-color" data-it-color="${col}" aria-label="選擇顏色"></button>
+              `
+              ).join('')}
+            </div>
+          </div>
+          <div class="it-editor-row-sub">
+            <select class="it-select it-select-sound" data-it-field="soundId">
+              ${soundOptionsHtml(item.soundId)}
+            </select>
+            <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="preview-sound">試聽</button>
+            <div class="it-row-order-btns">
+              <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="move-up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="move-down" ${idx === p.intervals.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="it-btn it-btn-danger it-btn-sm" data-it-editor-action="remove-interval" ${p.intervals.length <= 1 ? 'disabled' : ''}>刪除</button>
+            </div>
+          </div>
+          <div class="it-editor-row-options">
+            <label class="it-checkbox-label it-checkbox-sm">
+              <input type="checkbox" data-it-field="enableTickEverySec" ${item.enableTickEverySec ? 'checked' : ''} />
+              <span>全程每秒滴答</span>
+            </label>
+            <label class="it-checkbox-label it-checkbox-sm">
+              <input type="checkbox" data-it-field="enableCountdownBeep" ${item.enableCountdownBeep !== false ? 'checked' : ''} />
+              <span>最後 3 秒遞增提示音</span>
+            </label>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    const isInfinite = Number(p.repeatCount) === 0;
+
+    this._els.editorBackdrop.innerHTML = `
+      <div class="it-modal" role="dialog" aria-modal="true" aria-label="編輯計時器">
+        <div class="it-modal-header">
+          <h2 class="it-modal-title">${this._isNewPreset ? '新增計時器' : '編輯計時器'}</h2>
+          <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="close">✕</button>
+        </div>
+        <div class="it-modal-body">
+          <div class="it-form-grid">
+            <label class="it-field">
+              <span class="it-field-label">計時器名稱</span>
+              <input type="text" class="it-input" data-it-preset-field="name" value="${escapeHtml(p.name)}" />
+            </label>
+            <div class="it-field">
+              <span class="it-field-label">重複次數</span>
+              <div class="it-repeat-inputs">
+                <input type="number" class="it-input it-input-sec" data-it-preset-field="repeatCount" min="1" max="99" value="${isInfinite ? 1 : p.repeatCount}" ${isInfinite ? 'disabled' : ''} />
+                <label class="it-checkbox-label">
+                  <input type="checkbox" data-it-preset-field="isInfinite" ${isInfinite ? 'checked' : ''} />
+                  <span>無限循環</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <label class="it-checkbox-label it-autopause-check">
+            <input type="checkbox" data-it-preset-field="autoPauseBetween" ${p.autoPauseBetween ? 'checked' : ''} />
+            <span>開啟間隔間自動暫停（每段結束後等待手動點擊繼續）</span>
+          </label>
+
+          <div class="it-section-header">
+            <span class="it-field-label">間隔清單</span>
+            <button type="button" class="it-btn it-btn-secondary it-btn-sm" data-it-editor-action="add-interval">＋ 新增間隔</button>
+          </div>
+          <div class="it-editor-intervals">${intervalsHtml}</div>
+        </div>
+        <div class="it-modal-footer">
+          ${
+            !this._isNewPreset && this._presets.length > 1
+              ? '<button type="button" class="it-btn it-btn-danger" data-it-editor-action="delete-preset">刪除計時器</button>'
+              : '<span></span>'
+          }
+          <div class="it-modal-footer-right">
+            <button type="button" class="it-btn it-btn-ghost" data-it-editor-action="close">取消</button>
+            <button type="button" class="it-btn it-btn-primary" data-it-editor-action="save">儲存套用</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this._bindEditorEvents();
+  }
+
+  _syncEditorInputsFromDom() {
+    const p = this._editingPreset;
+    if (!p) return;
+
+    const modal = this._els.editorBackdrop;
+    const nameInput = modal.querySelector('[data-it-preset-field="name"]');
+    const repeatInput = modal.querySelector('[data-it-preset-field="repeatCount"]');
+    const infiniteInput = modal.querySelector('[data-it-preset-field="isInfinite"]');
+    const autoPauseInput = modal.querySelector('[data-it-preset-field="autoPauseBetween"]');
+
+    if (nameInput) p.name = nameInput.value.trim() || '未命名計時器';
+    if (infiniteInput && infiniteInput.checked) {
+      p.repeatCount = 0;
+    } else if (repeatInput) {
+      p.repeatCount = Math.max(1, parseInt(repeatInput.value, 10) || 1);
+    }
+    if (autoPauseInput) p.autoPauseBetween = autoPauseInput.checked;
+
+    modal.querySelectorAll('.it-editor-row').forEach((row) => {
+      const idx = parseInt(row.dataset.itIdx, 10);
+      const item = p.intervals[idx];
+      if (!item) return;
+      item.label = row.querySelector('[data-it-field="label"]')?.value.trim() || '間隔';
+      delete item.name;
+      item.durationSec = Math.max(
+        1,
+        parseInt(row.querySelector('[data-it-field="durationSec"]')?.value, 10) || 1
+      );
+      delete item.duration;
+      item.soundId = row.querySelector('[data-it-field="soundId"]')?.value || 'bell_high';
+      item.enableTickEverySec = Boolean(
+        row.querySelector('[data-it-field="enableTickEverySec"]')?.checked
+      );
+      item.enableCountdownBeep = Boolean(
+        row.querySelector('[data-it-field="enableCountdownBeep"]')?.checked
+      );
+    });
+  }
+
+  _bindEditorEvents() {
+    const backdrop = this._els.editorBackdrop;
+
+    backdrop.onchange = (e) => {
+      if (e.target.matches('[data-it-preset-field="isInfinite"]')) {
+        this._syncEditorInputsFromDom();
+        this._renderEditorModal();
+      }
+    };
+
+    backdrop.onclick = (e) => {
+      if (e.target === backdrop) {
+        this._closeEditor();
+        return;
+      }
+
+      const btn = e.target.closest('[data-it-editor-action]');
+      if (!btn) return;
+
+      const action = btn.dataset.itEditorAction;
+      const row = btn.closest('.it-editor-row');
+      const idx = row ? parseInt(row.dataset.itIdx, 10) : -1;
+
+      this._syncEditorInputsFromDom();
+
+      switch (action) {
+        case 'close':
+          this._closeEditor();
+          break;
+        case 'pick-color':
+          if (idx >= 0 && this._editingPreset.intervals[idx]) {
+            this._editingPreset.intervals[idx].color = btn.dataset.itColor;
+            this._renderEditorModal();
+          }
+          break;
+        case 'preview-sound':
+          if (idx >= 0 && this._editingPreset.intervals[idx]) {
+            this._audio.unlock();
+            this._audio.playSound(this._editingPreset.intervals[idx].soundId);
+          }
+          break;
+        case 'move-up':
+          if (idx > 0) {
+            const arr = this._editingPreset.intervals;
+            [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+            this._renderEditorModal();
+          }
+          break;
+        case 'move-down':
+          if (idx >= 0 && idx < this._editingPreset.intervals.length - 1) {
+            const arr = this._editingPreset.intervals;
+            [arr[idx], arr[idx + 1]] = [arr[idx + 1], arr[idx]];
+            this._renderEditorModal();
+          }
+          break;
+        case 'remove-interval':
+          if (this._editingPreset.intervals.length > 1 && idx >= 0) {
+            this._editingPreset.intervals.splice(idx, 1);
+            this._renderEditorModal();
+          }
+          break;
+        case 'add-interval':
+          this._editingPreset.intervals.push({
+            id: `int_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            label: '新間隔',
+            durationSec: 30,
+            color: PRESET_COLORS[this._editingPreset.intervals.length % PRESET_COLORS.length],
+            soundId: 'beep_short',
+            enableTickEverySec: false,
+            enableCountdownBeep: true,
+          });
+          this._renderEditorModal();
+          break;
+        case 'delete-preset':
+          this._presets = this._presets.filter((item) => item.id !== this._editingPreset.id);
+          if (this._presets.length === 0) {
+            this._presets = createDefaultPresets();
+          }
+          this._storage.savePresets(this._presets);
+          this._activePresetId = this._presets[0].id;
+          this._closeEditor();
+          this._loadActivePreset();
+          break;
+        case 'save':
+          if (this._isNewPreset) {
+            this._presets.push(this._editingPreset);
+          } else {
+            const targetIdx = this._presets.findIndex((x) => x.id === this._editingPreset.id);
+            if (targetIdx >= 0) {
+              this._presets[targetIdx] = this._editingPreset;
+            } else {
+              this._presets.push(this._editingPreset);
+            }
+          }
+          this._storage.savePresets(this._presets);
+          this._activePresetId = this._editingPreset.id;
+          this._closeEditor();
+          this._loadActivePreset();
+          break;
+      }
+    };
+  }
+
+  /* ==================== 自訂音效管理 Modal ==================== */
+
+  _openAudioModal() {
+    this._showAudioModal = true;
+    this._renderAudioModal();
+    this._els.audioBackdrop.classList.remove('it-hidden');
+  }
+
+  _closeAudioModal() {
+    this._showAudioModal = false;
+    this._els.audioBackdrop.classList.add('it-hidden');
+    this._els.audioBackdrop.innerHTML = '';
+  }
+
+  _renderAudioModal() {
+    const listHtml =
+      this._customAudios.length === 0
+        ? '<p class="it-empty-text">尚未上傳任何自訂音檔。支援 MP3、WAV、M4A、OGG 等格式，將儲存於本地 IndexedDB。</p>'
+        : this._customAudios
+            .map(
+              (a) => `
+          <div class="it-audio-item" data-it-audio-id="${escapeHtml(a.id)}">
+            <span class="it-audio-name">${escapeHtml(a.name)}</span>
+            <div class="it-audio-actions">
+              <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-audio-action="preview">試聽</button>
+              <button type="button" class="it-btn it-btn-danger it-btn-sm" data-it-audio-action="delete">刪除</button>
+            </div>
+          </div>
+        `
+            )
+            .join('');
+
+    this._els.audioBackdrop.innerHTML = `
+      <div class="it-modal" role="dialog" aria-modal="true" aria-label="自訂音效管理">
+        <div class="it-modal-header">
+          <h2 class="it-modal-title">自訂音效管理 (IndexedDB)</h2>
+          <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-audio-action="close">✕</button>
+        </div>
+        <div class="it-modal-body">
+          <div class="it-upload-box">
+            <label class="it-btn it-btn-primary" for="it-audio-upload">＋ 上傳音檔 (MP3 / WAV)</label>
+            <input id="it-audio-upload" type="file" accept="audio/*" class="it-hidden" data-it-role="audio-file-input" />
+          </div>
+          <div class="it-audio-list">${listHtml}</div>
+        </div>
+        <div class="it-modal-footer">
+          <span></span>
+          <button type="button" class="it-btn it-btn-secondary" data-it-audio-action="close">完成</button>
+        </div>
+      </div>
+    `;
+
+    this._bindAudioModalEvents();
+  }
+
+  _bindAudioModalEvents() {
+    const backdrop = this._els.audioBackdrop;
+    const fileInput = backdrop.querySelector('[data-it-role="audio-file-input"]');
+
+    if (fileInput) {
+      fileInput.onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          await this._storage.saveCustomAudio(file);
+          await this._refreshCustomAudios();
+        } catch (err) {
+          alert(`上傳音檔失敗：${err.message}`);
+        }
+      };
+    }
+
+    backdrop.onclick = async (e) => {
+      if (e.target === backdrop) {
+        this._closeAudioModal();
+        return;
+      }
+
+      const btn = e.target.closest('[data-it-audio-action]');
+      if (!btn) return;
+
+      const action = btn.dataset.itAudioAction;
+      const item = btn.closest('[data-it-audio-id]');
+      const audioId = item?.dataset.itAudioId;
+
+      switch (action) {
+        case 'close':
+          this._closeAudioModal();
+          break;
+        case 'preview':
+          if (audioId) {
+            this._audio.unlock();
+            this._audio.playSound(audioId);
+          }
+          break;
+        case 'delete':
+          if (audioId) {
+            await this._storage.deleteCustomAudio(audioId);
+            this._audio.invalidateCache(audioId);
+            await this._refreshCustomAudios();
+          }
+          break;
+      }
+    };
+  }
+}
