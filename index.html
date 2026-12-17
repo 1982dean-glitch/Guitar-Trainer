@@ -183,6 +183,27 @@
               </div>
 
               <div class="hanon-nav-pills">
+                <button
+                  type="button"
+                  id="btn-hanon-pedal-layer"
+                  class="btn btn-pedal-layer-badge is-layer-1"
+                  title="目前踏板功能層（點擊手動切換，或長按踩釘 C／D 0.6 秒切換）"
+                >
+                  <span aria-hidden="true">🦶</span>
+                  <span class="pedal-layer-text">踏板：L1</span>
+                </button>
+                <input
+                  type="text"
+                  id="pedal-key-sink-hanon"
+                  class="pedal-capture-input"
+                  inputmode="none"
+                  placeholder="🦶 點此接踏板"
+                  aria-label="點擊此欄位以接收藍牙腳踏板訊號"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                >
                 <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn" title="切換至三和弦指板">🎸 和弦</button>
                 <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
               </div>
@@ -750,38 +771,59 @@
               <section class="pedal-bank" aria-label="Layer 1 主練習層">
                 <div class="pedal-bank-head">
                   <span class="pedal-bank-tag">Layer 1</span>
-                  <h3>預設主練習層</h3>
+                  <h3>預設主練習層（依分頁自動分流）</h3>
                 </div>
                 <ul class="pedal-key-list">
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 A</span>
                     <kbd class="pedal-kbd">Space</kbd>
-                    <span class="pedal-key-desc">節拍器開始／停止</span>
+                    <span class="pedal-key-desc"><strong>和弦</strong>：節拍器開始／停止｜<strong>音階</strong>：視譜＋節拍器開始／停止</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 B</span>
                     <kbd class="pedal-kbd">T</kbd>
-                    <span class="pedal-key-desc">五度圈逆時針 ↺（四度進行）</span>
+                    <span class="pedal-key-desc"><strong>和弦</strong>：五度圈逆時針 ↺｜<strong>音階</strong>：上一小節把位</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 C</span>
                     <kbd class="pedal-kbd">←</kbd>
-                    <span class="pedal-key-desc"><strong>短按</strong>：五度圈順時針 ↻｜<strong>長按 0.6s</strong>：逆向切換層級</span>
+                    <span class="pedal-key-desc"><strong>短按</strong>：和弦五度圈 ↻ ／ 音階下一小節把位｜<strong>長按 0.6s</strong>：逆向切層</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 D</span>
                     <kbd class="pedal-kbd">→</kbd>
-                    <span class="pedal-key-desc"><strong>短按</strong>：循環切換弦組（全部 → 1-2-3 … 4-5-6）｜<strong>長按 0.6s</strong>：正向切換層級</span>
+                    <span class="pedal-key-desc"><strong>短按</strong>：和弦循環弦組 ／ 音階區間循環開關｜<strong>長按 0.6s</strong>：正向切層</span>
                   </li>
                 </ul>
               </section>
 
-              <section class="pedal-bank" aria-label="Layer 2 預留空層">
+              <section class="pedal-bank" aria-label="Layer 2 音階進階層">
                 <div class="pedal-bank-head">
                   <span class="pedal-bank-tag pedal-bank-tag-l2">Layer 2</span>
-                  <h3>預留空層（尚未設定）</h3>
+                  <h3>音階進階層（和弦頁預留）</h3>
                 </div>
-                <p class="pedal-key-desc" style="margin: 4px 0 0;">目前 A / B / C / D 短按皆留白（踩下僅顯示尚未設定提示）。長按 <strong>踩釘 D（0.6 秒）</strong> 可切換至 Layer 3。</p>
+                <ul class="pedal-key-list">
+                  <li class="pedal-key-row">
+                    <span class="pedal-switch-badge">踩釘 A</span>
+                    <kbd class="pedal-kbd">Space</kbd>
+                    <span class="pedal-key-desc"><strong>音階</strong>：循環切換課程（EX-1 ～ EX-10）</span>
+                  </li>
+                  <li class="pedal-key-row">
+                    <span class="pedal-switch-badge">踩釘 B</span>
+                    <kbd class="pedal-kbd">T</kbd>
+                    <span class="pedal-key-desc"><strong>音階</strong>：切換「⏱ 空小節」計數模式</span>
+                  </li>
+                  <li class="pedal-key-row">
+                    <span class="pedal-switch-badge">踩釘 C</span>
+                    <kbd class="pedal-kbd">←</kbd>
+                    <span class="pedal-key-desc"><strong>短按</strong>：切換「✋ 運指」顯示｜<strong>長按 0.6s</strong>：逆向切層</span>
+                  </li>
+                  <li class="pedal-key-row">
+                    <span class="pedal-switch-badge">踩釘 D</span>
+                    <kbd class="pedal-kbd">→</kbd>
+                    <span class="pedal-key-desc"><strong>短按</strong>：切換「🎹 指板」顯示｜<strong>長按 0.6s</strong>：正向切層</span>
+                  </li>
+                </ul>
               </section>
 
               <section class="pedal-bank" aria-label="Layer 3 預留空層">

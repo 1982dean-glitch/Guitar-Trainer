@@ -6397,9 +6397,9 @@
       const LONG_PRESS_MS = 600;
 
       const LAYER_META = {
-        1: { shortLabel: '踏板：L1', toastLabel: '踏板切換 ▶ Layer 1（主練習層）' },
-        2: { shortLabel: '踏板：L2 (空)', toastLabel: '踏板切換 ▶ Layer 2（預留空層）' },
-        3: { shortLabel: '踏板：L3 (空)', toastLabel: '踏板切換 ▶ Layer 3（預留空層）' }
+        1: { shortLabel: '踏板：L1', toastLabel: 'Layer 1（主練習層）' },
+        2: { shortLabel: '踏板：L2', toastLabel: 'Layer 2（音階進階層）' },
+        3: { shortLabel: '踏板：L3 (空)', toastLabel: 'Layer 3（預留空層）' }
       };
 
       const pedalSinkInputs = Array.from(document.querySelectorAll('.pedal-capture-input'));
@@ -6468,8 +6468,7 @@
         pedalLayer = ((pedalLayer - 1 + delta + 3) % 3) + 1;
         updatePedalLayerUi();
         const dirIcon = delta < 0 ? '◀' : '▶';
-        const layerDesc =
-          pedalLayer === 1 ? 'Layer 1（主練習層）' : `Layer ${pedalLayer}（預留空層）`;
+        const layerDesc = LAYER_META[pedalLayer]?.toastLabel || `Layer ${pedalLayer}`;
         showToast(`踏板切換 ${dirIcon} ${layerDesc}`);
       };
 
@@ -6543,12 +6542,84 @@
         showToast(`踏板 L1：弦組 ${label}`);
       };
 
+      const isHanonContext = () => getState().ui.activeTab === 'view-hanon';
+
+      const getHanonApi = () => window.TriadTrainer?.HanonModule || null;
+
+      // === 音階頁（view-hanon）踏板動作 ===
+      const hanonActionTogglePlay = () => {
+        const hanon = getHanonApi();
+        if (!hanon || typeof hanon.togglePlay !== 'function') return;
+        const playing = hanon.togglePlay();
+        showToast(playing ? '踏板 L1：音階視譜開始' : '踏板 L1：音階視譜停止');
+      };
+
+      const hanonActionStepBar = (delta) => {
+        const hanon = getHanonApi();
+        if (!hanon || typeof hanon.stepBar !== 'function') return;
+        const info = hanon.stepBar(delta);
+        if (!info) {
+          showToast('踏板 L1：目前課程無小節資料');
+          return;
+        }
+        const dirArrow = delta < 0 ? '◀' : '▶';
+        showToast(
+          `踏板 L1：${dirArrow} 第 ${info.barNumber}/${info.totalBars} 小節（${info.minFret}–${info.maxFret} 格）`
+        );
+      };
+
+      const hanonActionToggleLoop = () => {
+        dispatchAction('TOGGLE_HANON_LOOP');
+        const st = getState();
+        const enabled = Boolean(st.hanon?.loopEnabled);
+        if (enabled) {
+          const startB = st.hanon?.loopStartBar || 1;
+          const endB = st.hanon?.loopEndBar || startB;
+          showToast(`踏板 L1：區間循環 開啟（第 ${startB}～${endB} 小節）`);
+        } else {
+          showToast('踏板 L1：區間循環 關閉（全曲播放）');
+        }
+      };
+
+      const hanonActionCycleCourse = () => {
+        const hanon = getHanonApi();
+        if (!hanon || typeof hanon.cycleCourse !== 'function') return;
+        const nextCourse = hanon.cycleCourse(1);
+        if (nextCourse) {
+          showToast(`踏板 L2：課程 ${nextCourse.code} · ${nextCourse.title}`);
+        }
+      };
+
+      const hanonActionToggleBlankBar = () => {
+        dispatchAction('TOGGLE_HANON_BLANK_BAR');
+        const enabled = Boolean(getState().hanon?.insertBlankBar);
+        showToast(enabled ? '踏板 L2：空小節計數 開啟' : '踏板 L2：空小節計數 關閉');
+      };
+
+      const hanonActionToggleFingering = () => {
+        dispatchAction('TOGGLE_HANON_FINGERING');
+        const enabled = getState().hanon?.showFingering !== false;
+        showToast(enabled ? '踏板 L2：左手指法 顯示' : '踏板 L2：左手指法 隱藏');
+      };
+
+      const hanonActionToggleFretboard = () => {
+        dispatchAction('TOGGLE_HANON_FRETBOARD');
+        const enabled = Boolean(getState().hanon?.showFretboard);
+        showToast(enabled ? '踏板 L2：底部指板 顯示' : '踏板 L2：底部指板 隱藏');
+      };
+
       const showEmptyLayerToast = () => {
         showToast(`踏板 L${pedalLayer}：此按鍵尚未設定功能`);
       };
 
-      // Switch C（ArrowLeft）短按依目前層級執行
+      // Switch C（ArrowLeft）短按依目前分頁與層級執行
       const executeSwitchCShortPress = () => {
+        if (isHanonContext()) {
+          if (pedalLayer === 1) hanonActionStepBar(1);
+          else if (pedalLayer === 2) hanonActionToggleFingering();
+          else showEmptyLayerToast();
+          return;
+        }
         if (pedalLayer === 1) {
           actionStepCircle(1);
         } else {
@@ -6556,8 +6627,14 @@
         }
       };
 
-      // Switch D（ArrowRight）短按依目前層級執行
+      // Switch D（ArrowRight）短按依目前分頁與層級執行
       const executeSwitchDShortPress = () => {
+        if (isHanonContext()) {
+          if (pedalLayer === 1) hanonActionToggleLoop();
+          else if (pedalLayer === 2) hanonActionToggleFretboard();
+          else showEmptyLayerToast();
+          return;
+        }
         if (pedalLayer === 1) {
           actionCycleStringSet();
         } else {
@@ -6645,13 +6722,20 @@
           }
         };
 
-        // === 固定 Bank 1 四鍵（依 pedalLayer 1 / 2 / 3 派發） ===
+        // === 固定 Bank 1 四鍵（依目前分頁與 pedalLayer 1 / 2 / 3 派發） ===
         // Switch A（Space）
         if (isSpaceKey) {
           preventIfPossible(true);
           if (repeat) return true;
-          if (pedalLayer === 1) actionToggleMetronome();
-          else showEmptyLayerToast();
+          if (isHanonContext()) {
+            if (pedalLayer === 1) hanonActionTogglePlay();
+            else if (pedalLayer === 2) hanonActionCycleCourse();
+            else showEmptyLayerToast();
+          } else if (pedalLayer === 1) {
+            actionToggleMetronome();
+          } else {
+            showEmptyLayerToast();
+          }
           return true;
         }
 
@@ -6659,8 +6743,15 @@
         if (keyLower === 't' || safeCode === 'KeyT') {
           preventIfPossible();
           if (repeat) return true;
-          if (pedalLayer === 1) actionStepCircle(-1);
-          else showEmptyLayerToast();
+          if (isHanonContext()) {
+            if (pedalLayer === 1) hanonActionStepBar(-1);
+            else if (pedalLayer === 2) hanonActionToggleBlankBar();
+            else showEmptyLayerToast();
+          } else if (pedalLayer === 1) {
+            actionStepCircle(-1);
+          } else {
+            showEmptyLayerToast();
+          }
           return true;
         }
 
@@ -6712,6 +6803,7 @@
             safeCode === 'Minus' ||
             safeCode === 'NumpadSubtract';
           dispatchAction('NUDGE_METRO_BPM', isDec ? -5 : 5);
+          if (isHanonContext()) getHanonApi()?.restartIfPlaying?.();
           showToast(`節拍器速度：${getState().metronome.bpm} BPM`);
           return true;
         }
@@ -6720,6 +6812,7 @@
           preventIfPossible(true);
           const delta = isArrowUp ? 1 : -1;
           dispatchAction('NUDGE_METRO_BPM', delta);
+          if (isHanonContext()) getHanonApi()?.restartIfPlaying?.();
           showToast(`節拍器速度：${getState().metronome.bpm} BPM`);
           return true;
         }
@@ -7323,7 +7416,7 @@
 
     function getActiveData(state) {
       const h = state.hanon || { exercise: 'ex1', showTab: true, showFretboard: true };
-      const exId = typeof h.exercise === 'string' && /^ex[1-8]$/.test(h.exercise) ? h.exercise : 'ex1';
+      const exId = typeof h.exercise === 'string' && COURSE_ORDER.includes(h.exercise) ? h.exercise : 'ex1';
       const coursesMap = getCoursesMap();
       const rawCourse = coursesMap?.[exId] || coursesMap?.ex1 || null;
       const fallbackMeta = COURSE_META_FALLBACK[exId] || COURSE_META_FALLBACK.ex1;
@@ -8481,6 +8574,77 @@
       });
     }
 
+    function togglePlay() {
+      if (isHanonPlaying) {
+        stopPlay();
+        return false;
+      }
+      startPlay();
+      return isHanonPlaying;
+    }
+
+    function restartIfPlaying() {
+      if (isHanonPlaying) {
+        startPlay();
+      }
+    }
+
+    function stepBar(delta = 1) {
+      const state = StateStore.getState();
+      const data = getActiveData(state);
+      const totalBars = data.bars.length;
+      if (!totalBars) return null;
+
+      let rangeStart = 0;
+      let rangeEnd = totalBars - 1;
+      if (isHanonPlaying && state.hanon?.loopEnabled) {
+        const loop = getLoopBounds(state.hanon, totalBars);
+        rangeStart = loop.startIdx;
+        rangeEnd = loop.endIdx;
+      }
+
+      const span = rangeEnd - rangeStart + 1;
+      const curClamped = Math.max(rangeStart, Math.min(rangeEnd, data.activeBarIndex));
+      const nextBarIdx = rangeStart + (((curClamped - rangeStart + delta) % span + span) % span);
+
+      if (isHanonPlaying) {
+        currentBarIndex = nextBarIdx;
+        currentTickInBar = -1;
+        inBlankBar = false;
+        blankTickIndex = -1;
+        resumeBarIndex = nextBarIdx;
+      }
+
+      activeNoteIndex = data.bars[nextBarIdx]?.startNoteIndex ?? 0;
+      syncScoreHighlights();
+      scrollToBar(nextBarIdx, true);
+      renderFretboard(state, getActiveData(state));
+
+      const targetBar = data.bars[nextBarIdx];
+      return {
+        barNumber: nextBarIdx + 1,
+        totalBars,
+        minFret: targetBar?.minFret ?? 0,
+        maxFret: targetBar?.maxFret ?? 15
+      };
+    }
+
+    function cycleCourse(delta = 1) {
+      const curId = StateStore.getState().hanon?.exercise || 'ex1';
+      const curIdx = COURSE_ORDER.indexOf(curId);
+      const safeIdx = curIdx >= 0 ? curIdx : 0;
+      const nextId = COURSE_ORDER[(safeIdx + delta + COURSE_ORDER.length) % COURSE_ORDER.length];
+      stopPlay();
+      inputModule.dispatchAction('SET_HANON_EXERCISE', nextId);
+      const coursesMap = getCoursesMap();
+      const meta = coursesMap?.[nextId] || COURSE_META_FALLBACK[nextId] || { code: nextId, title: '' };
+      return {
+        id: nextId,
+        code: meta.code,
+        title: meta.title
+      };
+    }
+
     function getPlaybackState() {
       return {
         isPlaying: isHanonPlaying,
@@ -8497,7 +8661,17 @@
       };
     }
 
-    return { render, renderCourseList, bind, stopPlay, getPlaybackState };
+    return {
+      render,
+      renderCourseList,
+      bind,
+      stopPlay,
+      togglePlay,
+      restartIfPlaying,
+      stepBar,
+      cycleCourse,
+      getPlaybackState
+    };
   })();
 
   window.TriadTrainer.HanonModule = HanonModule;
