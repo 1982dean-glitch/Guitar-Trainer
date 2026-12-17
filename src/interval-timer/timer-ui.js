@@ -442,15 +442,13 @@ export class IntervalTimerUI {
           ? (currentInterval.label ?? currentInterval.name)
           : '--';
 
-    // 進度環顏色與進度（預設霓虹綠，暫停/等待琥珀黃，完成青藍）
-    const ringColor =
-      state === TIMER_STATES.PAUSED || state === TIMER_STATES.WAITING_NEXT
-        ? '#f59e0b'
-        : state === TIMER_STATES.COMPLETED
-          ? '#38bdf8'
-          : '#22c55e';
+    // 進度環顏色與發光光暈配合目前卡片設定的代表色（完成時顯示青藍）
+    const cardColor = currentInterval?.color || '#22c55e';
+    const ringColor = state === TIMER_STATES.COMPLETED ? '#38bdf8' : cardColor;
 
     this._els.ringProgress.style.stroke = ringColor;
+    this._els.ringProgress.style.filter = `drop-shadow(0 0 7px ${ringColor}aa)`;
+    this._els.root.style.setProperty('--it-active-ring-color', ringColor);
     const offset =
       state === TIMER_STATES.COMPLETED
         ? this._circumference
@@ -707,8 +705,11 @@ export class IntervalTimerUI {
         const grpRep = Math.max(1, parseInt(grp.repeatCount, 10) || 1);
 
         const subCardsHtml = subItems
-          .map(
-            (item, sIdx) => `
+          .map((item, sIdx) => {
+            const totalSec = Math.max(1, Number(item.durationSec ?? item.duration) || 1);
+            const durMin = Math.floor(totalSec / 60);
+            const durSec = totalSec % 60;
+            return `
             <div class="it-subcard" data-it-gidx="${gIdx}" data-it-sidx="${sIdx}" style="--it-sub-color:${escapeHtml(item.color || '#10b981')}">
               <div class="it-drag-handle it-subcard-drag-handle" data-it-drag-type="subcard" data-it-gidx="${gIdx}" data-it-sidx="${sIdx}" title="上下拖曳調整小卡片順序" aria-label="拖曳調整順序">
                 <span aria-hidden="true">⠿</span>
@@ -716,10 +717,16 @@ export class IntervalTimerUI {
               <div class="it-subcard-content">
                 <div class="it-editor-row-main">
                   <input type="text" class="it-input it-input-name" data-it-field="label" value="${escapeHtml(item.label ?? item.name)}" placeholder="間隔名稱" />
-                  <label class="it-inline-field">
-                    <span>秒</span>
-                    <input type="number" class="it-input it-input-sec" data-it-field="durationSec" min="1" max="3600" value="${Number(item.durationSec ?? item.duration) || 1}" />
-                  </label>
+                  <div class="it-dur-group">
+                    <label class="it-inline-field">
+                      <span>分</span>
+                      <input type="number" class="it-input it-input-min" data-it-field="durationMin" min="0" max="180" inputmode="numeric" value="${durMin}" aria-label="分鐘" />
+                    </label>
+                    <label class="it-inline-field">
+                      <span>秒</span>
+                      <input type="number" class="it-input it-input-sec" data-it-field="durationSec" min="0" max="59" inputmode="numeric" value="${durSec}" aria-label="秒數" />
+                    </label>
+                  </div>
                   <div class="it-color-picker">
                     <button type="button" class="it-color-trigger" data-it-editor-action="toggle-color-pop" title="選擇代表色" aria-label="選擇代表色">
                       <span class="it-color-dot" data-it-role="color-dot" style="background:${escapeHtml(item.color || '#10b981')}"></span>
@@ -758,8 +765,8 @@ export class IntervalTimerUI {
                 </div>
               </div>
             </div>
-          `
-          )
+          `;
+          })
           .join('');
 
         return `
@@ -883,10 +890,15 @@ export class IntervalTimerUI {
 
         item.label = subEl.querySelector('[data-it-field="label"]')?.value.trim() || '間隔';
         delete item.name;
-        item.durationSec = Math.max(
-          1,
-          parseInt(subEl.querySelector('[data-it-field="durationSec"]')?.value, 10) || 1
+        const mins = Math.max(
+          0,
+          Math.min(180, parseInt(subEl.querySelector('[data-it-field="durationMin"]')?.value, 10) || 0)
         );
+        const secs = Math.max(
+          0,
+          Math.min(59, parseInt(subEl.querySelector('[data-it-field="durationSec"]')?.value, 10) || 0)
+        );
+        item.durationSec = Math.max(1, mins * 60 + secs);
         delete item.duration;
         item.color = subEl.querySelector('[data-it-field="color"]')?.value || '#10b981';
         item.startSoundId = subEl.querySelector('[data-it-field="startSoundId"]')?.value || 'none';

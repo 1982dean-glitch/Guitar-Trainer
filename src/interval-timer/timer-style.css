@@ -376,16 +376,10 @@ body.it-dock-open .stage-main {
 
 .it-ring-progress {
   fill: none;
-  stroke: var(--it-accent-green);
+  stroke: var(--it-active-ring-color, var(--it-accent-green));
   stroke-width: 8;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.65));
-  transition: stroke 0.2s ease;
-}
-
-.it-state-paused .it-ring-progress,
-.it-state-waiting .it-ring-progress {
-  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.65));
+  transition: stroke 0.2s ease, filter 0.2s ease;
 }
 
 .it-ring-center {
@@ -1195,25 +1189,33 @@ body.it-dock-open .stage-main {
 }
 
 .it-input-name {
-  flex: 1 1 160px;
-  min-width: 120px;
+  flex: 1 1 130px;
+  min-width: 100px;
   min-height: 38px !important;
   padding: 5px 10px !important;
+}
+
+.it-dur-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .it-inline-field {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   font-size: 0.85rem;
   color: var(--it-text-muted);
   white-space: nowrap;
 }
 
+.it-inline-field .it-input-min,
 .it-inline-field .it-input-sec {
-  width: 68px;
+  width: 52px;
   min-height: 38px !important;
-  padding: 5px 8px !important;
+  padding: 5px 4px !important;
   text-align: center;
 }
 
