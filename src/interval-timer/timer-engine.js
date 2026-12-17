@@ -22,12 +22,20 @@ export class TimerEngine {
   /**
    * @param {Object} callbacks
    * @param {Function} [callbacks.onChange] 每次狀態或時間更新時呼叫 (snapshot)
+   * @param {Function} [callbacks.onIntervalStart] 間隔開始倒數時呼叫 (startedInterval, meta)
    * @param {Function} [callbacks.onIntervalEnd] 間隔自然倒數歸零時呼叫 (finishedInterval)
    * @param {Function} [callbacks.onComplete] 整個計時器完成時呼叫 (preset)
    * @param {Function} [callbacks.onSecondTick] 每秒整數秒數切換時呼叫 (soundId, wholeSecond, interval)
    */
-  constructor({ onChange = null, onIntervalEnd = null, onComplete = null, onSecondTick = null } = {}) {
+  constructor({
+    onChange = null,
+    onIntervalStart = null,
+    onIntervalEnd = null,
+    onComplete = null,
+    onSecondTick = null,
+  } = {}) {
     this._onChange = onChange;
+    this._onIntervalStart = onIntervalStart;
     this._onIntervalEnd = onIntervalEnd;
     this._onComplete = onComplete;
     this._onSecondTick = onSecondTick;
@@ -70,6 +78,12 @@ export class TimerEngine {
       return;
     }
 
+    const prevState = this._state;
+    const isFreshStart =
+      prevState === TIMER_STATES.IDLE ||
+      prevState === TIMER_STATES.WAITING_NEXT ||
+      prevState === TIMER_STATES.COMPLETED;
+
     if (this._state === TIMER_STATES.COMPLETED) {
       this._intervalIndex = 0;
       this._repeatIndex = 1;
@@ -90,6 +104,10 @@ export class TimerEngine {
     this._state = TIMER_STATES.RUNNING;
     this._endTime = Date.now() + this._remainingMs;
     this._startLoop();
+    if (isFreshStart && this._onIntervalStart) {
+      const current = this._getCurrentInterval();
+      if (current) this._onIntervalStart(current, { isAutoTransition: false });
+    }
     this._emitChange();
   }
 
@@ -152,6 +170,7 @@ export class TimerEngine {
     const nextInt = this._getCurrentInterval();
     this._lastWholeSecond = null;
     this._remainingMs = Math.max(1, Number(nextInt.durationSec ?? nextInt.duration) || 1) * 1000;
+    this._state = TIMER_STATES.IDLE; // 讓 start() 視為新段落開始並觸發 onIntervalStart
     this.start();
   }
 
@@ -358,6 +377,9 @@ export class TimerEngine {
       // 連續自動進入下一段
       this._endTime = Date.now() + nextMs;
       this._state = TIMER_STATES.RUNNING;
+      if (this._onIntervalStart && nextInt) {
+        this._onIntervalStart(nextInt, { isAutoTransition: true });
+      }
       this._emitChange();
     }
   }

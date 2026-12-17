@@ -14,6 +14,84 @@ export const AUDIO_DB_NAME = 'gt_interval_audio_db';
 export const AUDIO_DB_VERSION = 1;
 export const AUDIO_STORE_NAME = 'audio_files';
 
+export function flattenGroupsToIntervals(groups) {
+  if (!Array.isArray(groups)) return [];
+  const flat = [];
+  groups.forEach((grp, gIdx) => {
+    const rep = Math.max(1, parseInt(grp?.repeatCount, 10) || 1);
+    const items = Array.isArray(grp?.intervals) ? grp.intervals : [];
+    for (let r = 1; r <= rep; r++) {
+      items.forEach((item, iIdx) => {
+        const baseLabel = item.label ?? item.name ?? '間隔';
+        flat.push({
+          ...item,
+          id: `${item.id || `int_${gIdx}_${iIdx}`}_r${r}`,
+          label: rep > 1 ? `${baseLabel} (${r}/${rep})` : baseLabel,
+          durationSec: Math.max(1, Number(item.durationSec ?? item.duration) || 1),
+          startSoundId: item.startSoundId || 'none',
+          soundId: item.soundId || 'woodblock',
+          enableTickEverySec: false,
+          enableCountdownBeep:
+            item.enableCountdownBeep !== undefined ? Boolean(item.enableCountdownBeep) : true,
+        });
+      });
+    }
+  });
+  return flat;
+}
+
+export function ensurePresetGroups(preset) {
+  if (!preset || typeof preset !== 'object') return preset;
+  if (Array.isArray(preset.groups) && preset.groups.length > 0) {
+    const normalizedGroups = preset.groups.map((grp, gIdx) => ({
+      id: grp.id || `grp_${Date.now()}_${gIdx}`,
+      repeatCount: Math.max(1, parseInt(grp.repeatCount, 10) || 1),
+      intervals: (grp.intervals || []).map((item, iIdx) => ({
+        ...item,
+        id: item.id || `int_${Date.now()}_${gIdx}_${iIdx}`,
+        label: item.label ?? item.name ?? '間隔',
+        durationSec: Math.max(1, Number(item.durationSec ?? item.duration) || 1),
+        color: item.color || '#10b981',
+        startSoundId: item.startSoundId || 'none',
+        soundId: item.soundId || 'woodblock',
+        enableTickEverySec: false,
+        enableCountdownBeep:
+          item.enableCountdownBeep !== undefined ? Boolean(item.enableCountdownBeep) : true,
+      })),
+    }));
+    return {
+      ...preset,
+      groups: normalizedGroups,
+      intervals: flattenGroupsToIntervals(normalizedGroups),
+    };
+  }
+
+  // 向下相容舊資料：每個舊間隔轉成一張獨立群組卡片（預設重複 1 次）
+  const legacyIntervals = (preset.intervals || []).map((item, idx) => ({
+    ...item,
+    id: item.id || `int_legacy_${idx}`,
+    label: item.label ?? item.name ?? '間隔',
+    durationSec: Math.max(1, Number(item.durationSec ?? item.duration) || 1),
+    color: item.color || '#10b981',
+    soundId: item.soundId || 'woodblock',
+    enableTickEverySec: Boolean(item.enableTickEverySec),
+    enableCountdownBeep:
+      item.enableCountdownBeep !== undefined ? Boolean(item.enableCountdownBeep) : true,
+  }));
+
+  const groups = legacyIntervals.map((item, idx) => ({
+    id: `grp_legacy_${idx}`,
+    repeatCount: 1,
+    intervals: [item],
+  }));
+
+  return {
+    ...preset,
+    groups,
+    intervals: flattenGroupsToIntervals(groups),
+  };
+}
+
 /**
  * 預設範例計時器清單
  */
@@ -156,7 +234,7 @@ export class TimerStorage {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.PRESETS);
       if (!raw) {
-        const defaults = createDefaultPresets();
+        const defaults = createDefaultPresets().map((p) => ensurePresetGroups(p));
         this.savePresets(defaults);
         return defaults;
       }
@@ -166,19 +244,12 @@ export class TimerStorage {
         parsed.length === 0 ||
         (parsed.length === 1 && parsed[0]?.id === 'preset_crawler_warmup')
       ) {
-        const defaults = createDefaultPresets();
+        const defaults = createDefaultPresets().map((p) => ensurePresetGroups(p));
         this.savePresets(defaults);
         return defaults;
       }
-      // 確保既有資料皆補齊 enableTickEverySec / enableCountdownBeep 預設欄位
-      return parsed.map((preset) => ({
-        ...preset,
-        intervals: (preset.intervals || []).map((item) => ({
-          ...item,
-          enableTickEverySec: Boolean(item.enableTickEverySec),
-          enableCountdownBeep: item.enableCountdownBeep !== undefined ? Boolean(item.enableCountdownBeep) : true,
-        })),
-      }));
+      // 確保既有資料皆補齊 groups 與 enableTickEverySec / enableCountdownBeep 預設欄位
+      return parsed.map((preset) => ensurePresetGroups(preset));
     } catch (err) {
       console.warn('[IntervalTimer] 讀取 localStorage 失敗，使用預設值:', err);
       return createDefaultPresets();

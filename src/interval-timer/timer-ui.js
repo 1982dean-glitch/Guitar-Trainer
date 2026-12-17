@@ -9,18 +9,23 @@
  * - 支援外部注入單一共用 AudioContext（audioContext / getAudioContext）
  */
 
-import { TimerStorage, createDefaultPresets } from './timer-storage.js';
+import {
+  TimerStorage,
+  createDefaultPresets,
+  ensurePresetGroups,
+  flattenGroupsToIntervals,
+} from './timer-storage.js';
 import { TimerAudio, BUILTIN_SOUNDS } from './timer-audio.js';
 import { TimerEngine, TIMER_STATES } from './timer-engine.js';
 
-const PRESET_COLORS = [
-  '#10b981', // 翠綠
-  '#3b82f6', // 藍
-  '#f59e0b', // 琥珀黃
-  '#8b5cf6', // 紫
-  '#ef4444', // 紅
-  '#ec4899', // 粉
-  '#14b8a6', // 青
+const COLOR_OPTIONS = [
+  { value: '#10b981', label: '翠綠' },
+  { value: '#3b82f6', label: '天藍' },
+  { value: '#f59e0b', label: '琥珀黃' },
+  { value: '#8b5cf6', label: '紫羅蘭' },
+  { value: '#ef4444', label: '珊瑚紅' },
+  { value: '#ec4899', label: '玫瑰粉' },
+  { value: '#14b8a6', label: '青綠' },
 ];
 
 function escapeHtml(str) {
@@ -158,6 +163,15 @@ export class IntervalTimerUI {
         this._updateLiveStage(snapshot);
         if (this._onStateChange) {
           this._onStateChange(snapshot);
+        }
+      },
+      onIntervalStart: (startedInterval, meta) => {
+        const startId = startedInterval?.startSoundId;
+        if (!startId || startId === 'none' || startId === 'builtin:none') return;
+        if (meta?.isAutoTransition) {
+          setTimeout(() => this._audio.playSound(startId), 180);
+        } else {
+          this._audio.playSound(startId);
         }
       },
       onIntervalEnd: (finishedInterval) => {
@@ -603,40 +617,53 @@ export class IntervalTimerUI {
     });
   }
 
-  /* ==================== Preset 編輯器 Modal ==================== */
+  /* ==================== Preset 編輯器 Modal（群組卡片 + 拖曳排序 + 顏色清單） ==================== */
 
   _openEditor(isNew) {
     this._isNewPreset = isNew;
     if (isNew) {
-      this._editingPreset = {
-        id: `preset_${Date.now()}`,
+      const now = Date.now();
+      this._editingPreset = ensurePresetGroups({
+        id: `preset_${now}`,
         name: '新計時器',
         repeatCount: 3,
         autoPauseBetween: true,
-        intervals: [
+        groups: [
           {
-            id: `int_${Date.now()}_1`,
-            label: '練習',
-            durationSec: 60,
-            color: '#10b981',
-            soundId: 'bell_high',
-            enableTickEverySec: false,
-            enableCountdownBeep: true,
+            id: `grp_${now}_1`,
+            repeatCount: 1,
+            intervals: [
+              {
+                id: `int_${now}_1`,
+                label: '練習',
+                durationSec: 60,
+                color: '#10b981',
+                soundId: 'bell_high',
+                enableTickEverySec: false,
+                enableCountdownBeep: true,
+              },
+            ],
           },
           {
-            id: `int_${Date.now()}_2`,
-            label: '休息',
-            durationSec: 15,
-            color: '#f59e0b',
-            soundId: 'woodblock',
-            enableTickEverySec: false,
-            enableCountdownBeep: true,
+            id: `grp_${now}_2`,
+            repeatCount: 1,
+            intervals: [
+              {
+                id: `int_${now}_2`,
+                label: '休息',
+                durationSec: 15,
+                color: '#f59e0b',
+                soundId: 'woodblock',
+                enableTickEverySec: false,
+                enableCountdownBeep: true,
+              },
+            ],
           },
         ],
-      };
+      });
     } else {
       const current = this._getActivePreset();
-      this._editingPreset = JSON.parse(JSON.stringify(current));
+      this._editingPreset = ensurePresetGroups(JSON.parse(JSON.stringify(current)));
     }
     this._renderEditorModal();
     this._els.editorBackdrop.classList.remove('it-hidden');
@@ -652,101 +679,157 @@ export class IntervalTimerUI {
     const p = this._editingPreset;
     if (!p) return;
 
+    const groups = Array.isArray(p.groups) && p.groups.length > 0 ? p.groups : [];
+
+    const soundEnglishLabel = (s) => {
+      const m = String(s.label || '').match(/\(([^)]+)\)/);
+      return m ? m[1] : s.label;
+    };
+
     const soundOptionsHtml = (selectedId) => {
       const builtins = BUILTIN_SOUNDS.map(
         (s) =>
-          `<option value="${escapeHtml(s.id)}" ${s.id === selectedId ? 'selected' : ''}>${escapeHtml(s.label)}</option>`
+          `<option value="${escapeHtml(s.id)}" ${s.id === selectedId ? 'selected' : ''}>${escapeHtml(soundEnglishLabel(s))}</option>`
       ).join('');
       const customs = this._customAudios
         .map(
           (c) =>
-            `<option value="${escapeHtml(c.id)}" ${c.id === selectedId ? 'selected' : ''}>自訂：${escapeHtml(c.name)}</option>`
+            `<option value="${escapeHtml(c.id)}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`
         )
         .join('');
-      return builtins + (customs ? `<optgroup label="自訂上傳音效">${customs}</optgroup>` : '');
+      return builtins + (customs ? `<optgroup label="Custom">${customs}</optgroup>` : '');
     };
 
-    const intervalsHtml = p.intervals
-      .map(
-        (item, idx) => `
-        <div class="it-editor-row" data-it-idx="${idx}">
-          <div class="it-editor-row-main">
-            <input type="text" class="it-input it-input-name" data-it-field="label" value="${escapeHtml(item.label ?? item.name)}" placeholder="間隔名稱" />
-            <label class="it-inline-field">
-              <span>秒數</span>
-              <input type="number" class="it-input it-input-sec" data-it-field="durationSec" min="1" max="3600" value="${Number(item.durationSec ?? item.duration) || 1}" />
-            </label>
-            <div class="it-color-swatches">
-              ${PRESET_COLORS.map(
-                (col) => `
-                <button type="button" class="it-swatch ${item.color === col ? 'it-swatch-active' : ''}"
-                  style="background:${col}" data-it-editor-action="pick-color" data-it-color="${col}" aria-label="選擇顏色"></button>
-              `
-              ).join('')}
+    const groupsHtml = groups
+      .map((grp, gIdx) => {
+        const subItems = grp.intervals || [];
+        const accentColor = subItems[0]?.color || '#10b981';
+        const grpRep = Math.max(1, parseInt(grp.repeatCount, 10) || 1);
+
+        const subCardsHtml = subItems
+          .map(
+            (item, sIdx) => `
+            <div class="it-subcard" data-it-gidx="${gIdx}" data-it-sidx="${sIdx}" style="--it-sub-color:${escapeHtml(item.color || '#10b981')}">
+              <div class="it-drag-handle it-subcard-drag-handle" data-it-drag-type="subcard" data-it-gidx="${gIdx}" data-it-sidx="${sIdx}" title="上下拖曳調整小卡片順序" aria-label="拖曳調整順序">
+                <span aria-hidden="true">⠿</span>
+              </div>
+              <div class="it-subcard-content">
+                <div class="it-editor-row-main">
+                  <input type="text" class="it-input it-input-name" data-it-field="label" value="${escapeHtml(item.label ?? item.name)}" placeholder="間隔名稱" />
+                  <label class="it-inline-field">
+                    <span>秒</span>
+                    <input type="number" class="it-input it-input-sec" data-it-field="durationSec" min="1" max="3600" value="${Number(item.durationSec ?? item.duration) || 1}" />
+                  </label>
+                  <div class="it-color-picker">
+                    <button type="button" class="it-color-trigger" data-it-editor-action="toggle-color-pop" title="選擇代表色" aria-label="選擇代表色">
+                      <span class="it-color-dot" data-it-role="color-dot" style="background:${escapeHtml(item.color || '#10b981')}"></span>
+                    </button>
+                    <input type="hidden" data-it-field="color" value="${escapeHtml(item.color || '#10b981')}" />
+                    <div class="it-color-popover it-hidden" data-it-role="color-popover">
+                      ${COLOR_OPTIONS.map(
+                        (col) => `
+                        <button type="button" class="it-swatch ${item.color === col.value ? 'it-swatch-active' : ''}"
+                          style="background:${col.value}" data-it-editor-action="pick-color" data-it-color="${col.value}" aria-label="${escapeHtml(col.label)}"></button>
+                      `
+                      ).join('')}
+                    </div>
+                  </div>
+                  <label class="it-checkbox-label it-checkbox-sm it-countdown-inline" title="最後 3 秒遞增提示音">
+                    <input type="checkbox" data-it-field="enableCountdownBeep" ${item.enableCountdownBeep !== false ? 'checked' : ''} />
+                    <span>3秒音</span>
+                  </label>
+                  <button type="button" class="it-btn it-btn-danger it-btn-sm it-subcard-del-btn" data-it-editor-action="remove-sub-interval" ${subItems.length <= 1 && groups.length <= 1 ? 'disabled' : ''} title="刪除此卡">刪除</button>
+                </div>
+                <div class="it-editor-row-sounds">
+                  <div class="it-sound-field">
+                    <span class="it-sound-tag it-sound-tag-start">開始音</span>
+                    <select class="it-select it-select-sound" data-it-field="startSoundId" aria-label="Start sound">
+                      ${soundOptionsHtml(item.startSoundId || 'none')}
+                    </select>
+                    <button type="button" class="it-btn it-btn-ghost it-btn-sm it-btn-preview" data-it-editor-action="preview-start-sound" title="試聽開始音" aria-label="試聽開始音">🔊</button>
+                  </div>
+                  <div class="it-sound-field">
+                    <span class="it-sound-tag it-sound-tag-end">結束音</span>
+                    <select class="it-select it-select-sound" data-it-field="soundId" aria-label="End sound">
+                      ${soundOptionsHtml(item.soundId)}
+                    </select>
+                    <button type="button" class="it-btn it-btn-ghost it-btn-sm it-btn-preview" data-it-editor-action="preview-sound" title="試聽結束音" aria-label="試聽結束音">🔊</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        return `
+          <div class="it-group-card" data-it-gidx="${gIdx}" style="--it-group-accent:${escapeHtml(accentColor)}">
+            <div class="it-group-rail">
+              <div class="it-drag-handle it-group-drag-handle" data-it-drag-type="group" data-it-gidx="${gIdx}" title="按住上下拖曳對調卡片順序" aria-label="拖曳對調群組卡片">
+                <span class="it-drag-dots" aria-hidden="true">⠿</span>
+                <span class="it-drag-hint">拖曳</span>
+              </div>
+
+              <div class="it-group-repeat-box" title="設定此群組內部所有卡片連續重複的次數">
+                <span class="it-group-repeat-label">群組重複</span>
+                <div class="it-group-repeat-stepper">
+                  <button type="button" class="it-btn it-btn-ghost it-rep-btn" data-it-editor-action="group-repeat-dec" aria-label="減少群組重複次數">−</button>
+                  <input type="number" class="it-input it-group-repeat-input" data-it-group-field="repeatCount" min="1" max="99" value="${grpRep}" aria-label="群組重複次數" />
+                  <button type="button" class="it-btn it-btn-ghost it-rep-btn" data-it-editor-action="group-repeat-inc" aria-label="增加群組重複次數">+</button>
+                </div>
+                <span class="it-group-repeat-unit">× ${grpRep} 次</span>
+              </div>
+
+              <button type="button" class="it-btn it-btn-danger it-btn-sm it-group-del-btn" data-it-editor-action="remove-group" ${groups.length <= 1 ? 'disabled' : ''} title="刪除此整張群組卡片">刪組</button>
+            </div>
+
+            <div class="it-group-body">
+              <div class="it-group-header">
+                <span class="it-group-title">群組 #${gIdx + 1} · ${subItems.length} 張間隔卡</span>
+                <button type="button" class="it-btn it-btn-secondary it-btn-sm it-btn-add-sub" data-it-editor-action="add-sub-interval">＋ 新增小卡片</button>
+              </div>
+              <div class="it-subcard-list" data-it-sublist-gidx="${gIdx}">
+                ${subCardsHtml}
+              </div>
             </div>
           </div>
-          <div class="it-editor-row-sub">
-            <select class="it-select it-select-sound" data-it-field="soundId">
-              ${soundOptionsHtml(item.soundId)}
-            </select>
-            <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="preview-sound">試聽</button>
-            <div class="it-row-order-btns">
-              <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="move-up" ${idx === 0 ? 'disabled' : ''}>↑</button>
-              <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="move-down" ${idx === p.intervals.length - 1 ? 'disabled' : ''}>↓</button>
-              <button type="button" class="it-btn it-btn-danger it-btn-sm" data-it-editor-action="remove-interval" ${p.intervals.length <= 1 ? 'disabled' : ''}>刪除</button>
-            </div>
-          </div>
-          <div class="it-editor-row-options">
-            <label class="it-checkbox-label it-checkbox-sm">
-              <input type="checkbox" data-it-field="enableTickEverySec" ${item.enableTickEverySec ? 'checked' : ''} />
-              <span>全程每秒滴答</span>
-            </label>
-            <label class="it-checkbox-label it-checkbox-sm">
-              <input type="checkbox" data-it-field="enableCountdownBeep" ${item.enableCountdownBeep !== false ? 'checked' : ''} />
-              <span>最後 3 秒遞增提示音</span>
-            </label>
-          </div>
-        </div>
-      `
-      )
+        `;
+      })
       .join('');
 
     const isInfinite = Number(p.repeatCount) === 0;
 
     this._els.editorBackdrop.innerHTML = `
-      <div class="it-modal" role="dialog" aria-modal="true" aria-label="編輯計時器">
+      <div class="it-modal it-modal-wide" role="dialog" aria-modal="true" aria-label="編輯計時器">
         <div class="it-modal-header">
           <h2 class="it-modal-title">${this._isNewPreset ? '新增計時器' : '編輯計時器'}</h2>
           <button type="button" class="it-btn it-btn-ghost it-btn-sm" data-it-editor-action="close">✕</button>
         </div>
         <div class="it-modal-body">
-          <div class="it-form-grid">
-            <label class="it-field">
-              <span class="it-field-label">計時器名稱</span>
-              <input type="text" class="it-input" data-it-preset-field="name" value="${escapeHtml(p.name)}" />
+          <div class="it-preset-meta-bar">
+            <input type="text" class="it-input it-preset-name-input" data-it-preset-field="name" value="${escapeHtml(p.name)}" placeholder="計時器名稱" aria-label="計時器名稱" />
+            <label class="it-inline-field">
+              <span>重複</span>
+              <input type="number" class="it-input it-preset-rep-input" data-it-preset-field="repeatCount" min="1" max="99" value="${isInfinite ? 1 : p.repeatCount}" ${isInfinite ? 'disabled' : ''} aria-label="全程重複次數" />
             </label>
-            <div class="it-field">
-              <span class="it-field-label">重複次數</span>
-              <div class="it-repeat-inputs">
-                <input type="number" class="it-input it-input-sec" data-it-preset-field="repeatCount" min="1" max="99" value="${isInfinite ? 1 : p.repeatCount}" ${isInfinite ? 'disabled' : ''} />
-                <label class="it-checkbox-label">
-                  <input type="checkbox" data-it-preset-field="isInfinite" ${isInfinite ? 'checked' : ''} />
-                  <span>無限循環</span>
-                </label>
-              </div>
-            </div>
+            <label class="it-checkbox-label it-meta-check" title="無限循環">
+              <input type="checkbox" data-it-preset-field="isInfinite" ${isInfinite ? 'checked' : ''} />
+              <span>無限</span>
+            </label>
+            <label class="it-checkbox-label it-meta-check" title="每段結束後自動暫停，等待手動點擊繼續">
+              <input type="checkbox" data-it-preset-field="autoPauseBetween" ${p.autoPauseBetween ? 'checked' : ''} />
+              <span>自動暫停</span>
+            </label>
           </div>
-
-          <label class="it-checkbox-label it-autopause-check">
-            <input type="checkbox" data-it-preset-field="autoPauseBetween" ${p.autoPauseBetween ? 'checked' : ''} />
-            <span>開啟間隔間自動暫停（每段結束後等待手動點擊繼續）</span>
-          </label>
 
           <div class="it-section-header">
-            <span class="it-field-label">間隔清單</span>
-            <button type="button" class="it-btn it-btn-secondary it-btn-sm" data-it-editor-action="add-interval">＋ 新增間隔</button>
+            <div>
+              <span class="it-field-label">間隔群組清單</span>
+              <span class="it-section-tip">按住左側 ⠿ 可上下拖曳對調卡片</span>
+            </div>
+            <button type="button" class="it-btn it-btn-secondary it-btn-sm" data-it-editor-action="add-group">＋ 新增群組卡片</button>
           </div>
-          <div class="it-editor-intervals">${intervalsHtml}</div>
+          <div class="it-group-list" data-it-role="group-list">${groupsHtml}</div>
         </div>
         <div class="it-modal-footer">
           ${
@@ -783,25 +866,39 @@ export class IntervalTimerUI {
     }
     if (autoPauseInput) p.autoPauseBetween = autoPauseInput.checked;
 
-    modal.querySelectorAll('.it-editor-row').forEach((row) => {
-      const idx = parseInt(row.dataset.itIdx, 10);
-      const item = p.intervals[idx];
-      if (!item) return;
-      item.label = row.querySelector('[data-it-field="label"]')?.value.trim() || '間隔';
-      delete item.name;
-      item.durationSec = Math.max(
-        1,
-        parseInt(row.querySelector('[data-it-field="durationSec"]')?.value, 10) || 1
-      );
-      delete item.duration;
-      item.soundId = row.querySelector('[data-it-field="soundId"]')?.value || 'bell_high';
-      item.enableTickEverySec = Boolean(
-        row.querySelector('[data-it-field="enableTickEverySec"]')?.checked
-      );
-      item.enableCountdownBeep = Boolean(
-        row.querySelector('[data-it-field="enableCountdownBeep"]')?.checked
-      );
+    modal.querySelectorAll('.it-group-card').forEach((grpEl) => {
+      const gIdx = parseInt(grpEl.dataset.itGidx, 10);
+      const grp = p.groups?.[gIdx];
+      if (!grp) return;
+
+      const grpRepInput = grpEl.querySelector('[data-it-group-field="repeatCount"]');
+      if (grpRepInput) {
+        grp.repeatCount = Math.max(1, Math.min(99, parseInt(grpRepInput.value, 10) || 1));
+      }
+
+      grpEl.querySelectorAll('.it-subcard').forEach((subEl) => {
+        const sIdx = parseInt(subEl.dataset.itSidx, 10);
+        const item = grp.intervals?.[sIdx];
+        if (!item) return;
+
+        item.label = subEl.querySelector('[data-it-field="label"]')?.value.trim() || '間隔';
+        delete item.name;
+        item.durationSec = Math.max(
+          1,
+          parseInt(subEl.querySelector('[data-it-field="durationSec"]')?.value, 10) || 1
+        );
+        delete item.duration;
+        item.color = subEl.querySelector('[data-it-field="color"]')?.value || '#10b981';
+        item.startSoundId = subEl.querySelector('[data-it-field="startSoundId"]')?.value || 'none';
+        item.soundId = subEl.querySelector('[data-it-field="soundId"]')?.value || 'bell_high';
+        item.enableTickEverySec = false;
+        item.enableCountdownBeep = Boolean(
+          subEl.querySelector('[data-it-field="enableCountdownBeep"]')?.checked
+        );
+      });
     });
+
+    p.intervals = flattenGroupsToIntervals(p.groups);
   }
 
   _bindEditorEvents() {
@@ -811,7 +908,108 @@ export class IntervalTimerUI {
       if (e.target.matches('[data-it-preset-field="isInfinite"]')) {
         this._syncEditorInputsFromDom();
         this._renderEditorModal();
+        return;
       }
+      if (e.target.matches('[data-it-field="color"]')) {
+        const subCard = e.target.closest('.it-subcard');
+        const newColor = e.target.value;
+        const dot = subCard?.querySelector('[data-it-role="color-dot"]');
+        if (dot) dot.style.background = newColor;
+        if (subCard) subCard.style.setProperty('--it-sub-color', newColor);
+        const grpCard = e.target.closest('.it-group-card');
+        if (grpCard && subCard?.dataset.itSidx === '0') {
+          grpCard.style.setProperty('--it-group-accent', newColor);
+        }
+        return;
+      }
+      if (e.target.matches('[data-it-group-field="repeatCount"]')) {
+        this._syncEditorInputsFromDom();
+        this._renderEditorModal();
+      }
+    };
+
+    // 支援滑鼠與 iPad 觸控的拖曳上下對調排序（Pointer Events）
+    backdrop.onpointerdown = (e) => {
+      const handle = e.target.closest('[data-it-drag-type]');
+      if (!handle) return;
+
+      e.preventDefault();
+      const dragType = handle.dataset.itDragType; // 'group' | 'subcard'
+      const srcGIdx = parseInt(handle.dataset.itGidx, 10);
+      const srcSIdx = parseInt(handle.dataset.itSidx, 10);
+
+      const container =
+        dragType === 'group'
+          ? backdrop.querySelector('[data-it-role="group-list"]')
+          : backdrop.querySelector(`[data-it-sublist-gidx="${srcGIdx}"]`);
+      if (!container) return;
+
+      const selector = dragType === 'group' ? '.it-group-card' : '.it-subcard';
+      const cards = Array.from(container.querySelectorAll(`:scope > ${selector}`));
+      if (cards.length <= 1) return;
+
+      const srcIndex = dragType === 'group' ? srcGIdx : srcSIdx;
+      const draggingCard = cards[srcIndex];
+      if (!draggingCard) return;
+
+      let targetIndex = srcIndex;
+      draggingCard.classList.add('it-is-dragging');
+
+      const clearIndicators = () => {
+        cards.forEach((c) => c.classList.remove('it-drop-before', 'it-drop-after'));
+      };
+
+      const onMove = (moveEvent) => {
+        const y = moveEvent.clientY;
+        clearIndicators();
+        let nextTarget = srcIndex;
+        for (let i = 0; i < cards.length; i++) {
+          const rect = cards[i].getBoundingClientRect();
+          const midY = rect.top + rect.height / 2;
+          if (y < midY) {
+            nextTarget = i;
+            if (i !== srcIndex) {
+              cards[i].classList.add('it-drop-before');
+            }
+            break;
+          }
+          if (i === cards.length - 1) {
+            nextTarget = i;
+            if (i !== srcIndex) {
+              cards[i].classList.add('it-drop-after');
+            }
+          }
+        }
+        targetIndex = nextTarget;
+      };
+
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        draggingCard.classList.remove('it-is-dragging');
+        clearIndicators();
+
+        if (targetIndex !== srcIndex) {
+          this._syncEditorInputsFromDom();
+          if (dragType === 'group') {
+            const arr = this._editingPreset.groups;
+            const [moved] = arr.splice(srcIndex, 1);
+            arr.splice(targetIndex, 0, moved);
+          } else {
+            const arr = this._editingPreset.groups[srcGIdx]?.intervals;
+            if (arr) {
+              const [moved] = arr.splice(srcIndex, 1);
+              arr.splice(targetIndex, 0, moved);
+            }
+          }
+          this._renderEditorModal();
+        }
+      };
+
+      window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('pointerup', onUp, { once: true });
+      window.addEventListener('pointercancel', onUp, { once: true });
     };
 
     backdrop.onclick = (e) => {
@@ -820,12 +1018,49 @@ export class IntervalTimerUI {
         return;
       }
 
+      if (!e.target.closest('.it-color-picker')) {
+        backdrop.querySelectorAll('[data-it-role="color-popover"]').forEach((pop) => {
+          pop.classList.add('it-hidden');
+        });
+      }
+
       const btn = e.target.closest('[data-it-editor-action]');
       if (!btn) return;
 
       const action = btn.dataset.itEditorAction;
-      const row = btn.closest('.it-editor-row');
-      const idx = row ? parseInt(row.dataset.itIdx, 10) : -1;
+      const grpEl = btn.closest('.it-group-card');
+      const subEl = btn.closest('.it-subcard');
+      const gIdx = grpEl ? parseInt(grpEl.dataset.itGidx, 10) : -1;
+      const sIdx = subEl ? parseInt(subEl.dataset.itSidx, 10) : -1;
+
+      if (action === 'toggle-color-pop') {
+        const currentPop = subEl?.querySelector('[data-it-role="color-popover"]');
+        const wasHidden = currentPop?.classList.contains('it-hidden');
+        backdrop.querySelectorAll('[data-it-role="color-popover"]').forEach((pop) => {
+          pop.classList.add('it-hidden');
+        });
+        if (currentPop && wasHidden) {
+          currentPop.classList.remove('it-hidden');
+        }
+        return;
+      }
+
+      if (action === 'pick-color') {
+        const newColor = btn.dataset.itColor;
+        const hiddenInput = subEl?.querySelector('[data-it-field="color"]');
+        const dot = subEl?.querySelector('[data-it-role="color-dot"]');
+        if (hiddenInput) hiddenInput.value = newColor;
+        if (dot) dot.style.background = newColor;
+        if (subEl) subEl.style.setProperty('--it-sub-color', newColor);
+        if (grpEl && sIdx === 0) {
+          grpEl.style.setProperty('--it-group-accent', newColor);
+        }
+        subEl?.querySelectorAll('.it-swatch').forEach((sw) => {
+          sw.classList.toggle('it-swatch-active', sw.dataset.itColor === newColor);
+        });
+        subEl?.querySelector('[data-it-role="color-popover"]')?.classList.add('it-hidden');
+        return;
+      }
 
       this._syncEditorInputsFromDom();
 
@@ -833,76 +1068,124 @@ export class IntervalTimerUI {
         case 'close':
           this._closeEditor();
           break;
-        case 'pick-color':
-          if (idx >= 0 && this._editingPreset.intervals[idx]) {
-            this._editingPreset.intervals[idx].color = btn.dataset.itColor;
-            this._renderEditorModal();
-          }
-          break;
-        case 'preview-sound':
-          if (idx >= 0 && this._editingPreset.intervals[idx]) {
+        case 'preview-start-sound': {
+          const item = this._editingPreset.groups?.[gIdx]?.intervals?.[sIdx];
+          if (item && item.startSoundId && item.startSoundId !== 'none') {
             this._audio.unlock();
-            this._audio.playSound(this._editingPreset.intervals[idx].soundId);
+            this._audio.playSound(item.startSoundId);
           }
           break;
-        case 'move-up':
-          if (idx > 0) {
-            const arr = this._editingPreset.intervals;
-            [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
+        }
+        case 'preview-sound': {
+          const item = this._editingPreset.groups?.[gIdx]?.intervals?.[sIdx];
+          if (item) {
+            this._audio.unlock();
+            this._audio.playSound(item.soundId);
+          }
+          break;
+        }
+        case 'group-repeat-dec': {
+          const grp = this._editingPreset.groups?.[gIdx];
+          if (grp) {
+            grp.repeatCount = Math.max(1, (parseInt(grp.repeatCount, 10) || 1) - 1);
             this._renderEditorModal();
           }
           break;
-        case 'move-down':
-          if (idx >= 0 && idx < this._editingPreset.intervals.length - 1) {
-            const arr = this._editingPreset.intervals;
-            [arr[idx], arr[idx + 1]] = [arr[idx + 1], arr[idx]];
+        }
+        case 'group-repeat-inc': {
+          const grp = this._editingPreset.groups?.[gIdx];
+          if (grp) {
+            grp.repeatCount = Math.min(99, (parseInt(grp.repeatCount, 10) || 1) + 1);
             this._renderEditorModal();
           }
           break;
-        case 'remove-interval':
-          if (this._editingPreset.intervals.length > 1 && idx >= 0) {
-            this._editingPreset.intervals.splice(idx, 1);
+        }
+        case 'add-sub-interval': {
+          const grp = this._editingPreset.groups?.[gIdx];
+          if (grp) {
+            const nextColor = COLOR_OPTIONS[grp.intervals.length % COLOR_OPTIONS.length].value;
+            grp.intervals.push({
+              id: `int_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+              label: '新子間隔',
+              durationSec: 30,
+              color: nextColor,
+              soundId: 'beep_short',
+              enableTickEverySec: false,
+              enableCountdownBeep: true,
+            });
             this._renderEditorModal();
           }
           break;
-        case 'add-interval':
-          this._editingPreset.intervals.push({
-            id: `int_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-            label: '新間隔',
-            durationSec: 30,
-            color: PRESET_COLORS[this._editingPreset.intervals.length % PRESET_COLORS.length],
-            soundId: 'beep_short',
-            enableTickEverySec: false,
-            enableCountdownBeep: true,
+        }
+        case 'remove-sub-interval': {
+          const grp = this._editingPreset.groups?.[gIdx];
+          if (!grp || sIdx < 0) break;
+          if (grp.intervals.length > 1) {
+            grp.intervals.splice(sIdx, 1);
+            this._renderEditorModal();
+          } else if (this._editingPreset.groups.length > 1) {
+            this._editingPreset.groups.splice(gIdx, 1);
+            this._renderEditorModal();
+          }
+          break;
+        }
+        case 'add-group': {
+          const nextColor =
+            COLOR_OPTIONS[this._editingPreset.groups.length % COLOR_OPTIONS.length].value;
+          const now = Date.now();
+          this._editingPreset.groups.push({
+            id: `grp_${now}_${Math.random().toString(36).slice(2, 5)}`,
+            repeatCount: 1,
+            intervals: [
+              {
+                id: `int_${now}_${Math.random().toString(36).slice(2, 5)}`,
+                label: '新間隔',
+                durationSec: 30,
+                color: nextColor,
+                soundId: 'beep_short',
+                enableTickEverySec: false,
+                enableCountdownBeep: true,
+              },
+            ],
           });
           this._renderEditorModal();
           break;
+        }
+        case 'remove-group': {
+          if (this._editingPreset.groups.length > 1 && gIdx >= 0) {
+            this._editingPreset.groups.splice(gIdx, 1);
+            this._renderEditorModal();
+          }
+          break;
+        }
         case 'delete-preset':
           this._presets = this._presets.filter((item) => item.id !== this._editingPreset.id);
           if (this._presets.length === 0) {
-            this._presets = createDefaultPresets();
+            this._presets = createDefaultPresets().map((x) => ensurePresetGroups(x));
           }
           this._storage.savePresets(this._presets);
           this._activePresetId = this._presets[0].id;
           this._closeEditor();
           this._loadActivePreset();
           break;
-        case 'save':
+        case 'save': {
+          const finalized = ensurePresetGroups(this._editingPreset);
           if (this._isNewPreset) {
-            this._presets.push(this._editingPreset);
+            this._presets.push(finalized);
           } else {
-            const targetIdx = this._presets.findIndex((x) => x.id === this._editingPreset.id);
+            const targetIdx = this._presets.findIndex((x) => x.id === finalized.id);
             if (targetIdx >= 0) {
-              this._presets[targetIdx] = this._editingPreset;
+              this._presets[targetIdx] = finalized;
             } else {
-              this._presets.push(this._editingPreset);
+              this._presets.push(finalized);
             }
           }
           this._storage.savePresets(this._presets);
-          this._activePresetId = this._editingPreset.id;
+          this._activePresetId = finalized.id;
           this._closeEditor();
           this._loadActivePreset();
           break;
+        }
       }
     };
   }
