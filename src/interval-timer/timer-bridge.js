@@ -95,6 +95,7 @@ function mountIntervalTimer() {
     isPanelOpen = Boolean(nextOpen);
     dockEl.classList.toggle('is-collapsed', !isPanelOpen);
     dockEl.setAttribute('aria-hidden', isPanelOpen ? 'false' : 'true');
+    document.body.classList.toggle('it-dock-open', isPanelOpen);
     saveOpenState(isPanelOpen);
     syncToggleButtons();
   }

@@ -106,7 +106,7 @@
           title="目前踏板功能層（點擊手動切換，或長按踩釘 D 0.6 秒切換）"
         >
           <span aria-hidden="true">🦶</span>
-          <span class="pedal-layer-text">踏板：L1</span>
+          <span class="pedal-layer-text">L1</span>
         </button>
 
         <button
@@ -129,32 +129,38 @@
       <!-- 吉他哈農與五線譜視譜主畫面（feat/hanon-sightreading 分支主舞台） -->
       <section id="view-hanon" class="tab-view is-active" aria-labelledby="tab-btn-hanon">
         <div class="hanon-shell">
-          <!-- 頂部極簡緊湊工具列（觸控目標 >= 44px，最大化譜面垂直空間） -->
+          <!-- 頂部極簡緊湊工具列（兩排左右滿幅對稱配置，觸控目標 >= 44px） -->
           <div class="hanon-toolbar hanon-toolbar-compact">
-            <div class="hanon-controls-row">
-              <div class="hanon-brand">
-                <img src="./icons/icon.svg" alt="" width="20" height="20">
-                <span id="hanon-subtitle" class="sr-only">EX-1 · C 大調音階把位練習</span>
+            <div class="hanon-row-top">
+              <div class="hanon-top-left">
+                <div class="hanon-brand">
+                  <img src="./icons/icon.svg" alt="" width="20" height="20">
+                  <span id="hanon-subtitle" class="sr-only">EX-1 · C 大調音階把位練習</span>
+                </div>
+
+                <button type="button" id="btn-hanon-courses" class="btn hanon-toggle-btn hanon-course-btn" title="開啟音階課程目錄（EX-1 ～ EX-10）">
+                  <span aria-hidden="true">📚</span>
+                  <span id="hanon-course-btn-label" class="hanon-course-btn-label"><span class="hanon-course-code">EX-1</span><span class="hanon-course-full"> · C 大調音階把位練習</span><span aria-hidden="true"> ▾</span></span>
+                </button>
               </div>
 
-              <button type="button" id="btn-hanon-courses" class="btn hanon-toggle-btn hanon-course-btn" title="開啟音階課程目錄（EX-1 ～ EX-10）">
-                <span aria-hidden="true">📚</span>
-                <span id="hanon-course-btn-label" class="hanon-course-btn-label"><span class="hanon-course-code">EX-1</span><span class="hanon-course-full"> · C 大調音階把位練習</span><span aria-hidden="true"> ▾</span></span>
-              </button>
+              <div class="hanon-top-center">
+                <div class="hanon-switch-group" role="group" aria-label="譜面與指板顯示開關">
+                  <button type="button" id="btn-hanon-toggle-tab" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏吉他六線譜 (TAB)">
+                    <span>🎸 六線</span>
+                  </button>
+                  <button type="button" id="btn-hanon-toggle-fingering" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏左手指法（食／中／無／小）">
+                    <span>✋ 運指</span>
+                  </button>
+                  <button type="button" id="btn-hanon-toggle-fb" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏 6 弦指板">
+                    <span>🎹 指板</span>
+                  </button>
+                  <button type="button" id="btn-hanon-toggle-blank-bar" class="btn hanon-toggle-btn" aria-pressed="false" title="每小節結束後插入一小節純節拍器計數（不額外繪製譜面）">
+                    <span>⏱ 空小節</span>
+                  </button>
+                </div>
 
-              <div class="hanon-switch-group" role="group" aria-label="譜面與指板顯示開關">
-                <button type="button" id="btn-hanon-toggle-tab" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏吉他六線譜 (TAB)">
-                  <span>🎸 六線</span>
-                </button>
-                <button type="button" id="btn-hanon-toggle-fingering" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏左手指法（食／中／無／小）">
-                  <span>✋ 運指</span>
-                </button>
-                <button type="button" id="btn-hanon-toggle-fb" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏 6 弦指板">
-                  <span>🎹 指板</span>
-                </button>
-                <button type="button" id="btn-hanon-toggle-blank-bar" class="btn hanon-toggle-btn" aria-pressed="false" title="每小節結束後插入一小節純節拍器計數（不額外繪製譜面）">
-                  <span>⏱ 空小節</span>
-                </button>
+                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至三和弦指板">🎸 和弦</button>
               </div>
 
               <div class="hanon-loop-group" role="group" aria-label="小節區間循環">
@@ -165,13 +171,49 @@
                 <span class="hanon-loop-sep" aria-hidden="true">~</span>
                 <select id="select-hanon-loop-end" class="hanon-loop-select" aria-label="循環結束小節" title="循環結束小節"></select>
               </div>
+            </div>
+
+            <div class="hanon-row-bottom">
+              <div class="hanon-nav-pills">
+                <button
+                  type="button"
+                  id="btn-hanon-pedal-layer"
+                  class="btn btn-pedal-layer-badge is-layer-1"
+                  title="目前踏板功能層（點擊手動切換，或長按踩釘 C／D 0.6 秒切換）"
+                >
+                  <span aria-hidden="true">🦶</span>
+                  <span class="pedal-layer-text">L1</span>
+                </button>
+                <input
+                  type="text"
+                  id="pedal-key-sink-hanon"
+                  class="pedal-capture-input"
+                  inputmode="none"
+                  placeholder="🦶 接踏板"
+                  aria-label="點擊此欄位以接收藍牙腳踏板訊號"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                >
+                <button
+                  type="button"
+                  id="btn-hanon-interval-timer"
+                  class="btn it-top-toggle-btn"
+                  data-it-dock-toggle
+                  aria-controls="interval-timer-dock"
+                  aria-expanded="false"
+                  aria-pressed="false"
+                  title="顯示或暫時隱藏底部間隔計時器（隱藏時背景持續倒數）"
+                >
+                  <span class="it-top-toggle-dot" aria-hidden="true"></span>
+                  <span aria-hidden="true">⏱️</span>
+                  <span class="it-top-toggle-label">計時器</span>
+                </button>
+                <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
+              </div>
 
               <div class="hanon-transport" aria-label="哈農播放與互動節拍器">
-                <button type="button" id="btn-hanon-play" class="btn metro-play-btn hanon-play-btn" aria-pressed="false">
-                  <span id="hanon-play-icon" aria-hidden="true">▶</span>
-                  <span id="hanon-play-text">開始</span>
-                </button>
-
                 <div id="hanon-beat-dots" class="hanon-beat-dots" role="status" aria-label="節拍指示燈">
                   <span class="hanon-beat-dot" data-beat="0">1</span>
                   <span class="hanon-beat-dot" data-beat="1">2</span>
@@ -196,46 +238,11 @@
                 <button type="button" id="btn-hanon-metro-pop" class="btn hanon-icon-btn" title="進階節拍器（拍號／音源／切分）" aria-label="開啟進階節拍器設定">
                   ⏱
                 </button>
-              </div>
 
-              <div class="hanon-nav-pills">
-                <button
-                  type="button"
-                  id="btn-hanon-pedal-layer"
-                  class="btn btn-pedal-layer-badge is-layer-1"
-                  title="目前踏板功能層（點擊手動切換，或長按踩釘 C／D 0.6 秒切換）"
-                >
-                  <span aria-hidden="true">🦶</span>
-                  <span class="pedal-layer-text">踏板：L1</span>
+                <button type="button" id="btn-hanon-play" class="btn metro-play-btn hanon-play-btn" aria-pressed="false">
+                  <span id="hanon-play-icon" aria-hidden="true">▶</span>
+                  <span id="hanon-play-text">開始</span>
                 </button>
-                <input
-                  type="text"
-                  id="pedal-key-sink-hanon"
-                  class="pedal-capture-input"
-                  inputmode="none"
-                  placeholder="🦶 點此接踏板"
-                  aria-label="點擊此欄位以接收藍牙腳踏板訊號"
-                  autocomplete="off"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                >
-                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn" title="切換至三和弦指板">🎸 和弦</button>
-                <button
-                  type="button"
-                  id="btn-hanon-interval-timer"
-                  class="btn it-top-toggle-btn"
-                  data-it-dock-toggle
-                  aria-controls="interval-timer-dock"
-                  aria-expanded="false"
-                  aria-pressed="false"
-                  title="顯示或暫時隱藏底部間隔計時器（隱藏時背景持續倒數）"
-                >
-                  <span class="it-top-toggle-dot" aria-hidden="true"></span>
-                  <span aria-hidden="true">⏱️</span>
-                  <span class="it-top-toggle-label">計時器</span>
-                </button>
-                <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
               </div>
             </div>
           </div>
@@ -387,7 +394,7 @@
                     title="目前踏板功能層（點擊手動切換，或長按踩釘 D 0.6 秒切換）"
                   >
                     <span aria-hidden="true">🦶</span>
-                    <span class="pedal-layer-text">踏板：L1</span>
+                    <span class="pedal-layer-text">L1</span>
                   </button>
                 </div>
                 <div id="chord-tones-legend" class="tones-legend" aria-label="和弦組成音與色碼圖例"></div>
@@ -551,7 +558,7 @@
                   id="pedal-key-sink"
                   class="pedal-capture-input"
                   inputmode="none"
-                  placeholder="🦶 點此接踏板"
+                  placeholder="🦶 接踏板"
                   aria-label="點擊此欄位以接收藍牙腳踏板訊號"
                   autocomplete="off"
                   autocorrect="off"

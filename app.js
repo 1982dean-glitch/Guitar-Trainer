@@ -6401,9 +6401,9 @@
       const LONG_PRESS_MS = 600;
 
       const LAYER_META = {
-        1: { shortLabel: '踏板：L1', toastLabel: 'Layer 1（主練習層）' },
-        2: { shortLabel: '踏板：L2', toastLabel: 'Layer 2（音階進階層）' },
-        3: { shortLabel: '踏板：L3 (空)', toastLabel: 'Layer 3（預留空層）' }
+        1: { shortLabel: 'L1', toastLabel: 'Layer 1（主練習層）' },
+        2: { shortLabel: 'L2', toastLabel: 'Layer 2（音階進階層）' },
+        3: { shortLabel: 'L3', toastLabel: 'Layer 3（預留空層）' }
       };
 
       const pedalSinkInputs = Array.from(document.querySelectorAll('.pedal-capture-input'));

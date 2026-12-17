@@ -83,6 +83,136 @@
   box-shadow: 0 0 8px #fbbf24;
 }
 
+/* ==================== 和弦頁：五度圈與控制側欄移至右側 ==================== */
+body:not(.is-rail-collapsed) .bc-workspace {
+  grid-template-columns: minmax(0, 1fr) 236px;
+}
+
+.bc-workspace .stage-main {
+  order: 1;
+}
+
+.bc-workspace .left-rail {
+  order: 2;
+}
+
+@media (max-width: 980px) {
+  body:not(.is-rail-collapsed) .bc-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== 底部計時器展開時之版面防重疊自適應 ==================== */
+body.it-dock-open .app-main {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+
+body.it-dock-open #view-fretboard {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.it-dock-open .bc-workspace {
+  height: 100%;
+  min-height: 0;
+}
+
+body.it-dock-open .left-rail {
+  max-height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 10px;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+body.it-dock-open .left-rail::-webkit-scrollbar {
+  width: 4px;
+}
+
+body.it-dock-open .rail-sec {
+  gap: 5px;
+}
+
+body.it-dock-open .rail-cof-slot {
+  min-height: 118px;
+}
+
+body.it-dock-open .rail-cof-slot .mini-cof-svg {
+  width: 118px;
+  height: 118px;
+}
+
+body.it-dock-open .rail-metro-card {
+  padding: 7px 8px;
+  gap: 5px;
+}
+
+body.it-dock-open .rail-tool-grid {
+  margin-top: auto;
+  gap: 5px;
+}
+
+body.it-dock-open .stage-main {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ==================== 音階頁兩排對稱滿幅工具列與精簡踏板欄位 ==================== */
+.hanon-toolbar-compact {
+  gap: 6px;
+  padding: 7px 10px;
+}
+
+.hanon-row-top,
+.hanon-row-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.hanon-top-left,
+.hanon-top-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hanon-top-center {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hanon-row-bottom .hanon-nav-pills {
+  margin-left: 0;
+}
+
+.hanon-row-bottom .hanon-transport {
+  margin-left: auto;
+}
+
+.hanon-chord-switch-btn {
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  background-color: rgba(14, 165, 233, 0.16) !important;
+  color: #e0f2fe !important;
+}
+
+.hanon-chord-switch-btn:hover {
+  background-color: rgba(14, 165, 233, 0.28) !important;
+}
+
+.pedal-capture-input:not(.pedal-capture-input-wide) {
+  width: 102px;
+  padding: 0 8px;
+}
+
 /* ==================== 底部可收合 Dock 外殼 ==================== */
 .it-dock {
   flex-shrink: 0;
@@ -200,13 +330,13 @@
 .it-ring-bg {
   fill: none;
   stroke: #1f2d46;
-  stroke-width: 9;
+  stroke-width: 8;
 }
 
 .it-ring-progress {
   fill: none;
   stroke: var(--it-accent-green);
-  stroke-width: 9;
+  stroke-width: 8;
   stroke-linecap: round;
   filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.65));
   transition: stroke 0.2s ease;
@@ -227,7 +357,7 @@
 }
 
 .it-time-display {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
