@@ -133,39 +133,6 @@
               </div>
 
               <div class="hanon-top-center">
-                <div class="hanon-switch-group" role="group" aria-label="譜面與指板顯示開關">
-                  <button type="button" id="btn-hanon-toggle-tab" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏吉他六線譜 (TAB)">
-                    <span>🎸 六線</span>
-                  </button>
-                  <button type="button" id="btn-hanon-toggle-fingering" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏左手指法（食／中／無／小）">
-                    <span>✋ 運指</span>
-                  </button>
-                  <button type="button" id="btn-hanon-toggle-fb" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏 6 弦指板">
-                    <span>🎹 指板</span>
-                  </button>
-                  <button type="button" id="btn-hanon-toggle-blank-bar" class="btn hanon-toggle-btn" aria-pressed="false" title="每小節結束後插入一小節純節拍器計數（不額外繪製譜面）">
-                    <span>⏱ 空小節</span>
-                  </button>
-                </div>
-
-                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至三和弦指板">🎸 和弦</button>
-              </div>
-
-              <div class="hanon-top-right">
-                <div class="hanon-loop-group" role="group" aria-label="小節區間循環">
-                  <button type="button" id="btn-hanon-loop-toggle" class="btn hanon-loop-btn" aria-pressed="false" title="開啟或關閉自訂小節區間循環">
-                    <span>🔁 循環</span>
-                  </button>
-                  <select id="select-hanon-loop-start" class="hanon-loop-select" aria-label="循環起始小節" title="循環起始小節"></select>
-                  <span class="hanon-loop-sep" aria-hidden="true">~</span>
-                  <select id="select-hanon-loop-end" class="hanon-loop-select" aria-label="循環結束小節" title="循環結束小節"></select>
-                </div>
-                <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
-              </div>
-            </div>
-
-            <div class="hanon-row-bottom">
-              <div class="hanon-nav-pills">
                 <button
                   type="button"
                   id="btn-hanon-pedal-layer"
@@ -201,15 +168,47 @@
                   <span aria-hidden="true">⏱️</span>
                   <span class="it-top-toggle-label">計時器</span>
                 </button>
-                <button
-                  type="button"
-                  id="btn-hanon-toggle-note-sound"
-                  class="btn hanon-toggle-btn is-active"
-                  aria-pressed="true"
-                  title="開啟或關閉樂譜音階彈奏聲音（關閉時仍保留節拍器聲音）"
-                >
-                  <span>🔊 譜音</span>
-                </button>
+                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至三和弦指板">🎸 和弦</button>
+              </div>
+
+              <div class="hanon-top-right">
+                <div class="hanon-loop-group" role="group" aria-label="小節區間循環">
+                  <button type="button" id="btn-hanon-loop-toggle" class="btn hanon-loop-btn" aria-pressed="false" title="開啟或關閉自訂小節區間循環">
+                    <span>🔁 循環</span>
+                  </button>
+                  <select id="select-hanon-loop-start" class="hanon-loop-select" aria-label="循環起始小節" title="循環起始小節"></select>
+                  <span class="hanon-loop-sep" aria-hidden="true">~</span>
+                  <select id="select-hanon-loop-end" class="hanon-loop-select" aria-label="循環結束小節" title="循環結束小節"></select>
+                </div>
+                <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙</button>
+              </div>
+            </div>
+
+            <div class="hanon-row-bottom">
+              <div class="hanon-nav-pills">
+                <div class="hanon-switch-group" role="group" aria-label="譜面與指板顯示開關">
+                  <button type="button" id="btn-hanon-toggle-tab" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏吉他六線譜 (TAB)">
+                    <span>🎸 六線</span>
+                  </button>
+                  <button type="button" id="btn-hanon-toggle-fingering" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏左手指法（食／中／無／小）">
+                    <span>✋ 運指</span>
+                  </button>
+                  <button type="button" id="btn-hanon-toggle-fb" class="btn hanon-toggle-btn is-active" aria-pressed="true" title="顯示或隱藏 6 弦指板">
+                    <span>🎹 指板</span>
+                  </button>
+                  <button type="button" id="btn-hanon-toggle-blank-bar" class="btn hanon-toggle-btn" aria-pressed="false" title="每小節結束後插入一小節純節拍器計數（不額外繪製譜面）">
+                    <span>⏱ 空小節</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-hanon-toggle-note-sound"
+                    class="btn hanon-toggle-btn is-active"
+                    aria-pressed="true"
+                    title="開啟或關閉樂譜音階彈奏聲音（關閉時仍保留節拍器聲音）"
+                  >
+                    <span>🔊 譜音</span>
+                  </button>
+                </div>
               </div>
 
               <div class="hanon-transport" aria-label="哈農播放與互動節拍器">
