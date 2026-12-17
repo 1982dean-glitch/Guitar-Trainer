@@ -141,6 +141,15 @@
                 </button>
               </div>
 
+              <div class="hanon-loop-group" role="group" aria-label="小節區間循環">
+                <button type="button" id="btn-hanon-loop-toggle" class="btn hanon-loop-btn" aria-pressed="false" title="開啟或關閉自訂小節區間循環">
+                  <span>🔁 循環</span>
+                </button>
+                <select id="select-hanon-loop-start" class="hanon-loop-select" aria-label="循環起始小節" title="循環起始小節"></select>
+                <span class="hanon-loop-sep" aria-hidden="true">~</span>
+                <select id="select-hanon-loop-end" class="hanon-loop-select" aria-label="循環結束小節" title="循環結束小節"></select>
+              </div>
+
               <div class="hanon-transport" aria-label="哈農播放與互動節拍器">
                 <button type="button" id="btn-hanon-play" class="btn metro-play-btn hanon-play-btn" aria-pressed="false">
                   <span id="hanon-play-icon" aria-hidden="true">▶</span>
@@ -193,6 +202,7 @@
               <div id="hanon-fb-stage" class="hanon-fb-stage"></div>
             </div>
           </section>
+          <div id="hanon-note-bubble" class="hanon-note-bubble" role="status" aria-live="polite" hidden></div>
         </div>
       </section>
 
@@ -1026,6 +1036,21 @@
             </div>
           </div>
           <span id="metro-voice-hint" class="mini-label">切至 ♬ 可聽 1 e &amp; a</span>
+        </div>
+
+        <div id="metro-row-volumes" class="metro-volume-row" aria-label="獨立音量設定">
+          <label class="metro-volume-item" for="slider-vol-note">
+            <span class="metro-volume-label">🎸 音符 <strong id="val-vol-note">80%</strong></span>
+            <input type="range" id="slider-vol-note" class="metro-volume-slider" data-vol-channel="note" min="0" max="100" value="80">
+          </label>
+          <label class="metro-volume-item" for="slider-vol-click">
+            <span class="metro-volume-label">🪵 節拍 <strong id="val-vol-click">85%</strong></span>
+            <input type="range" id="slider-vol-click" class="metro-volume-slider" data-vol-channel="click" min="0" max="100" value="85">
+          </label>
+          <label class="metro-volume-item" for="slider-vol-voice">
+            <span class="metro-volume-label">🗣️ 人聲 <strong id="val-vol-voice">90%</strong></span>
+            <input type="range" id="slider-vol-voice" class="metro-volume-slider" data-vol-channel="voice" min="0" max="100" value="90">
+          </label>
         </div>
       </div>
     </div>

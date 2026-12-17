@@ -639,7 +639,12 @@
         subdivision: 'quarter', // 'quarter' | 'eighth' | 'triplet' | 'sixteenth'
         syncopation: 'straight', // 'straight' | 'offbeat' | 'dotted' | 'swing' | 'shuffle'
         soundMode: 'click', // 'click' | 'voice' | 'both'
-        beatStates: ['strong', 'normal', 'normal', 'normal']
+        beatStates: ['strong', 'normal', 'normal', 'normal'],
+        volumes: {
+          note: 80,
+          click: 85,
+          voice: 90
+        }
       },
       circle: {
         autoEnabled: false,
@@ -661,7 +666,10 @@
         showTab: true,
         showFingering: true,
         showFretboard: true,
-        insertBlankBar: false
+        insertBlankBar: false,
+        loopEnabled: false,
+        loopStartBar: 1,
+        loopEndBar: 17
       },
       extensions: {
         practiceLog: []
@@ -709,7 +717,18 @@
       );
     }
 
-    return { bpm, timeSignature, subdivision, syncopation, soundMode, beatStates };
+    const rawVol = rawMetro?.volumes && typeof rawMetro.volumes === 'object' ? rawMetro.volumes : {};
+    const clampVol = (v, def) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : def;
+    };
+    const volumes = {
+      note: clampVol(rawVol.note, 80),
+      click: clampVol(rawVol.click, 85),
+      voice: clampVol(rawVol.voice, 90)
+    };
+
+    return { bpm, timeSignature, subdivision, syncopation, soundMode, beatStates, volumes };
   }
 
   function clampFretRange(minVal, maxVal, totalFrets) {
@@ -823,7 +842,11 @@
         showFretboard:
           typeof raw.hanon?.showFretboard === 'boolean' ? raw.hanon.showFretboard : true,
         insertBlankBar:
-          typeof raw.hanon?.insertBlankBar === 'boolean' ? raw.hanon.insertBlankBar : false
+          typeof raw.hanon?.insertBlankBar === 'boolean' ? raw.hanon.insertBlankBar : false,
+        loopEnabled:
+          typeof raw.hanon?.loopEnabled === 'boolean' ? raw.hanon.loopEnabled : false,
+        loopStartBar: Math.max(1, Math.min(32, Math.floor(Number(raw.hanon?.loopStartBar) || 1))),
+        loopEndBar: Math.max(1, Math.min(32, Math.floor(Number(raw.hanon?.loopEndBar) || 17)))
       },
       extensions:
         raw.extensions && typeof raw.extensions === 'object'
@@ -1694,9 +1717,24 @@
       ensureAudioContext(true);
     }
 
+    function getVolumeScale(channel, fallback = 0.85) {
+      try {
+        const vols = StateStore?.getState?.()?.metronome?.volumes;
+        const val = Number(vols?.[channel]);
+        if (Number.isFinite(val)) {
+          return Math.max(0, Math.min(1, val / 100));
+        }
+      } catch (_err) {
+        // 忽略初始化期間存取
+      }
+      return fallback;
+    }
+
     // 合成清脆木魚／機械節拍音色（純 Web Audio，完全離線）
     function playTone(time, kind) {
       if (!audioCtx || audioCtx.state === 'closed') return;
+      const volScale = getVolumeScale('click', 0.85);
+      if (volScale <= 0.001) return;
 
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -1740,8 +1778,9 @@
       // 極短的音高下墜包絡，模擬木頭敲擊瞬態
       osc.frequency.exponentialRampToValueAtTime(Math.max(120, freq * 0.68), time + duration);
 
+      const finalPeak = Math.max(0.0001, peakGain * volScale);
       gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(peakGain, time + 0.0025);
+      gain.gain.linearRampToValueAtTime(finalPeak, time + 0.0025);
       gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
 
       osc.connect(gain);
@@ -1867,13 +1906,15 @@
     }
 
     function playHanonPluck(midi, durationSec = 0.35) {
+      const volScale = getVolumeScale('note', 0.8);
+      if (volScale <= 0.001) return;
       const ctx = ensureAudioContext(true);
       if (!ctx || ctx.state === 'closed') return;
       if (ctx.state === 'suspended') {
         ctx.resume().catch(() => {});
       }
       const master = ctx.createGain();
-      master.gain.setValueAtTime(0.8, ctx.currentTime);
+      master.gain.setValueAtTime(0.8 * volScale, ctx.currentTime);
       master.connect(ctx.destination);
       schedulePluckedTone(ctx, master, midi, ctx.currentTime + 0.005, durationSec, 0.34);
     }
@@ -1888,9 +1929,49 @@
       playTone(ctx.currentTime + 0.005, kind);
     }
 
+    // 與音階譜面播放 100% 同步之單一細分節拍發聲（確保第 N 小節第 M 拍完全對齊）
+    function playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode = 'quarter', soundMode = 'click', bpm = 72) {
+      const ctx = ensureAudioContext(false);
+      if (!ctx || ctx.state === 'closed') return;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+
+      const safeSub = ((subZeroIdx % 4) + 4) % 4;
+      let kind = null;
+      let voiceKey = null;
+      if (safeSub === 0) {
+        kind = beatZeroIdx === 0 ? 'strong' : 'normal';
+        voiceKey = String((beatZeroIdx % 6) + 1);
+      } else if (safeSub === 2 && (subdivMode === 'eighth' || subdivMode === 'sixteenth')) {
+        kind = 'soft';
+        voiceKey = 'and';
+      } else if ((safeSub === 1 || safeSub === 3) && subdivMode === 'sixteenth') {
+        kind = 'sub';
+        voiceKey = safeSub === 1 ? 'e' : 'a';
+      }
+
+      if (!kind) return;
+
+      const t = ctx.currentTime + 0.004;
+      const useVoice = soundMode === 'voice' || soundMode === 'both';
+      const useClick = soundMode === 'click' || soundMode === 'both';
+      const slotDur = (60 / Math.max(40, bpm)) / (subdivMode === 'sixteenth' ? 4 : subdivMode === 'eighth' ? 2 : 1);
+
+      let voiced = false;
+      if (useVoice && voiceKey) {
+        voiced = playVoice(t, voiceKey, kind, slotDur);
+      }
+      if (useClick || (useVoice && !voiced)) {
+        playTone(t, kind);
+      }
+    }
+
     // 播放預先解碼的離線真人語音取樣（AudioBuffer 精準排程，高速時自動微調速率防重疊）
     function playVoice(time, voiceKey, kind, slotDurationSec) {
       if (!audioCtx || audioCtx.state === 'closed') return false;
+      const volScale = getVolumeScale('voice', 0.9);
+      if (volScale <= 0.001) return true;
       const buffer = voiceBuffers.get(voiceKey);
       if (!buffer) return false;
 
@@ -1914,10 +1995,11 @@
       else if (kind === 'soft') peakGain = 0.52;
       else peakGain = 0.58;
 
+      const finalVoicePeak = Math.max(0.0001, peakGain * volScale);
       gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(peakGain, time + 0.004);
+      gain.gain.linearRampToValueAtTime(finalVoicePeak, time + 0.004);
       if (playDur > 0.025) {
-        gain.gain.setValueAtTime(peakGain, time + playDur - 0.018);
+        gain.gain.setValueAtTime(finalVoicePeak, time + playDur - 0.018);
       }
       gain.gain.exponentialRampToValueAtTime(0.0001, time + playDur);
 
@@ -2282,6 +2364,7 @@
       stopChordAudition,
       playHanonPluck,
       playClick,
+      playSyncedSubdivision,
       isPlaying: () => isPlaying,
       isAwaitingGestureResume: () => awaitingGestureResume,
       onVisualBeat: (fn) => {
@@ -2894,6 +2977,18 @@
             }
           });
           break;
+        case 'SET_METRO_VOLUME':
+          StateStore.update((s) => {
+            const ch = payload?.channel;
+            const val = Number(payload?.value);
+            if (['note', 'click', 'voice'].includes(ch) && Number.isFinite(val)) {
+              if (!s.metronome.volumes) {
+                s.metronome.volumes = { note: 80, click: 85, voice: 90 };
+              }
+              s.metronome.volumes[ch] = Math.max(0, Math.min(100, Math.round(val)));
+            }
+          });
+          break;
         case 'CYCLE_METRO_BEAT':
           StateStore.update((s) => {
             const idx = Number(payload);
@@ -2988,6 +3083,25 @@
           StateStore.update((s) => {
             s.hanon.insertBlankBar =
               typeof payload === 'boolean' ? payload : !s.hanon.insertBlankBar;
+          });
+          break;
+        case 'TOGGLE_HANON_LOOP':
+          StateStore.update((s) => {
+            s.hanon.loopEnabled =
+              typeof payload === 'boolean' ? payload : !s.hanon.loopEnabled;
+          });
+          break;
+        case 'SET_HANON_LOOP_RANGE':
+          StateStore.update((s) => {
+            const maxBars = Math.max(1, Math.min(32, Number(payload?.maxBars) || 32));
+            let startB = Math.max(1, Math.min(maxBars, Math.floor(Number(payload?.startBar) || s.hanon.loopStartBar || 1)));
+            let endB = Math.max(1, Math.min(maxBars, Math.floor(Number(payload?.endBar) || s.hanon.loopEndBar || maxBars)));
+            if (startB > endB) {
+              if (payload?.changed === 'start') endB = startB;
+              else startB = endB;
+            }
+            s.hanon.loopStartBar = startB;
+            s.hanon.loopEndBar = endB;
           });
           break;
         default:
@@ -4698,6 +4812,15 @@
           : subdivCountLabels[metro.subdivision] || '1 e & a';
     }
 
+    const vols = metro.volumes || { note: 80, click: 85, voice: 90 };
+    ['note', 'click', 'voice'].forEach((ch) => {
+      const val = Number.isFinite(Number(vols[ch])) ? Number(vols[ch]) : 85;
+      const slider = document.getElementById(`slider-vol-${ch}`);
+      const valEl = document.getElementById(`val-vol-${ch}`);
+      if (slider) slider.value = String(val);
+      if (valEl) valEl.textContent = `${val}%`;
+    });
+
     const count = metro.beatStates.length;
 
     // 1. 進階彈窗內的互動拍點墊
@@ -6136,6 +6259,15 @@
       });
     });
 
+    document.querySelectorAll('.metro-volume-slider').forEach((slider) => {
+      slider.addEventListener('input', () => {
+        inputModule.dispatchAction('SET_METRO_VOLUME', {
+          channel: slider.dataset.volChannel,
+          value: Number(slider.value)
+        });
+      });
+    });
+
     metroSyncButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         inputModule.dispatchAction('SET_METRO_SYNC', btn.dataset.sync);
@@ -7119,6 +7251,10 @@
     const elBtnToggleFingering = document.getElementById('btn-hanon-toggle-fingering');
     const elBtnToggleFb = document.getElementById('btn-hanon-toggle-fb');
     const elBtnToggleBlankBar = document.getElementById('btn-hanon-toggle-blank-bar');
+    const elBtnLoopToggle = document.getElementById('btn-hanon-loop-toggle');
+    const elSelectLoopStart = document.getElementById('select-hanon-loop-start');
+    const elSelectLoopEnd = document.getElementById('select-hanon-loop-end');
+    const elNoteBubble = document.getElementById('hanon-note-bubble');
     const elBtnPlay = document.getElementById('btn-hanon-play');
     const elPlayIcon = document.getElementById('hanon-play-icon');
     const elPlayText = document.getElementById('hanon-play-text');
@@ -7147,6 +7283,8 @@
     let playingExerciseId = null;
     let lastScoreSignature = '';
     let lastScrolledBarIndex = -1;
+    let noteBubbleTimer = null;
+    let lastRenderedLoopCount = 0;
 
     function createSvg(tag, attrs = {}) {
       const node = document.createElementNS(SVG_NS, tag);
@@ -7320,8 +7458,79 @@
       });
     }
 
+    function showNoteBubble(nt, targetEl) {
+      if (!elNoteBubble || !nt) return;
+      if (noteBubbleTimer) {
+        clearTimeout(noteBubbleTimer);
+        noteBubbleTimer = null;
+      }
+      elNoteBubble.textContent = `音名：${nt.noteName} · ${nt.s}弦${nt.f}格`;
+      const rect = targetEl?.getBoundingClientRect?.();
+      if (rect && rect.width > 0) {
+        const cx = Math.max(96, Math.min(window.innerWidth - 96, rect.left + rect.width / 2));
+        const topY = Math.max(54, rect.top - 8);
+        elNoteBubble.style.left = `${Math.round(cx)}px`;
+        elNoteBubble.style.top = `${Math.round(topY)}px`;
+      } else {
+        elNoteBubble.style.left = '50%';
+        elNoteBubble.style.top = '120px';
+      }
+      elNoteBubble.hidden = false;
+      noteBubbleTimer = setTimeout(() => {
+        elNoteBubble.hidden = true;
+      }, 1700);
+    }
+
+    function getLoopBounds(h, totalBars) {
+      const safeTotal = Math.max(1, totalBars || 1);
+      const enabled = Boolean(h?.loopEnabled);
+      if (!enabled) {
+        return { enabled: false, startIdx: 0, endIdx: safeTotal - 1 };
+      }
+      let startBar = Math.max(1, Math.min(safeTotal, Number(h.loopStartBar) || 1));
+      let endBar = Math.max(1, Math.min(safeTotal, Number(h.loopEndBar) || safeTotal));
+      if (startBar > endBar) endBar = startBar;
+      return { enabled: true, startIdx: startBar - 1, endIdx: endBar - 1 };
+    }
+
+    function renderLoopControls(h, totalBars) {
+      const safeTotal = Math.max(1, totalBars || 1);
+      const loopEnabled = Boolean(h?.loopEnabled);
+      let startBar = Math.max(1, Math.min(safeTotal, Number(h?.loopStartBar) || 1));
+      let endBar = Math.max(1, Math.min(safeTotal, Number(h?.loopEndBar) || safeTotal));
+      if (startBar > endBar) endBar = startBar;
+
+      if (elBtnLoopToggle) {
+        elBtnLoopToggle.classList.toggle('is-active', loopEnabled);
+        elBtnLoopToggle.setAttribute('aria-pressed', String(loopEnabled));
+      }
+
+      if (elSelectLoopStart && elSelectLoopEnd) {
+        if (lastRenderedLoopCount !== safeTotal) {
+          lastRenderedLoopCount = safeTotal;
+          const buildOpts = (sel) => {
+            sel.innerHTML = '';
+            for (let i = 1; i <= safeTotal; i++) {
+              const opt = document.createElement('option');
+              opt.value = String(i);
+              opt.textContent = String(i);
+              sel.appendChild(opt);
+            }
+          };
+          buildOpts(elSelectLoopStart);
+          buildOpts(elSelectLoopEnd);
+        }
+        elSelectLoopStart.value = String(startBar);
+        elSelectLoopEnd.value = String(endBar);
+      }
+    }
+
     function syncScoreHighlights() {
       if (!elScoreStage) return;
+      const st = StateStore.getState();
+      const totalBars = elScoreStage.querySelectorAll('.hanon-bar-card').length || 17;
+      const loop = getLoopBounds(st.hanon, totalBars);
+
       elScoreStage.querySelectorAll('.hanon-note-group.is-now').forEach((el) => {
         el.classList.remove('is-now');
       });
@@ -7333,6 +7542,9 @@
         const idx = Number(card.dataset.barIndex);
         card.classList.toggle('is-current-bar', isHanonPlaying && !inBlankBar && idx === currentBarIndex);
         card.classList.toggle('is-next-bar', isHanonPlaying && inBlankBar && idx === resumeBarIndex);
+        const inLoop = loop.enabled && idx >= loop.startIdx && idx <= loop.endIdx;
+        card.classList.toggle('is-loop-active', inLoop);
+        card.classList.toggle('is-loop-dimmed', loop.enabled && !inLoop);
       });
     }
 
@@ -7764,7 +7976,7 @@
             hitGroup.appendChild(csText);
           }
 
-          hitGroup.addEventListener('click', () => {
+          hitGroup.addEventListener('click', (e) => {
             if (isHanonPlaying) {
               stopPlay();
             }
@@ -7772,6 +7984,7 @@
             const curBpm = StateStore.getState().metronome.bpm || 72;
             const sustainSec = Math.max(0.45, (nt.durationTicks * (60 / curBpm / 4)) * 0.92);
             MetronomeEngine.playHanonPluck(nt.midi, sustainSec);
+            showNoteBubble(nt, e.currentTarget);
             syncScoreHighlights();
             renderFretboard(StateStore.getState(), getActiveData(StateStore.getState()));
           });
@@ -8003,6 +8216,7 @@
         elBpmValue.textContent = String(state.metronome.bpm);
       }
 
+      renderLoopControls(h, barCount);
       renderCourseList(h.exercise);
       renderScore(state, data);
       renderFretboard(state, data);
@@ -8046,12 +8260,16 @@
         return;
       }
 
+      if (MetronomeEngine.isPlaying()) {
+        MetronomeEngine.stop();
+      }
       MetronomeEngine.unlockFromGesture();
       isHanonPlaying = true;
       playingExerciseId = initState.hanon?.exercise || 'ex1';
-      currentBarIndex = 0;
+      const initLoop = getLoopBounds(initState.hanon, initData.bars.length);
+      currentBarIndex = initLoop.startIdx;
       currentTickInBar = -1;
-      resumeBarIndex = 0;
+      resumeBarIndex = initLoop.startIdx;
 
       if (elBtnPlay) {
         elBtnPlay.classList.add('is-playing');
@@ -8079,22 +8297,31 @@
           return;
         }
         const insertBlankBar = Boolean(state.hanon?.insertBlankBar);
+        const loop = getLoopBounds(state.hanon, data.bars.length);
+        const subdivMode = state.metronome?.subdivision || 'quarter';
+        const soundMode = state.metronome?.soundMode || 'click';
+        const curBpm = state.metronome?.bpm || 72;
+        const getNextBarIdx = (barIdx) => {
+          const next = barIdx + 1;
+          if (next > loop.endIdx || next >= data.bars.length) return loop.startIdx;
+          if (next < loop.startIdx) return loop.startIdx;
+          return next;
+        };
 
         if (inBlankBar) {
           if (!insertBlankBar) {
             inBlankBar = false;
             blankTickIndex = -1;
-            currentBarIndex = resumeBarIndex % data.bars.length;
+            currentBarIndex = resumeBarIndex;
             currentTickInBar = 0;
           } else if (blankTickIndex < BLANK_BAR_TICKS - 1) {
             blankTickIndex += 1;
             activeNoteIndex = -1;
             const beatZeroIdx = Math.floor(blankTickIndex / SUBDIVS_PER_BEAT);
+            const subZeroIdx = blankTickIndex % SUBDIVS_PER_BEAT;
             const beatNum = beatZeroIdx + 1;
-            if (blankTickIndex % SUBDIVS_PER_BEAT === 0) {
-              if (!MetronomeEngine.isPlaying()) {
-                MetronomeEngine.playClick('normal');
-              }
+            MetronomeEngine.playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode, soundMode, curBpm);
+            if (subZeroIdx === 0) {
               updateBeatDots(beatZeroIdx, true);
             }
             if (elScoreStage) {
@@ -8106,11 +8333,11 @@
           } else {
             inBlankBar = false;
             blankTickIndex = -1;
-            currentBarIndex = resumeBarIndex % data.bars.length;
+            currentBarIndex = resumeBarIndex;
             currentTickInBar = 0;
           }
         } else if (currentTickInBar >= NOTES_PER_BAR - 1) {
-          const nextBarIndex = (currentBarIndex + 1) % data.bars.length;
+          const nextBarIndex = getNextBarIdx(currentBarIndex);
           if (insertBlankBar) {
             completedBarIndex = Math.min(data.bars.length - 1, Math.max(0, currentBarIndex));
             resumeBarIndex = nextBarIndex;
@@ -8118,9 +8345,7 @@
             inBlankBar = true;
             blankTickIndex = 0;
             activeNoteIndex = -1;
-            if (!MetronomeEngine.isPlaying()) {
-              MetronomeEngine.playClick('strong');
-            }
+            MetronomeEngine.playSyncedSubdivision(0, 0, subdivMode, soundMode, curBpm);
             updateBeatDots(0, true);
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
@@ -8139,7 +8364,9 @@
 
         const bar = data.bars[currentBarIndex];
         const beatZeroIdx = Math.floor(currentTickInBar / SUBDIVS_PER_BEAT);
-        if (currentTickInBar % SUBDIVS_PER_BEAT === 0) {
+        const subZeroIdx = currentTickInBar % SUBDIVS_PER_BEAT;
+        MetronomeEngine.playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode, soundMode, curBpm);
+        if (subZeroIdx === 0) {
           updateBeatDots(beatZeroIdx, false);
         }
 
@@ -8196,6 +8423,36 @@
             : '已關閉「空小節」'
         );
       });
+
+      elBtnLoopToggle?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_LOOP');
+        const st = StateStore.getState();
+        const enabled = Boolean(st.hanon?.loopEnabled);
+        const total = getActiveData(st).bars.length || 17;
+        const loop = getLoopBounds(st.hanon, total);
+        showToast(
+          enabled
+            ? `已開啟循環：第 ${loop.startIdx + 1} ～ ${loop.endIdx + 1} 小節`
+            : '已關閉區間循環（全曲播放）'
+        );
+      });
+
+      const handleLoopRangeChange = (changedSide) => {
+        const st = StateStore.getState();
+        const total = getActiveData(st).bars.length || 17;
+        inputModule.dispatchAction('SET_HANON_LOOP_RANGE', {
+          startBar: Number(elSelectLoopStart?.value || 1),
+          endBar: Number(elSelectLoopEnd?.value || total),
+          maxBars: total,
+          changed: changedSide
+        });
+        if (!st.hanon?.loopEnabled) {
+          inputModule.dispatchAction('TOGGLE_HANON_LOOP', true);
+        }
+      };
+
+      elSelectLoopStart?.addEventListener('change', () => handleLoopRangeChange('start'));
+      elSelectLoopEnd?.addEventListener('change', () => handleLoopRangeChange('end'));
 
       elBtnPlay?.addEventListener('click', () => {
         if (isHanonPlaying) stopPlay();
