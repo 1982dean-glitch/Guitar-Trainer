@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="專為 iPad 與桌機打造的離線優先吉他哈農視譜與三和弦練習工具（Guitar Trainer）">
+  <meta name="description" content="專為 iPad 與桌機打造的離線優先吉他練習工具（Guitar Trainer），提供音階與和弦練習">
   <meta name="theme-color" content="#080e1a">
   <meta name="color-scheme" content="dark">
 
@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Guitar Trainer">
 
-  <title>Guitar Trainer｜吉他練習器</title>
+  <title>Guitar Trainer</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
@@ -29,7 +29,7 @@
         <img src="./icons/icon.svg" alt="" class="brand-icon" width="32" height="32">
         <div class="brand-text">
           <h1 class="brand-title">Guitar Trainer</h1>
-          <span class="brand-subtitle">吉他哈農視譜 &amp; 三和弦練習器 · 標準調弦 E A D G B E</span>
+          <span class="brand-subtitle">音階與和弦練習 · 標準調弦 E A D G B E</span>
         </div>
       </div>
 
@@ -168,7 +168,7 @@
                   <span aria-hidden="true">⏱️</span>
                   <span class="it-top-toggle-label">計時器</span>
                 </button>
-                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至三和弦指板">🎸 和弦</button>
+                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至和弦指板練習">🎸 和弦</button>
               </div>
 
               <div class="hanon-top-right">
@@ -219,7 +219,7 @@
                 </div>
               </div>
 
-              <div class="hanon-transport" aria-label="哈農播放與互動節拍器">
+              <div class="hanon-transport" aria-label="音階播放與互動節拍器">
                 <div id="hanon-beat-dots" class="hanon-beat-dots" role="status" aria-label="節拍指示燈">
                   <span class="hanon-beat-dot" data-beat="0">1</span>
                   <span class="hanon-beat-dot" data-beat="1">2</span>
@@ -1109,16 +1109,16 @@
       </div>
     </div>
 
-    <!-- 4. 哈農課程目錄彈窗 -->
-    <div id="pop-hanon-courses" class="pop-sheet pop-sheet-filter" role="dialog" aria-modal="true" aria-label="哈農課程目錄" hidden>
+    <!-- 4. 音階課程目錄彈窗 -->
+    <div id="pop-hanon-courses" class="pop-sheet pop-sheet-filter" role="dialog" aria-modal="true" aria-label="音階課程目錄" hidden>
       <div class="pop-header">
         <div>
-          <h2 class="pop-title">📚 哈農課程目錄（EX-1 ～ EX-10）</h2>
+          <h2 class="pop-title">📚 音階課程目錄（EX-1 ～ EX-10）</h2>
           <span class="pop-sub">點選課程立即切換完整視譜練習</span>
         </div>
         <button type="button" class="btn btn-icon-only pop-close-btn" aria-label="關閉面板">✕</button>
       </div>
-      <div id="hanon-course-list" class="pop-filter-body" role="list" aria-label="哈農課程清單"></div>
+      <div id="hanon-course-list" class="pop-filter-body" role="list" aria-label="音階課程清單"></div>
     </div>
   </div>
 

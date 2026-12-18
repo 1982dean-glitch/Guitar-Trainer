@@ -1,7 +1,7 @@
 {
-  "name": "Guitar Trainer｜吉他練習器",
+  "name": "Guitar Trainer",
   "short_name": "Guitar Trainer",
-  "description": "專為 iPad 與桌機打造的離線優先吉他哈農視譜與三和弦練習工具",
+  "description": "專為 iPad 與桌機打造的離線優先吉他音階與和弦練習工具",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",
