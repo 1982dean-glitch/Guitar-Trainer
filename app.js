@@ -466,6 +466,67 @@
    *    所有設定（含弦組、把位範圍、轉位篩選、五度圈與 Up & Down）封裝於單一 AppState
    * ========================================================================== */
   const STORAGE_KEY = 'guitar_triad_trainer_app_state_v1';
+  const VALID_COURSE_BOOKS = ['hanon', 'melbay'];
+  const MIN_LOOP_BARS_CAP = 64;
+
+  function getBookCoursesMap(bookId) {
+    if (bookId === 'melbay') {
+      return typeof window !== 'undefined' &&
+        window.MELBAY_COURSES &&
+        typeof window.MELBAY_COURSES === 'object'
+        ? window.MELBAY_COURSES
+        : {};
+    }
+    return typeof window !== 'undefined' &&
+      window.HANON_COURSES &&
+      typeof window.HANON_COURSES === 'object'
+      ? window.HANON_COURSES
+      : {};
+  }
+
+  function getAllLoadedCoursesMap() {
+    return {
+      ...getBookCoursesMap('hanon'),
+      ...getBookCoursesMap('melbay')
+    };
+  }
+
+  function getBookCourseOrder(bookId) {
+    const map = getBookCoursesMap(bookId);
+    const keys = Object.keys(map);
+    if (keys.length > 0) return keys;
+    return bookId === 'melbay'
+      ? ['mb1', 'mb2']
+      : ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex10'];
+  }
+
+  function findBookByExerciseId(exerciseId) {
+    if (typeof exerciseId !== 'string' || !exerciseId) return null;
+    if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('melbay'), exerciseId)) {
+      return 'melbay';
+    }
+    if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('hanon'), exerciseId)) {
+      return 'hanon';
+    }
+    return null;
+  }
+
+  function getCourseById(bookId, exerciseId) {
+    const map = getBookCoursesMap(bookId);
+    if (map && Object.prototype.hasOwnProperty.call(map, exerciseId)) {
+      return map[exerciseId];
+    }
+    const all = getAllLoadedCoursesMap();
+    return Object.prototype.hasOwnProperty.call(all, exerciseId) ? all[exerciseId] : null;
+  }
+
+  function getCourseMaxBars(bookId, exerciseId) {
+    const course = getCourseById(bookId, exerciseId);
+    if (course && Array.isArray(course.bars) && course.bars.length > 0) {
+      return course.bars.length;
+    }
+    return MIN_LOOP_BARS_CAP;
+  }
 
   function sanitizeCircleState(rawCircle) {
     const direction = rawCircle?.direction === 'fifth' ? 'fifth' : 'fourth';
@@ -540,7 +601,12 @@
         activeTab: 'view-hanon'
       },
       hanon: {
-        exercise: 'ex1', // 'ex1' .. 'ex8', 'ex10'
+        book: 'hanon', // 'hanon' | 'melbay'
+        exercise: 'ex1', // 依教材動態載入（如 'ex1'..'ex10' 或 'mb1'..'mb2'）
+        lastExerciseByBook: {
+          hanon: 'ex1',
+          melbay: 'mb1'
+        },
         posIndex: 0, // 0..7
         bars: 2, // 2 | 8
         showTab: true,
@@ -710,30 +776,69 @@
           ? activeTab
           : 'view-hanon'
       },
-      hanon: {
-        exercise:
-          typeof raw.hanon?.exercise === 'string' && /^ex[1-8]$/.test(raw.hanon.exercise)
-            ? raw.hanon.exercise
-            : 'ex1',
-        posIndex: Math.max(0, Math.min(10, Math.floor(Number(raw.hanon?.posIndex) || 0))),
-        bars: Number(raw.hanon?.bars) === 8 ? 8 : 2,
-        showTab: typeof raw.hanon?.showTab === 'boolean' ? raw.hanon.showTab : true,
-        showFingering:
-          typeof raw.hanon?.showFingering === 'boolean' ? raw.hanon.showFingering : true,
-        showFretboard:
-          typeof raw.hanon?.showFretboard === 'boolean' ? raw.hanon.showFretboard : true,
-        playNotes:
-          typeof raw.hanon?.playNotes === 'boolean' ? raw.hanon.playNotes : true,
-        scoreTheme: ['dark-hc', 'paper', 'sepia'].includes(raw.hanon?.scoreTheme)
-          ? raw.hanon.scoreTheme
-          : 'dark-hc',
-        insertBlankBar:
-          typeof raw.hanon?.insertBlankBar === 'boolean' ? raw.hanon.insertBlankBar : false,
-        loopEnabled:
-          typeof raw.hanon?.loopEnabled === 'boolean' ? raw.hanon.loopEnabled : false,
-        loopStartBar: Math.max(1, Math.min(32, Math.floor(Number(raw.hanon?.loopStartBar) || 1))),
-        loopEndBar: Math.max(1, Math.min(32, Math.floor(Number(raw.hanon?.loopEndBar) || 17)))
-      },
+      hanon: (() => {
+        const rawHanon = raw.hanon || {};
+        const rawEx = typeof rawHanon.exercise === 'string' ? rawHanon.exercise : '';
+        const matchedBookFromEx = findBookByExerciseId(rawEx);
+        let book = VALID_COURSE_BOOKS.includes(rawHanon.book)
+          ? rawHanon.book
+          : (matchedBookFromEx || 'hanon');
+        const bookCourses = getBookCoursesMap(book);
+        const bookOrder = getBookCourseOrder(book);
+        let exercise = Object.prototype.hasOwnProperty.call(bookCourses, rawEx)
+          ? rawEx
+          : (matchedBookFromEx ? rawEx : (bookOrder[0] || 'ex1'));
+        if (matchedBookFromEx && !Object.prototype.hasOwnProperty.call(bookCourses, rawEx)) {
+          book = matchedBookFromEx;
+        }
+
+        const rawLastByBook =
+          rawHanon.lastExerciseByBook && typeof rawHanon.lastExerciseByBook === 'object'
+            ? rawHanon.lastExerciseByBook
+            : {};
+        const hanonOrder = getBookCourseOrder('hanon');
+        const melbayOrder = getBookCourseOrder('melbay');
+        const lastExerciseByBook = {
+          hanon: Object.prototype.hasOwnProperty.call(getBookCoursesMap('hanon'), rawLastByBook.hanon)
+            ? rawLastByBook.hanon
+            : (book === 'hanon' ? exercise : (hanonOrder[0] || 'ex1')),
+          melbay: Object.prototype.hasOwnProperty.call(getBookCoursesMap('melbay'), rawLastByBook.melbay)
+            ? rawLastByBook.melbay
+            : (book === 'melbay' ? exercise : (melbayOrder[0] || 'mb1'))
+        };
+
+        const courseBars = getCourseMaxBars(book, exercise);
+        const loopCap = Math.max(MIN_LOOP_BARS_CAP, courseBars);
+        const loopStartBar = Math.max(1, Math.min(loopCap, Math.floor(Number(rawHanon.loopStartBar) || 1)));
+        const loopEndBar = Math.max(
+          loopStartBar,
+          Math.min(loopCap, Math.floor(Number(rawHanon.loopEndBar) || courseBars))
+        );
+
+        return {
+          book,
+          exercise,
+          lastExerciseByBook,
+          posIndex: Math.max(0, Math.min(10, Math.floor(Number(rawHanon.posIndex) || 0))),
+          bars: Number(rawHanon.bars) === 8 ? 8 : 2,
+          showTab: typeof rawHanon.showTab === 'boolean' ? rawHanon.showTab : true,
+          showFingering:
+            typeof rawHanon.showFingering === 'boolean' ? rawHanon.showFingering : true,
+          showFretboard:
+            typeof rawHanon.showFretboard === 'boolean' ? rawHanon.showFretboard : true,
+          playNotes:
+            typeof rawHanon.playNotes === 'boolean' ? rawHanon.playNotes : true,
+          scoreTheme: ['dark-hc', 'paper', 'sepia'].includes(rawHanon.scoreTheme)
+            ? rawHanon.scoreTheme
+            : 'dark-hc',
+          insertBlankBar:
+            typeof rawHanon.insertBlankBar === 'boolean' ? rawHanon.insertBlankBar : false,
+          loopEnabled:
+            typeof rawHanon.loopEnabled === 'boolean' ? rawHanon.loopEnabled : false,
+          loopStartBar,
+          loopEndBar
+        };
+      })(),
       extensions:
         raw.extensions && typeof raw.extensions === 'object'
           ? { ...base.extensions, ...raw.extensions }
@@ -2556,11 +2661,71 @@
             { touchTimestamp: false }
           );
           break;
+        case 'SET_HANON_BOOK':
+          StateStore.update((s) => {
+            const nextBook = VALID_COURSE_BOOKS.includes(payload) ? payload : 'hanon';
+            const prevBook = VALID_COURSE_BOOKS.includes(s.hanon.book) ? s.hanon.book : 'hanon';
+            if (!s.hanon.lastExerciseByBook || typeof s.hanon.lastExerciseByBook !== 'object') {
+              s.hanon.lastExerciseByBook = { hanon: 'ex1', melbay: 'mb1' };
+            }
+            if (s.hanon.exercise) {
+              s.hanon.lastExerciseByBook[prevBook] = s.hanon.exercise;
+            }
+            const nextMap = getBookCoursesMap(nextBook);
+            const nextOrder = getBookCourseOrder(nextBook);
+            const remembered = s.hanon.lastExerciseByBook[nextBook];
+            const nextEx =
+              remembered && Object.prototype.hasOwnProperty.call(nextMap, remembered)
+                ? remembered
+                : (nextOrder[0] || (nextBook === 'melbay' ? 'mb1' : 'ex1'));
+
+            s.hanon.book = nextBook;
+            s.hanon.exercise = nextEx;
+            s.hanon.lastExerciseByBook[nextBook] = nextEx;
+
+            const nextCourse = getCourseById(nextBook, nextEx);
+            const barCount = Math.max(1, Array.isArray(nextCourse?.bars) ? nextCourse.bars.length : 1);
+            s.hanon.loopStartBar = 1;
+            s.hanon.loopEndBar = barCount;
+
+            const targetSig =
+              nextCourse?.timeSignature && TIME_SIGNATURE_BEATS[nextCourse.timeSignature]
+                ? nextCourse.timeSignature
+                : '4/4';
+            if (s.metronome.timeSignature !== targetSig) {
+              s.metronome.timeSignature = targetSig;
+              s.metronome.beatStates = createDefaultBeatStates(targetSig);
+            }
+          });
+          break;
         case 'SET_HANON_EXERCISE':
           StateStore.update((s) => {
             const exId = typeof payload === 'string' ? payload : '';
-            s.hanon.exercise =
-              /^ex[1-8]$/.test(exId) || Boolean(window.HANON_COURSES?.[exId]) ? exId : 'ex1';
+            const detectedBook = findBookByExerciseId(exId);
+            const targetBook = detectedBook || (VALID_COURSE_BOOKS.includes(s.hanon.book) ? s.hanon.book : 'hanon');
+            const targetOrder = getBookCourseOrder(targetBook);
+            const validEx = detectedBook ? exId : (targetOrder[0] || 'ex1');
+
+            s.hanon.book = targetBook;
+            s.hanon.exercise = validEx;
+            if (!s.hanon.lastExerciseByBook || typeof s.hanon.lastExerciseByBook !== 'object') {
+              s.hanon.lastExerciseByBook = { hanon: 'ex1', melbay: 'mb1' };
+            }
+            s.hanon.lastExerciseByBook[targetBook] = validEx;
+
+            const targetCourse = getCourseById(targetBook, validEx);
+            const barCount = Math.max(1, Array.isArray(targetCourse?.bars) ? targetCourse.bars.length : 1);
+            if (s.hanon.loopStartBar > barCount) s.hanon.loopStartBar = 1;
+            if (s.hanon.loopEndBar > barCount || !s.hanon.loopEnabled) s.hanon.loopEndBar = barCount;
+
+            const targetSig =
+              targetCourse?.timeSignature && TIME_SIGNATURE_BEATS[targetCourse.timeSignature]
+                ? targetCourse.timeSignature
+                : '4/4';
+            if (s.metronome.timeSignature !== targetSig) {
+              s.metronome.timeSignature = targetSig;
+              s.metronome.beatStates = createDefaultBeatStates(targetSig);
+            }
           });
           break;
         case 'SET_HANON_POS_INDEX':
@@ -2631,7 +2796,8 @@
           break;
         case 'SET_HANON_LOOP_RANGE':
           StateStore.update((s) => {
-            const maxBars = Math.max(1, Math.min(32, Number(payload?.maxBars) || 32));
+            const courseBars = getCourseMaxBars(s.hanon.book, s.hanon.exercise);
+            const maxBars = Math.max(1, Math.floor(Number(payload?.maxBars) || courseBars || MIN_LOOP_BARS_CAP));
             let startB = Math.max(1, Math.min(maxBars, Math.floor(Number(payload?.startBar) || s.hanon.loopStartBar || 1)));
             let endB = Math.max(1, Math.min(maxBars, Math.floor(Number(payload?.endBar) || s.hanon.loopEndBar || maxBars)));
             if (startB > endB) {
@@ -6335,7 +6501,10 @@
     };
     const DIATONIC_PC_TO_STEP = { 0: 0, 2: 1, 4: 2, 5: 3, 7: 4, 9: 5, 11: 6 };
     const DIATONIC_LETTER_TO_STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
-    const COURSE_ORDER = ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex10'];
+    const BOOK_LABELS = {
+      hanon: '吉他哈農',
+      melbay: 'Mel Bay 視譜'
+    };
     const COURSE_META_FALLBACK = {
       ex1: { id: 'ex1', code: 'EX-1', title: 'C 大調音階把位練習', tempoHint: '♩=60~108', barCount: 17 },
       ex2: { id: 'ex2', code: 'EX-2', title: 'C 大調音階的標準哈農', tempoHint: '♩=60~108', barCount: 15 },
@@ -6345,11 +6514,12 @@
       ex6: { id: 'ex6', code: 'EX-6', title: 'A 自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 },
       ex7: { id: 'ex7', code: 'EX-7', title: '包含把位移動的哈農', tempoHint: '♩=60~108', barCount: 15 },
       ex8: { id: 'ex8', code: 'EX-8', title: '十二個調的自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 },
-      ex10: { id: 'ex10', code: 'EX-10', title: '調性和弦分解和弦哈農', tempoHint: '♩=60~108', barCount: 16 }
+      ex10: { id: 'ex10', code: 'EX-10', title: '調性和弦分解和弦哈農', tempoHint: '♩=60~108', barCount: 16 },
+      mb1: { id: 'mb1', code: 'MB-1', title: '第 1 弦基礎視譜與休止符', tempoHint: '♩=60~84', barCount: 4 },
+      mb2: { id: 'mb2', code: 'MB-2', title: '3/4 拍圓舞曲與附點二分音符', tempoHint: '♩=72~96', barCount: 4 }
     };
-    const NOTES_PER_BAR = 16;
+    const DEFAULT_TICKS_PER_BAR = 16;
     const SUBDIVS_PER_BEAT = 4;
-    const BLANK_BAR_TICKS = 16;
     const SCORE_THEMES = {
       'dark-hc': {
         id: 'dark-hc',
@@ -6438,9 +6608,16 @@
     };
 
     const elSubtitle = document.getElementById('hanon-subtitle');
+    const bookButtons = Array.from(document.querySelectorAll('.hanon-book-btn'));
     const elBtnCourses = document.getElementById('btn-hanon-courses');
     const elCourseBtnLabel = document.getElementById('hanon-course-btn-label');
+    const elCoursesPopTitle = document.getElementById('hanon-courses-pop-title');
     const elCourseList = document.getElementById('hanon-course-list');
+    const elBtnLessonNotes = document.getElementById('btn-hanon-lesson-notes');
+    const elLessonNotesCard = document.getElementById('hanon-lesson-notes-card');
+    const elLessonNotesTitle = document.getElementById('hanon-lesson-notes-title');
+    const elLessonNotesList = document.getElementById('hanon-lesson-notes-list');
+    const elBtnLessonNotesClose = document.getElementById('btn-hanon-lesson-notes-close');
     const elBtnToggleTab = document.getElementById('btn-hanon-toggle-tab');
     const elBtnToggleFingering = document.getElementById('btn-hanon-toggle-fingering');
     const elBtnToggleFb = document.getElementById('btn-hanon-toggle-fb');
@@ -6482,6 +6659,9 @@
     let lastScrolledBarIndex = -1;
     let noteBubbleTimer = null;
     let lastRenderedLoopCount = 0;
+    let lessonNotesOpen = false;
+    let lastLessonNotesCourseId = '';
+    let lastBeatDotCount = 4;
 
     function createSvg(tag, attrs = {}) {
       const node = document.createElementNS(SVG_NS, tag);
@@ -6509,29 +6689,51 @@
       return (octave - 4) * 7 + (DIATONIC_PC_TO_STEP[pc] ?? 0);
     }
 
-    function getCoursesMap() {
-      return typeof window !== 'undefined' &&
-        window.HANON_COURSES &&
-        typeof window.HANON_COURSES === 'object'
-        ? window.HANON_COURSES
-        : null;
+    function getCoursesMap(bookId = 'hanon') {
+      return getBookCoursesMap(bookId);
     }
 
     function getActiveData(state) {
-      const h = state.hanon || { exercise: 'ex1', showTab: true, showFretboard: true };
-      const exId = typeof h.exercise === 'string' && COURSE_ORDER.includes(h.exercise) ? h.exercise : 'ex1';
-      const coursesMap = getCoursesMap();
-      const rawCourse = coursesMap?.[exId] || coursesMap?.ex1 || null;
-      const fallbackMeta = COURSE_META_FALLBACK[exId] || COURSE_META_FALLBACK.ex1;
+      const h = state.hanon || { book: 'hanon', exercise: 'ex1', showTab: true, showFretboard: true };
+      const book = VALID_COURSE_BOOKS.includes(h.book)
+        ? h.book
+        : (findBookByExerciseId(h.exercise) || 'hanon');
+      const coursesMap = getCoursesMap(book);
+      const bookOrder = getBookCourseOrder(book);
+      const exId =
+        typeof h.exercise === 'string' && Object.prototype.hasOwnProperty.call(coursesMap, h.exercise)
+          ? h.exercise
+          : (bookOrder[0] || (book === 'melbay' ? 'mb1' : 'ex1'));
+      const rawCourse = coursesMap?.[exId] || null;
+      const fallbackMeta = COURSE_META_FALLBACK[exId] || { id: exId, code: exId.toUpperCase(), title: '', tempoHint: '' };
+
+      const timeSignature =
+        rawCourse?.timeSignature && TIME_SIGNATURE_BEATS[rawCourse.timeSignature]
+          ? rawCourse.timeSignature
+          : '4/4';
+      const defaultTicksBySig = (TIME_SIGNATURE_BEATS[timeSignature] || 4) * SUBDIVS_PER_BEAT;
+      const ticksPerBar =
+        Number.isFinite(Number(rawCourse?.ticksPerBar)) && Number(rawCourse.ticksPerBar) > 0
+          ? Math.round(Number(rawCourse.ticksPerBar))
+          : defaultTicksBySig;
+      const beatsPerBar = Math.max(1, Math.round(ticksPerBar / SUBDIVS_PER_BEAT));
+      const lessonNotes = Array.isArray(rawCourse?.lessonNotes)
+        ? rawCourse.lessonNotes.filter((line) => typeof line === 'string' && line.trim().length > 0)
+        : [];
 
       if (!rawCourse || !Array.isArray(rawCourse.bars) || rawCourse.bars.length === 0) {
         return {
+          book,
           id: exId,
           code: fallbackMeta.code,
           title: fallbackMeta.title,
           label: `${fallbackMeta.code} · ${fallbackMeta.title}`,
           description: '',
           tempoHint: fallbackMeta.tempoHint || '',
+          timeSignature,
+          ticksPerBar,
+          beatsPerBar,
+          lessonNotes,
           minFret: 0,
           maxFret: 15,
           activeBarIndex: 0,
@@ -6551,25 +6753,63 @@
         const tonicPc = Number.isInteger(rawBar.tonicPc)
           ? ((rawBar.tonicPc % 12) + 12) % 12
           : 0;
+        const barTicks =
+          Number.isFinite(Number(rawBar.ticksPerBar)) && Number(rawBar.ticksPerBar) > 0
+            ? Math.round(Number(rawBar.ticksPerBar))
+            : ticksPerBar;
+        const barBeats = Math.max(1, Math.round(barTicks / SUBDIVS_PER_BEAT));
         let tickCursor = 0;
+
         const barNotes = (Array.isArray(rawBar.notes) ? rawBar.notes : []).map((rawNt) => {
-          const s = Math.max(1, Math.min(6, Number(rawNt.s) || 6));
-          const f = Math.max(0, Math.min(22, Number(rawNt.f) || 0));
-          const strInfo = MusicTheory.STANDARD_STRINGS[s - 1] || MusicTheory.STANDARD_STRINGS[5];
-          const midi = strInfo.openMidi + f;
-          const pc = ((midi % 12) + 12) % 12;
           const durationTicks = Math.max(1, Number(rawNt.durationTicks) || 1);
           const startTickInBar = tickCursor;
           const endTickInBar = startTickInBar + durationTicks;
           tickCursor = endTickInBar;
 
+          const isRest = Boolean(rawNt.isRest) || (rawNt.s === null && rawNt.f === null);
+          if (isRest) {
+            const restItem = {
+              isRest: true,
+              s: null,
+              f: null,
+              fg: '',
+              rh: '',
+              pk: '',
+              midi: null,
+              pc: null,
+              noteName: '休止符',
+              accidental: '',
+              chord: rawNt.chord || '',
+              circledString: null,
+              durationTicks,
+              startTickInBar,
+              endTickInBar,
+              barIndex: barIdx,
+              globalIdx,
+              step: 6
+            };
+            notes.push(restItem);
+            globalIdx += 1;
+            return restItem;
+          }
+
+          const s = Math.max(1, Math.min(6, Number(rawNt.s) || 6));
+          const f = Math.max(0, Math.min(22, Number(rawNt.f) || 0));
+          const strInfo = MusicTheory.STANDARD_STRINGS[s - 1] || MusicTheory.STANDARD_STRINGS[5];
+          const midi = strInfo.openMidi + f;
+          const pc = ((midi % 12) + 12) % 12;
+
           const noteName = rawNt.noteName || NOTE_NAMES_BY_PC[pc] || 'C';
           const accidental = rawNt.accidental || '';
-          const pk = startTickInBar % 2 === 0 ? '⊓' : '∨';
+          const rhRaw = typeof rawNt.rh === 'string' ? rawNt.rh.trim().toLowerCase() : '';
+          const rh = ['p', 'i', 'm', 'a'].includes(rhRaw) ? rhRaw : '';
+          const pk = rh ? '' : (startTickInBar % 2 === 0 ? '⊓' : '∨');
           const enriched = {
+            isRest: false,
             s,
             f,
             fg: rawNt.fg || '空',
+            rh,
             pk,
             midi,
             pc,
@@ -6594,6 +6834,8 @@
           chord: rawBar.chord || '',
           chords: Array.isArray(rawBar.chords) ? rawBar.chords : [],
           tonicPc,
+          ticksPerBar: barTicks,
+          beatsPerBar: barBeats,
           minFret: Number.isFinite(Number(rawBar.minFret)) ? Number(rawBar.minFret) : 0,
           maxFret: Number.isFinite(Number(rawBar.maxFret)) ? Number(rawBar.maxFret) : 15,
           startNoteIndex,
@@ -6613,12 +6855,17 @@
       const title = rawCourse.title || fallbackMeta.title;
 
       return {
+        book,
         id: rawCourse.id || exId,
         code,
         title,
         label: `${code} · ${title}`,
         description: rawCourse.description || '',
         tempoHint: rawCourse.tempoHint || '',
+        timeSignature,
+        ticksPerBar,
+        beatsPerBar,
+        lessonNotes,
         minFret: activeBar ? activeBar.minFret : 0,
         maxFret: activeBar ? activeBar.maxFret : 15,
         activeBarIndex,
@@ -6629,8 +6876,26 @@
       };
     }
 
-    function updateBeatDots(beatIdx, isBlank = false) {
+    function ensureBeatDotsCount(beatsPerBar) {
       if (!elBeatDots) return;
+      const count = Math.max(1, Math.min(6, Number(beatsPerBar) || 4));
+      if (lastBeatDotCount === count && elBeatDots.querySelectorAll('.hanon-beat-dot').length === count) {
+        return;
+      }
+      lastBeatDotCount = count;
+      elBeatDots.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'hanon-beat-dot';
+        dot.dataset.beat = String(i);
+        dot.textContent = String(i + 1);
+        elBeatDots.appendChild(dot);
+      }
+    }
+
+    function updateBeatDots(beatIdx, isBlank = false, beatsPerBar = lastBeatDotCount) {
+      if (!elBeatDots) return;
+      ensureBeatDotsCount(beatsPerBar);
       elBeatDots.querySelectorAll('.hanon-beat-dot').forEach((dot, idx) => {
         const isHit = beatIdx >= 0 && idx === beatIdx;
         dot.classList.toggle('is-beat-now', isHit && !isBlank);
@@ -6661,7 +6926,12 @@
         clearTimeout(noteBubbleTimer);
         noteBubbleTimer = null;
       }
-      elNoteBubble.textContent = `音名：${nt.noteName} · ${nt.s}弦${nt.f}格`;
+      if (nt.isRest) {
+        elNoteBubble.textContent = '休止符（靜音停頓）';
+      } else {
+        const rhLabel = nt.rh ? ` · 右手 ${nt.rh}` : '';
+        elNoteBubble.textContent = `音名：${nt.noteName} · ${nt.s}弦${nt.f}格${rhLabel}`;
+      }
       const rect = targetEl?.getBoundingClientRect?.();
       if (rect && rect.width > 0) {
         const cx = Math.max(96, Math.min(window.innerWidth - 96, rect.left + rect.width / 2));
@@ -6756,7 +7026,7 @@
       const showFingering = state.hanon?.showFingering !== false;
       const scoreThemeId = SCORE_THEMES[state.hanon?.scoreTheme] ? state.hanon.scoreTheme : 'dark-hc';
       const theme = SCORE_THEMES[scoreThemeId];
-      const signature = `${data.id}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}|${scoreThemeId}`;
+      const signature = `${data.book}|${data.id}|${data.timeSignature}|${data.ticksPerBar}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}|${scoreThemeId}`;
 
       if (signature === lastScoreSignature && elScoreStage.querySelector('.hanon-score-grid')) {
         syncScoreHighlights();
@@ -6770,7 +7040,6 @@
       const rightX = w - 18;
       const stepH = 4.6;
       const tabGap = 12;
-      const tickW = (rightX - leftX) / 16;
 
       const grid = document.createElement('div');
       grid.className = 'hanon-score-grid';
@@ -6779,8 +7048,12 @@
       // 每一小節獨立繪製成單一卡片 SVG，供桌機 2/4 欄響應式排列與播放自動捲動跟隨
       data.bars.forEach((bar, barIdx) => {
         const barNotes = bar.notes;
-        const minStep = Math.min(2, ...barNotes.map((n) => n.step));
-        const maxStep = Math.max(10, ...barNotes.map((n) => n.step));
+        const barTicks = bar.ticksPerBar || data.ticksPerBar || DEFAULT_TICKS_PER_BAR;
+        const barBeats = bar.beatsPerBar || data.beatsPerBar || 4;
+        const tickW = (rightX - leftX) / barTicks;
+        const pitchedNotes = barNotes.filter((n) => !n.isRest);
+        const minStep = pitchedNotes.length ? Math.min(2, ...pitchedNotes.map((n) => n.step)) : 2;
+        const maxStep = pitchedNotes.length ? Math.max(10, ...pitchedNotes.map((n) => n.step)) : 10;
         const aboveStaffSteps = Math.max(0, maxStep - 10);
         const belowStaffSteps = Math.max(0, 2 - minStep);
 
@@ -6882,12 +7155,22 @@
         svg.appendChild(clef);
 
         if (barIdx === 0) {
-          const meter = createSvg('text', {
-            x: 46, y: getStaffY(6) + 5,
-            fill: theme.meter, 'font-size': 15, 'font-weight': 700, 'font-family': 'serif'
+          const [sigTop, sigBottom] = String(data.timeSignature || '4/4').split('/');
+          const meterTop = createSvg('text', {
+            x: 49, y: getStaffY(8) + 4,
+            'text-anchor': 'middle',
+            fill: theme.meter, 'font-size': 13.5, 'font-weight': 800, 'font-family': 'serif'
           });
-          meter.textContent = 'C';
-          svg.appendChild(meter);
+          meterTop.textContent = sigTop || '4';
+          svg.appendChild(meterTop);
+
+          const meterBottom = createSvg('text', {
+            x: 49, y: getStaffY(4) + 4,
+            'text-anchor': 'middle',
+            fill: theme.meter, 'font-size': 13.5, 'font-weight': 800, 'font-family': 'serif'
+          });
+          meterBottom.textContent = sigBottom || '4';
+          svg.appendChild(meterBottom);
         }
 
         const endLineY = showTab ? tabBottom : staffBottomY;
@@ -6918,11 +7201,11 @@
           }
         }
 
-        // 依拍子（0..3）為短時值音符（durationTicks <= 2）建立橫樑配置
+        // 依拍子（0..barBeats-1）為短時值真實音符（!isRest && durationTicks <= 2）建立橫樑配置
         const beamLayoutByIdx = new Map();
-        for (let beat = 0; beat < 4; beat++) {
+        for (let beat = 0; beat < barBeats; beat++) {
           const beatShorts = barNotes.filter(
-            (n) => n.durationTicks <= 2 && Math.floor(n.startTickInBar / 4) === beat
+            (n) => !n.isRest && n.durationTicks <= 2 && Math.floor(n.startTickInBar / SUBDIVS_PER_BEAT) === beat
           );
           if (!beatShorts.length) continue;
 
@@ -7017,6 +7300,118 @@
 
         barNotes.forEach((nt) => {
           const cx = leftX + nt.startTickInBar * tickW + tickW / 2;
+
+          // 休止符分支：繪製對應時值的 SVG 休止符，無 TAB／指法，點擊與播放皆靜音
+          if (nt.isRest) {
+            const hitGroup = createSvg('g', {
+              class: 'hanon-note-group hanon-rest-group',
+              'data-global-idx': nt.globalIdx,
+              cursor: 'pointer'
+            });
+
+            hitGroup.appendChild(createSvg('rect', {
+              class: 'hanon-hit-bg',
+              x: leftX + nt.startTickInBar * tickW,
+              y: curY,
+              width: nt.durationTicks * tickW,
+              height: rowVisualBottom - curY,
+              fill: 'transparent'
+            }));
+
+            const restColor = theme.stem;
+            const dTicks = nt.durationTicks;
+            if (dTicks >= 16) {
+              // 全休止符：懸掛於第四線下方
+              hitGroup.appendChild(createSvg('rect', {
+                class: 'hanon-rest-symbol',
+                x: cx - 6, y: getStaffY(8), width: 12, height: 4.8, rx: 0.8,
+                fill: restColor
+              }));
+            } else if (dTicks >= 8) {
+              // 二分休止符（含 12 ticks 附點二分休止符）：坐落於第三線上方
+              hitGroup.appendChild(createSvg('rect', {
+                class: 'hanon-rest-symbol',
+                x: cx - 6, y: getStaffY(6) - 4.8, width: 12, height: 4.8, rx: 0.8,
+                fill: restColor
+              }));
+              if (dTicks === 12) {
+                hitGroup.appendChild(createSvg('circle', {
+                  class: 'hanon-rest-symbol',
+                  cx: cx + 9.5, cy: getStaffY(7), r: 1.9,
+                  fill: restColor
+                }));
+              }
+            } else if (dTicks >= 4) {
+              // 四分休止符（經典向量路徑，跨平台字型不缺字）
+              const midY = getStaffY(6);
+              hitGroup.appendChild(createSvg('path', {
+                class: 'hanon-rest-symbol',
+                d: `M ${cx - 2.5} ${midY - 12} L ${cx + 3.8} ${midY - 4.5} L ${cx - 1.8} ${midY + 1.5} L ${cx + 3.5} ${midY + 7.5} C ${cx - 0.5} ${midY + 6.5} ${cx - 3.2} ${midY + 9} ${cx - 0.5} ${midY + 13}`,
+                fill: 'none',
+                stroke: restColor,
+                'stroke-width': 2.2,
+                'stroke-linecap': 'round',
+                'stroke-linejoin': 'round'
+              }));
+              if (dTicks === 6) {
+                hitGroup.appendChild(createSvg('circle', {
+                  class: 'hanon-rest-symbol',
+                  cx: cx + 8.5, cy: getStaffY(7), r: 1.8,
+                  fill: restColor
+                }));
+              }
+            } else if (dTicks >= 2) {
+              // 八分休止符
+              const midY = getStaffY(6);
+              hitGroup.appendChild(createSvg('circle', {
+                class: 'hanon-rest-symbol',
+                cx: cx - 2.2, cy: midY - 3.5, r: 2.3,
+                fill: restColor
+              }));
+              hitGroup.appendChild(createSvg('path', {
+                class: 'hanon-rest-symbol',
+                d: `M ${cx - 1.2} ${midY - 2.5} Q ${cx + 2.5} ${midY - 1.5} ${cx + 4} ${midY - 5} L ${cx - 1.5} ${midY + 10}`,
+                fill: 'none',
+                stroke: restColor,
+                'stroke-width': 1.8,
+                'stroke-linecap': 'round'
+              }));
+            } else {
+              // 十六分休止符
+              const midY = getStaffY(6);
+              hitGroup.appendChild(createSvg('circle', {
+                class: 'hanon-rest-symbol',
+                cx: cx - 1.5, cy: midY - 5.5, r: 2.1,
+                fill: restColor
+              }));
+              hitGroup.appendChild(createSvg('circle', {
+                class: 'hanon-rest-symbol',
+                cx: cx - 3.2, cy: midY + 0.5, r: 2.1,
+                fill: restColor
+              }));
+              hitGroup.appendChild(createSvg('path', {
+                class: 'hanon-rest-symbol',
+                d: `M ${cx - 0.5} ${midY - 4.5} Q ${cx + 2.5} ${midY - 3.5} ${cx + 4.2} ${midY - 6.5} L ${cx - 2} ${midY + 11}`,
+                fill: 'none',
+                stroke: restColor,
+                'stroke-width': 1.7,
+                'stroke-linecap': 'round'
+              }));
+            }
+
+            hitGroup.addEventListener('click', (e) => {
+              if (isHanonPlaying) {
+                stopPlay();
+              }
+              activeNoteIndex = nt.globalIdx;
+              showNoteBubble(nt, e.currentTarget);
+              syncScoreHighlights();
+              renderFretboard(StateStore.getState(), getActiveData(StateStore.getState()));
+            });
+            svg.appendChild(hitGroup);
+            return;
+          }
+
           const cy = getStaffY(nt.step);
           const isTonic = nt.pc === tonicPc;
           const baseColor = isTonic ? theme.noteTonic : theme.noteNormal;
@@ -7036,8 +7431,12 @@
           }
 
           const isWhole = nt.durationTicks >= 16;
+          const isDottedHalf = nt.durationTicks === 12;
           const isHalf = nt.durationTicks === 8;
-          const isHollow = isWhole || isHalf;
+          const isDottedQuarter = nt.durationTicks === 6;
+          const isDottedEighth = nt.durationTicks === 3;
+          const isHollow = isWhole || isDottedHalf || isHalf;
+          const hasDot = isDottedHalf || isDottedQuarter || isDottedEighth;
           const beamInfo = beamLayoutByIdx.get(nt.globalIdx);
 
           const hitGroup = createSvg('g', {
@@ -7083,12 +7482,30 @@
             pkY = Math.min(getStaffY(10), cy) - 12;
           }
 
-          const pk = createSvg('text', {
-            x: cx, y: pkY,
-            'text-anchor': 'middle', fill: theme.picking, 'font-size': 11
-          });
-          pk.textContent = nt.pk;
-          hitGroup.appendChild(pk);
+          // 右手撥弦標記（p/i/m/a，隨 showFingering 控制）或預設匹克撥弦符號（⊓/∨）
+          if (nt.rh) {
+            if (showFingering) {
+              const rhEl = createSvg('text', {
+                class: 'hanon-rh-text',
+                x: cx, y: pkY,
+                'text-anchor': 'middle',
+                fill: theme.picking,
+                'font-size': 12.5,
+                'font-weight': 700,
+                'font-style': 'italic',
+                'font-family': 'Georgia, serif'
+              });
+              rhEl.textContent = nt.rh;
+              hitGroup.appendChild(rhEl);
+            }
+          } else if (nt.pk) {
+            const pk = createSvg('text', {
+              x: cx, y: pkY,
+              'text-anchor': 'middle', fill: theme.picking, 'font-size': 11
+            });
+            pk.textContent = nt.pk;
+            hitGroup.appendChild(pk);
+          }
 
           if (nt.accidental) {
             const accEl = createSvg('text', {
@@ -7119,6 +7536,17 @@
               class: 'hanon-notehead-solid',
               cx, cy, rx: 5.2, ry: 3.7,
               transform: `rotate(-18 ${cx} ${cy})`,
+              fill: baseColor
+            }));
+          }
+
+          if (hasDot) {
+            const dotY = nt.step % 2 === 0 ? cy - 2.2 : cy;
+            hitGroup.appendChild(createSvg('circle', {
+              class: 'hanon-notehead-solid',
+              cx: cx + 9.2,
+              cy: dotY,
+              r: 1.9,
               fill: baseColor
             }));
           }
@@ -7272,9 +7700,10 @@
         }));
       });
 
-      // 把位音點（高對比：調性主音珊瑚紅、其餘音亮金黃；雙字元音名自動縮小字級）
+      // 把位音點（高對比：調性主音珊瑚紅、其餘音亮金黃；雙字元音名自動縮小字級；自動跳過休止符）
       const seen = new Set();
       fbNotes.forEach((nt) => {
+        if (nt.isRest || nt.s === null || nt.f === null) return;
         const key = `${nt.s}-${nt.f}`;
         if (seen.has(key)) return;
         seen.add(key);
@@ -7297,8 +7726,8 @@
         svg.appendChild(tx);
       });
 
-      // 當前音高亮
-      if (activeNoteIndex >= 0 && data.notes[activeNoteIndex]) {
+      // 當前音高亮（休止符不顯示紅點）
+      if (activeNoteIndex >= 0 && data.notes[activeNoteIndex] && !data.notes[activeNoteIndex].isRest) {
         const cur = data.notes[activeNoteIndex];
         const cx = getFretX(cur.f);
         const cy = topY + (cur.s - 1) * strGap;
@@ -7319,11 +7748,19 @@
       elFbStage.appendChild(svg);
     }
 
-    function renderCourseList(activeExId) {
+    function renderCourseList(activeExId, bookId = 'hanon') {
       if (!elCourseList) return;
-      const coursesMap = getCoursesMap() || {};
+      const safeBook = VALID_COURSE_BOOKS.includes(bookId) ? bookId : 'hanon';
+      const coursesMap = getCoursesMap(safeBook) || {};
+      const courseOrder = getBookCourseOrder(safeBook);
+
+      if (elCoursesPopTitle) {
+        const bookName = BOOK_LABELS[safeBook] || '音階';
+        elCoursesPopTitle.textContent = `📚 ${bookName}課程目錄`;
+      }
+
       const frag = document.createDocumentFragment();
-      COURSE_ORDER.forEach((id) => {
+      courseOrder.forEach((id) => {
         const c = coursesMap[id] || COURSE_META_FALLBACK[id];
         if (!c) return;
         const isActive = id === activeExId;
@@ -7347,15 +7784,23 @@
         const barCount = Array.isArray(c.bars) && c.bars.length > 0
           ? c.bars.length
           : (c.barCount || 15);
+        const sigTag = c.timeSignature && c.timeSignature !== '4/4' ? `${c.timeSignature} · ` : '';
         const rightSpan = document.createElement('span');
         rightSpan.style.fontSize = '12px';
         rightSpan.style.opacity = '0.85';
-        rightSpan.textContent = c.tempoHint ? `${c.tempoHint} · ${barCount} 小節` : `${barCount} 小節`;
+        rightSpan.textContent = c.tempoHint
+          ? `${sigTag}${c.tempoHint} · ${barCount} 小節`
+          : `${sigTag}${barCount} 小節`;
         btn.appendChild(rightSpan);
 
         btn.addEventListener('click', () => {
           stopPlay();
+          const prevSig = StateStore.getState().metronome?.timeSignature;
           inputModule.dispatchAction('SET_HANON_EXERCISE', id);
+          const nextSig = StateStore.getState().metronome?.timeSignature;
+          if (nextSig && nextSig !== prevSig) {
+            showToast(`已切換課程並自動將節拍器設為 ${nextSig} 拍`);
+          }
           closePopover();
         });
         frag.appendChild(btn);
@@ -7364,9 +7809,47 @@
       elCourseList.appendChild(frag);
     }
 
+    function renderLessonNotes(data) {
+      const notesArr = Array.isArray(data.lessonNotes) ? data.lessonNotes : [];
+      const hasNotes = notesArr.length > 0;
+      if (data.id !== lastLessonNotesCourseId) {
+        lastLessonNotesCourseId = data.id;
+        lessonNotesOpen = false;
+      }
+
+      if (elBtnLessonNotes) {
+        elBtnLessonNotes.hidden = !hasNotes;
+        elBtnLessonNotes.classList.toggle('is-active', hasNotes && lessonNotesOpen);
+        elBtnLessonNotes.setAttribute('aria-expanded', String(hasNotes && lessonNotesOpen));
+      }
+
+      if (elLessonNotesCard) {
+        elLessonNotesCard.hidden = !(hasNotes && lessonNotesOpen);
+      }
+
+      if (hasNotes && elLessonNotesTitle) {
+        elLessonNotesTitle.textContent = `📖 ${data.code} 課前重點`;
+      }
+
+      if (hasNotes && elLessonNotesList) {
+        elLessonNotesList.innerHTML = '';
+        notesArr.forEach((line) => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          elLessonNotesList.appendChild(li);
+        });
+      }
+    }
+
     function render(state) {
-      const h = state.hanon || { exercise: 'ex1', showTab: true, showFretboard: true };
+      const h = state.hanon || { book: 'hanon', exercise: 'ex1', showTab: true, showFretboard: true };
       const data = getActiveData(state);
+
+      bookButtons.forEach((btn) => {
+        const isActive = btn.dataset.book === data.book;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-checked', String(isActive));
+      });
 
       const barCount = data.bars.length || (COURSE_META_FALLBACK[data.id]?.barCount ?? 15);
       const courseLabel = `${data.code} · ${data.title}`;
@@ -7384,7 +7867,7 @@
         }
       }
       if (elBtnCourses) {
-        elBtnCourses.title = `目前課程：${courseLabel}（${barCount} 小節）· 點擊切換課程`;
+        elBtnCourses.title = `目前課程：${courseLabel}（${data.timeSignature} · ${barCount} 小節）· 點擊切換課程`;
       }
 
       if (elBtnToggleTab) {
@@ -7430,8 +7913,10 @@
         elBpmValue.textContent = String(state.metronome.bpm);
       }
 
+      ensureBeatDotsCount(data.beatsPerBar);
+      renderLessonNotes(data);
       renderLoopControls(h, barCount);
-      renderCourseList(h.exercise);
+      renderCourseList(data.id, data.book);
       renderScore(state, data);
       renderFretboard(state, data);
     }
@@ -7515,6 +8000,10 @@
         const subdivMode = state.metronome?.subdivision || 'quarter';
         const soundMode = state.metronome?.soundMode || 'click';
         const curBpm = state.metronome?.bpm || 72;
+        const activeBarObj = data.bars[currentBarIndex] || data.bars[0];
+        const barTicks = activeBarObj?.ticksPerBar || data.ticksPerBar || DEFAULT_TICKS_PER_BAR;
+        const blankBarTicks = data.ticksPerBar || DEFAULT_TICKS_PER_BAR;
+        const beatsPerBar = activeBarObj?.beatsPerBar || data.beatsPerBar || 4;
         const getNextBarIdx = (barIdx) => {
           const next = barIdx + 1;
           if (next > loop.endIdx || next >= data.bars.length) return loop.startIdx;
@@ -7528,7 +8017,7 @@
             blankTickIndex = -1;
             currentBarIndex = resumeBarIndex;
             currentTickInBar = 0;
-          } else if (blankTickIndex < BLANK_BAR_TICKS - 1) {
+          } else if (blankTickIndex < blankBarTicks - 1) {
             blankTickIndex += 1;
             activeNoteIndex = -1;
             const beatZeroIdx = Math.floor(blankTickIndex / SUBDIVS_PER_BEAT);
@@ -7536,7 +8025,7 @@
             const beatNum = beatZeroIdx + 1;
             MetronomeEngine.playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode, soundMode, curBpm);
             if (subZeroIdx === 0) {
-              updateBeatDots(beatZeroIdx, true);
+              updateBeatDots(beatZeroIdx, true, beatsPerBar);
             }
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
@@ -7550,7 +8039,7 @@
             currentBarIndex = resumeBarIndex;
             currentTickInBar = 0;
           }
-        } else if (currentTickInBar >= NOTES_PER_BAR - 1) {
+        } else if (currentTickInBar >= barTicks - 1) {
           const nextBarIndex = getNextBarIdx(currentBarIndex);
           if (insertBlankBar) {
             completedBarIndex = Math.min(data.bars.length - 1, Math.max(0, currentBarIndex));
@@ -7560,7 +8049,7 @@
             blankTickIndex = 0;
             activeNoteIndex = -1;
             MetronomeEngine.playSyncedSubdivision(0, 0, subdivMode, soundMode, curBpm);
-            updateBeatDots(0, true);
+            updateBeatDots(0, true, beatsPerBar);
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
               elScoreStage.dataset.hanonBlankBeat = '1';
@@ -7577,17 +8066,18 @@
         }
 
         const bar = data.bars[currentBarIndex];
+        const curBarBeats = bar?.beatsPerBar || data.beatsPerBar || 4;
         const beatZeroIdx = Math.floor(currentTickInBar / SUBDIVS_PER_BEAT);
         const subZeroIdx = currentTickInBar % SUBDIVS_PER_BEAT;
         MetronomeEngine.playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode, soundMode, curBpm);
         if (subZeroIdx === 0) {
-          updateBeatDots(beatZeroIdx, false);
+          updateBeatDots(beatZeroIdx, false, curBarBeats);
         }
 
         const hitNote = bar.notes.find((n) => n.startTickInBar === currentTickInBar);
         if (hitNote) {
           activeNoteIndex = hitNote.globalIdx;
-          if (state.hanon?.playNotes !== false) {
+          if (!hitNote.isRest && hitNote.midi !== null && state.hanon?.playNotes !== false) {
             const sustainSec = Math.max(0.32, (hitNote.durationTicks * intervalMs / 1000) * 0.92);
             MetronomeEngine.playHanonPluck(hitNote.midi, sustainSec);
           }
@@ -7614,6 +8104,35 @@
     }
 
     function bind() {
+      bookButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetBook = btn.dataset.book;
+          if (!VALID_COURSE_BOOKS.includes(targetBook)) return;
+          if (StateStore.getState().hanon?.book === targetBook) return;
+          stopPlay();
+          const prevSig = StateStore.getState().metronome?.timeSignature;
+          inputModule.dispatchAction('SET_HANON_BOOK', targetBook);
+          const nextSt = StateStore.getState();
+          const nextSig = nextSt.metronome?.timeSignature;
+          const bookLabel = BOOK_LABELS[targetBook] || targetBook;
+          if (nextSig && nextSig !== prevSig) {
+            showToast(`已切換教材：${bookLabel}（節拍器自動切為 ${nextSig} 拍）`);
+          } else {
+            showToast(`已切換教材：${bookLabel}`);
+          }
+        });
+      });
+
+      elBtnLessonNotes?.addEventListener('click', () => {
+        lessonNotesOpen = !lessonNotesOpen;
+        renderLessonNotes(getActiveData(StateStore.getState()));
+      });
+
+      elBtnLessonNotesClose?.addEventListener('click', () => {
+        lessonNotesOpen = false;
+        renderLessonNotes(getActiveData(StateStore.getState()));
+      });
+
       elBtnCourses?.addEventListener('click', () => {
         openPopover('hanonCourses');
       });
@@ -7765,13 +8284,18 @@
     }
 
     function cycleCourse(delta = 1) {
-      const curId = StateStore.getState().hanon?.exercise || 'ex1';
-      const curIdx = COURSE_ORDER.indexOf(curId);
+      const curState = StateStore.getState();
+      const curBook = VALID_COURSE_BOOKS.includes(curState.hanon?.book)
+        ? curState.hanon.book
+        : 'hanon';
+      const order = getBookCourseOrder(curBook);
+      const curId = curState.hanon?.exercise || order[0] || 'ex1';
+      const curIdx = order.indexOf(curId);
       const safeIdx = curIdx >= 0 ? curIdx : 0;
-      const nextId = COURSE_ORDER[(safeIdx + delta + COURSE_ORDER.length) % COURSE_ORDER.length];
+      const nextId = order[(safeIdx + delta + order.length) % order.length];
       stopPlay();
       inputModule.dispatchAction('SET_HANON_EXERCISE', nextId);
-      const coursesMap = getCoursesMap();
+      const coursesMap = getCoursesMap(curBook);
       const meta = coursesMap?.[nextId] || COURSE_META_FALLBACK[nextId] || { code: nextId, title: '' };
       return {
         id: nextId,
