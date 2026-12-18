@@ -1074,11 +1074,11 @@
       </div>
     </div>
 
-    <!-- 4. 音階課程目錄彈窗 -->
-    <div id="pop-hanon-courses" class="pop-sheet pop-sheet-filter" role="dialog" aria-modal="true" aria-label="音階課程目錄" hidden>
+    <!-- 4. 視譜課程目錄彈窗 -->
+    <div id="pop-hanon-courses" class="pop-sheet pop-sheet-filter" role="dialog" aria-modal="true" aria-label="視譜課程目錄" hidden>
       <div class="pop-header">
         <div>
-          <h2 id="hanon-courses-pop-title" class="pop-title">📚 音階課程目錄</h2>
+          <h2 id="hanon-courses-pop-title" class="pop-title">📚 視譜課程目錄</h2>
           <span class="pop-sub">點選課程立即切換完整視譜練習</span>
         </div>
         <button type="button" class="btn btn-icon-only pop-close-btn" aria-label="關閉面板">✕</button>
@@ -1172,6 +1172,18 @@
             >
               <span>🎨 深黑</span>
             </button>
+          </div>
+        </div>
+
+        <div class="hanon-toolbox-section">
+          <span class="hanon-toolbox-label">每行小節數</span>
+          <div class="hanon-toolbox-row">
+            <div class="chip-group hanon-bpr-group" role="radiogroup" aria-label="每行小節數">
+              <button type="button" class="chip-btn hanon-bpr-btn is-active" data-bpr="auto" role="radio" aria-checked="true" title="依曲目密度自動決定每行 2 或 4 小節">自動</button>
+              <button type="button" class="chip-btn hanon-bpr-btn" data-bpr="1" role="radio" aria-checked="false" title="每行 1 小節（弱起拍獨立一行）">1</button>
+              <button type="button" class="chip-btn hanon-bpr-btn" data-bpr="2" role="radio" aria-checked="false" title="每行 2 小節（弱起拍併入第 1 行）">2</button>
+              <button type="button" class="chip-btn hanon-bpr-btn" data-bpr="4" role="radio" aria-checked="false" title="每行 4 小節（弱起拍併入第 1 行）">4</button>
+            </div>
           </div>
         </div>
 

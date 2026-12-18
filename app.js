@@ -614,6 +614,7 @@
         showFretboard: true,
         playNotes: true,
         scoreTheme: 'dark-hc',
+        barsPerRow: 'auto', // 'auto' | '1' | '2' | '4'
         insertBlankBar: false,
         loopEnabled: false,
         loopStartBar: 1,
@@ -831,6 +832,9 @@
           scoreTheme: ['dark-hc', 'paper', 'sepia'].includes(rawHanon.scoreTheme)
             ? rawHanon.scoreTheme
             : 'dark-hc',
+          barsPerRow: ['auto', '1', '2', '4'].includes(String(rawHanon.barsPerRow))
+            ? String(rawHanon.barsPerRow)
+            : 'auto',
           insertBlankBar:
             typeof rawHanon.insertBlankBar === 'boolean' ? rawHanon.insertBlankBar : false,
           loopEnabled:
@@ -2792,6 +2796,12 @@
               : 'dark-hc';
           });
           break;
+        case 'SET_HANON_BARS_PER_ROW':
+          StateStore.update((s) => {
+            const v = String(payload);
+            s.hanon.barsPerRow = ['auto', '1', '2', '4'].includes(v) ? v : 'auto';
+          });
+          break;
         case 'TOGGLE_HANON_BLANK_BAR':
           StateStore.update((s) => {
             s.hanon.insertBlankBar =
@@ -4252,8 +4262,10 @@
       name === 'hanonCourses' &&
       typeof window.TriadTrainer?.HanonModule?.renderCourseList === 'function'
     ) {
+      const hanonSt = StateStore.getState().hanon || {};
       window.TriadTrainer.HanonModule.renderCourseList(
-        StateStore.getState().hanon?.exercise || 'ex1'
+        hanonSt.exercise || 'ex1',
+        hanonSt.book || 'hanon'
       );
     }
   }
@@ -6657,6 +6669,7 @@
     const elFbCard = document.getElementById('hanon-fb-card');
     const elFbStage = document.getElementById('hanon-fb-stage');
     const bpmButtons = Array.from(document.querySelectorAll('.hanon-bpm-btn'));
+    const bprButtons = Array.from(document.querySelectorAll('.hanon-bpr-btn'));
 
     let activeNoteIndex = -1;
     let activeNoteIndices = new Set();
@@ -6672,6 +6685,7 @@
     let playingExerciseId = null;
     let lastScoreSignature = '';
     let lastScrolledBarIndex = -1;
+    let lastScrolledRowIndex = -1;
     let noteBubbleTimer = null;
     let lastRenderedLoopCount = 0;
     let lessonNotesOpen = false;
@@ -7104,10 +7118,14 @@
 
     function scrollToBar(barIdx, force = false) {
       if (!elScoreScroll || !elScoreStage) return;
-      if (!force && barIdx === lastScrolledBarIndex) return;
-      const card = elScoreStage.querySelector(`.hanon-bar-card[data-bar-index="${barIdx}"]`);
+      const region = elScoreStage.querySelector(`.hanon-bar-region[data-bar-index="${barIdx}"]`);
+      const card = region ? region.closest('.hanon-row-card') : elScoreStage.querySelector(`.hanon-bar-card[data-bar-index="${barIdx}"]`);
       if (!card) return;
+      const rowIdx = Number(card.dataset.rowIndex);
+      if (!force && Number.isFinite(rowIdx) && rowIdx === lastScrolledRowIndex) return;
+      if (!force && !Number.isFinite(rowIdx) && barIdx === lastScrolledBarIndex) return;
       lastScrolledBarIndex = barIdx;
+      if (Number.isFinite(rowIdx)) lastScrolledRowIndex = rowIdx;
       const scrollRect = elScoreScroll.getBoundingClientRect();
       const cardRect = card.getBoundingClientRect();
       const relativeTop = cardRect.top - scrollRect.top + elScoreScroll.scrollTop;
@@ -7191,10 +7209,64 @@
       }
     }
 
+    function computeEffectiveBarsPerRow(data, bprSetting) {
+      const s = String(bprSetting || 'auto');
+      if (s === '1') return 1;
+      if (s === '2') return 2;
+      if (s === '4') return 4;
+      const bars = data.bars || [];
+      const fullBars = bars.filter((b) => !b.isPickup);
+      const hasDenseBar = bars.some((b) => {
+        const notes = b.notes || [];
+        if (notes.some((n) => !n.isRest && n.durationTicks <= 2)) return true;
+        if (notes.length >= 10) return true;
+        const polyTicks = new Set();
+        notes.forEach((n) => {
+          if (!n.isRest && n.voiceRole === 'lower') polyTicks.add(n.startTickInBar);
+        });
+        return polyTicks.size >= 3;
+      });
+      if (fullBars.length > 0 && fullBars.length <= 4) {
+        if (hasDenseBar && fullBars.length > 2) return 2;
+        return Math.max(2, fullBars.length);
+      }
+      return hasDenseBar ? 2 : 4;
+    }
+
+    function buildScoreRows(bars, barsPerRow) {
+      const indexed = bars.map((bar, barIdx) => ({ bar, barIdx }));
+      if (barsPerRow <= 1) {
+        return indexed.map((item) => [item]);
+      }
+      const rows = [];
+      let cursor = 0;
+      if (indexed[0]?.bar?.isPickup) {
+        const pickupItem = indexed[0];
+        const remaining = indexed.slice(1);
+        let firstCount = Math.min(barsPerRow, remaining.length);
+        // 防擠規則：第一行含八分／十六分音符且為 4 小節／行時，放寬為 弱 + 2
+        if (barsPerRow >= 4 && firstCount > 2) {
+          const candidateSlice = [pickupItem, ...remaining.slice(0, firstCount)];
+          const hasShort = candidateSlice.some((it) =>
+            (it.bar.notes || []).some((n) => !n.isRest && n.durationTicks <= 2)
+          );
+          if (hasShort) firstCount = 2;
+        }
+        rows.push([pickupItem, ...remaining.slice(0, firstCount)]);
+        cursor = 1 + firstCount;
+      }
+      while (cursor < indexed.length) {
+        rows.push(indexed.slice(cursor, cursor + barsPerRow));
+        cursor += barsPerRow;
+      }
+      return rows;
+    }
+
     function syncScoreHighlights() {
       if (!elScoreStage) return;
       const st = StateStore.getState();
-      const totalBars = elScoreStage.querySelectorAll('.hanon-bar-card').length || 17;
+      const barRegions = elScoreStage.querySelectorAll('.hanon-bar-region[data-bar-index]');
+      const totalBars = barRegions.length || elScoreStage.querySelectorAll('.hanon-bar-card').length || 17;
       const loop = getLoopBounds(st.hanon, totalBars);
 
       elScoreStage.querySelectorAll('.hanon-note-group.is-now').forEach((el) => {
@@ -7206,13 +7278,14 @@
         const activeGroup = elScoreStage.querySelector(`.hanon-note-group[data-global-idx="${gIdx}"]`);
         if (activeGroup) activeGroup.classList.add('is-now');
       });
-      elScoreStage.querySelectorAll('.hanon-bar-card').forEach((card) => {
-        const idx = Number(card.dataset.barIndex);
-        card.classList.toggle('is-current-bar', isHanonPlaying && !inBlankBar && idx === currentBarIndex);
-        card.classList.toggle('is-next-bar', isHanonPlaying && inBlankBar && idx === resumeBarIndex);
+
+      barRegions.forEach((region) => {
+        const idx = Number(region.dataset.barIndex);
+        region.classList.toggle('is-current-bar', isHanonPlaying && !inBlankBar && idx === currentBarIndex);
+        region.classList.toggle('is-next-bar', isHanonPlaying && inBlankBar && idx === resumeBarIndex);
         const inLoop = loop.enabled && idx >= loop.startIdx && idx <= loop.endIdx;
-        card.classList.toggle('is-loop-active', inLoop);
-        card.classList.toggle('is-loop-dimmed', loop.enabled && !inLoop);
+        region.classList.toggle('is-loop-active', inLoop);
+        region.classList.toggle('is-loop-dimmed', loop.enabled && !inLoop);
       });
     }
 
@@ -7227,7 +7300,9 @@
       const showFingering = state.hanon?.showFingering !== false;
       const scoreThemeId = SCORE_THEMES[state.hanon?.scoreTheme] ? state.hanon.scoreTheme : 'dark-hc';
       const theme = SCORE_THEMES[scoreThemeId];
-      const signature = `${data.book}|${data.id}|${data.timeSignature}|${data.ticksPerBar}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}|${scoreThemeId}`;
+      const bprSetting = state.hanon?.barsPerRow || 'auto';
+      const effectiveBpr = computeEffectiveBarsPerRow(data, bprSetting);
+      const signature = `${data.book}|${data.id}|${data.timeSignature}|${data.ticksPerBar}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}|${scoreThemeId}|${effectiveBpr}`;
 
       if (signature === lastScoreSignature && elScoreStage.querySelector('.hanon-score-grid')) {
         syncScoreHighlights();
@@ -7235,10 +7310,12 @@
       }
       lastScoreSignature = signature;
       lastScrolledBarIndex = -1;
+      lastScrolledRowIndex = -1;
+      lastScrolledRowIndex = -1;
 
       const w = 960;
-      const leftX = 64;
-      const rightX = w - 18;
+      const rowLeftX = 64;
+      const rightX = w - 16;
       const stepH = 4.6;
       const tabGap = 12;
 
@@ -7246,52 +7323,55 @@
       grid.className = 'hanon-score-grid';
       grid.setAttribute('aria-label', `${data.label} 五線譜與六線譜`);
 
-      // 每一小節獨立繪製成單一卡片 SVG，供桌機 2/4 欄響應式排列與播放自動捲動跟隨
-      data.bars.forEach((bar, barIdx) => {
-        const barNotes = bar.notes;
-        const barTicks = bar.ticksPerBar || data.ticksPerBar || DEFAULT_TICKS_PER_BAR;
-        const barBeats = bar.beatsPerBar || data.beatsPerBar || 4;
-        const tickW = (rightX - leftX) / barTicks;
-        const pitchedNotes = barNotes.filter((n) => !n.isRest);
+      const rows = buildScoreRows(data.bars, effectiveBpr);
+
+      rows.forEach((rowItems, rowIdx) => {
+        const allRowNotes = rowItems.flatMap((it) => it.bar.notes);
+        const pitchedNotes = allRowNotes.filter((n) => !n.isRest);
         const minStep = pitchedNotes.length ? Math.min(2, ...pitchedNotes.map((n) => n.step)) : 2;
         const maxStep = pitchedNotes.length ? Math.max(10, ...pitchedNotes.map((n) => n.step)) : 10;
         const aboveStaffSteps = Math.max(0, maxStep - 10);
         const belowStaffSteps = Math.max(0, 2 - minStep);
 
-        const chordMarkers = [];
-        const seenChordTicks = new Set();
-        if (Array.isArray(bar.chords) && bar.chords.length > 0) {
-          bar.chords.forEach((ch) => {
-            if (!ch || !ch.label) return;
-            const t = Number(ch.tick) || 0;
-            seenChordTicks.add(t);
-            chordMarkers.push({ tick: t, label: ch.label });
-          });
-        } else if (bar.chord) {
-          seenChordTicks.add(0);
-          chordMarkers.push({ tick: 0, label: bar.chord });
-        }
-        barNotes.forEach((nt) => {
-          if (nt.chord && !seenChordTicks.has(nt.startTickInBar)) {
-            seenChordTicks.add(nt.startTickInBar);
-            chordMarkers.push({ tick: nt.startTickInBar, label: nt.chord });
+        const rowChordMarkersByBar = new Map();
+        let hasRowChords = false;
+        rowItems.forEach(({ bar, barIdx }) => {
+          const markers = [];
+          const seenTicks = new Set();
+          if (Array.isArray(bar.chords) && bar.chords.length > 0) {
+            bar.chords.forEach((ch) => {
+              if (!ch || !ch.label) return;
+              const t = Number(ch.tick) || 0;
+              seenTicks.add(t);
+              markers.push({ tick: t, label: ch.label });
+            });
+          } else if (bar.chord) {
+            seenTicks.add(0);
+            markers.push({ tick: 0, label: bar.chord });
           }
+          bar.notes.forEach((nt) => {
+            if (nt.chord && !seenTicks.has(nt.startTickInBar)) {
+              seenTicks.add(nt.startTickInBar);
+              markers.push({ tick: nt.startTickInBar, label: nt.chord });
+            }
+          });
+          if (markers.length > 0) hasRowChords = true;
+          rowChordMarkersByBar.set(barIdx, markers);
         });
 
-        const hasBarChords = chordMarkers.length > 0;
-        const hasCircledString = barNotes.some(
+        const hasCircledString = allRowNotes.some(
           (n) => n.circledString !== null && n.circledString !== undefined
         );
 
         const curY = 4;
-        const topMargin = (hasBarChords ? 64 : 46) + aboveStaffSteps * stepH;
+        const topMargin = (hasRowChords ? 64 : 46) + aboveStaffSteps * stepH;
         const staffTop = curY + topMargin;
         const getStaffY = (step) => staffTop + (10 - step) * stepH;
         const staffBottomY = getStaffY(2);
         const lowestStaffVisualY = staffBottomY + belowStaffSteps * stepH + 24;
 
         const maxFgStack = showFingering
-          ? Math.max(0, ...barNotes.map((n) => n.fgStackIndex || 0))
+          ? Math.max(0, ...allRowNotes.map((n) => n.fgStackIndex || 0))
           : 0;
         const fgExtraH = maxFgStack * 13;
         const tabTop = lowestStaffVisualY + 8;
@@ -7308,44 +7388,71 @@
           : (showFingering ? fgY + 12 + fgExtraH : lowestStaffVisualY + 6);
         const rowVisualBottom = hasCircledString ? circledY + 12 : baseBottom;
 
-        const card = document.createElement('div');
-        card.className = 'hanon-bar-card';
-        card.dataset.barIndex = String(barIdx);
+        // 依各小節實際 ticks 比例分配本行 X 軸寬度（弱起拍自動依 pickupTicks/barTicks 縮窄）
+        const totalRowTicks = rowItems.reduce(
+          (acc, it) => acc + (it.bar.ticksPerBar || data.ticksPerBar || DEFAULT_TICKS_PER_BAR),
+          0
+        );
+        const usableW = rightX - rowLeftX;
+        const barGeoms = [];
+        let xCursor = rowLeftX;
+        rowItems.forEach(({ bar, barIdx }, localIdx) => {
+          const barTicks = bar.ticksPerBar || data.ticksPerBar || DEFAULT_TICKS_PER_BAR;
+          const barW = (barTicks / Math.max(1, totalRowTicks)) * usableW;
+          const barLeftX = xCursor;
+          const barRightX = localIdx === rowItems.length - 1 ? rightX : barLeftX + barW;
+          const tickW = (barRightX - barLeftX) / barTicks;
+          barGeoms.push({ bar, barIdx, localIdx, barTicks, barLeftX, barRightX, barW: barRightX - barLeftX, tickW });
+          xCursor = barRightX;
+        });
 
-        const barDisplayLabel = bar.isPickup ? '弱起拍' : `第 ${bar.barNumber || barIdx + 1} 小節`;
+        // 預先建立本行所有音符的 X 座標查詢表，供同排跨小節連結線無縫相接
+        const rowNoteCxMap = new Map();
+        barGeoms.forEach(({ bar, barLeftX, tickW }) => {
+          bar.notes.forEach((nt) => {
+            if (!nt.isRest) {
+              rowNoteCxMap.set(
+                nt.globalIdx,
+                barLeftX + nt.startTickInBar * tickW + tickW / 2 + (nt.noteheadDx || 0)
+              );
+            }
+          });
+        });
+
+        const card = document.createElement('div');
+        card.className = 'hanon-bar-card hanon-row-card';
+        card.dataset.rowIndex = String(rowIdx);
+        card.dataset.barIndex = String(rowItems[0].barIdx);
+
+        const rowLabel = rowItems
+          .map(({ bar, barIdx }) => (bar.isPickup ? '弱起拍' : `第 ${bar.barNumber || barIdx + 1} 小節`))
+          .join(' ～ ');
         const svg = createSvg('svg', {
           viewBox: `0 0 ${w} ${rowVisualBottom + 4}`,
           class: 'hanon-bar-svg',
           role: 'img',
-          'aria-label': barDisplayLabel
+          'aria-label': rowLabel
         });
 
-        // 小節編號標籤
-        const barLbl = createSvg('text', {
-          x: 16,
-          y: curY + 16,
-          fill: theme.barNumber,
-          'font-size': 12,
-          'font-weight': 800
-        });
-        barLbl.textContent = barDisplayLabel;
-        svg.appendChild(barLbl);
-
-        // 和弦／調性標記
-        chordMarkers.forEach((marker) => {
-          const chX = Math.max(92, leftX + marker.tick * tickW);
-          const chEl = createSvg('text', {
-            x: chX,
-            y: curY + 16,
-            fill: theme.chord,
-            'font-size': 13.5,
-            'font-weight': 800
-          });
-          chEl.textContent = marker.label;
-          svg.appendChild(chEl);
+        // 各小節獨立 X 軸高亮與循環遮罩區段（置於五線譜底層）
+        barGeoms.forEach(({ barIdx, localIdx, barLeftX, barRightX }) => {
+          const segX = localIdx === 0 ? 12 : barLeftX;
+          const segW = Math.max(12, barRightX - segX);
+          svg.appendChild(createSvg('rect', {
+            class: 'hanon-bar-region',
+            'data-bar-index': barIdx,
+            x: segX,
+            y: curY,
+            width: segW,
+            height: rowVisualBottom - curY,
+            rx: 6,
+            fill: 'transparent',
+            stroke: 'transparent',
+            'stroke-width': 1.5
+          }));
         });
 
-        // 五線譜 5 線
+        // 連續五線譜 5 線（整行共用）
         [2, 4, 6, 8, 10].forEach((st) => {
           svg.appendChild(createSvg('line', {
             x1: 16, y1: getStaffY(st), x2: rightX, y2: getStaffY(st),
@@ -7353,6 +7460,7 @@
           }));
         });
 
+        // 高音譜號（每行最左側繪製一次）
         const clef = createSvg('text', {
           x: 24, y: getStaffY(4) + 7,
           fill: theme.clef, 'font-size': 30, 'font-family': 'serif'
@@ -7360,7 +7468,8 @@
         clef.textContent = '𝄞';
         svg.appendChild(clef);
 
-        if (barIdx === 0) {
+        // 拍號（僅全曲第 1 行繪製一次）
+        if (rowIdx === 0) {
           const [sigTop, sigBottom] = String(data.timeSignature || '4/4').split('/');
           const meterTop = createSvg('text', {
             x: 49, y: getStaffY(8) + 4,
@@ -7380,15 +7489,13 @@
         }
 
         const endLineY = showTab ? tabBottom : staffBottomY;
+        // 行首小節線
         svg.appendChild(createSvg('line', {
           x1: 16, y1: getStaffY(10), x2: 16, y2: endLineY,
           stroke: theme.barLine, 'stroke-width': 1.6
         }));
-        svg.appendChild(createSvg('line', {
-          x1: rightX, y1: getStaffY(10), x2: rightX, y2: endLineY,
-          stroke: theme.barLine, 'stroke-width': barIdx === data.bars.length - 1 ? 2.4 : 1.6
-        }));
 
+        // 連續 TAB 6 弦線與行首 TAB 字樣
         if (showTab) {
           ['T', 'A', 'B'].forEach((ch, idx) => {
             const t = createSvg('text', {
@@ -7406,6 +7513,49 @@
             }));
           }
         }
+
+        // 逐小節繪製小節線、編號、和弦、橫樑與音符
+        barGeoms.forEach(({ bar, barIdx, localIdx, barLeftX, barRightX, tickW }) => {
+          const barNotes = bar.notes;
+          const barBeats = bar.beatsPerBar || data.beatsPerBar || 4;
+          const leftX = barLeftX;
+          const chordMarkers = rowChordMarkersByBar.get(barIdx) || [];
+
+          // 小節右端分隔線（全曲末小節加粗）
+          const isFinalBar = barIdx === data.bars.length - 1;
+          svg.appendChild(createSvg('line', {
+            x1: barRightX, y1: getStaffY(10), x2: barRightX, y2: endLineY,
+            stroke: theme.barLine, 'stroke-width': isFinalBar ? 2.6 : 1.5
+          }));
+
+          // 小節編號標籤（多小節併行時弱起拍精簡為「弱」）
+          const barDisplayLabel = bar.isPickup
+            ? (rowItems.length > 1 ? '弱' : '弱起拍')
+            : `第 ${bar.barNumber || barIdx + 1} 小節`;
+          const barLblX = localIdx === 0 ? 16 : barLeftX + 6;
+          const barLbl = createSvg('text', {
+            x: barLblX,
+            y: curY + 16,
+            fill: theme.barNumber,
+            'font-size': 11.5,
+            'font-weight': 800
+          });
+          barLbl.textContent = barDisplayLabel;
+          svg.appendChild(barLbl);
+
+          // 和弦／調性標記
+          chordMarkers.forEach((marker) => {
+            const chX = Math.max(barLblX + 54, leftX + marker.tick * tickW);
+            const chEl = createSvg('text', {
+              x: chX,
+              y: curY + 16,
+              fill: theme.chord,
+              'font-size': 13,
+              'font-weight': 800
+            });
+            chEl.textContent = marker.label;
+            svg.appendChild(chEl);
+          });
 
         // 依拍子（0..barBeats-1）為短時值真實音符（!isRest && durationTicks <= 2）建立橫樑配置
         const beamLayoutByIdx = new Map();
@@ -7774,14 +7924,14 @@
             }));
           }
 
-          // 連結線（Tie）SVG 弧線
+          // 連結線（Tie）SVG 弧線（若目標音在同一行則直接跨小節線無縫相接）
           if (nt.tieToNext) {
-            const targetInSameBar = barNotes.find((cand) => cand.globalIdx === nt.tiedToGlobalIdx);
+            const targetCxInRow = rowNoteCxMap.get(nt.tiedToGlobalIdx);
             const tieCurveDir = nt.voiceRole === 'lower' || nt.step < 6 ? 1 : -1;
             const tieY = cy + tieCurveDir * 6.5;
             const x1 = noteCx + 5;
-            const x2 = targetInSameBar
-              ? leftX + targetInSameBar.startTickInBar * tickW + tickW / 2 + (targetInSameBar.noteheadDx || 0) - 5
+            const x2 = targetCxInRow !== undefined
+              ? targetCxInRow - 5
               : Math.min(rightX - 2, noteCx + nt.durationTicks * tickW);
             const midX = (x1 + x2) / 2;
             const ctrlY = tieY + tieCurveDir * 10;
@@ -7794,21 +7944,25 @@
               'stroke-linecap': 'round'
             }));
           }
-          if (nt.tiedFromPrevBar) {
-            const tieCurveDir = nt.voiceRole === 'lower' || nt.step < 6 ? 1 : -1;
-            const tieY = cy + tieCurveDir * 6.5;
-            const x2 = noteCx - 5;
-            const x1 = Math.max(leftX - 10, x2 - 22);
-            const midX = (x1 + x2) / 2;
-            const ctrlY = tieY + tieCurveDir * 8;
-            hitGroup.appendChild(createSvg('path', {
-              class: 'hanon-tie-arc',
-              d: `M ${x1} ${tieY} Q ${midX} ${ctrlY} ${x2} ${tieY}`,
-              fill: 'none',
-              stroke: theme.stem,
-              'stroke-width': 1.6,
-              'stroke-linecap': 'round'
-            }));
+          if (nt.tiedFromPrevBar && !rowNoteCxMap.has(nt.globalIdx - 1)) {
+            const srcNote = data.notes.find((cand) => cand.tiedToGlobalIdx === nt.globalIdx);
+            const srcInSameRow = srcNote && rowNoteCxMap.has(srcNote.globalIdx);
+            if (!srcInSameRow) {
+              const tieCurveDir = nt.voiceRole === 'lower' || nt.step < 6 ? 1 : -1;
+              const tieY = cy + tieCurveDir * 6.5;
+              const x2 = noteCx - 5;
+              const x1 = Math.max(leftX - 10, x2 - 22);
+              const midX = (x1 + x2) / 2;
+              const ctrlY = tieY + tieCurveDir * 8;
+              hitGroup.appendChild(createSvg('path', {
+                class: 'hanon-tie-arc',
+                d: `M ${x1} ${tieY} Q ${midX} ${ctrlY} ${x2} ${tieY}`,
+                fill: 'none',
+                stroke: theme.stem,
+                'stroke-width': 1.6,
+                'stroke-linecap': 'round'
+              }));
+            }
           }
 
           if (showTab) {
@@ -7877,6 +8031,7 @@
             renderFretboard(StateStore.getState(), getActiveData(StateStore.getState()));
           });
           svg.appendChild(hitGroup);
+          });
         });
 
         card.appendChild(svg);
@@ -8019,14 +8174,19 @@
       const courseOrder = getBookCourseOrder(safeBook);
 
       if (elCoursesPopTitle) {
-        const bookName = BOOK_LABELS[safeBook] || '音階';
-        elCoursesPopTitle.textContent = `📚 ${bookName}課程目錄`;
+        elCoursesPopTitle.textContent = '📚 視譜課程目錄';
       }
 
-      const frag = document.createDocumentFragment();
-      courseOrder.forEach((id) => {
-        const c = coursesMap[id] || COURSE_META_FALLBACK[id];
-        if (!c) return;
+      // 強制同步目錄彈窗內教材分頁按鈕狀態
+      if (elPopHanonCourses) {
+        elPopHanonCourses.querySelectorAll('.hanon-book-btn').forEach((btn) => {
+          const isActive = btn.dataset.book === safeBook;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-checked', String(isActive));
+        });
+      }
+
+      const buildCourseButton = (id, c) => {
         const isActive = id === activeExId;
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -8042,12 +8202,15 @@
         btn.style.padding = '10px 14px';
 
         const leftSpan = document.createElement('span');
-        leftSpan.textContent = `${c.code} · ${c.title}`;
+        leftSpan.textContent = `${c.code || id.toUpperCase()} · ${c.title || ''}`;
         btn.appendChild(leftSpan);
 
+        const defTicks = (TIME_SIGNATURE_BEATS[c.timeSignature] || 4) * SUBDIVS_PER_BEAT;
         const barCount = Array.isArray(c.bars) && c.bars.length > 0
           ? c.bars.length
-          : (c.barCount || 15);
+          : (Array.isArray(c.events) && c.events.length > 0
+            ? normalizeRawCourse(c, defTicks).length
+            : (c.barCount || 15));
         const sigTag = c.timeSignature && c.timeSignature !== '4/4' ? `${c.timeSignature} · ` : '';
         const rightSpan = document.createElement('span');
         rightSpan.style.fontSize = '12px';
@@ -8067,9 +8230,83 @@
           }
           closePopover();
         });
-        frag.appendChild(btn);
-      });
+        return btn;
+      };
+
       elCourseList.innerHTML = '';
+      const frag = document.createDocumentFragment();
+
+      if (safeBook === 'melbay') {
+        // Mel Bay 視譜：三層可折疊階層結構（章節 → 頁碼／單元 → 單首練習曲）
+        const entries = courseOrder
+          .map((id, idx) => ({ id, c: coursesMap[id] || COURSE_META_FALLBACK[id], idx }))
+          .filter((item) => Boolean(item.c))
+          .sort((a, b) => {
+            const oa = Number.isFinite(Number(a.c.order)) ? Number(a.c.order) : 1000 + a.idx;
+            const ob = Number.isFinite(Number(b.c.order)) ? Number(b.c.order) : 1000 + b.idx;
+            return oa - ob;
+          });
+
+        const chapterMap = new Map();
+        entries.forEach(({ id, c }) => {
+          const chName = c.chapter || '未分類章節';
+          const unitName = c.unit || '未分類單元';
+          if (!chapterMap.has(chName)) chapterMap.set(chName, new Map());
+          const unitMap = chapterMap.get(chName);
+          if (!unitMap.has(unitName)) unitMap.set(unitName, []);
+          unitMap.get(unitName).push({ id, c });
+        });
+
+        const defaultOpenAll = chapterMap.size <= 3;
+        chapterMap.forEach((unitMap, chName) => {
+          const chDetails = document.createElement('details');
+          chDetails.className = 'course-tree-chapter';
+          const chContainsActive = Array.from(unitMap.values()).some((arr) =>
+            arr.some((item) => item.id === activeExId)
+          );
+          if (defaultOpenAll || chContainsActive) chDetails.open = true;
+
+          const chSummary = document.createElement('summary');
+          chSummary.className = 'course-tree-chapter-title';
+          const chTotal = Array.from(unitMap.values()).reduce((sum, arr) => sum + arr.length, 0);
+          chSummary.textContent = `${chName}（${chTotal}）`;
+          chDetails.appendChild(chSummary);
+
+          const chBody = document.createElement('div');
+          chBody.className = 'course-tree-chapter-body';
+
+          unitMap.forEach((items, unitName) => {
+            const unitDetails = document.createElement('details');
+            unitDetails.className = 'course-tree-unit';
+            const unitContainsActive = items.some((item) => item.id === activeExId);
+            if (defaultOpenAll || unitContainsActive) unitDetails.open = true;
+
+            const unitSummary = document.createElement('summary');
+            unitSummary.className = 'course-tree-unit-title';
+            unitSummary.textContent = `${unitName}（${items.length}）`;
+            unitDetails.appendChild(unitSummary);
+
+            const unitBody = document.createElement('div');
+            unitBody.className = 'course-tree-unit-body';
+            items.forEach(({ id, c }) => {
+              unitBody.appendChild(buildCourseButton(id, c));
+            });
+            unitDetails.appendChild(unitBody);
+            chBody.appendChild(unitDetails);
+          });
+
+          chDetails.appendChild(chBody);
+          frag.appendChild(chDetails);
+        });
+      } else {
+        // 吉他哈農：維持平鋪列表
+        courseOrder.forEach((id) => {
+          const c = coursesMap[id] || COURSE_META_FALLBACK[id];
+          if (!c) return;
+          frag.appendChild(buildCourseButton(id, c));
+        });
+      }
+
       elCourseList.appendChild(frag);
     }
 
@@ -8167,6 +8404,12 @@
         elBtnScoreTheme.innerHTML = `<span>🎨 ${activeScoreTheme.shortLabel}</span>`;
         elBtnScoreTheme.title = `譜面高對比配色：${activeScoreTheme.name}（點擊切換：深黑／白紙／暖紙）`;
       }
+      const curBpr = ['auto', '1', '2', '4'].includes(String(h.barsPerRow)) ? String(h.barsPerRow) : 'auto';
+      bprButtons.forEach((btn) => {
+        const isActive = btn.dataset.bpr === curBpr;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-checked', String(isActive));
+      });
 
       if (!isHanonPlaying && elScoreStage) {
         elScoreStage.dataset.hanonPhase = 'idle';
@@ -8202,6 +8445,7 @@
       resumeBarIndex = 0;
       playingExerciseId = null;
       lastScrolledBarIndex = -1;
+      lastScrolledRowIndex = -1;
       if (elBtnPlay) {
         elBtnPlay.classList.remove('is-playing');
         elBtnPlay.setAttribute('aria-pressed', 'false');
@@ -8384,7 +8628,11 @@
         btn.addEventListener('click', () => {
           const targetBook = btn.dataset.book;
           if (!VALID_COURSE_BOOKS.includes(targetBook)) return;
-          if (StateStore.getState().hanon?.book === targetBook) return;
+          if (StateStore.getState().hanon?.book === targetBook) {
+            // 若點擊已選中的分頁，仍強制重新渲染目錄確保同步
+            renderCourseList(StateStore.getState().hanon?.exercise || 'ex1', targetBook);
+            return;
+          }
           stopPlay();
           const prevSig = StateStore.getState().metronome?.timeSignature;
           inputModule.dispatchAction('SET_HANON_BOOK', targetBook);
@@ -8396,6 +8644,16 @@
           } else {
             showToast(`已切換教材：${bookLabel}`);
           }
+        });
+      });
+
+      bprButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.bpr;
+          if (!['auto', '1', '2', '4'].includes(val)) return;
+          inputModule.dispatchAction('SET_HANON_BARS_PER_ROW', val);
+          const label = val === 'auto' ? '自動' : `${val} 小節／行`;
+          showToast(`每行小節數：${label}`);
         });
       });
 

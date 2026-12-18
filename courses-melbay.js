@@ -6,6 +6,10 @@
   global.MELBAY_COURSES = {
     "mb1": {
       "id": "mb1",
+      "book": "melbay",
+      "chapter": "Chapter One：C 大調",
+      "unit": "P.10 第 1 弦基礎",
+      "order": 1,
       "code": "MB-1",
       "title": "第 1 弦基礎視譜與休止符",
       "description": "練習第 1 弦 E、F、G 三音的高音譜表識譜、四分／二分休止符停頓，以及右手食指（i）與中指（m）交替撥弦。",
@@ -69,6 +73,10 @@
     },
     "mb2": {
       "id": "mb2",
+      "book": "melbay",
+      "chapter": "Chapter One：C 大調",
+      "unit": "3/4 拍與附點二分音符",
+      "order": 2,
       "code": "MB-2",
       "title": "3/4 拍圓舞曲與附點二分音符",
       "description": "體會 3/4 拍「強－弱－弱」三拍子律動與附點二分音符（滿 3 拍），切換本課時節拍器將自動切換為 3/4 拍。",
@@ -125,6 +133,10 @@
     },
     "melbay-test-polyphony": {
       "id": "melbay-test-polyphony",
+      "book": "melbay",
+      "chapter": "測試與驗證",
+      "unit": "雙聲部／連結線／弱起拍測試",
+      "order": 99,
       "code": "MB-TEST",
       "title": "測試：3/4拍 + 弱起 + 雙聲部 + 連結線 + 休止符",
       "description": "驗證擴充版 events 時間軸格式：包含 3/4 拍、第 0 小節弱起拍、低音＋旋律雙聲部同時發聲、跨小節連結線延音與四分休止符。",

@@ -4649,8 +4649,129 @@ body.is-hanon-tab .app-header {
   fill: #0284c7;
 }
 
+/* 連續多小節單一小節 X 軸高亮與循環區段樣式 */
+.hanon-bar-region {
+  transition: fill 0.14s ease, stroke 0.14s ease, opacity 0.14s ease;
+}
+
+.hanon-bar-region.is-current-bar {
+  fill: rgba(14, 165, 233, 0.14);
+  stroke: rgba(56, 189, 248, 0.85);
+}
+
+.hanon-bar-region.is-next-bar {
+  fill: rgba(245, 158, 11, 0.12);
+  stroke: rgba(245, 158, 11, 0.9);
+  stroke-dasharray: 5 4;
+}
+
+.hanon-bar-region.is-loop-active {
+  stroke: rgba(56, 189, 248, 0.65);
+}
+
+.hanon-bar-region.is-loop-dimmed {
+  fill: rgba(2, 6, 23, 0.42);
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-region.is-current-bar {
+  fill: rgba(2, 132, 199, 0.12);
+  stroke: #0284c7;
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-region.is-next-bar {
+  fill: rgba(217, 119, 6, 0.12);
+  stroke: #d97706;
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-region.is-loop-dimmed {
+  fill: rgba(148, 163, 184, 0.28);
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-region.is-current-bar {
+  fill: rgba(180, 83, 9, 0.12);
+  stroke: #b45309;
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-region.is-next-bar {
+  fill: rgba(2, 132, 199, 0.12);
+  stroke: #0284c7;
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-region.is-loop-dimmed {
+  fill: rgba(120, 113, 108, 0.24);
+}
+
+/* 工具箱「每行小節數」切換群組 */
+.hanon-bpr-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hanon-bpr-btn {
+  min-width: 48px;
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Mel Bay 視譜三層可折疊階層課程目錄 */
+.course-tree-chapter {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: rgba(15, 23, 42, 0.65);
+  overflow: hidden;
+}
+
+.course-tree-chapter-title {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #7dd3fc;
+  cursor: pointer;
+  user-select: none;
+  background-color: rgba(14, 165, 233, 0.1);
+}
+
+.course-tree-chapter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 10px;
+}
+
+.course-tree-unit {
+  border: 1px solid rgba(71, 85, 105, 0.45);
+  border-radius: 8px;
+  background-color: rgba(8, 14, 26, 0.55);
+  overflow: hidden;
+}
+
+.course-tree-unit-title {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.course-tree-unit-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 8px 8px;
+}
+
 /* ==========================================================================
- * Windows 桌機／4K 大螢幕自適應多欄譜面（依寬度自動 2 欄或 4 欄；保留 < 1400px iPad 單欄）
+ * Windows 桌機／4K 大螢幕自適應寬幅譜面（每行已由「每行小節數」動態合併 1/2/4 小節）
  * ========================================================================== */
 @media (min-width: 1400px) {
   #view-hanon.tab-view {
@@ -4658,8 +4779,8 @@ body.is-hanon-tab .app-header {
   }
 
   .hanon-score-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 12px;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .hanon-fb-stage {
@@ -4668,12 +4789,5 @@ body.is-hanon-tab .app-header {
 
   .hanon-fb-scroll {
     overflow-x: visible;
-  }
-}
-
-@media (min-width: 2400px) {
-  .hanon-score-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
   }
 }
