@@ -1,6 +1,6 @@
 // Guitar Trainer iPad PWA - Network-First 離線可用 Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號
-const CACHE_NAME = 'triads-pwa-v59';
+const CACHE_NAME = 'triads-pwa-v60';
 
 const PRECACHE_ASSETS = [
   './',

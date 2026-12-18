@@ -3805,6 +3805,80 @@ body.is-hanon-tab .app-header {
   padding: 6px 10px;
 }
 
+.hanon-row-single {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hanon-single-left,
+.hanon-single-pedal,
+.hanon-single-transport,
+.hanon-single-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hanon-single-left {
+  flex: 1 1 auto;
+}
+
+.hanon-single-pedal,
+.hanon-single-transport,
+.hanon-single-actions {
+  flex: 0 0 auto;
+}
+
+.hanon-toolbox-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1020px) {
+  .hanon-row-single {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hanon-toolbox-trigger-text {
+    display: none;
+  }
+}
+
+.hanon-toolbox-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+}
+
+.hanon-toolbox-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hanon-toolbox-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.hanon-toolbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .hanon-toolbar-compact .hanon-controls-row {
   justify-content: space-between;
   gap: 6px;
@@ -3987,8 +4061,8 @@ body.is-hanon-tab .app-header {
 .hanon-beat-dots {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 6px;
+  gap: 6px;
+  padding: 4px 8px;
   min-height: var(--touch-min);
   border-radius: var(--radius-sm);
   background-color: var(--bg-control);
@@ -3999,31 +4073,39 @@ body.is-hanon-tab .app-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  font-size: 11.5px;
+  font-size: 15.5px;
   font-weight: 800;
-  color: var(--text-muted);
-  background-color: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(100, 116, 139, 0.35);
+  color: #94a3b8;
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
   transition: transform 0.08s ease, background-color 0.08s ease, color 0.08s ease, box-shadow 0.08s ease;
+}
+
+@media (min-width: 1120px) {
+  .hanon-beat-dot {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
 }
 
 .hanon-beat-dot.is-beat-now {
   background-color: #0ea5e9;
-  border-color: #7dd3fc;
+  border-color: #bae6fd;
   color: #ffffff;
   transform: scale(1.1);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
 }
 
 .hanon-beat-dot.is-blank-beat {
   background-color: #f59e0b;
-  border-color: #fde68a;
+  border-color: #fef3c7;
   color: #0f172a;
-  transform: scale(1.14);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+  transform: scale(1.12);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.9);
 }
 
 .hanon-subdiv-group {

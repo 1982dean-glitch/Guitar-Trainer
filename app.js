@@ -4041,6 +4041,7 @@
   const elPopFilter = document.getElementById('pop-filter');
   const elPopMetro = document.getElementById('pop-metro');
   const elPopHanonCourses = document.getElementById('pop-hanon-courses');
+  const elPopHanonToolbox = document.getElementById('pop-hanon-toolbox');
   const popCloseButtons = Array.from(document.querySelectorAll('.pop-close-btn'));
 
   // 進階節拍器彈窗內部 DOM 參照
@@ -4226,7 +4227,8 @@
       chord: elPopChord,
       filter: elPopFilter,
       metro: elPopMetro,
-      hanonCourses: elPopHanonCourses
+      hanonCourses: elPopHanonCourses,
+      hanonToolbox: elPopHanonToolbox
     };
     if (!sheets[name]) return;
     activePopoverName = name;
@@ -4253,6 +4255,7 @@
     if (elPopFilter) elPopFilter.hidden = true;
     if (elPopMetro) elPopMetro.hidden = true;
     if (elPopHanonCourses) elPopHanonCourses.hidden = true;
+    if (elPopHanonToolbox) elPopHanonToolbox.hidden = true;
   }
 
   function refreshCircleTurntablesOnly(state) {
@@ -6634,6 +6637,7 @@
     const elBeatDots = document.getElementById('hanon-beat-dots');
     const elBpmValue = document.getElementById('hanon-bpm-value');
     const elBtnMetroPop = document.getElementById('btn-hanon-metro-pop');
+    const elBtnToolbox = document.getElementById('btn-hanon-toolbox');
     const elBtnToTriads = document.getElementById('btn-hanon-to-triads');
     const elBtnToSettings = document.getElementById('btn-hanon-to-settings');
     const elBtnStageToHanon = document.getElementById('btn-stage-to-hanon');
@@ -8214,12 +8218,15 @@
         });
       });
 
+      elBtnToolbox?.addEventListener('click', () => openPopover('hanonToolbox'));
       elBtnMetroPop?.addEventListener('click', () => openPopover('metro'));
       elBtnToTriads?.addEventListener('click', () => {
+        closePopover();
         stopPlay();
         inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-fretboard');
       });
       elBtnToSettings?.addEventListener('click', () => {
+        closePopover();
         stopPlay();
         inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-settings');
       });
