@@ -208,6 +208,14 @@
                   >
                     <span>🔊 譜音</span>
                   </button>
+                  <button
+                    type="button"
+                    id="btn-hanon-score-theme"
+                    class="btn hanon-toggle-btn"
+                    title="切換譜面高對比配色（深黑高對比／白紙黑字／暖紙墨色）"
+                  >
+                    <span>🎨 深黑</span>
+                  </button>
                 </div>
               </div>
 
@@ -246,7 +254,7 @@
           </div>
 
           <!-- 中央譜面舞台：高音譜號五線譜 + TAB 六線譜（自動捲動跟隨 + 桌機 2/4 欄） -->
-          <section class="hanon-score-card" aria-label="五線譜與六線譜視譜區">
+          <section id="hanon-score-card" class="hanon-score-card" data-score-theme="dark-hc" aria-label="五線譜與六線譜視譜區">
             <div id="hanon-score-scroll" class="hanon-score-scroll">
               <div id="hanon-score-stage" class="hanon-score-stage"></div>
             </div>

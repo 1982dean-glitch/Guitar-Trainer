@@ -4059,9 +4059,20 @@ body.is-hanon-tab .app-header {
   flex-direction: column;
   gap: 6px;
   padding: 8px 10px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
+  background-color: #020617;
+  border: 1px solid #334155;
   border-radius: var(--radius-md);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.hanon-score-card[data-score-theme="paper"] {
+  background-color: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.hanon-score-card[data-score-theme="sepia"] {
+  background-color: #e7dcc6;
+  border-color: #b5a48b;
 }
 
 .hanon-score-head {
@@ -4102,31 +4113,81 @@ body.is-hanon-tab .app-header {
 }
 
 .hanon-bar-card {
-  background-color: rgba(15, 23, 42, 0.42);
-  border: 1px solid rgba(71, 85, 105, 0.35);
+  background-color: #090f1d;
+  border: 1px solid rgba(100, 116, 139, 0.55);
   border-radius: 10px;
   padding: 4px 4px 2px;
   transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
 
 .hanon-bar-card.is-current-bar {
-  border-color: rgba(56, 189, 248, 0.85);
-  background-color: rgba(14, 165, 233, 0.08);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+  border-color: #38bdf8;
+  background-color: #0c1f38;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55);
 }
 
 .hanon-bar-card.is-next-bar {
-  border-color: rgba(245, 158, 11, 0.85);
+  border-color: rgba(245, 158, 11, 0.9);
   border-style: dashed;
-  background-color: rgba(245, 158, 11, 0.08);
+  background-color: rgba(245, 158, 11, 0.12);
 }
 
 .hanon-bar-card.is-loop-active {
-  border-color: rgba(56, 189, 248, 0.65);
+  border-color: rgba(56, 189, 248, 0.72);
 }
 
 .hanon-bar-card.is-loop-dimmed {
   opacity: 0.45;
+}
+
+/* 版本 2：白紙黑字（紙本印刷高對比） */
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-card {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-card.is-current-bar {
+  border-color: #0284c7;
+  background-color: #f0f9ff;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.35);
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-card.is-next-bar {
+  border-color: #d97706;
+  background-color: #fffbeb;
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-card.is-loop-active {
+  border-color: #0284c7;
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-bar-card.is-loop-dimmed {
+  opacity: 0.48;
+}
+
+/* 版本 3：暖紙墨色（護眼羊皮紙高對比） */
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-card {
+  background-color: #fdf6e3;
+  border-color: #d6c7ad;
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-card.is-current-bar {
+  border-color: #b45309;
+  background-color: #fef3c7;
+  box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.32);
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-card.is-next-bar {
+  border-color: #0284c7;
+  background-color: #f0f9ff;
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-card.is-loop-active {
+  border-color: #b45309;
+}
+
+.hanon-score-card[data-score-theme="sepia"] .hanon-bar-card.is-loop-dimmed {
+  opacity: 0.48;
 }
 
 .hanon-loop-group {
@@ -4261,6 +4322,47 @@ body.is-hanon-tab .app-header {
 }
 .hanon-note-group.is-now .hanon-cs-text {
   fill: #38bdf8;
+}
+
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-hit-bg,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-hit-bg {
+  fill: rgba(2, 132, 199, 0.16);
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-stem,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-stem {
+  stroke: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-notehead-solid,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-notehead-solid {
+  fill: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-notehead-hollow,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-notehead-hollow {
+  stroke: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-acc,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-acc {
+  fill: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-tab-bg,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-tab-bg {
+  fill: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-tab-text,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-tab-text {
+  fill: #ffffff;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-fg-text,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-fg-text {
+  fill: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-cs-circle,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-cs-circle {
+  stroke: #0284c7;
+}
+.hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-cs-text,
+.hanon-score-card[data-score-theme="sepia"] .hanon-note-group.is-now .hanon-cs-text {
+  fill: #0284c7;
 }
 
 .hanon-fb-card {

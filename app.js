@@ -547,6 +547,7 @@
         showFingering: true,
         showFretboard: true,
         playNotes: true,
+        scoreTheme: 'dark-hc',
         insertBlankBar: false,
         loopEnabled: false,
         loopStartBar: 1,
@@ -723,6 +724,9 @@
           typeof raw.hanon?.showFretboard === 'boolean' ? raw.hanon.showFretboard : true,
         playNotes:
           typeof raw.hanon?.playNotes === 'boolean' ? raw.hanon.playNotes : true,
+        scoreTheme: ['dark-hc', 'paper', 'sepia'].includes(raw.hanon?.scoreTheme)
+          ? raw.hanon.scoreTheme
+          : 'dark-hc',
         insertBlankBar:
           typeof raw.hanon?.insertBlankBar === 'boolean' ? raw.hanon.insertBlankBar : false,
         loopEnabled:
@@ -2596,6 +2600,21 @@
           StateStore.update((s) => {
             s.hanon.playNotes =
               typeof payload === 'boolean' ? payload : s.hanon.playNotes === false;
+          });
+          break;
+        case 'CYCLE_HANON_SCORE_THEME': {
+          const order = ['dark-hc', 'paper', 'sepia'];
+          StateStore.update((s) => {
+            const cur = order.includes(s.hanon.scoreTheme) ? s.hanon.scoreTheme : 'dark-hc';
+            s.hanon.scoreTheme = order[(order.indexOf(cur) + 1) % order.length];
+          });
+          break;
+        }
+        case 'SET_HANON_SCORE_THEME':
+          StateStore.update((s) => {
+            s.hanon.scoreTheme = ['dark-hc', 'paper', 'sepia'].includes(payload)
+              ? payload
+              : 'dark-hc';
           });
           break;
         case 'TOGGLE_HANON_BLANK_BAR':
@@ -6331,6 +6350,92 @@
     const NOTES_PER_BAR = 16;
     const SUBDIVS_PER_BEAT = 4;
     const BLANK_BAR_TICKS = 16;
+    const SCORE_THEMES = {
+      'dark-hc': {
+        id: 'dark-hc',
+        shortLabel: '深黑',
+        name: '深黑高對比',
+        barNumber: '#38bdf8',
+        chord: '#fbbf24',
+        staffLine: '#94a3b8',
+        ledgerLine: '#94a3b8',
+        barLine: '#cbd5e1',
+        clef: '#f8fafc',
+        meter: '#e2e8f0',
+        tabLabel: '#cbd5e1',
+        tabLine: '#64748b',
+        beam: '#f1f5f9',
+        stem: '#f1f5f9',
+        picking: '#e2e8f0',
+        accidental: '#f8fafc',
+        noteNormal: '#fde047',
+        noteTonic: '#ff5c8a',
+        hollowFill: '#090f1d',
+        tabBg: '#090f1d',
+        tabTextNormal: '#fef08a',
+        tabTextTonic: '#ff85a6',
+        fingering: '#e2e8f0',
+        circledFill: '#090f1d',
+        circledStroke: '#cbd5e1',
+        circledText: '#f8fafc'
+      },
+      paper: {
+        id: 'paper',
+        shortLabel: '白紙',
+        name: '白紙黑字',
+        barNumber: '#0369a1',
+        chord: '#b45309',
+        staffLine: '#475569',
+        ledgerLine: '#475569',
+        barLine: '#0f172a',
+        clef: '#0f172a',
+        meter: '#1e293b',
+        tabLabel: '#334155',
+        tabLine: '#64748b',
+        beam: '#0f172a',
+        stem: '#0f172a',
+        picking: '#1e293b',
+        accidental: '#0f172a',
+        noteNormal: '#020617',
+        noteTonic: '#dc2626',
+        hollowFill: '#ffffff',
+        tabBg: '#ffffff',
+        tabTextNormal: '#020617',
+        tabTextTonic: '#dc2626',
+        fingering: '#1e293b',
+        circledFill: '#ffffff',
+        circledStroke: '#334155',
+        circledText: '#0f172a'
+      },
+      sepia: {
+        id: 'sepia',
+        shortLabel: '暖紙',
+        name: '暖紙墨色',
+        barNumber: '#0f766e',
+        chord: '#b45309',
+        staffLine: '#57534e',
+        ledgerLine: '#57534e',
+        barLine: '#1c1917',
+        clef: '#1c1917',
+        meter: '#292524',
+        tabLabel: '#44403c',
+        tabLine: '#78716c',
+        beam: '#1c1917',
+        stem: '#1c1917',
+        picking: '#292524',
+        accidental: '#1c1917',
+        noteNormal: '#1c1917',
+        noteTonic: '#be123c',
+        hollowFill: '#fdf6e3',
+        tabBg: '#fdf6e3',
+        tabTextNormal: '#1c1917',
+        tabTextTonic: '#be123c',
+        fingering: '#292524',
+        circledFill: '#fdf6e3',
+        circledStroke: '#44403c',
+        circledText: '#1c1917'
+      }
+    };
 
     const elSubtitle = document.getElementById('hanon-subtitle');
     const elBtnCourses = document.getElementById('btn-hanon-courses');
@@ -6341,6 +6446,7 @@
     const elBtnToggleFb = document.getElementById('btn-hanon-toggle-fb');
     const elBtnToggleBlankBar = document.getElementById('btn-hanon-toggle-blank-bar');
     const elBtnToggleNoteSound = document.getElementById('btn-hanon-toggle-note-sound');
+    const elBtnScoreTheme = document.getElementById('btn-hanon-score-theme');
     const elBtnLoopToggle = document.getElementById('btn-hanon-loop-toggle');
     const elSelectLoopStart = document.getElementById('select-hanon-loop-start');
     const elSelectLoopEnd = document.getElementById('select-hanon-loop-end');
@@ -6354,6 +6460,7 @@
     const elBtnToTriads = document.getElementById('btn-hanon-to-triads');
     const elBtnToSettings = document.getElementById('btn-hanon-to-settings');
     const elBtnStageToHanon = document.getElementById('btn-stage-to-hanon');
+    const elScoreCard = document.getElementById('hanon-score-card');
     const elScoreScroll = document.getElementById('hanon-score-scroll');
     const elScoreStage = document.getElementById('hanon-score-stage');
     const elFbCard = document.getElementById('hanon-fb-card');
@@ -6647,7 +6754,9 @@
       }
       const showTab = Boolean(state.hanon?.showTab);
       const showFingering = state.hanon?.showFingering !== false;
-      const signature = `${data.id}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}`;
+      const scoreThemeId = SCORE_THEMES[state.hanon?.scoreTheme] ? state.hanon.scoreTheme : 'dark-hc';
+      const theme = SCORE_THEMES[scoreThemeId];
+      const signature = `${data.id}|${showTab ? 1 : 0}|${showFingering ? 1 : 0}|${data.bars.length}|${scoreThemeId}`;
 
       if (signature === lastScoreSignature && elScoreStage.querySelector('.hanon-score-grid')) {
         syncScoreHighlights();
@@ -6736,7 +6845,7 @@
         const barLbl = createSvg('text', {
           x: 16,
           y: curY + 16,
-          fill: '#38bdf8',
+          fill: theme.barNumber,
           'font-size': 12,
           'font-weight': 800
         });
@@ -6749,7 +6858,7 @@
           const chEl = createSvg('text', {
             x: chX,
             y: curY + 16,
-            fill: '#fbbf24',
+            fill: theme.chord,
             'font-size': 13.5,
             'font-weight': 800
           });
@@ -6761,13 +6870,13 @@
         [2, 4, 6, 8, 10].forEach((st) => {
           svg.appendChild(createSvg('line', {
             x1: 16, y1: getStaffY(st), x2: rightX, y2: getStaffY(st),
-            stroke: '#475569', 'stroke-width': 1.1
+            stroke: theme.staffLine, 'stroke-width': 1.15
           }));
         });
 
         const clef = createSvg('text', {
           x: 24, y: getStaffY(4) + 7,
-          fill: '#e2e8f0', 'font-size': 30, 'font-family': 'serif'
+          fill: theme.clef, 'font-size': 30, 'font-family': 'serif'
         });
         clef.textContent = '𝄞';
         svg.appendChild(clef);
@@ -6775,7 +6884,7 @@
         if (barIdx === 0) {
           const meter = createSvg('text', {
             x: 46, y: getStaffY(6) + 5,
-            fill: '#94a3b8', 'font-size': 15, 'font-weight': 700, 'font-family': 'serif'
+            fill: theme.meter, 'font-size': 15, 'font-weight': 700, 'font-family': 'serif'
           });
           meter.textContent = 'C';
           svg.appendChild(meter);
@@ -6784,18 +6893,18 @@
         const endLineY = showTab ? tabBottom : staffBottomY;
         svg.appendChild(createSvg('line', {
           x1: 16, y1: getStaffY(10), x2: 16, y2: endLineY,
-          stroke: '#64748b', 'stroke-width': 1.6
+          stroke: theme.barLine, 'stroke-width': 1.6
         }));
         svg.appendChild(createSvg('line', {
           x1: rightX, y1: getStaffY(10), x2: rightX, y2: endLineY,
-          stroke: '#64748b', 'stroke-width': barIdx === data.bars.length - 1 ? 2.4 : 1.6
+          stroke: theme.barLine, 'stroke-width': barIdx === data.bars.length - 1 ? 2.4 : 1.6
         }));
 
         if (showTab) {
           ['T', 'A', 'B'].forEach((ch, idx) => {
             const t = createSvg('text', {
               x: 30, y: tabTop + 17 + idx * 17,
-              'text-anchor': 'middle', fill: '#64748b', 'font-size': 11.5, 'font-weight': 700
+              'text-anchor': 'middle', fill: theme.tabLabel, 'font-size': 11.5, 'font-weight': 700
             });
             t.textContent = ch;
             svg.appendChild(t);
@@ -6804,7 +6913,7 @@
             const y = tabTop + (s - 1) * tabGap;
             svg.appendChild(createSvg('line', {
               x1: 16, y1: y, x2: rightX, y2: y,
-              stroke: '#334155', 'stroke-width': s >= 4 ? 1.4 : 1
+              stroke: theme.tabLine, 'stroke-width': s >= 4 ? 1.4 : 1
             }));
           }
         }
@@ -6849,7 +6958,7 @@
                 y1: beamY,
                 x2: getStemX(run[run.length - 1]),
                 y2: beamY,
-                stroke: '#94a3b8',
+                stroke: theme.beam,
                 'stroke-width': 2.4
               }));
 
@@ -6866,7 +6975,7 @@
                       y1: beamY + bOff,
                       x2: getStemX(run[endIdx]),
                       y2: beamY + bOff,
-                      stroke: '#94a3b8',
+                      stroke: theme.beam,
                       'stroke-width': 2.4
                     }));
                   } else {
@@ -6877,7 +6986,7 @@
                       y1: beamY + bOff,
                       x2: sx + stubDir * 8,
                       y2: beamY + bOff,
-                      stroke: '#94a3b8',
+                      stroke: theme.beam,
                       'stroke-width': 2.4
                     }));
                   }
@@ -6892,12 +7001,12 @@
               const stubDir = solo.startTickInBar % 4 >= 2 ? -1 : 1;
               svg.appendChild(createSvg('line', {
                 x1: sx, y1: beamY, x2: sx + stubDir * 8, y2: beamY,
-                stroke: '#94a3b8', 'stroke-width': 2.4
+                stroke: theme.beam, 'stroke-width': 2.4
               }));
               if (solo.durationTicks === 1) {
                 svg.appendChild(createSvg('line', {
                   x1: sx, y1: beamY + bOff, x2: sx + stubDir * 8, y2: beamY + bOff,
-                  stroke: '#94a3b8', 'stroke-width': 2.4
+                  stroke: theme.beam, 'stroke-width': 2.4
                 }));
               }
             }
@@ -6910,19 +7019,19 @@
           const cx = leftX + nt.startTickInBar * tickW + tickW / 2;
           const cy = getStaffY(nt.step);
           const isTonic = nt.pc === tonicPc;
-          const baseColor = isTonic ? '#fb7185' : '#fde047';
+          const baseColor = isTonic ? theme.noteTonic : theme.noteNormal;
 
           // 加線（繪製於符頭下方，避免穿透空心符頭）
           for (let ls = 0; ls >= nt.step; ls -= 2) {
             svg.appendChild(createSvg('line', {
               x1: cx - 8, y1: getStaffY(ls), x2: cx + 8, y2: getStaffY(ls),
-              stroke: '#64748b', 'stroke-width': 1.1
+              stroke: theme.ledgerLine, 'stroke-width': 1.15
             }));
           }
           for (let ls = 12; ls <= nt.step; ls += 2) {
             svg.appendChild(createSvg('line', {
               x1: cx - 8, y1: getStaffY(ls), x2: cx + 8, y2: getStaffY(ls),
-              stroke: '#64748b', 'stroke-width': 1.1
+              stroke: theme.ledgerLine, 'stroke-width': 1.15
             }));
           }
 
@@ -6953,7 +7062,7 @@
             hitGroup.appendChild(createSvg('line', {
               class: 'hanon-stem',
               x1: sx, y1: cy, x2: sx, y2: beamInfo.beamY,
-              stroke: '#cbd5e1', 'stroke-width': 1.25
+              stroke: theme.stem, 'stroke-width': 1.35
             }));
             pkY = stemUp
               ? beamInfo.beamY - 8
@@ -6965,7 +7074,7 @@
             hitGroup.appendChild(createSvg('line', {
               class: 'hanon-stem',
               x1: sx, y1: cy, x2: sx, y2: stemEndY,
-              stroke: '#cbd5e1', 'stroke-width': 1.25
+              stroke: theme.stem, 'stroke-width': 1.35
             }));
             pkY = stemUp
               ? Math.min(getStaffY(10), stemEndY) - 8
@@ -6976,7 +7085,7 @@
 
           const pk = createSvg('text', {
             x: cx, y: pkY,
-            'text-anchor': 'middle', fill: '#94a3b8', 'font-size': 11
+            'text-anchor': 'middle', fill: theme.picking, 'font-size': 11
           });
           pk.textContent = nt.pk;
           hitGroup.appendChild(pk);
@@ -6986,7 +7095,7 @@
               class: 'hanon-acc',
               x: cx - 9, y: cy + 4,
               'text-anchor': 'middle',
-              fill: '#e2e8f0',
+              fill: theme.accidental,
               'font-size': 12,
               'font-weight': 700
             });
@@ -7001,9 +7110,9 @@
               rx: isWhole ? 5.8 : 5.2,
               ry: isWhole ? 3.9 : 3.7,
               ...(isWhole ? {} : { transform: `rotate(-18 ${cx} ${cy})` }),
-              fill: '#0f172a',
+              fill: theme.hollowFill,
               stroke: baseColor,
-              'stroke-width': 1.8
+              'stroke-width': 1.9
             }));
           } else {
             hitGroup.appendChild(createSvg('ellipse', {
@@ -7019,13 +7128,13 @@
             hitGroup.appendChild(createSvg('rect', {
               class: 'hanon-tab-bg',
               x: cx - 9.5, y: ty - 7, width: 19, height: 14, rx: 3.5,
-              fill: '#0f172a'
+              fill: theme.tabBg
             }));
             const ft = createSvg('text', {
               class: 'hanon-tab-text',
               x: cx, y: ty + 4,
               'text-anchor': 'middle',
-              fill: isTonic ? '#fda4af' : '#fef08a',
+              fill: isTonic ? theme.tabTextTonic : theme.tabTextNormal,
               'font-size': 12, 'font-weight': 800, 'font-family': 'monospace'
             });
             ft.textContent = String(nt.f);
@@ -7037,7 +7146,7 @@
               class: 'hanon-fg-text',
               x: cx, y: fgY,
               'text-anchor': 'middle',
-              fill: '#94a3b8',
+              fill: theme.fingering,
               'font-size': 12, 'font-weight': 600
             });
             fg.textContent = nt.fg;
@@ -7050,15 +7159,15 @@
               class: 'hanon-cs-circle',
               cx, cy: circledY,
               r: csStr.length >= 2 ? 9.5 : 8.2,
-              fill: '#0f172a',
-              stroke: '#94a3b8',
+              fill: theme.circledFill,
+              stroke: theme.circledStroke,
               'stroke-width': 1.3
             }));
             const csText = createSvg('text', {
               class: 'hanon-cs-text',
               x: cx, y: circledY + 3.6,
               'text-anchor': 'middle',
-              fill: '#e2e8f0',
+              fill: theme.circledText,
               'font-size': csStr.length >= 2 ? 9.5 : 10.5,
               'font-weight': 700
             });
@@ -7302,6 +7411,15 @@
         elBtnToggleNoteSound.setAttribute('aria-pressed', String(playNotesOn));
         elBtnToggleNoteSound.innerHTML = playNotesOn ? '<span>🔊 譜音</span>' : '<span>🔇 譜音</span>';
       }
+      const scoreThemeId = SCORE_THEMES[h.scoreTheme] ? h.scoreTheme : 'dark-hc';
+      const activeScoreTheme = SCORE_THEMES[scoreThemeId];
+      if (elScoreCard) {
+        elScoreCard.dataset.scoreTheme = scoreThemeId;
+      }
+      if (elBtnScoreTheme) {
+        elBtnScoreTheme.innerHTML = `<span>🎨 ${activeScoreTheme.shortLabel}</span>`;
+        elBtnScoreTheme.title = `譜面高對比配色：${activeScoreTheme.name}（點擊切換：深黑／白紙／暖紙）`;
+      }
 
       if (!isHanonPlaying && elScoreStage) {
         elScoreStage.dataset.hanonPhase = 'idle';
@@ -7516,6 +7634,13 @@
         inputModule.dispatchAction('TOGGLE_HANON_PLAY_NOTES');
         const enabled = StateStore.getState().hanon?.playNotes !== false;
         showToast(enabled ? '音階彈奏聲音：開啟' : '音階彈奏聲音：關閉（僅保留節拍器）');
+      });
+
+      elBtnScoreTheme?.addEventListener('click', () => {
+        inputModule.dispatchAction('CYCLE_HANON_SCORE_THEME');
+        const themeId = StateStore.getState().hanon?.scoreTheme || 'dark-hc';
+        const theme = SCORE_THEMES[themeId] || SCORE_THEMES['dark-hc'];
+        showToast(`譜面高對比配色：${theme.name}`);
       });
 
       elBtnToggleBlankBar?.addEventListener('click', () => {
