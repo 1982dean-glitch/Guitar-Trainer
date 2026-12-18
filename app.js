@@ -1822,18 +1822,28 @@
       const harmGain = ctx.createGain();
       harmGain.gain.setValueAtTime(0.28, startTime);
 
-      // 模擬吉他撥弦亮度自然衰減的低通濾波包絡
+      // 模擬吉他撥弦亮度自然衰減的低通濾波包絡（依總時長動態調整）
+      const isLongNote = durationSec >= 0.75;
       filter.type = 'lowpass';
       filter.Q.setValueAtTime(1.2, startTime);
       filter.frequency.setValueAtTime(Math.min(6000, freq * 5), startTime);
       filter.frequency.exponentialRampToValueAtTime(
-        Math.max(240, freq * 1.45),
-        startTime + Math.min(0.42, durationSec * 0.65)
+        Math.max(isLongNote ? 320 : 240, freq * (isLongNote ? 1.75 : 1.45)),
+        startTime + (isLongNote ? Math.min(1.6, durationSec * 0.75) : Math.min(0.42, durationSec * 0.65))
       );
 
       noteGain.gain.setValueAtTime(0.0001, startTime);
       noteGain.gain.linearRampToValueAtTime(peakGain, startTime + 0.008);
-      noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+      if (isLongNote) {
+        const fadeOutSec = 0.032;
+        const decayEnd = startTime + Math.min(0.32, durationSec * 0.22);
+        const sustainEnd = Math.max(decayEnd + 0.04, startTime + durationSec - fadeOutSec);
+        noteGain.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain * 0.56), decayEnd);
+        noteGain.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain * 0.24), sustainEnd);
+        noteGain.gain.linearRampToValueAtTime(0.0001, startTime + durationSec);
+      } else {
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+      }
 
       oscMain.connect(filter);
       oscHarm.connect(harmGain);
@@ -7023,6 +7033,15 @@
         }
       }
 
+      // 古典指彈課程（含 p/i/m/a 或 Mel Bay 教材）及連結線延音目標音不自動補上撥片下撥記號 ⊓/∨
+      const isFingerstyleCourse = book === 'melbay' || notes.some((n) => !n.isRest && Boolean(n.rh));
+      notes.forEach((nt) => {
+        if (nt.isRest) return;
+        if (nt.isTiedContinuation || isFingerstyleCourse) {
+          nt.pk = '';
+        }
+      });
+
       let rawBarIdx = 0;
       if (isHanonPlaying) {
         rawBarIdx = inBlankBar ? resumeBarIndex : currentBarIndex;
@@ -7644,6 +7663,12 @@
 
           const noteCx = cx + (nt.noteheadDx || 0);
           let pkY;
+          let rhX = noteCx;
+          let rhY;
+          const lowerRhMaxY = showTab
+            ? (tabTop - 7) - 6
+            : (showFingering ? (fgY - 11) : rowVisualBottom) - 6;
+
           if (beamInfo) {
             const stemUp = nt.voiceRole === 'upper' ? true : (nt.voiceRole === 'lower' ? false : beamInfo.stemUp);
             const sx = noteCx + (stemUp ? 4.5 : -4.5);
@@ -7664,38 +7689,45 @@
               x1: sx, y1: cy, x2: sx, y2: stemEndY,
               stroke: theme.stem, 'stroke-width': 1.35
             }));
-            pkY = nt.voiceRole === 'lower'
-              ? Math.max(getStaffY(2), stemEndY) + 12
-              : (stemUp ? Math.min(getStaffY(10), stemEndY) - 8 : Math.min(getStaffY(10), cy) - 12);
-          } else {
-            pkY = nt.voiceRole === 'lower'
-              ? Math.max(getStaffY(2), cy) + 14
+            pkY = stemUp
+              ? Math.min(getStaffY(10), stemEndY) - 8
               : Math.min(getStaffY(10), cy) - 12;
+          } else {
+            pkY = Math.min(getStaffY(10), cy) - 12;
           }
 
-          // 右手撥弦標記（p/i/m/a，隨 showFingering 控制）或預設匹克撥弦符號（⊓/∨）
-          if (nt.rh) {
-            if (showFingering) {
-              const rhEl = createSvg('text', {
-                class: 'hanon-rh-text',
+          if (nt.voiceRole === 'lower') {
+            rhX = noteCx + 12;
+            rhY = Math.min(cy + 14, lowerRhMaxY);
+          } else {
+            rhY = pkY;
+          }
+
+          // 右手撥弦標記（p/i/m/a，隨 showFingering 控制）或預設匹克撥弦符號（⊓/∨）；連結線延音目標音不顯示撥弦記號
+          if (!nt.isTiedContinuation) {
+            if (nt.rh) {
+              if (showFingering) {
+                const rhEl = createSvg('text', {
+                  class: 'hanon-rh-text',
+                  x: rhX, y: rhY,
+                  'text-anchor': 'middle',
+                  fill: theme.picking,
+                  'font-size': 12.5,
+                  'font-weight': 700,
+                  'font-style': 'italic',
+                  'font-family': 'Georgia, serif'
+                });
+                rhEl.textContent = nt.rh;
+                hitGroup.appendChild(rhEl);
+              }
+            } else if (nt.pk) {
+              const pk = createSvg('text', {
                 x: noteCx, y: pkY,
-                'text-anchor': 'middle',
-                fill: theme.picking,
-                'font-size': 12.5,
-                'font-weight': 700,
-                'font-style': 'italic',
-                'font-family': 'Georgia, serif'
+                'text-anchor': 'middle', fill: theme.picking, 'font-size': 11
               });
-              rhEl.textContent = nt.rh;
-              hitGroup.appendChild(rhEl);
+              pk.textContent = nt.pk;
+              hitGroup.appendChild(pk);
             }
-          } else if (nt.pk) {
-            const pk = createSvg('text', {
-              x: noteCx, y: pkY,
-              'text-anchor': 'middle', fill: theme.picking, 'font-size': 11
-            });
-            pk.textContent = nt.pk;
-            hitGroup.appendChild(pk);
           }
 
           if (nt.accidental) {
