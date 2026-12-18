@@ -466,7 +466,7 @@
    *    所有設定（含弦組、把位範圍、轉位篩選、五度圈與 Up & Down）封裝於單一 AppState
    * ========================================================================== */
   const STORAGE_KEY = 'guitar_triad_trainer_app_state_v1';
-  const VALID_COURSE_BOOKS = ['hanon', 'melbay'];
+  const VALID_COURSE_BOOKS = ['hanon', 'melbay', 'classical'];
   const MIN_LOOP_BARS_CAP = 64;
 
   function getBookCoursesMap(bookId) {
@@ -475,6 +475,13 @@
         window.MELBAY_COURSES &&
         typeof window.MELBAY_COURSES === 'object'
         ? window.MELBAY_COURSES
+        : {};
+    }
+    if (bookId === 'classical') {
+      return typeof window !== 'undefined' &&
+        window.CLASSICAL_COURSES &&
+        typeof window.CLASSICAL_COURSES === 'object'
+        ? window.CLASSICAL_COURSES
         : {};
     }
     return typeof window !== 'undefined' &&
@@ -487,7 +494,8 @@
   function getAllLoadedCoursesMap() {
     return {
       ...getBookCoursesMap('hanon'),
-      ...getBookCoursesMap('melbay')
+      ...getBookCoursesMap('melbay'),
+      ...getBookCoursesMap('classical')
     };
   }
 
@@ -495,15 +503,17 @@
     const map = getBookCoursesMap(bookId);
     const keys = Object.keys(map);
     if (keys.length > 0) return keys;
-    return bookId === 'melbay'
-      ? ['mb1', 'mb2']
-      : ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex10'];
+    if (bookId === 'melbay' || bookId === 'classical') return [];
+    return ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex10'];
   }
 
   function findBookByExerciseId(exerciseId) {
     if (typeof exerciseId !== 'string' || !exerciseId) return null;
     if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('melbay'), exerciseId)) {
       return 'melbay';
+    }
+    if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('classical'), exerciseId)) {
+      return 'classical';
     }
     if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('hanon'), exerciseId)) {
       return 'hanon';
@@ -6598,7 +6608,8 @@
     const DIATONIC_LETTER_TO_STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
     const BOOK_LABELS = {
       hanon: '吉他哈農',
-      melbay: 'Mel Bay 視譜'
+      melbay: 'Mel Bay 視譜',
+      classical: 'Classical'
     };
     const COURSE_META_FALLBACK = {
       ex1: { id: 'ex1', code: 'EX-1', title: 'C 大調音階把位練習', tempoHint: '♩=60~108', barCount: 17 },
@@ -6609,9 +6620,7 @@
       ex6: { id: 'ex6', code: 'EX-6', title: 'A 自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 },
       ex7: { id: 'ex7', code: 'EX-7', title: '包含把位移動的哈農', tempoHint: '♩=60~108', barCount: 15 },
       ex8: { id: 'ex8', code: 'EX-8', title: '十二個調的自然小音階哈農', tempoHint: '♩=60~108', barCount: 15 },
-      ex10: { id: 'ex10', code: 'EX-10', title: '調性和弦分解和弦哈農', tempoHint: '♩=60~108', barCount: 16 },
-      mb1: { id: 'mb1', code: 'MB-1', title: '第 1 弦基礎視譜與休止符', tempoHint: '♩=60~84', barCount: 4 },
-      mb2: { id: 'mb2', code: 'MB-2', title: '3/4 拍圓舞曲與附點二分音符', tempoHint: '♩=72~96', barCount: 4 }
+      ex10: { id: 'ex10', code: 'EX-10', title: '調性和弦分解和弦哈農', tempoHint: '♩=60~108', barCount: 16 }
     };
     const DEFAULT_TICKS_PER_BAR = 16;
     const SUBDIVS_PER_BEAT = 4;
@@ -8338,8 +8347,8 @@
       elCourseList.innerHTML = '';
       const frag = document.createDocumentFragment();
 
-      if (safeBook === 'melbay') {
-        // Mel Bay 視譜：三層可折疊階層結構（章節 → 頁碼／單元 → 單首練習曲）
+      if (safeBook === 'melbay' || safeBook === 'classical') {
+        // Mel Bay / Classical：三層可折疊階層結構（章節 → 頁碼／單元 → 單首練習曲）
         const entries = courseOrder
           .map((id, idx) => ({ id, c: coursesMap[id] || COURSE_META_FALLBACK[id], idx }))
           .filter((item) => Boolean(item.c))
@@ -8349,6 +8358,14 @@
             return oa - ob;
           });
 
+        if (entries.length === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.className = 'hanon-note-readout';
+          emptyMsg.style.padding = '16px 8px';
+          emptyMsg.style.textAlign = 'center';
+          emptyMsg.textContent = `目前「${BOOK_LABELS[safeBook] || safeBook}」尚未匯入課程`;
+          frag.appendChild(emptyMsg);
+        } else {
         const chapterMap = new Map();
         entries.forEach(({ id, c }) => {
           const chName = c.chapter || '未分類章節';
@@ -8400,6 +8417,7 @@
           chDetails.appendChild(chBody);
           frag.appendChild(chDetails);
         });
+        }
       } else {
         // 吉他哈農：維持平鋪列表
         courseOrder.forEach((id) => {
