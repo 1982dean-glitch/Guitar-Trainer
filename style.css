@@ -3825,13 +3825,40 @@ body.is-hanon-tab .app-header {
 }
 
 .hanon-single-left {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.hanon-single-left .hanon-course-btn {
+  flex: 0 1 auto;
+  min-width: 86px;
+}
+
+.hanon-single-left .hanon-lesson-notes-btn {
+  flex: 0 0 auto;
+  padding: 0 10px;
 }
 
 .hanon-single-pedal,
 .hanon-single-transport,
 .hanon-single-actions {
   flex: 0 0 auto;
+}
+
+.hanon-single-pedal .btn-pedal-layer-badge {
+  padding: 0 10px;
+}
+
+.hanon-single-pedal .pedal-capture-input {
+  width: 96px;
+  padding: 0 8px;
+}
+
+@media (max-width: 1279px) {
+  .hanon-row-single .hanon-brand {
+    display: none;
+  }
 }
 
 .hanon-toolbox-trigger {
@@ -3841,14 +3868,50 @@ body.is-hanon-tab .app-header {
   white-space: nowrap;
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
+  .hanon-row-single {
+    gap: 5px;
+  }
+  .hanon-row-single .hanon-bpm-stepper {
+    gap: 2px;
+    padding: 2px 3px;
+  }
+  .hanon-row-single .hanon-bpm-btn {
+    min-width: 30px;
+    padding: 0 4px;
+  }
+  .hanon-row-single .hanon-bpm-val {
+    min-width: 32px;
+  }
+  .hanon-row-single .hanon-loop-group {
+    gap: 3px;
+    padding: 2px 5px;
+  }
+  .hanon-row-single .hanon-loop-select {
+    min-width: 40px;
+    padding: 0 4px;
+  }
+}
+
+@media (max-width: 940px) {
   .hanon-row-single {
     flex-wrap: wrap;
     gap: 6px;
   }
+  .hanon-single-left {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
   .hanon-toolbox-trigger-text {
     display: none;
   }
+}
+
+.hanon-courses-book-bar {
+  padding: 10px 16px 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .hanon-toolbox-body {
