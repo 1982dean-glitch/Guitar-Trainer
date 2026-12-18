@@ -122,6 +122,25 @@
           ]
         }
       ]
+    },
+    "melbay-test-polyphony": {
+      "id": "melbay-test-polyphony",
+      "code": "MB-TEST",
+      "title": "測試：3/4拍 + 弱起 + 雙聲部 + 連結線 + 休止符",
+      "description": "驗證擴充版 events 時間軸格式：包含 3/4 拍、第 0 小節弱起拍、低音＋旋律雙聲部同時發聲、跨小節連結線延音與四分休止符。",
+      "tempoHint": "♩=72",
+      "timeSignature": "3/4",
+      "pickupTicks": 4,
+      "bpm": 72,
+      "events": [
+        { "bar": 0, "tick": 0, "duration": 4, "string": 1, "fret": 0, "pitch": "E4", "rh": "a" },
+        { "bar": 1, "tick": 0, "duration": 12, "string": 5, "fret": 3, "pitch": "C3", "rh": "p", "lh": "3" },
+        { "bar": 1, "tick": 0, "duration": 4, "string": 1, "fret": 3, "pitch": "G4", "rh": "a", "lh": "4" },
+        { "bar": 1, "tick": 4, "duration": 4, "string": 2, "fret": 1, "pitch": "C4", "rh": "m", "lh": "1" },
+        { "bar": 1, "tick": 8, "duration": 4, "string": 3, "fret": 0, "pitch": "G3", "rh": "i", "tieToNext": true },
+        { "bar": 2, "tick": 0, "duration": 8, "string": 3, "fret": 0, "pitch": "G3" },
+        { "bar": 2, "tick": 8, "duration": 4, "isRest": true }
+      ]
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
