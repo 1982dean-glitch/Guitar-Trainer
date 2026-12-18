@@ -1592,6 +1592,9 @@
       }
 
       audioCtx = freshCtx;
+      hanonMasterGain = null;
+      hanonMasterCtx = null;
+      activeHanonVoices.clear();
       bindAudioStateListener(audioCtx);
       ensureVoiceBuffers(audioCtx);
       ctxNeedsRebuild = false;
@@ -1810,7 +1813,45 @@
       auditionMasterGain = null;
     }
 
-    function schedulePluckedTone(ctx, master, midi, startTime, durationSec, peakGain) {
+    let hanonMasterGain = null;
+    let hanonMasterCtx = null;
+    const activeHanonVoices = new Set();
+
+    function ensureHanonMasterGain(ctx) {
+      if (!ctx || ctx.state === 'closed') return null;
+      if (!hanonMasterGain || hanonMasterCtx !== ctx) {
+        hanonMasterGain = ctx.createGain();
+        hanonMasterGain.gain.setValueAtTime(0.8 * getVolumeScale('note', 0.8), ctx.currentTime);
+        hanonMasterGain.connect(ctx.destination);
+        hanonMasterCtx = ctx;
+      }
+      return hanonMasterGain;
+    }
+
+    function stopHanonVoices() {
+      const ctx = audioCtx;
+      const now = ctx && ctx.state !== 'closed' ? ctx.currentTime : 0;
+      const voices = Array.from(activeHanonVoices);
+      activeHanonVoices.clear();
+      voices.forEach((v) => {
+        try {
+          if (ctx && ctx.state !== 'closed') {
+            v.noteGain.gain.cancelScheduledValues(now);
+            v.noteGain.gain.setValueAtTime(Math.max(0.0001, v.noteGain.gain.value), now);
+            v.noteGain.gain.linearRampToValueAtTime(0.0001, now + 0.018);
+            v.oscMain.stop(now + 0.022);
+            v.oscHarm.stop(now + 0.022);
+          } else {
+            v.cleanup();
+          }
+        } catch (_err) {
+          v.cleanup();
+        }
+      });
+    }
+
+    function schedulePluckedTone(ctx, master, midi, startTime, durationSec, peakGain, options = {}) {
+      const { trackInAudition = true, voiceRegistry = null } = options;
       const freq = 440 * Math.pow(2, (midi - 69) / 12);
       const oscMain = ctx.createOscillator();
       const oscHarm = ctx.createOscillator();
@@ -1855,11 +1896,35 @@
       filter.connect(noteGain);
       noteGain.connect(master);
 
+      let cleaned = false;
+      const voiceHandle = {
+        oscMain,
+        oscHarm,
+        harmGain,
+        filter,
+        noteGain,
+        cleanup() {
+          if (cleaned) return;
+          cleaned = true;
+          if (voiceRegistry) voiceRegistry.delete(voiceHandle);
+          try { oscMain.disconnect(); } catch (_e) {}
+          try { oscHarm.disconnect(); } catch (_e) {}
+          try { harmGain.disconnect(); } catch (_e) {}
+          try { filter.disconnect(); } catch (_e) {}
+          try { noteGain.disconnect(); } catch (_e) {}
+        }
+      };
+
+      oscMain.onended = () => voiceHandle.cleanup();
+      if (voiceRegistry) voiceRegistry.add(voiceHandle);
+
       oscMain.start(startTime);
       oscHarm.start(startTime);
       oscMain.stop(startTime + durationSec + 0.02);
       oscHarm.stop(startTime + durationSec + 0.02);
-      auditionOscs.push(oscMain, oscHarm);
+      if (trackInAudition) {
+        auditionOscs.push(oscMain, oscHarm);
+      }
     }
 
     /**
@@ -1913,18 +1978,22 @@
       });
     }
 
-    function playHanonPluck(midi, durationSec = 0.35) {
+    function playHanonPluck(midi, durationSec = 0.35, options = {}) {
       const volScale = getVolumeScale('note', 0.8);
       if (volScale <= 0.001) return;
-      const ctx = ensureAudioContext(true);
+      const fromUserGesture = Boolean(options?.fromUserGesture);
+      const ctx = ensureAudioContext(fromUserGesture);
       if (!ctx || ctx.state === 'closed') return;
       if (ctx.state === 'suspended') {
         ctx.resume().catch(() => {});
       }
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.8 * volScale, ctx.currentTime);
-      master.connect(ctx.destination);
-      schedulePluckedTone(ctx, master, midi, ctx.currentTime + 0.005, durationSec, 0.34);
+      const master = ensureHanonMasterGain(ctx);
+      if (!master) return;
+      master.gain.setTargetAtTime(0.8 * volScale, ctx.currentTime, 0.01);
+      schedulePluckedTone(ctx, master, midi, ctx.currentTime + 0.005, durationSec, 0.34, {
+        trackInAudition: false,
+        voiceRegistry: activeHanonVoices
+      });
     }
 
     // 單次觸發節拍器滴答音（供哈農空白節拍器小節獨立計數使用）
@@ -2349,6 +2418,7 @@
       playTriadAudition,
       stopChordAudition,
       playHanonPluck,
+      stopHanonVoices,
       playClick,
       playSyncedSubdivision,
       isPlaying: () => isPlaying,
@@ -6684,6 +6754,9 @@
     let resumeBarIndex = 0;
     let playingExerciseId = null;
     let lastScoreSignature = '';
+    let lastFbBaseSignature = '';
+    let cachedCourseKey = '';
+    let cachedCourseBase = null;
     let lastScrolledBarIndex = -1;
     let lastScrolledRowIndex = -1;
     let noteBubbleTimer = null;
@@ -6840,7 +6913,7 @@
       return getBookCoursesMap(bookId);
     }
 
-    function getActiveData(state) {
+    function getActiveData(state, overrideBarIdx = null) {
       const h = state.hanon || { book: 'hanon', exercise: 'ex1', showTab: true, showFretboard: true };
       const book = VALID_COURSE_BOOKS.includes(h.book)
         ? h.book
@@ -6852,6 +6925,35 @@
           ? h.exercise
           : (bookOrder[0] || (book === 'melbay' ? 'mb1' : 'ex1'));
       const rawCourse = coursesMap?.[exId] || null;
+      const cacheKey = `${book}|${exId}`;
+
+      const attachActiveBar = (base) => {
+        if (!base.bars.length) {
+          return { ...base, minFret: 0, maxFret: 15, activeBarIndex: 0, activeBar: null };
+        }
+        let rawBarIdx = 0;
+        if (Number.isInteger(overrideBarIdx)) {
+          rawBarIdx = overrideBarIdx;
+        } else if (isHanonPlaying) {
+          rawBarIdx = inBlankBar ? resumeBarIndex : currentBarIndex;
+        } else if (activeNoteIndex >= 0 && base.notes[activeNoteIndex]) {
+          rawBarIdx = base.notes[activeNoteIndex].barIndex;
+        }
+        const activeBarIndex = Math.min(base.bars.length - 1, Math.max(0, rawBarIdx));
+        const activeBar = base.bars[activeBarIndex] || base.bars[0];
+        return {
+          ...base,
+          minFret: activeBar ? activeBar.minFret : 0,
+          maxFret: activeBar ? activeBar.maxFret : 15,
+          activeBarIndex,
+          activeBar
+        };
+      };
+
+      if (rawCourse && cachedCourseBase && cachedCourseKey === cacheKey) {
+        return attachActiveBar(cachedCourseBase);
+      }
+
       const fallbackMeta = COURSE_META_FALLBACK[exId] || { id: exId, code: exId.toUpperCase(), title: '', tempoHint: '' };
 
       const timeSignature =
@@ -7056,18 +7158,11 @@
         }
       });
 
-      let rawBarIdx = 0;
-      if (isHanonPlaying) {
-        rawBarIdx = inBlankBar ? resumeBarIndex : currentBarIndex;
-      } else if (activeNoteIndex >= 0 && notes[activeNoteIndex]) {
-        rawBarIdx = notes[activeNoteIndex].barIndex;
-      }
-      const activeBarIndex = Math.min(bars.length - 1, Math.max(0, rawBarIdx));
-      const activeBar = bars[activeBarIndex] || bars[0];
       const code = rawCourse.code || fallbackMeta.code;
       const title = rawCourse.title || fallbackMeta.title;
 
-      return {
+      cachedCourseKey = cacheKey;
+      cachedCourseBase = {
         book,
         id: rawCourse.id || exId,
         code,
@@ -7079,14 +7174,11 @@
         ticksPerBar,
         beatsPerBar,
         lessonNotes,
-        minFret: activeBar ? activeBar.minFret : 0,
-        maxFret: activeBar ? activeBar.maxFret : 15,
-        activeBarIndex,
-        activeBar,
         bars,
         rows: bars,
         notes
       };
+      return attachActiveBar(cachedCourseBase);
     }
 
     function ensureBeatDotsCount(beatsPerBar) {
@@ -8025,7 +8117,7 @@
             activeNoteIndices = new Set([nt.globalIdx]);
             const curBpm = StateStore.getState().metronome.bpm || 72;
             const sustainSec = Math.max(0.45, (nt.durationTicks * (60 / curBpm / 4)) * 0.92);
-            MetronomeEngine.playHanonPluck(nt.midi, sustainSec);
+            MetronomeEngine.playHanonPluck(nt.midi, sustainSec, { fromUserGesture: true });
             showNoteBubble(nt, e.currentTarget);
             syncScoreHighlights();
             renderFretboard(StateStore.getState(), getActiveData(StateStore.getState()));
@@ -8066,83 +8158,96 @@
 
       const getFretX = (f) => (f === 0 ? leftPad + openW / 2 : leftPad + openW + (f - 0.5) * fretW);
 
-      const svg = createSvg('svg', {
-        viewBox: `0 0 ${w} ${h}`,
-        class: 'hanon-fb-svg',
-        role: 'img',
-        'aria-label': '哈農把位 6 弦指板圖'
-      });
+      const fbBaseSignature = `${data.book}|${data.id}|${data.activeBarIndex}|${minFret}|${maxFret}|${tonicPc}|${totalFrets}`;
+      let activeLayer = elFbStage.querySelector('.hanon-fb-active-layer');
 
-      // 把位高亮框
-      const boxLeft = minFret === 0 ? leftPad : leftPad + openW + (minFret - 1) * fretW;
-      const boxRight = leftPad + openW + maxFret * fretW;
-      svg.appendChild(createSvg('rect', {
-        x: boxLeft, y: topY - 4, width: Math.max(24, boxRight - boxLeft), height: 5 * strGap + 8,
-        rx: 6, fill: 'rgba(56, 189, 248, 0.1)', stroke: '#38bdf8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
-      }));
-
-      // 琴衍與格數
-      for (let f = 0; f <= totalFrets; f++) {
-        if (f > 0) {
-          const lx = leftPad + openW + f * fretW;
-          svg.appendChild(createSvg('line', {
-            x1: lx, y1: topY, x2: lx, y2: topY + 5 * strGap,
-            stroke: f === 12 ? '#94a3b8' : '#475569', 'stroke-width': f === 12 ? 2.4 : 1.4
-          }));
-        }
-        const nt = createSvg('text', {
-          x: getFretX(f), y: topY + 5 * strGap + 22,
-          'text-anchor': 'middle',
-          fill: f >= minFret && f <= maxFret ? '#7dd3fc' : '#64748b',
-          'font-size': 12.5, 'font-weight': 700, 'font-family': 'monospace'
+      // 僅在換小節／換把位或首次渲染時重繪指板底圖，同小節內推進只更新高亮圓點層
+      if (fbBaseSignature !== lastFbBaseSignature || !activeLayer) {
+        lastFbBaseSignature = fbBaseSignature;
+        const svg = createSvg('svg', {
+          viewBox: `0 0 ${w} ${h}`,
+          class: 'hanon-fb-svg',
+          role: 'img',
+          'aria-label': '把位 6 弦指板圖'
         });
-        nt.textContent = String(f);
-        svg.appendChild(nt);
+
+        // 把位高亮框
+        const boxLeft = minFret === 0 ? leftPad : leftPad + openW + (minFret - 1) * fretW;
+        const boxRight = leftPad + openW + maxFret * fretW;
+        svg.appendChild(createSvg('rect', {
+          x: boxLeft, y: topY - 4, width: Math.max(24, boxRight - boxLeft), height: 5 * strGap + 8,
+          rx: 6, fill: 'rgba(56, 189, 248, 0.1)', stroke: '#38bdf8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+        }));
+
+        // 琴衍與格數
+        for (let f = 0; f <= totalFrets; f++) {
+          if (f > 0) {
+            const lx = leftPad + openW + f * fretW;
+            svg.appendChild(createSvg('line', {
+              x1: lx, y1: topY, x2: lx, y2: topY + 5 * strGap,
+              stroke: f === 12 ? '#94a3b8' : '#475569', 'stroke-width': f === 12 ? 2.4 : 1.4
+            }));
+          }
+          const nt = createSvg('text', {
+            x: getFretX(f), y: topY + 5 * strGap + 22,
+            'text-anchor': 'middle',
+            fill: f >= minFret && f <= maxFret ? '#7dd3fc' : '#64748b',
+            'font-size': 12.5, 'font-weight': 700, 'font-family': 'monospace'
+          });
+          nt.textContent = String(f);
+          svg.appendChild(nt);
+        }
+
+        // 6 條弦
+        MusicTheory.STANDARD_STRINGS.forEach((strInfo) => {
+          const y = topY + (strInfo.stringNumber - 1) * strGap;
+          const lbl = createSvg('text', {
+            x: leftPad - 10, y: y + 4.5,
+            'text-anchor': 'end', fill: '#94a3b8', 'font-size': 12.5, 'font-weight': 700
+          });
+          lbl.textContent = `${strInfo.stringNumber} ${strInfo.label}`;
+          svg.appendChild(lbl);
+
+          svg.appendChild(createSvg('line', {
+            x1: leftPad, y1: y, x2: w - 20, y2: y,
+            stroke: '#94a3b8', 'stroke-width': strInfo.gauge * 0.65, opacity: 0.72
+          }));
+        });
+
+        // 把位音點（高對比：調性主音珊瑚紅、其餘音亮金黃；雙字元音名自動縮小字級；自動跳過休止符）
+        const seen = new Set();
+        fbNotes.forEach((nt) => {
+          if (nt.isRest || nt.s === null || nt.f === null) return;
+          const key = `${nt.s}-${nt.f}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          const cx = getFretX(nt.f);
+          const cy = topY + (nt.s - 1) * strGap;
+          const isTonic = nt.pc === tonicPc;
+          const isMultiChar = nt.noteName.length >= 2;
+          svg.appendChild(createSvg('circle', {
+            cx, cy, r: 8.5,
+            fill: isTonic ? '#be123c' : '#1e293b',
+            stroke: isTonic ? '#fda4af' : '#fde047',
+            'stroke-width': 1.5
+          }));
+          const tx = createSvg('text', {
+            x: cx, y: cy + (isMultiChar ? 3.2 : 4), 'text-anchor': 'middle',
+            fill: isTonic ? '#ffffff' : '#fef08a',
+            'font-size': isMultiChar ? 9 : 11, 'font-weight': 800
+          });
+          tx.textContent = nt.noteName;
+          svg.appendChild(tx);
+        });
+
+        activeLayer = createSvg('g', { class: 'hanon-fb-active-layer' });
+        svg.appendChild(activeLayer);
+        elFbStage.innerHTML = '';
+        elFbStage.appendChild(svg);
       }
 
-      // 6 條弦
-      MusicTheory.STANDARD_STRINGS.forEach((strInfo) => {
-        const y = topY + (strInfo.stringNumber - 1) * strGap;
-        const lbl = createSvg('text', {
-          x: leftPad - 10, y: y + 4.5,
-          'text-anchor': 'end', fill: '#94a3b8', 'font-size': 12.5, 'font-weight': 700
-        });
-        lbl.textContent = `${strInfo.stringNumber} ${strInfo.label}`;
-        svg.appendChild(lbl);
-
-        svg.appendChild(createSvg('line', {
-          x1: leftPad, y1: y, x2: w - 20, y2: y,
-          stroke: '#94a3b8', 'stroke-width': strInfo.gauge * 0.65, opacity: 0.72
-        }));
-      });
-
-      // 把位音點（高對比：調性主音珊瑚紅、其餘音亮金黃；雙字元音名自動縮小字級；自動跳過休止符）
-      const seen = new Set();
-      fbNotes.forEach((nt) => {
-        if (nt.isRest || nt.s === null || nt.f === null) return;
-        const key = `${nt.s}-${nt.f}`;
-        if (seen.has(key)) return;
-        seen.add(key);
-        const cx = getFretX(nt.f);
-        const cy = topY + (nt.s - 1) * strGap;
-        const isTonic = nt.pc === tonicPc;
-        const isMultiChar = nt.noteName.length >= 2;
-        svg.appendChild(createSvg('circle', {
-          cx, cy, r: 8.5,
-          fill: isTonic ? '#be123c' : '#1e293b',
-          stroke: isTonic ? '#fda4af' : '#fde047',
-          'stroke-width': 1.5
-        }));
-        const tx = createSvg('text', {
-          x: cx, y: cy + (isMultiChar ? 3.2 : 4), 'text-anchor': 'middle',
-          fill: isTonic ? '#ffffff' : '#fef08a',
-          'font-size': isMultiChar ? 9 : 11, 'font-weight': 800
-        });
-        tx.textContent = nt.noteName;
-        svg.appendChild(tx);
-      });
-
-      // 當前音高亮（支援多聲部／和弦同時亮紅點；休止符不顯示紅點）
+      // 差異更新當前音高亮層（支援多聲部／和弦同時亮紅點；休止符不顯示紅點）
+      activeLayer.innerHTML = '';
       const fbHighlightSet = new Set(activeNoteIndices);
       if (activeNoteIndex >= 0) fbHighlightSet.add(activeNoteIndex);
       fbHighlightSet.forEach((gIdx) => {
@@ -8151,7 +8256,7 @@
         const cx = getFretX(cur.f);
         const cy = topY + (cur.s - 1) * strGap;
         const isMultiChar = cur.noteName.length >= 2;
-        svg.appendChild(createSvg('circle', {
+        activeLayer.appendChild(createSvg('circle', {
           cx, cy, r: 10.5, fill: '#ef4444', stroke: '#fecaca', 'stroke-width': 2
         }));
         const tx = createSvg('text', {
@@ -8160,11 +8265,8 @@
           'font-size': isMultiChar ? 10 : 12, 'font-weight': 800
         });
         tx.textContent = cur.noteName;
-        svg.appendChild(tx);
+        activeLayer.appendChild(tx);
       });
-
-      elFbStage.innerHTML = '';
-      elFbStage.appendChild(svg);
     }
 
     function renderCourseList(activeExId, bookId = 'hanon') {
@@ -8434,6 +8536,8 @@
         clearInterval(playTimer);
         playTimer = null;
       }
+      MetronomeEngine.stopHanonVoices();
+      WakeLockManager.syncWakeLock();
       activeNoteIndex = -1;
       activeNoteIndices.clear();
       inBlankBar = false;
@@ -8473,6 +8577,7 @@
       }
       MetronomeEngine.unlockFromGesture();
       isHanonPlaying = true;
+      WakeLockManager.syncWakeLock();
       playingExerciseId = initState.hanon?.exercise || 'ex1';
       const initLoop = getLoopBounds(initState.hanon, initData.bars.length);
       currentBarIndex = initLoop.startIdx;
@@ -8557,6 +8662,7 @@
             inBlankBar = true;
             blankTickIndex = 0;
             activeNoteIndex = -1;
+            activeNoteIndices.clear();
             MetronomeEngine.playSyncedSubdivision(0, 0, subdivMode, soundMode, curBpm);
             updateBeatDots(0, true, beatsPerBar);
             if (elScoreStage) {
@@ -8565,7 +8671,7 @@
             }
             syncScoreHighlights();
             scrollToBar(resumeBarIndex);
-            renderFretboard(state, data);
+            renderFretboard(state, getActiveData(state, resumeBarIndex));
             return;
           }
           currentBarIndex = nextBarIndex;
@@ -8616,7 +8722,7 @@
         }
         syncScoreHighlights();
         scrollToBar(currentBarIndex);
-        renderFretboard(state, data);
+        renderFretboard(state, getActiveData(state, currentBarIndex));
       };
 
       stepTick();
@@ -8866,11 +8972,13 @@
       restartIfPlaying,
       stepBar,
       cycleCourse,
+      isPlaying: () => isHanonPlaying,
       getPlaybackState
     };
   })();
 
   window.TriadTrainer.HanonModule = HanonModule;
+  WakeLockManager.setCondition(() => MetronomeEngine.isPlaying() || HanonModule.isPlaying());
 
   function init() {
     buildRootSelectorButtons();
