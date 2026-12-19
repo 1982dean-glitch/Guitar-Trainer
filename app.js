@@ -5504,7 +5504,7 @@
       elBtnToggleProgressionDrawer.setAttribute('aria-expanded', String(isProgOpen));
     }
     if (elProgressionDrawerBtnText) {
-      elProgressionDrawerBtnText.textContent = isProgOpen ? '收合進行' : '進行';
+      elProgressionDrawerBtnText.textContent = isProgOpen ? '進行中' : '進行';
     }
     if (elBtnDockProgression) {
       elBtnDockProgression.classList.toggle('is-open', isProgOpen);
