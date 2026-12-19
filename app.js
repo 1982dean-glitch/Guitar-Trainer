@@ -466,17 +466,10 @@
    *    所有設定（含弦組、把位範圍、轉位篩選、五度圈與 Up & Down）封裝於單一 AppState
    * ========================================================================== */
   const STORAGE_KEY = 'guitar_triad_trainer_app_state_v1';
-  const VALID_COURSE_BOOKS = ['hanon', 'melbay', 'classical'];
+  const VALID_COURSE_BOOKS = ['hanon', 'classical'];
   const MIN_LOOP_BARS_CAP = 64;
 
   function getBookCoursesMap(bookId) {
-    if (bookId === 'melbay') {
-      return typeof window !== 'undefined' &&
-        window.MELBAY_COURSES &&
-        typeof window.MELBAY_COURSES === 'object'
-        ? window.MELBAY_COURSES
-        : {};
-    }
     if (bookId === 'classical') {
       return typeof window !== 'undefined' &&
         window.CLASSICAL_COURSES &&
@@ -494,7 +487,6 @@
   function getAllLoadedCoursesMap() {
     return {
       ...getBookCoursesMap('hanon'),
-      ...getBookCoursesMap('melbay'),
       ...getBookCoursesMap('classical')
     };
   }
@@ -503,15 +495,12 @@
     const map = getBookCoursesMap(bookId);
     const keys = Object.keys(map);
     if (keys.length > 0) return keys;
-    if (bookId === 'melbay' || bookId === 'classical') return [];
+    if (bookId === 'classical') return [];
     return ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6', 'ex7', 'ex8', 'ex10'];
   }
 
   function findBookByExerciseId(exerciseId) {
     if (typeof exerciseId !== 'string' || !exerciseId) return null;
-    if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('melbay'), exerciseId)) {
-      return 'melbay';
-    }
     if (Object.prototype.hasOwnProperty.call(getBookCoursesMap('classical'), exerciseId)) {
       return 'classical';
     }
@@ -611,11 +600,11 @@
         activeTab: 'view-hanon'
       },
       hanon: {
-        book: 'hanon', // 'hanon' | 'melbay'
-        exercise: 'ex1', // 依教材動態載入（如 'ex1'..'ex10' 或 'mb1'..'mb2'）
+        book: 'hanon', // 'hanon' | 'classical'
+        exercise: 'ex1',
         lastExerciseByBook: {
           hanon: 'ex1',
-          melbay: 'mb1'
+          classical: ''
         },
         posIndex: 0, // 0..7
         bars: 2, // 2 | 8
@@ -808,14 +797,14 @@
             ? rawHanon.lastExerciseByBook
             : {};
         const hanonOrder = getBookCourseOrder('hanon');
-        const melbayOrder = getBookCourseOrder('melbay');
+        const classicalOrder = getBookCourseOrder('classical');
         const lastExerciseByBook = {
           hanon: Object.prototype.hasOwnProperty.call(getBookCoursesMap('hanon'), rawLastByBook.hanon)
             ? rawLastByBook.hanon
             : (book === 'hanon' ? exercise : (hanonOrder[0] || 'ex1')),
-          melbay: Object.prototype.hasOwnProperty.call(getBookCoursesMap('melbay'), rawLastByBook.melbay)
-            ? rawLastByBook.melbay
-            : (book === 'melbay' ? exercise : (melbayOrder[0] || 'mb1'))
+          classical: Object.prototype.hasOwnProperty.call(getBookCoursesMap('classical'), rawLastByBook.classical)
+            ? rawLastByBook.classical
+            : (book === 'classical' ? exercise : (classicalOrder[0] || ''))
         };
 
         const courseBars = getCourseMaxBars(book, exercise);
@@ -2760,7 +2749,7 @@
             const nextBook = VALID_COURSE_BOOKS.includes(payload) ? payload : 'hanon';
             const prevBook = VALID_COURSE_BOOKS.includes(s.hanon.book) ? s.hanon.book : 'hanon';
             if (!s.hanon.lastExerciseByBook || typeof s.hanon.lastExerciseByBook !== 'object') {
-              s.hanon.lastExerciseByBook = { hanon: 'ex1', melbay: 'mb1' };
+              s.hanon.lastExerciseByBook = { hanon: 'ex1', classical: '' };
             }
             if (s.hanon.exercise) {
               s.hanon.lastExerciseByBook[prevBook] = s.hanon.exercise;
@@ -2771,7 +2760,7 @@
             const nextEx =
               remembered && Object.prototype.hasOwnProperty.call(nextMap, remembered)
                 ? remembered
-                : (nextOrder[0] || (nextBook === 'melbay' ? 'mb1' : 'ex1'));
+                : (nextOrder[0] || (nextBook === 'classical' ? '' : 'ex1'));
 
             s.hanon.book = nextBook;
             s.hanon.exercise = nextEx;
@@ -2803,7 +2792,7 @@
             s.hanon.book = targetBook;
             s.hanon.exercise = validEx;
             if (!s.hanon.lastExerciseByBook || typeof s.hanon.lastExerciseByBook !== 'object') {
-              s.hanon.lastExerciseByBook = { hanon: 'ex1', melbay: 'mb1' };
+              s.hanon.lastExerciseByBook = { hanon: 'ex1', classical: '' };
             }
             s.hanon.lastExerciseByBook[targetBook] = validEx;
 
@@ -6608,7 +6597,6 @@
     const DIATONIC_LETTER_TO_STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
     const BOOK_LABELS = {
       hanon: '吉他哈農',
-      melbay: 'Mel Bay 視譜',
       classical: 'Classical'
     };
     const COURSE_META_FALLBACK = {
@@ -6932,7 +6920,7 @@
       const exId =
         typeof h.exercise === 'string' && Object.prototype.hasOwnProperty.call(coursesMap, h.exercise)
           ? h.exercise
-          : (bookOrder[0] || (book === 'melbay' ? 'mb1' : 'ex1'));
+          : (bookOrder[0] || (book === 'classical' ? '' : 'ex1'));
       const rawCourse = coursesMap?.[exId] || null;
       const cacheKey = `${book}|${exId}`;
 
@@ -7158,8 +7146,8 @@
         }
       }
 
-      // 古典指彈課程（含 p/i/m/a 或 Mel Bay 教材）及連結線延音目標音不自動補上撥片下撥記號 ⊓/∨
-      const isFingerstyleCourse = book === 'melbay' || notes.some((n) => !n.isRest && Boolean(n.rh));
+      // 古典指彈課程（含 p/i/m/a 或 Classical 教材）及連結線延音目標音不自動補上撥片下撥記號 ⊓/∨
+      const isFingerstyleCourse = book === 'classical' || notes.some((n) => !n.isRest && Boolean(n.rh));
       notes.forEach((nt) => {
         if (nt.isRest) return;
         if (nt.isTiedContinuation || isFingerstyleCourse) {
@@ -8347,8 +8335,8 @@
       elCourseList.innerHTML = '';
       const frag = document.createDocumentFragment();
 
-      if (safeBook === 'melbay' || safeBook === 'classical') {
-        // Mel Bay / Classical：三層可折疊階層結構（章節 → 頁碼／單元 → 單首練習曲）
+      if (safeBook === 'classical') {
+        // Classical：三層可折疊階層結構（章節 → 頁碼／單元 → 單首練習曲）
         const entries = courseOrder
           .map((id, idx) => ({ id, c: coursesMap[id] || COURSE_META_FALLBACK[id], idx }))
           .filter((item) => Boolean(item.c))
