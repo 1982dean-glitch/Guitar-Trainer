@@ -447,6 +447,269 @@
       return CIRCLE_OF_FIFTHS[nextIdx].pc;
     }
 
+    // 羅馬級數定義（7 個大調順階 + 5 個常用借用／副屬和弦，底層採相對半音差可一鍵轉 12 調）
+    const ROMAN_DEGREES = [
+      { id: 'I', roman: 'I', offset: 0, triadType: 'major', group: 'diatonic' },
+      { id: 'ii', roman: 'ii', offset: 2, triadType: 'minor', group: 'diatonic' },
+      { id: 'iii', roman: 'iii', offset: 4, triadType: 'minor', group: 'diatonic' },
+      { id: 'IV', roman: 'IV', offset: 5, triadType: 'major', group: 'diatonic' },
+      { id: 'V', roman: 'V', offset: 7, triadType: 'major', group: 'diatonic' },
+      { id: 'vi', roman: 'vi', offset: 9, triadType: 'minor', group: 'diatonic' },
+      { id: 'vii°', roman: 'vii°', offset: 11, triadType: 'diminished', group: 'diatonic' },
+      { id: 'II', roman: 'II', offset: 2, triadType: 'major', group: 'borrowed' },
+      { id: 'III', roman: 'III', offset: 4, triadType: 'major', group: 'borrowed' },
+      { id: 'iv', roman: 'iv', offset: 5, triadType: 'minor', group: 'borrowed' },
+      { id: 'VI', roman: 'VI', offset: 9, triadType: 'major', group: 'borrowed' },
+      { id: '♭VII', roman: '♭VII', offset: 10, triadType: 'major', group: 'borrowed' }
+    ];
+
+    const ROMAN_DEGREE_MAP = Object.fromEntries(ROMAN_DEGREES.map((d) => [d.id, d]));
+
+    // 可擴充預設和弦進行清單（日後僅需於此陣列新增項目即可自動出現於下拉選單）
+    const PROGRESSION_PRESETS = [
+      {
+        id: 'pop-1564',
+        label: '流行經典：I – V – vi – IV',
+        steps: [
+          { roman: 'I', bars: 1 },
+          { roman: 'V', bars: 1 },
+          { roman: 'vi', bars: 1 },
+          { roman: 'IV', bars: 1 }
+        ]
+      },
+      {
+        id: 'pop-6415',
+        label: '抒情循環：vi – IV – I – V',
+        steps: [
+          { roman: 'vi', bars: 1 },
+          { roman: 'IV', bars: 1 },
+          { roman: 'I', bars: 1 },
+          { roman: 'V', bars: 1 }
+        ]
+      },
+      {
+        id: 'pop-4536',
+        label: '王道進行：IV – V – iii – vi',
+        steps: [
+          { roman: 'IV', bars: 1 },
+          { roman: 'V', bars: 1 },
+          { roman: 'iii', bars: 1 },
+          { roman: 'vi', bars: 1 }
+        ]
+      },
+      {
+        id: 'pop-1364',
+        label: '借用經典：I – III – vi – IV',
+        steps: [
+          { roman: 'I', bars: 1 },
+          { roman: 'III', bars: 1 },
+          { roman: 'vi', bars: 1 },
+          { roman: 'IV', bars: 1 }
+        ]
+      },
+      {
+        id: 'pop-144m1',
+        label: '小四收尾：I – IV – iv – I',
+        steps: [
+          { roman: 'I', bars: 1 },
+          { roman: 'IV', bars: 1 },
+          { roman: 'iv', bars: 1 },
+          { roman: 'I', bars: 1 }
+        ]
+      },
+      {
+        id: 'jazz-251',
+        label: '爵士基礎：ii – V – I (1-1-2小節)',
+        steps: [
+          { roman: 'ii', bars: 1 },
+          { roman: 'V', bars: 1 },
+          { roman: 'I', bars: 2 }
+        ]
+      },
+      {
+        id: 'jazz-1625',
+        label: '爵士迴轉：I – vi – ii – V',
+        steps: [
+          { roman: 'I', bars: 1 },
+          { roman: 'vi', bars: 1 },
+          { roman: 'ii', bars: 1 },
+          { roman: 'V', bars: 1 }
+        ]
+      },
+      {
+        id: 'blues-12',
+        label: '12 小節藍調（I – IV – V）',
+        steps: [
+          { roman: 'I', bars: 4 },
+          { roman: 'IV', bars: 2 },
+          { roman: 'I', bars: 2 },
+          { roman: 'V', bars: 1 },
+          { roman: 'IV', bars: 1 },
+          { roman: 'I', bars: 2 }
+        ]
+      },
+      {
+        id: 'diatonic-asc',
+        label: '大調順階：I – ii – iii – IV – V – vi – vii°',
+        steps: [
+          { roman: 'I', bars: 1 },
+          { roman: 'ii', bars: 1 },
+          { roman: 'iii', bars: 1 },
+          { roman: 'IV', bars: 1 },
+          { roman: 'V', bars: 1 },
+          { roman: 'vi', bars: 1 },
+          { roman: 'vii°', bars: 1 }
+        ]
+      },
+      {
+        id: 'circle-4th',
+        label: '四度順階：I – IV – vii° – iii – vi – ii – V – I',
+        steps: [
+          { roman: 'I', bars: 1 },
+          { roman: 'IV', bars: 1 },
+          { roman: 'vii°', bars: 1 },
+          { roman: 'iii', bars: 1 },
+          { roman: 'vi', bars: 1 },
+          { roman: 'ii', bars: 1 },
+          { roman: 'V', bars: 1 },
+          { roman: 'I', bars: 1 }
+        ]
+      }
+    ];
+
+    function resolveRomanChord(keyPc, romanId, accidentalPref = 'auto') {
+      const safeKey = ((Number(keyPc) || 0) % 12 + 12) % 12;
+      const def = ROMAN_DEGREE_MAP[romanId] || ROMAN_DEGREE_MAP.I;
+      const chordRootPc = (safeKey + def.offset) % 12;
+      // 自動升降記號時，優先貼合當前調性的升降慣例
+      let effectivePref = accidentalPref;
+      if (accidentalPref === 'auto') {
+        const keyFlatPcs = new Set([1, 3, 5, 8, 10]); // Db, Eb, F, Ab, Bb
+        if (def.id === '♭VII' || def.id === 'iv') {
+          effectivePref = keyFlatPcs.has(safeKey) || safeKey === 0 ? 'flat' : 'auto';
+        } else if (keyFlatPcs.has(safeKey)) {
+          effectivePref = 'flat';
+        }
+      }
+      const triad = buildTriad(chordRootPc, def.triadType, effectivePref);
+      return {
+        roman: def.roman,
+        degreeDef: def,
+        triad
+      };
+    }
+
+    /**
+     * 計算整組和弦進行在指定弦組上的指型路線（支援就近導進＋起手把位錨點防漂移）
+     */
+    function computeProgressionRoute(keyPc, steps, options = {}) {
+      const {
+        stringSet = '1-2-3',
+        totalFrets = 15,
+        minFret = 0,
+        maxFret = 15,
+        accidentalPref = 'auto',
+        linkMode = 'voice-leading',
+        startInversion = 'auto'
+      } = options;
+
+      const resolvedSet = STRING_SETS[stringSet] ? stringSet : '1-2-3';
+      const hasCustomRange = minFret > 0 || maxFret < totalFrets;
+      const rangeCenter = hasCustomRange ? (minFret + maxFret) / 2 : 6;
+      const lockMin = hasCustomRange ? minFret : 5;
+      const lockMax = hasCustomRange ? maxFret : 9;
+      const lockCenter = (lockMin + lockMax) / 2;
+
+      const route = [];
+      let prevShape = null;
+      let anchorFret = rangeCenter;
+
+      (steps || []).forEach((stepObj, idx) => {
+        const resolved = resolveRomanChord(keyPc, stepObj.roman, accidentalPref);
+        const candidates = buildCloseVoicingsForSet(resolved.triad, resolvedSet, totalFrets);
+        let picked = null;
+
+        if (candidates.length > 0 && linkMode !== 'all') {
+          if (linkMode === 'position-lock') {
+            const inLock = candidates.filter((c) => c.minFret >= lockMin && c.maxFret <= lockMax);
+            const pool = inLock.length > 0 ? inLock : candidates;
+            if (idx === 0 && startInversion !== 'auto') {
+              const invPool = pool.filter((c) => c.inversion.id === startInversion);
+              const usePool = invPool.length > 0 ? invPool : pool;
+              picked = [...usePool].sort(
+                (a, b) => Math.abs(a.avgFret - lockCenter) - Math.abs(b.avgFret - lockCenter)
+              )[0];
+            } else if (!prevShape) {
+              picked = [...pool].sort(
+                (a, b) => Math.abs(a.avgFret - lockCenter) - Math.abs(b.avgFret - lockCenter)
+              )[0];
+            } else {
+              picked = [...pool].sort((a, b) => {
+                const distA =
+                  a.notes.reduce((s, n, i) => s + Math.abs(n.fret - prevShape.notes[i].fret), 0) +
+                  Math.abs(a.avgFret - lockCenter) * 0.25;
+                const distB =
+                  b.notes.reduce((s, n, i) => s + Math.abs(n.fret - prevShape.notes[i].fret), 0) +
+                  Math.abs(b.avgFret - lockCenter) * 0.25;
+                return distA - distB;
+              })[0];
+            }
+          } else {
+            // 就近聲部導進（Voice Leading）
+            if (idx === 0) {
+              const rangePool = hasCustomRange
+                ? candidates.filter((c) => c.minFret >= minFret && c.maxFret <= maxFret)
+                : candidates;
+              const basePool = rangePool.length > 0 ? rangePool : candidates;
+              const invPool =
+                startInversion !== 'auto'
+                  ? basePool.filter((c) => c.inversion.id === startInversion)
+                  : basePool;
+              const finalPool = invPool.length > 0 ? invPool : basePool;
+              picked = [...finalPool].sort(
+                (a, b) => Math.abs(a.avgFret - rangeCenter) - Math.abs(b.avgFret - rangeCenter)
+              )[0];
+              if (picked) anchorFret = picked.avgFret;
+            } else if (prevShape) {
+              let best = candidates[0];
+              let bestScore = Infinity;
+              candidates.forEach((cand) => {
+                const fingerDist = cand.notes.reduce(
+                  (sum, n, i) => sum + Math.abs(n.fret - prevShape.notes[i].fret),
+                  0
+                );
+                // 起手把位引力：防止多圈循環時把位逐漸漂移至高把位盡頭
+                const anchorPenalty = Math.abs(cand.avgFret - anchorFret) * 0.22;
+                const score = fingerDist + anchorPenalty;
+                if (score < bestScore) {
+                  bestScore = score;
+                  best = cand;
+                }
+              });
+              picked = best;
+            }
+          }
+        }
+
+        if (picked) prevShape = picked;
+        route.push({
+          stepIndex: idx,
+          roman: resolved.roman,
+          bars: stepObj.bars || 1,
+          triad: resolved.triad,
+          shape: picked,
+          allShapes: candidates
+        });
+      });
+
+      return {
+        stringSet: resolvedSet,
+        lockMin,
+        lockMax,
+        route
+      };
+    }
+
     return {
       ROOT_OPTIONS,
       CIRCLE_OF_FIFTHS,
@@ -454,10 +717,15 @@
       STANDARD_STRINGS,
       STRING_SETS,
       INVERSIONS,
+      ROMAN_DEGREES,
+      ROMAN_DEGREE_MAP,
+      PROGRESSION_PRESETS,
       buildTriad,
       findCloseVoicings,
       buildTraversalSequence,
-      stepCircleOfFifths
+      stepCircleOfFifths,
+      resolveRomanChord,
+      computeProgressionRoute
     };
   })();
 
@@ -543,6 +811,49 @@
     };
   }
 
+  function sanitizeProgressionState(rawProg) {
+    const defaultPreset = MusicTheory.PROGRESSION_PRESETS[0];
+    const presetId =
+      typeof rawProg?.presetId === 'string' &&
+      (rawProg.presetId === 'custom' ||
+        MusicTheory.PROGRESSION_PRESETS.some((p) => p.id === rawProg.presetId))
+        ? rawProg.presetId
+        : defaultPreset.id;
+
+    let steps = defaultPreset.steps.map((s) => ({ ...s }));
+    if (Array.isArray(rawProg?.steps) && rawProg.steps.length > 0) {
+      const cleaned = rawProg.steps
+        .slice(0, 12)
+        .map((item) => {
+          const roman = MusicTheory.ROMAN_DEGREE_MAP[item?.roman] ? item.roman : 'I';
+          const b = Number(item?.bars);
+          const bars = [1, 2, 4].includes(b) ? b : 1;
+          return { roman, bars };
+        });
+      if (cleaned.length > 0) steps = cleaned;
+    }
+
+    const curStepNum = Math.floor(Number(rawProg?.currentStep) || 0);
+    const currentStep = Math.max(0, Math.min(steps.length - 1, curStepNum));
+    const linkMode = ['voice-leading', 'position-lock', 'all'].includes(rawProg?.linkMode)
+      ? rawProg.linkMode
+      : 'voice-leading';
+    const startInversion = ['auto', 'root', 'first', 'second'].includes(rawProg?.startInversion)
+      ? rawProg.startInversion
+      : 'auto';
+
+    return {
+      enabled: Boolean(rawProg?.enabled),
+      presetId,
+      steps,
+      currentStep,
+      linkMode,
+      startInversion,
+      playChordOnStep:
+        typeof rawProg?.playChordOnStep === 'boolean' ? rawProg.playChordOnStep : true
+    };
+  }
+
   function createDefaultAppState() {
     return {
       app: 'Guitar Trainer',
@@ -596,6 +907,7 @@
         triggerMode: 'bars', // 'bars' (節拍器小節) | 'voicing' (行進循環)
         cyclesPerChange: 4
       },
+      progression: sanitizeProgressionState(null),
       ui: {
         activeTab: 'view-hanon'
       },
@@ -772,6 +1084,7 @@
       },
       metronome: sanitizeMetronomeState(raw.metronome),
       circle: sanitizeCircleState(raw.circle),
+      progression: sanitizeProgressionState(raw.progression),
       ui: {
         activeTab: ['view-hanon', 'view-fretboard', 'view-settings'].includes(activeTab)
           ? activeTab
@@ -2466,6 +2779,24 @@
       });
     }
 
+    function triggerProgressionChordAudition(options = {}) {
+      const { immediateOnCurrentBeat = false, fromUserGesture = false } = options;
+      const latest = StateStore.getState();
+      if (!latest.progression?.enabled || !latest.progression?.playChordOnStep) return;
+      const steps = latest.progression.steps || [];
+      if (!steps.length) return;
+      const idx = Math.max(0, Math.min(steps.length - 1, latest.progression.currentStep || 0));
+      const resolved = MusicTheory.resolveRomanChord(
+        latest.chord.rootPc,
+        steps[idx].roman,
+        latest.display.accidentalPref
+      );
+      MetronomeEngine.playTriadAudition(resolved.triad, latest.metronome.bpm, {
+        immediateOnCurrentBeat,
+        fromUserGesture
+      });
+    }
+
     function dispatchAction(actionType, payload) {
       switch (actionType) {
         case 'SET_ROOT':
@@ -2606,6 +2937,9 @@
           StateStore.update((s) => {
             const nextOpen = typeof payload === 'boolean' ? payload : !s.voicing.drawerOpen;
             s.voicing.drawerOpen = nextOpen;
+            if (nextOpen && s.progression.enabled) {
+              s.progression.enabled = false;
+            }
           });
           break;
         case 'TOGGLE_TRAVERSAL':
@@ -2728,8 +3062,11 @@
         case 'SET_CIRCLE_AUTO_ENABLED':
           StateStore.update(
             (s) => {
-              s.circle.autoEnabled =
-                typeof payload === 'boolean' ? payload : !s.circle.autoEnabled;
+              const nextVal = typeof payload === 'boolean' ? payload : !s.circle.autoEnabled;
+              s.circle.autoEnabled = nextVal;
+              if (nextVal && s.progression.enabled) {
+                s.progression.enabled = false;
+              }
             },
             { touchTimestamp: false }
           );
@@ -2891,6 +3228,131 @@
           StateStore.update((s) => {
             s.hanon.loopEnabled =
               typeof payload === 'boolean' ? payload : !s.hanon.loopEnabled;
+          });
+          break;
+        case 'TOGGLE_PROGRESSION_DRAWER':
+          StateStore.update((s) => {
+            const nextEnabled =
+              typeof payload === 'boolean' ? payload : !s.progression.enabled;
+            s.progression.enabled = nextEnabled;
+            if (nextEnabled) {
+              s.voicing.drawerOpen = false;
+              s.voicing.traversalEnabled = false;
+              s.circle.autoEnabled = false;
+            }
+          });
+          break;
+        case 'SET_PROGRESSION_PRESET': {
+          const preset = MusicTheory.PROGRESSION_PRESETS.find((p) => p.id === payload);
+          if (!preset) break;
+          StateStore.update((s) => {
+            s.progression.presetId = preset.id;
+            s.progression.steps = preset.steps.map((item) => ({ ...item }));
+            s.progression.currentStep = 0;
+          });
+          triggerProgressionChordAudition({ fromUserGesture: true });
+          break;
+        }
+        case 'SET_PROGRESSION_STEP': {
+          const isObj = payload && typeof payload === 'object';
+          const targetIdx = isObj ? Number(payload.index) : Number(payload);
+          const fromUserGesture = isObj ? payload.fromUserGesture !== false : true;
+          const immediateOnCurrentBeat = Boolean(isObj && payload.immediateOnCurrentBeat);
+          StateStore.update(
+            (s) => {
+              const len = s.progression.steps.length || 1;
+              s.progression.currentStep = Math.max(0, Math.min(len - 1, Math.floor(targetIdx || 0)));
+            },
+            { touchTimestamp: false }
+          );
+          triggerProgressionChordAudition({ fromUserGesture, immediateOnCurrentBeat });
+          break;
+        }
+        case 'STEP_PROGRESSION': {
+          const isObj = payload && typeof payload === 'object';
+          const delta = isObj ? Number(payload.delta) || 1 : Number(payload) || 1;
+          const fromUserGesture = isObj ? payload.fromUserGesture !== false : true;
+          const immediateOnCurrentBeat = Boolean(isObj && payload.immediateOnCurrentBeat);
+          StateStore.update(
+            (s) => {
+              const len = s.progression.steps.length || 1;
+              s.progression.currentStep = ((s.progression.currentStep + delta) % len + len) % len;
+            },
+            { touchTimestamp: false }
+          );
+          triggerProgressionChordAudition({ fromUserGesture, immediateOnCurrentBeat });
+          break;
+        }
+        case 'SET_PROGRESSION_LINK_MODE':
+          StateStore.update((s) => {
+            if (['voice-leading', 'position-lock', 'all'].includes(payload)) {
+              s.progression.linkMode = payload;
+            }
+          });
+          break;
+        case 'CYCLE_PROGRESSION_START_INVERSION': {
+          const order = ['auto', 'root', 'first', 'second'];
+          StateStore.update((s) => {
+            const cur = order.includes(s.progression.startInversion)
+              ? s.progression.startInversion
+              : 'auto';
+            s.progression.startInversion = order[(order.indexOf(cur) + 1) % order.length];
+          });
+          break;
+        }
+        case 'SET_PROGRESSION_UNIFORM_BARS': {
+          const bars = [1, 2, 4].includes(Number(payload)) ? Number(payload) : 1;
+          StateStore.update((s) => {
+            s.progression.steps = s.progression.steps.map((item) => ({ ...item, bars }));
+            s.progression.presetId = 'custom';
+          });
+          break;
+        }
+        case 'SET_PROGRESSION_SLOT_ROMAN': {
+          const idx = Math.floor(Number(payload?.index));
+          const roman = payload?.roman;
+          if (!MusicTheory.ROMAN_DEGREE_MAP[roman]) break;
+          StateStore.update((s) => {
+            if (idx >= 0 && idx < s.progression.steps.length) {
+              s.progression.steps[idx] = { ...s.progression.steps[idx], roman };
+              s.progression.presetId = 'custom';
+            }
+          });
+          break;
+        }
+        case 'SET_PROGRESSION_SLOT_BARS': {
+          const idx = Math.floor(Number(payload?.index));
+          const bars = [1, 2, 4].includes(Number(payload?.bars)) ? Number(payload.bars) : 1;
+          StateStore.update((s) => {
+            if (idx >= 0 && idx < s.progression.steps.length) {
+              s.progression.steps[idx] = { ...s.progression.steps[idx], bars };
+              s.progression.presetId = 'custom';
+            }
+          });
+          break;
+        }
+        case 'ADD_PROGRESSION_SLOT':
+          StateStore.update((s) => {
+            if (s.progression.steps.length >= 12) return;
+            const lastBars = s.progression.steps[s.progression.steps.length - 1]?.bars || 1;
+            s.progression.steps.push({ roman: 'I', bars: lastBars });
+            s.progression.presetId = 'custom';
+          });
+          break;
+        case 'REMOVE_PROGRESSION_SLOT':
+          StateStore.update((s) => {
+            if (s.progression.steps.length <= 2) return;
+            s.progression.steps.pop();
+            if (s.progression.currentStep >= s.progression.steps.length) {
+              s.progression.currentStep = s.progression.steps.length - 1;
+            }
+            s.progression.presetId = 'custom';
+          });
+          break;
+        case 'SET_PROGRESSION_AUDITION':
+          StateStore.update((s) => {
+            s.progression.playChordOnStep =
+              typeof payload === 'boolean' ? payload : !s.progression.playChordOnStep;
           });
           break;
         case 'SET_HANON_LOOP_RANGE':
@@ -4141,7 +4603,36 @@
   const elPopMetro = document.getElementById('pop-metro');
   const elPopHanonCourses = document.getElementById('pop-hanon-courses');
   const elPopHanonToolbox = document.getElementById('pop-hanon-toolbox');
+  const elPopProgression = document.getElementById('pop-progression');
   const popCloseButtons = Array.from(document.querySelectorAll('.pop-close-btn'));
+
+  // 和弦進行串接（Voice Leading）DOM 參照
+  const elBtnToggleProgressionDrawer = document.getElementById('btn-toggle-progression-drawer');
+  const elProgressionDrawerBtnText = document.getElementById('progression-drawer-btn-text');
+  const elBtnDockProgression = document.getElementById('btn-dock-progression');
+  const elDockProgressionLabel = document.getElementById('dock-progression-label');
+  const elProgRomanBadge = document.getElementById('prog-roman-badge');
+  const elProgNextPill = document.getElementById('prog-next-pill');
+  const elProgressionBar = document.getElementById('progression-bar');
+  const elProgKeyTag = document.getElementById('prog-key-tag');
+  const elSelectProgPreset = document.getElementById('select-prog-preset');
+  const elBtnProgEditor = document.getElementById('btn-prog-editor');
+  const elBtnProgStartInv = document.getElementById('btn-prog-start-inv');
+  const elBtnProgPrev = document.getElementById('btn-prog-prev');
+  const elBtnProgNext = document.getElementById('btn-prog-next');
+  const elProgressionStrip = document.getElementById('progression-strip');
+  const progLinkButtons = Array.from(document.querySelectorAll('.prog-link-btn'));
+  const elProgModalKeyLabel = document.getElementById('prog-modal-key-label');
+  const elProgEditorSlots = document.getElementById('prog-editor-slots');
+  const elProgSelectedSlotLabel = document.getElementById('prog-selected-slot-label');
+  const elProgPickerDiatonic = document.getElementById('prog-picker-diatonic');
+  const elProgPickerBorrowed = document.getElementById('prog-picker-borrowed');
+  const elBtnProgSlotAdd = document.getElementById('btn-prog-slot-add');
+  const elBtnProgSlotRemove = document.getElementById('btn-prog-slot-remove');
+  const elToggleProgAudition = document.getElementById('toggle-prog-audition');
+  const elBtnProgModalDone = document.getElementById('btn-prog-modal-done');
+  const progUniformBarsButtons = Array.from(document.querySelectorAll('.prog-uniform-bars-btn'));
+  const progSlotBarsButtons = Array.from(document.querySelectorAll('.prog-slot-bars-btn'));
 
   // 進階節拍器彈窗內部 DOM 參照
   const elBtnMetroPlay = document.getElementById('btn-metro-play');
@@ -4236,6 +4727,18 @@
     seenFirstBeat: false,
     completedCycles: 0
   };
+  const progBarProgress = {
+    seenFirstBeat: false,
+    completedBars: 0
+  };
+  let progEditorSelectedSlot = 0;
+
+  function resetProgressionBarProgress(keepFirstBeat = false) {
+    progBarProgress.completedBars = 0;
+    if (!keepFirstBeat) {
+      progBarProgress.seenFirstBeat = false;
+    }
+  }
 
   function resetCircleAutoProgress(keepFirstBeat = false) {
     circleAutoProgress.completedCycles = 0;
@@ -4327,7 +4830,8 @@
       filter: elPopFilter,
       metro: elPopMetro,
       hanonCourses: elPopHanonCourses,
-      hanonToolbox: elPopHanonToolbox
+      hanonToolbox: elPopHanonToolbox,
+      progression: elPopProgression
     };
     if (!sheets[name]) return;
     activePopoverName = name;
@@ -4337,6 +4841,8 @@
     });
     if (name === 'chord') {
       refreshCircleTurntablesOnly(StateStore.getState());
+    } else if (name === 'progression') {
+      renderProgressionEditorModal(StateStore.getState());
     } else if (
       name === 'hanonCourses' &&
       typeof window.TriadTrainer?.HanonModule?.renderCourseList === 'function'
@@ -4357,6 +4863,7 @@
     if (elPopMetro) elPopMetro.hidden = true;
     if (elPopHanonCourses) elPopHanonCourses.hidden = true;
     if (elPopHanonToolbox) elPopHanonToolbox.hidden = true;
+    if (elPopProgression) elPopProgression.hidden = true;
   }
 
   function refreshCircleTurntablesOnly(state) {
@@ -4485,6 +4992,7 @@
 
     if (!playing) {
       resetCircleAutoProgress(false);
+      resetProgressionBarProgress(false);
     }
     const latest = StateStore.getState();
     if (latest?.circle) {
@@ -4519,10 +5027,31 @@
       }
     }
 
-    // 節拍器小節自動換調：於每個小節第 1 拍（beatIdx === 0）累計並於達到循環次數時自動旋轉五度圈
+    // 節拍器小節推進：和弦進行串接（支援各格獨立小節數）或五度圈自動換調
     if (beatIdx === 0) {
       const state = StateStore.getState();
-      if (state.circle.autoEnabled && state.circle.triggerMode === 'bars') {
+      if (state.ui.activeTab === 'view-fretboard' && state.progression?.enabled) {
+        const steps = state.progression.steps || [];
+        if (steps.length > 0) {
+          const curIdx = Math.max(0, Math.min(steps.length - 1, state.progression.currentStep || 0));
+          const targetBars = steps[curIdx]?.bars || 1;
+          if (!progBarProgress.seenFirstBeat) {
+            progBarProgress.seenFirstBeat = true;
+            progBarProgress.completedBars = 0;
+          } else {
+            progBarProgress.completedBars += 1;
+            if (progBarProgress.completedBars >= targetBars) {
+              progBarProgress.completedBars = 0;
+              selectedCellKey = null;
+              inputModule.dispatchAction('STEP_PROGRESSION', {
+                delta: 1,
+                fromUserGesture: false,
+                immediateOnCurrentBeat: true
+              });
+            }
+          }
+        }
+      } else if (state.circle.autoEnabled && state.circle.triggerMode === 'bars') {
         if (!circleAutoProgress.seenFirstBeat) {
           circleAutoProgress.seenFirstBeat = true;
           refreshCircleTurntablesOnly(state);
@@ -4919,21 +5448,304 @@
     elFretboardScroll.scrollTo({ left: targetLeft, behavior: 'smooth' });
   }
 
+  function buildProgressionPresetOptions() {
+    if (!elSelectProgPreset) return;
+    elSelectProgPreset.innerHTML = '';
+    MusicTheory.PROGRESSION_PRESETS.forEach((preset) => {
+      const opt = document.createElement('option');
+      opt.value = preset.id;
+      opt.textContent = preset.label;
+      elSelectProgPreset.appendChild(opt);
+    });
+    const customOpt = document.createElement('option');
+    customOpt.value = 'custom';
+    customOpt.textContent = '★ 自訂進行';
+    elSelectProgPreset.appendChild(customOpt);
+  }
+
+  function getProgressionContext(state) {
+    const prog = state.progression;
+    if (!prog || !prog.enabled || !Array.isArray(prog.steps) || prog.steps.length === 0) {
+      return null;
+    }
+    const keyTriad = MusicTheory.buildTriad(state.chord.rootPc, 'major', state.display.accidentalPref);
+    const computed = MusicTheory.computeProgressionRoute(state.chord.rootPc, prog.steps, {
+      stringSet: state.filters.stringSet === 'all' ? '1-2-3' : state.filters.stringSet,
+      totalFrets: state.fretboard.maxFrets,
+      minFret: state.filters.minFret,
+      maxFret: state.filters.maxFret,
+      accidentalPref: state.display.accidentalPref,
+      linkMode: prog.linkMode,
+      startInversion: prog.startInversion
+    });
+    const safeStep = Math.max(0, Math.min(computed.route.length - 1, prog.currentStep || 0));
+    const currentEntry = computed.route[safeStep];
+    const nextIdx = (safeStep + 1) % computed.route.length;
+    const nextEntry = computed.route[nextIdx];
+    return {
+      keyName: keyTriad.rootName,
+      stringSet: computed.stringSet,
+      lockMin: computed.lockMin,
+      lockMax: computed.lockMax,
+      route: computed.route,
+      safeStep,
+      currentEntry,
+      nextIdx,
+      nextEntry
+    };
+  }
+
+  function renderProgressionBarUi(state, progCtx) {
+    const isProgOpen = Boolean(state.progression?.enabled);
+    if (elProgressionBar) elProgressionBar.hidden = !isProgOpen;
+
+    if (elBtnToggleProgressionDrawer) {
+      elBtnToggleProgressionDrawer.classList.toggle('is-open', isProgOpen);
+      elBtnToggleProgressionDrawer.setAttribute('aria-expanded', String(isProgOpen));
+    }
+    if (elProgressionDrawerBtnText) {
+      elProgressionDrawerBtnText.textContent = isProgOpen ? '收合進行' : '進行';
+    }
+    if (elBtnDockProgression) {
+      elBtnDockProgression.classList.toggle('is-open', isProgOpen);
+    }
+    if (elDockProgressionLabel) {
+      elDockProgressionLabel.textContent = isProgOpen ? '進行中' : '進行';
+    }
+
+    if (!isProgOpen || !progCtx) {
+      if (elProgRomanBadge) elProgRomanBadge.hidden = true;
+      if (elProgNextPill) elProgNextPill.hidden = true;
+      return;
+    }
+
+    const prog = state.progression;
+    if (elProgRomanBadge) {
+      elProgRomanBadge.hidden = false;
+      elProgRomanBadge.textContent = progCtx.currentEntry.roman;
+    }
+    if (elProgNextPill) {
+      const showNext = progCtx.route.length > 1;
+      elProgNextPill.hidden = !showNext;
+      if (showNext) {
+        elProgNextPill.textContent = `下個：${progCtx.nextEntry.roman} · ${progCtx.nextEntry.triad.shortSymbol}`;
+      }
+    }
+    if (elProgKeyTag) {
+      elProgKeyTag.textContent = `${progCtx.keyName} 大調`;
+    }
+    if (elSelectProgPreset) {
+      elSelectProgPreset.value = prog.presetId || 'custom';
+    }
+
+    progLinkButtons.forEach((btn) => {
+      const active = btn.dataset.progLink === prog.linkMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+
+    const START_INV_LABELS = {
+      auto: '起手：自動',
+      root: '起手：原位',
+      first: '起手：一轉',
+      second: '起手：二轉'
+    };
+    if (elBtnProgStartInv) {
+      elBtnProgStartInv.textContent = START_INV_LABELS[prog.startInversion] || '起手：自動';
+      elBtnProgStartInv.classList.toggle('is-active', prog.startInversion !== 'auto');
+      elBtnProgStartInv.disabled = prog.linkMode === 'all';
+    }
+
+    if (elProgressionStrip) {
+      elProgressionStrip.innerHTML = '';
+      progCtx.route.forEach((entry, idx) => {
+        const isCurrent = idx === progCtx.safeStep;
+        const isNext = idx === progCtx.nextIdx && progCtx.route.length > 1;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `prog-cell${isCurrent ? ' is-current' : isNext ? ' is-next' : ''}`;
+        cell.setAttribute('role', 'listitem');
+        cell.setAttribute(
+          'aria-label',
+          `第 ${idx + 1} 格：${entry.roman} ${entry.triad.displayName}，${entry.bars} 小節`
+        );
+
+        const topRow = document.createElement('div');
+        topRow.className = 'prog-cell-top';
+
+        const romanEl = document.createElement('span');
+        romanEl.className = 'prog-cell-roman';
+        romanEl.textContent = entry.roman;
+
+        const metaEl = document.createElement('span');
+        metaEl.className = 'prog-cell-meta';
+        const barHint = entry.bars > 1 ? `${entry.bars}小節` : '';
+        metaEl.textContent = isCurrent
+          ? barHint ? `● ${barHint}` : '●'
+          : isNext
+            ? barHint ? `NEXT · ${barHint}` : 'NEXT'
+            : barHint || `#${idx + 1}`;
+
+        topRow.appendChild(romanEl);
+        topRow.appendChild(metaEl);
+
+        const chordEl = document.createElement('div');
+        chordEl.className = 'prog-cell-chord';
+        chordEl.textContent = entry.triad.shortSymbol;
+
+        cell.appendChild(topRow);
+        cell.appendChild(chordEl);
+
+        cell.addEventListener('click', () => {
+          selectedCellKey = null;
+          resetProgressionBarProgress(MetronomeEngine.isPlaying());
+          inputModule.dispatchAction('SET_PROGRESSION_STEP', {
+            index: idx,
+            fromUserGesture: true
+          });
+        });
+
+        elProgressionStrip.appendChild(cell);
+      });
+    }
+  }
+
+  function renderProgressionEditorModal(state) {
+    if (!elPopProgression || elPopProgression.hidden) return;
+    const prog = state.progression;
+    const steps = prog.steps || [];
+    if (progEditorSelectedSlot >= steps.length) {
+      progEditorSelectedSlot = Math.max(0, steps.length - 1);
+    }
+
+    const keyTriad = MusicTheory.buildTriad(state.chord.rootPc, 'major', state.display.accidentalPref);
+    if (elProgModalKeyLabel) {
+      elProgModalKeyLabel.textContent = `${keyTriad.rootName} 大調`;
+    }
+
+    const allSameBars = steps.length > 0 && steps.every((s) => s.bars === steps[0].bars);
+    progUniformBarsButtons.forEach((btn) => {
+      const val = Number(btn.dataset.uniformBars);
+      btn.classList.toggle('is-active', allSameBars && steps[0].bars === val);
+    });
+
+    if (elBtnProgSlotAdd) elBtnProgSlotAdd.disabled = steps.length >= 12;
+    if (elBtnProgSlotRemove) elBtnProgSlotRemove.disabled = steps.length <= 2;
+
+    if (elProgEditorSlots) {
+      elProgEditorSlots.innerHTML = '';
+      steps.forEach((stepObj, idx) => {
+        const resolved = MusicTheory.resolveRomanChord(
+          state.chord.rootPc,
+          stepObj.roman,
+          state.display.accidentalPref
+        );
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        slotBtn.className = `prog-editor-slot${idx === progEditorSelectedSlot ? ' is-selected' : ''}`;
+        slotBtn.setAttribute('role', 'option');
+        slotBtn.setAttribute('aria-selected', String(idx === progEditorSelectedSlot));
+
+        slotBtn.innerHTML = `
+          <div class="prog-editor-slot-head">
+            <span>第 ${idx + 1} 格</span>
+            <span class="prog-editor-slot-bars-badge">${stepObj.bars} 小節</span>
+          </div>
+          <div class="prog-editor-slot-main">
+            <span class="prog-editor-slot-roman">${resolved.roman}</span>
+            <span class="prog-editor-slot-chord">${resolved.triad.shortSymbol}</span>
+          </div>
+        `;
+        slotBtn.addEventListener('click', () => {
+          progEditorSelectedSlot = idx;
+          renderProgressionEditorModal(StateStore.getState());
+        });
+        elProgEditorSlots.appendChild(slotBtn);
+      });
+    }
+
+    const activeSlot = steps[progEditorSelectedSlot] || { roman: 'I', bars: 1 };
+    if (elProgSelectedSlotLabel) {
+      elProgSelectedSlotLabel.textContent = `第 ${progEditorSelectedSlot + 1} 格（${activeSlot.roman}）`;
+    }
+    progSlotBarsButtons.forEach((btn) => {
+      const active = Number(btn.dataset.slotBars) === activeSlot.bars;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+
+    const renderPickerGroup = (container, groupName) => {
+      if (!container) return;
+      container.innerHTML = '';
+      MusicTheory.ROMAN_DEGREES.filter((d) => d.group === groupName).forEach((deg) => {
+        const resolved = MusicTheory.resolveRomanChord(
+          state.chord.rootPc,
+          deg.id,
+          state.display.accidentalPref
+        );
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `prog-picker-btn${groupName === 'borrowed' ? ' is-borrowed' : ''}`;
+        btn.innerHTML = `
+          <span class="prog-picker-roman">${deg.roman}</span>
+          <span class="prog-picker-chord">${resolved.triad.shortSymbol}</span>
+        `;
+        btn.addEventListener('click', () => {
+          inputModule.dispatchAction('SET_PROGRESSION_SLOT_ROMAN', {
+            index: progEditorSelectedSlot,
+            roman: deg.id
+          });
+          const latestLen = StateStore.getState().progression.steps.length;
+          progEditorSelectedSlot = (progEditorSelectedSlot + 1) % latestLen;
+          renderProgressionEditorModal(StateStore.getState());
+        });
+        container.appendChild(btn);
+      });
+    };
+
+    renderPickerGroup(elProgPickerDiatonic, 'diatonic');
+    renderPickerGroup(elProgPickerBorrowed, 'borrowed');
+
+    if (elToggleProgAudition) {
+      elToggleProgAudition.checked = Boolean(prog.playChordOnStep);
+    }
+  }
+
   function renderApp(state) {
+    const progCtx = getProgressionContext(state);
+    const isProgActive = Boolean(progCtx);
+    const baseCtx = getPracticeContext(state);
     const {
-      triad,
-      effectiveStringSet,
-      isCrossingMode,
-      allMatchedVoicings,
-      inRangeVoicings,
+      allMatchedVoicings: baseMatchedVoicings,
+      inRangeVoicings: baseInRangeVoicings,
       sequence,
       safeStep,
       currentStepEntry,
-      activeVoicing,
       activeColumnVoicingIds
-    } = getPracticeContext(state);
+    } = baseCtx;
 
-    const isTraversalMode = Boolean(state.voicing.traversalEnabled);
+    // 進行模式啟用時，舞台顯示當前進行格子換算後的實際和弦與對應指型（只顯示新和弦，保持極簡）
+    const triad = isProgActive ? progCtx.currentEntry.triad : baseCtx.triad;
+    const isProgSingleFocus =
+      isProgActive && state.progression.linkMode !== 'all' && Boolean(progCtx.currentEntry.shape);
+    const effectiveStringSet = isProgActive ? progCtx.stringSet : baseCtx.effectiveStringSet;
+    const isCrossingMode = isProgActive ? false : baseCtx.isCrossingMode;
+    const focusedProgShape = isProgSingleFocus
+      ? { ...progCtx.currentEntry.shape, inFretRange: true }
+      : null;
+    const allMatchedVoicings = isProgActive
+      ? focusedProgShape
+        ? [focusedProgShape]
+        : progCtx.currentEntry.allShapes.map((s) => ({ ...s, inFretRange: true }))
+      : baseMatchedVoicings;
+    const inRangeVoicings = isProgActive
+      ? focusedProgShape
+        ? [focusedProgShape]
+        : progCtx.currentEntry.allShapes.map((s) => ({ ...s, inFretRange: true }))
+      : baseInRangeVoicings;
+    const activeVoicing = isProgActive ? focusedProgShape : baseCtx.activeVoicing;
+
+    const isTraversalMode = isProgActive ? false : Boolean(state.voicing.traversalEnabled);
     if (!isTraversalMode && autoplayTimer) {
       stopAutoplay(true);
     }
@@ -4987,11 +5799,16 @@
       elRailChordAuditionText.textContent = isAuditionOn ? '換調試聽：開' : '換調試聽：關';
     }
 
-    const isVoicingDrawerOpen = Boolean(state.voicing.drawerOpen);
+    const isVoicingDrawerOpen = Boolean(state.voicing.drawerOpen) && !isProgActive;
     document.body.classList.toggle(
       'has-bottom-drawer',
-      isFretboardTab && isVoicingDrawerOpen
+      isFretboardTab && (isVoicingDrawerOpen || isProgActive)
     );
+
+    renderProgressionBarUi(state, progCtx);
+    if (activePopoverName === 'progression') {
+      renderProgressionEditorModal(state);
+    }
 
     if (elCloseVoicingBar) {
       elCloseVoicingBar.hidden = !isVoicingDrawerOpen;
@@ -5222,7 +6039,12 @@
     }
 
     if (!selectedCellKey) {
-      if (isTraversalMode && activeVoicing) {
+      if (isProgActive && activeVoicing) {
+        const voicingDesc = activeVoicing.notes
+          .map((n) => `${n.stringNumber}弦${n.fret}格(${n.tone.noteName})`)
+          .join(' · ');
+        elNoteInspector.textContent = `${progCtx.currentEntry.roman} · ${activeVoicing.inversion.nameZh}：${voicingDesc}`;
+      } else if (isTraversalMode && activeVoicing) {
         const shortInvName =
           activeVoicing.inversion.id === 'root'
             ? '原位'
@@ -5276,13 +6098,41 @@
       }
     }
 
+    const effectiveFiltersForRender =
+      isProgActive && state.progression.linkMode === 'position-lock'
+        ? {
+            ...state.filters,
+            stringSet: progCtx.stringSet,
+            inversion: 'all',
+            minFret: progCtx.lockMin,
+            maxFret: progCtx.lockMax
+          }
+        : isProgActive
+          ? {
+              ...state.filters,
+              stringSet: progCtx.stringSet,
+              inversion: 'all'
+            }
+          : state.filters;
+
+    const effectiveVoicingForRender = isProgSingleFocus
+      ? {
+          ...state.voicing,
+          traversalEnabled: true,
+          viewStyle: 'step',
+          direction: 'up'
+        }
+      : isProgActive
+        ? { ...state.voicing, traversalEnabled: false }
+        : state.voicing;
+
     const renderMeta = FretboardRenderer.render(elFretboardStage, triad, {
       totalFrets,
       displayMode: state.display.mode,
-      filters: state.filters,
-      voicingState: state.voicing,
+      filters: effectiveFiltersForRender,
+      voicingState: effectiveVoicingForRender,
       effectiveStringSet,
-      activeColumnVoicingIds,
+      activeColumnVoicingIds: isProgActive ? null : activeColumnVoicingIds,
       allMatchedVoicings,
       inRangeVoicings,
       activeVoicingId: activeVoicing ? activeVoicing.id : null,
@@ -5592,6 +6442,97 @@
     elBtnDockVoicing?.addEventListener('click', () => {
       inputModule.dispatchAction('TOGGLE_VOICING_DRAWER');
     });
+    const handleToggleProgression = () => {
+      selectedCellKey = null;
+      resetProgressionBarProgress(MetronomeEngine.isPlaying());
+      inputModule.dispatchAction('TOGGLE_PROGRESSION_DRAWER');
+      const st = StateStore.getState();
+      if (st.progression.enabled) {
+        showToast('已開啟和弦進行串接（轉動五度圈可一鍵轉 12 調）');
+      }
+    };
+    elBtnToggleProgressionDrawer?.addEventListener('click', handleToggleProgression);
+    elBtnDockProgression?.addEventListener('click', handleToggleProgression);
+
+    elSelectProgPreset?.addEventListener('change', () => {
+      const val = elSelectProgPreset.value;
+      if (val === 'custom') {
+        openPopover('progression');
+        return;
+      }
+      selectedCellKey = null;
+      resetProgressionBarProgress(MetronomeEngine.isPlaying());
+      inputModule.dispatchAction('SET_PROGRESSION_PRESET', val);
+    });
+
+    elBtnProgEditor?.addEventListener('click', () => openPopover('progression'));
+
+    progLinkButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedCellKey = null;
+        inputModule.dispatchAction('SET_PROGRESSION_LINK_MODE', btn.dataset.progLink);
+      });
+    });
+
+    elBtnProgStartInv?.addEventListener('click', () => {
+      selectedCellKey = null;
+      inputModule.dispatchAction('CYCLE_PROGRESSION_START_INVERSION');
+      const labels = { auto: '自動', root: '原位', first: '一轉', second: '二轉' };
+      const nextInv = StateStore.getState().progression.startInversion;
+      showToast(`起手轉位：${labels[nextInv] || '自動'}`);
+    });
+
+    elBtnProgPrev?.addEventListener('click', () => {
+      selectedCellKey = null;
+      resetProgressionBarProgress(MetronomeEngine.isPlaying());
+      inputModule.dispatchAction('STEP_PROGRESSION', { delta: -1, fromUserGesture: true });
+    });
+
+    elBtnProgNext?.addEventListener('click', () => {
+      selectedCellKey = null;
+      resetProgressionBarProgress(MetronomeEngine.isPlaying());
+      inputModule.dispatchAction('STEP_PROGRESSION', { delta: 1, fromUserGesture: true });
+    });
+
+    progUniformBarsButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bars = Number(btn.dataset.uniformBars) || 1;
+        resetProgressionBarProgress(MetronomeEngine.isPlaying());
+        inputModule.dispatchAction('SET_PROGRESSION_UNIFORM_BARS', bars);
+        showToast(`整組已套用：每格 ${bars} 小節`);
+      });
+    });
+
+    progSlotBarsButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bars = Number(btn.dataset.slotBars) || 1;
+        resetProgressionBarProgress(MetronomeEngine.isPlaying());
+        inputModule.dispatchAction('SET_PROGRESSION_SLOT_BARS', {
+          index: progEditorSelectedSlot,
+          bars
+        });
+      });
+    });
+
+    elBtnProgSlotAdd?.addEventListener('click', () => {
+      inputModule.dispatchAction('ADD_PROGRESSION_SLOT');
+      const len = StateStore.getState().progression.steps.length;
+      progEditorSelectedSlot = len - 1;
+      renderProgressionEditorModal(StateStore.getState());
+    });
+
+    elBtnProgSlotRemove?.addEventListener('click', () => {
+      inputModule.dispatchAction('REMOVE_PROGRESSION_SLOT');
+      const len = StateStore.getState().progression.steps.length;
+      if (progEditorSelectedSlot >= len) progEditorSelectedSlot = len - 1;
+      renderProgressionEditorModal(StateStore.getState());
+    });
+
+    elToggleProgAudition?.addEventListener('change', () => {
+      inputModule.dispatchAction('SET_PROGRESSION_AUDITION', Boolean(elToggleProgAudition.checked));
+    });
+
+    elBtnProgModalDone?.addEventListener('click', closePopover);
     elBtnDockSettings?.addEventListener('click', () => {
       closePopover();
       stopAutoplay(true);
@@ -5999,6 +6940,23 @@
         showToast(`踏板 L${pedalLayer}：此按鍵尚未設定功能`);
       };
 
+      const actionStepProgressionOrCircle = (step) => {
+        const st = getState();
+        if (st.progression?.enabled) {
+          selectedCellKey = null;
+          resetProgressionBarProgress(MetronomeEngine.isPlaying());
+          dispatchAction('STEP_PROGRESSION', { delta: step, fromUserGesture: true });
+          const nextCtx = getProgressionContext(getState());
+          if (nextCtx) {
+            showToast(
+              `踏板 L1：進行 ${nextCtx.safeStep + 1}/${nextCtx.route.length} · ${nextCtx.currentEntry.roman} (${nextCtx.currentEntry.triad.shortSymbol})`
+            );
+          }
+          return;
+        }
+        actionStepCircle(step);
+      };
+
       // Switch C（ArrowLeft）短按依目前分頁與層級執行
       const executeSwitchCShortPress = () => {
         if (isHanonContext()) {
@@ -6008,7 +6966,7 @@
           return;
         }
         if (pedalLayer === 1) {
-          actionStepCircle(1);
+          actionStepProgressionOrCircle(1);
         } else {
           showEmptyLayerToast();
         }
@@ -6135,7 +7093,7 @@
             else if (pedalLayer === 2) hanonActionToggleBlankBar();
             else showEmptyLayerToast();
           } else if (pedalLayer === 1) {
-            actionStepCircle(-1);
+            actionStepProgressionOrCircle(-1);
           } else {
             showEmptyLayerToast();
           }
@@ -9361,6 +10319,7 @@
 
   function init() {
     buildRootSelectorButtons();
+    buildProgressionPresetOptions();
     const initialState = StateStore.load();
     CloudSyncAdapter.loadConfig();
     CloudSyncAdapter.subscribeStatus(renderSyncUi);
