@@ -6877,7 +6877,7 @@
             isRest: false,
             s,
             f,
-            fg: ev.fg != null ? String(ev.fg) : (lhRaw || '0'),
+            fg: ev.fg != null ? String(ev.fg) : lhRaw,
             lh: lhRaw,
             rh: ev.rh || '',
             durationTicks,
@@ -8072,7 +8072,7 @@
             hitGroup.appendChild(ft);
           }
 
-          if (showFingering) {
+          if (showFingering && nt.fg) {
             const fg = createSvg('text', {
               class: 'hanon-fg-text',
               x: cx, y: fgY + (nt.fgStackIndex || 0) * 13,
