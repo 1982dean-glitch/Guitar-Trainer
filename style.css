@@ -4671,7 +4671,13 @@ body.is-hanon-tab .app-header {
 
 /* 連續多小節單一小節 X 軸高亮與循環區段樣式 */
 .hanon-bar-region {
+  cursor: pointer;
   transition: fill 0.14s ease, stroke 0.14s ease, opacity 0.14s ease;
+}
+
+.hanon-bar-region.is-anchor-bar {
+  fill: rgba(56, 189, 248, 0.08);
+  stroke: rgba(56, 189, 248, 0.72);
 }
 
 .hanon-bar-region.is-current-bar {

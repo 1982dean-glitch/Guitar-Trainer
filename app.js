@@ -615,6 +615,7 @@
         scoreTheme: 'dark-hc',
         barsPerRow: 'auto', // 'auto' | '1' | '2' | '4'
         insertBlankBar: false,
+        countIn: true,
         loopEnabled: false,
         loopStartBar: 1,
         loopEndBar: 17
@@ -836,6 +837,8 @@
             : 'auto',
           insertBlankBar:
             typeof rawHanon.insertBlankBar === 'boolean' ? rawHanon.insertBlankBar : false,
+          countIn:
+            typeof rawHanon.countIn === 'boolean' ? rawHanon.countIn : true,
           loopEnabled:
             typeof rawHanon.loopEnabled === 'boolean' ? rawHanon.loopEnabled : false,
           loopStartBar,
@@ -2876,6 +2879,12 @@
           StateStore.update((s) => {
             s.hanon.insertBlankBar =
               typeof payload === 'boolean' ? payload : !s.hanon.insertBlankBar;
+          });
+          break;
+        case 'TOGGLE_HANON_COUNT_IN':
+          StateStore.update((s) => {
+            s.hanon.countIn =
+              typeof payload === 'boolean' ? payload : !(s.hanon.countIn !== false);
           });
           break;
         case 'TOGGLE_HANON_LOOP':
@@ -6715,6 +6724,7 @@
     const elBtnToggleFingering = document.getElementById('btn-hanon-toggle-fingering');
     const elBtnToggleFb = document.getElementById('btn-hanon-toggle-fb');
     const elBtnToggleBlankBar = document.getElementById('btn-hanon-toggle-blank-bar');
+    const elBtnToggleCountIn = document.getElementById('btn-hanon-toggle-count-in');
     const elBtnToggleNoteSound = document.getElementById('btn-hanon-toggle-note-sound');
     const elBtnScoreTheme = document.getElementById('btn-hanon-score-theme');
     const elBtnLoopToggle = document.getElementById('btn-hanon-loop-toggle');
@@ -6748,6 +6758,9 @@
     let blankTickIndex = -1;
     let blankBarIndex = 0;
     let blankBarsTotal = 1;
+    let isCountIn = false;
+    let anchorBarIndex = 0;
+    let anchorCourseKey = '';
     let resumeNoteIndex = 0;
     let completedBarIndex = -1;
     let currentBarIndex = 0;
@@ -7446,9 +7459,16 @@
         const idx = Number(region.dataset.barIndex);
         region.classList.toggle('is-current-bar', isHanonPlaying && !inBlankBar && idx === currentBarIndex);
         region.classList.toggle('is-next-bar', isHanonPlaying && inBlankBar && idx === resumeBarIndex);
+        region.classList.toggle('is-anchor-bar', !isHanonPlaying && idx === anchorBarIndex && anchorBarIndex > 0);
         const inLoop = loop.enabled && idx >= loop.startIdx && idx <= loop.endIdx;
         region.classList.toggle('is-loop-active', inLoop);
         region.classList.toggle('is-loop-dimmed', loop.enabled && !inLoop);
+      });
+      elScoreStage.querySelectorAll('.hanon-bar-label[data-bar-index]').forEach((lbl) => {
+        const idx = Number(lbl.dataset.barIndex);
+        const baseLabel = lbl.dataset.baseLabel || lbl.textContent || '';
+        const showAnchor = !isHanonPlaying && anchorBarIndex > 0 && idx === anchorBarIndex;
+        lbl.textContent = showAnchor ? `${baseLabel} · ▶ 起點` : baseLabel;
       });
     }
 
@@ -7597,11 +7617,11 @@
           'aria-label': rowLabel
         });
 
-        // 各小節獨立 X 軸高亮與循環遮罩區段（置於五線譜底層）
+        // 各小節獨立 X 軸高亮與循環遮罩區段（置於五線譜底層，支援點擊指定起始小節）
         barGeoms.forEach(({ barIdx, localIdx, barLeftX, barRightX }) => {
           const segX = localIdx === 0 ? 12 : barLeftX;
           const segW = Math.max(12, barRightX - segX);
-          svg.appendChild(createSvg('rect', {
+          const barRegion = createSvg('rect', {
             class: 'hanon-bar-region',
             'data-bar-index': barIdx,
             x: segX,
@@ -7612,7 +7632,18 @@
             fill: 'transparent',
             stroke: 'transparent',
             'stroke-width': 1.5
-          }));
+          });
+          barRegion.addEventListener('click', () => {
+            if (isHanonPlaying) {
+              stopPlay();
+            }
+            anchorBarIndex = anchorBarIndex === barIdx && barIdx !== 0 ? 0 : barIdx;
+            activeNoteIndex = -1;
+            activeNoteIndices.clear();
+            syncScoreHighlights();
+            renderFretboard(StateStore.getState(), getActiveData(StateStore.getState(), anchorBarIndex));
+          });
+          svg.appendChild(barRegion);
         });
 
         // 連續五線譜 5 線（整行共用）
@@ -7698,11 +7729,15 @@
             : `第 ${bar.barNumber || barIdx + 1} 小節`;
           const barLblX = localIdx === 0 ? 16 : barLeftX + 6;
           const barLbl = createSvg('text', {
+            class: 'hanon-bar-label',
+            'data-bar-index': barIdx,
+            'data-base-label': barDisplayLabel,
             x: barLblX,
             y: curY + 16,
             fill: theme.barNumber,
             'font-size': 11.5,
-            'font-weight': 800
+            'font-weight': 800,
+            'pointer-events': 'none'
           });
           barLbl.textContent = barDisplayLabel;
           svg.appendChild(barLbl);
@@ -8034,6 +8069,7 @@
               if (isHanonPlaying) {
                 stopPlay();
               }
+              anchorBarIndex = nt.barIndex;
               activeNoteIndex = nt.globalIdx;
               activeNoteIndices = new Set([nt.globalIdx]);
               showNoteBubble(nt, e.currentTarget);
@@ -8308,6 +8344,7 @@
             if (isHanonPlaying) {
               stopPlay();
             }
+            anchorBarIndex = nt.barIndex;
             activeNoteIndex = nt.globalIdx;
             activeNoteIndices = new Set([nt.globalIdx]);
             const curBpm = StateStore.getState().metronome.bpm || 72;
@@ -8653,6 +8690,13 @@
     function render(state) {
       const h = state.hanon || { book: 'hanon', exercise: 'ex1', showTab: true, showFretboard: true };
       const data = getActiveData(state);
+      const courseKey = `${data.book}:${data.id}`;
+      if (anchorCourseKey !== courseKey) {
+        anchorCourseKey = courseKey;
+        anchorBarIndex = 0;
+      } else if (data.bars.length > 0 && anchorBarIndex >= data.bars.length) {
+        anchorBarIndex = 0;
+      }
 
       bookButtons.forEach((btn) => {
         const isActive = btn.dataset.book === data.book;
@@ -8696,6 +8740,11 @@
       if (elBtnToggleBlankBar) {
         elBtnToggleBlankBar.classList.toggle('is-active', blankBarOn);
         elBtnToggleBlankBar.setAttribute('aria-pressed', String(blankBarOn));
+      }
+      const countInOn = h.countIn !== false;
+      if (elBtnToggleCountIn) {
+        elBtnToggleCountIn.classList.toggle('is-active', countInOn);
+        elBtnToggleCountIn.setAttribute('aria-pressed', String(countInOn));
       }
       const playNotesOn = h.playNotes !== false;
       if (elBtnToggleNoteSound) {
@@ -8744,8 +8793,9 @@
         return;
       }
       const nextBarLabel = `準備接第 ${resumeBarIndex + 1} 小節`;
-      const barPrefix =
-        blankBarsTotal > 1
+      const barPrefix = isCountIn
+        ? '🔔 預備拍'
+        : blankBarsTotal > 1
           ? `⏱ 空小節 ${blankBarIndex + 1} / ${blankBarsTotal}`
           : '⏱ 空小節';
       elBlankBanner.textContent = `${barPrefix} · 第 ${beatNum}/${beatsPerBar} 拍（${nextBarLabel}）`;
@@ -8766,9 +8816,10 @@
       blankTickIndex = -1;
       blankBarIndex = 0;
       blankBarsTotal = 1;
+      isCountIn = false;
       resumeNoteIndex = 0;
       completedBarIndex = -1;
-      currentBarIndex = 0;
+      currentBarIndex = anchorBarIndex;
       currentTickInBar = -1;
       resumeBarIndex = 0;
       playingExerciseId = null;
@@ -8805,9 +8856,24 @@
       WakeLockManager.syncWakeLock();
       playingExerciseId = initState.hanon?.exercise || 'ex1';
       const initLoop = getLoopBounds(initState.hanon, initData.bars.length);
-      currentBarIndex = initLoop.startIdx;
-      currentTickInBar = -1;
-      resumeBarIndex = initLoop.startIdx;
+      const startTargetIdx = Math.max(0, Math.min(initData.bars.length - 1, anchorBarIndex));
+      const useCountIn = initState.hanon?.countIn !== false;
+      if (useCountIn) {
+        isCountIn = true;
+        inBlankBar = true;
+        blankBarIndex = 0;
+        blankBarsTotal = 1;
+        blankTickIndex = -1;
+        currentBarIndex = startTargetIdx;
+        currentTickInBar = -1;
+        resumeBarIndex = startTargetIdx;
+      } else {
+        isCountIn = false;
+        inBlankBar = false;
+        currentBarIndex = startTargetIdx;
+        currentTickInBar = -1;
+        resumeBarIndex = startTargetIdx;
+      }
 
       if (elBtnPlay) {
         elBtnPlay.classList.add('is-playing');
@@ -8816,11 +8882,8 @@
       if (elPlayIcon) elPlayIcon.textContent = '⏹';
       if (elPlayText) elPlayText.textContent = '停止';
 
-      const bpm = initState.metronome.bpm || 72;
       const initTpq = initData.ticksPerQuarter || SUBDIVS_PER_BEAT;
-      const tickDurationMs = (60 / bpm / initTpq) * 1000;
-      let playStartPerfMs = performance.now();
-      let elapsedTicks = 0;
+      let nextTargetPerfMs = performance.now();
 
       const toMetronomeSubIdx = (tickInBeat, tpq) => {
         if (tpq === 4) return tickInBeat;
@@ -8836,9 +8899,14 @@
 
       const scheduleNextTick = () => {
         if (!isHanonPlaying) return;
-        elapsedTicks += 1;
-        const targetMs = playStartPerfMs + elapsedTicks * tickDurationMs;
-        const delayMs = Math.max(4, targetMs - performance.now());
+        const liveBpm = StateStore.getState().metronome?.bpm || 72;
+        const liveTickMs = (60 / liveBpm / initTpq) * 1000;
+        nextTargetPerfMs += liveTickMs;
+        const now = performance.now();
+        if (nextTargetPerfMs < now - liveTickMs) {
+          nextTargetPerfMs = now + liveTickMs;
+        }
+        const delayMs = Math.max(4, nextTargetPerfMs - now);
         playTimer = setTimeout(runTick, delayMs);
       };
 
@@ -8869,14 +8937,18 @@
         const beatsPerBar = activeBarObj?.beatsPerBar || data.beatsPerBar || 4;
         const getNextBarIdx = (barIdx) => {
           const next = barIdx + 1;
-          if (next > loop.endIdx || next >= data.bars.length) return loop.startIdx;
-          if (next < loop.startIdx) return loop.startIdx;
-          return next;
+          if (loop.enabled) {
+            if (barIdx < loop.startIdx) return next;
+            if (next > loop.endIdx || next >= data.bars.length) return loop.startIdx;
+            return next;
+          }
+          return next >= data.bars.length ? 0 : next;
         };
 
         if (inBlankBar) {
-          if (!insertBlankBar) {
+          if (!insertBlankBar && !isCountIn) {
             inBlankBar = false;
+            isCountIn = false;
             blankTickIndex = -1;
             blankBarIndex = 0;
             blankBarsTotal = 1;
@@ -8899,6 +8971,10 @@
               elScoreStage.dataset.hanonBlankBeat = String(beatNum);
             }
             syncScoreHighlights();
+            if (blankTickIndex === 0) {
+              scrollToBar(resumeBarIndex);
+              renderFretboard(state, getActiveData(state, resumeBarIndex));
+            }
             return;
           } else if (blankBarIndex < blankBarsTotal - 1) {
             blankBarIndex += 1;
@@ -8915,6 +8991,7 @@
             return;
           } else {
             inBlankBar = false;
+            isCountIn = false;
             blankTickIndex = -1;
             blankBarIndex = 0;
             blankBarsTotal = 1;
@@ -8934,6 +9011,7 @@
               ? Math.max(1, loop.endIdx - loop.startIdx + 1)
               : 1;
             blankBarIndex = 0;
+            isCountIn = false;
             inBlankBar = true;
             blankTickIndex = 0;
             activeNoteIndex = -1;
@@ -8996,7 +9074,9 @@
             }
           });
           mergedPlucks.forEach(({ midi, totalPlayTicks }) => {
-            const sustainSec = Math.max(0.28, (totalPlayTicks * tickDurationMs / 1000) * 0.94);
+            const liveBpm = StateStore.getState().metronome?.bpm || curBpm || 72;
+            const liveTickMs = (60 / liveBpm / tpq) * 1000;
+            const sustainSec = Math.max(0.28, (totalPlayTicks * liveTickMs / 1000) * 0.94);
             MetronomeEngine.playHanonPluck(midi, sustainSec);
           });
         }
@@ -9102,6 +9182,16 @@
         );
       });
 
+      elBtnToggleCountIn?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_COUNT_IN');
+        const enabled = StateStore.getState().hanon?.countIn !== false;
+        showToast(
+          enabled
+            ? '已開啟「預備拍」：按下開始後先數 1 小節預備拍'
+            : '已關閉「預備拍」：按下開始立即演奏'
+        );
+      });
+
       elBtnLoopToggle?.addEventListener('click', () => {
         inputModule.dispatchAction('TOGGLE_HANON_LOOP');
         const st = StateStore.getState();
@@ -9140,7 +9230,6 @@
       bpmButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           inputModule.dispatchAction('NUDGE_METRO_BPM', Number(btn.dataset.bpmDelta));
-          if (isHanonPlaying) startPlay();
         });
       });
 
