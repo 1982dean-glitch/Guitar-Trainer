@@ -797,7 +797,6 @@
 
   function sanitizeCircleState(rawCircle) {
     const direction = rawCircle?.direction === 'fifth' ? 'fifth' : 'fourth';
-    const triggerMode = rawCircle?.triggerMode === 'voicing' ? 'voicing' : 'bars';
     const cyclesNum = Number(rawCircle?.cyclesPerChange);
     const cyclesPerChange = Number.isFinite(cyclesNum)
       ? Math.max(1, Math.min(32, Math.round(cyclesNum)))
@@ -805,7 +804,7 @@
     return {
       autoEnabled: Boolean(rawCircle?.autoEnabled),
       direction,
-      triggerMode,
+      triggerMode: 'bars',
       cyclesPerChange,
       playChordOnAuto: Boolean(rawCircle?.playChordOnAuto)
     };
@@ -1075,12 +1074,12 @@
         maxFret: range.maxFret
       },
       voicing: {
-        drawerOpen: Boolean(raw.voicing?.drawerOpen),
-        traversalEnabled,
-        direction: ['up', 'down', 'up-down', 'crossing'].includes(direction) ? direction : 'up-down',
-        viewStyle: viewStyle === 'step' ? 'step' : 'all',
-        stepIndex: Number.isInteger(stepIndex) && stepIndex >= 0 ? stepIndex : 0,
-        autoplayMs: [1500, 2500, 4000].includes(autoplayMs) ? autoplayMs : 2500
+        drawerOpen: false,
+        traversalEnabled: false,
+        direction: 'up-down',
+        viewStyle: 'all',
+        stepIndex: 0,
+        autoplayMs: 2500
       },
       metronome: sanitizeMetronomeState(raw.metronome),
       circle: sanitizeCircleState(raw.circle),
@@ -4554,7 +4553,6 @@
   const elRailCofSlot = document.getElementById('rail-cof-slot');
   const elBtnRailCirclePop = document.getElementById('btn-rail-circle-pop');
   const circleDirButtons = Array.from(document.querySelectorAll('.circle-dir-btn'));
-  const circleTriggerButtons = Array.from(document.querySelectorAll('.circle-trigger-btn'));
   const elBtnCircleCyclesDec = document.getElementById('btn-circle-cycles-dec');
   const elBtnCircleCyclesInc = document.getElementById('btn-circle-cycles-inc');
   const elCircleCyclesValue = document.getElementById('circle-cycles-value');
@@ -4588,8 +4586,6 @@
   const elDockChordLabel = document.getElementById('dock-chord-label');
   const elBtnDockFilter = document.getElementById('btn-dock-filter');
   const elBtnDockMetro = document.getElementById('btn-dock-metro');
-  const elBtnDockVoicing = document.getElementById('btn-dock-voicing');
-  const elDockVoicingLabel = document.getElementById('dock-voicing-label');
   const elBtnDockSettings = document.getElementById('btn-dock-settings');
 
   const elBtnToggleRail = document.getElementById('btn-toggle-rail');
@@ -4656,15 +4652,6 @@
   const elLabelMinFret = document.getElementById('label-min-fret');
   const elLabelMaxFret = document.getElementById('label-max-fret');
 
-  const elCloseVoicingBar = document.getElementById('close-voicing-bar');
-  const elBtnToggleVoicingDrawer = document.getElementById('btn-toggle-voicing-drawer');
-  const elVoicingDrawerBtnText = document.getElementById('voicing-drawer-btn-text');
-  const elVoicingDrawerChevron = document.getElementById('voicing-drawer-chevron');
-  const elBtnVoicingPrev = document.getElementById('btn-voicing-prev');
-  const elBtnVoicingNext = document.getElementById('btn-voicing-next');
-  const elBtnVoicingAutoplay = document.getElementById('btn-voicing-autoplay');
-  const elVoicingStepLabel = document.getElementById('voicing-step-label');
-
   const elChordTitle = document.getElementById('chord-title');
   const elChordTypeZh = document.getElementById('chord-type-zh');
   const elChordFormula = document.getElementById('chord-formula');
@@ -4680,7 +4667,6 @@
   const elScrollHint = document.getElementById('scroll-hint');
 
   const elSelectAccidental = document.getElementById('select-accidental');
-  const elSelectAutoplayMs = document.getElementById('select-autoplay-ms');
   const elSummaryChord = document.getElementById('summary-chord');
   const elSummaryDisplay = document.getElementById('summary-display');
   const elSummaryUpdatedAt = document.getElementById('summary-updated-at');
@@ -4712,14 +4698,11 @@
   const stringSetButtons = Array.from(document.querySelectorAll('.seg-btn[data-stringset]'));
   const inversionButtons = Array.from(document.querySelectorAll('.seg-btn[data-inversion]'));
   const rangePresetButtons = Array.from(document.querySelectorAll('.seg-btn[data-range-preset]'));
-  const directionButtons = Array.from(document.querySelectorAll('.seg-btn[data-direction]'));
-  const viewStyleButtons = Array.from(document.querySelectorAll('.seg-btn[data-viewstyle]'));
   const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
   const tabViews = Array.from(document.querySelectorAll('.tab-view'));
 
   let selectedCellKey = null;
   let toastTimer = null;
-  let autoplayTimer = null;
   let lastAutoScrollKey = null;
   let activeVisualBeat = -1;
   let suppressFretboardTapUntil = 0;
@@ -4758,8 +4741,7 @@
     if (!state.circle.autoEnabled) return '';
     const icon = state.circle.direction === 'fourth' ? '↺' : '↻';
     const total = state.circle.cyclesPerChange;
-    const isBars = state.circle.triggerMode === 'bars';
-    const active = isBars ? MetronomeEngine.isPlaying() : Boolean(autoplayTimer);
+    const active = MetronomeEngine.isPlaying();
     if (!active) return `${icon} 待命`;
     const currentStepNum = Math.min(total, circleAutoProgress.completedCycles + 1);
     return `${icon} ${currentStepNum}/${total}`;
@@ -4768,17 +4750,10 @@
   function renderCircleAutoUi(state) {
     const circle = state.circle;
     const isFourth = circle.direction === 'fourth';
-    const isBars = circle.triggerMode === 'bars';
     const nextKey = getCircleNextKeyLabel(state);
 
     circleDirButtons.forEach((btn) => {
       const active = btn.dataset.circleDir === circle.direction;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', String(active));
-    });
-
-    circleTriggerButtons.forEach((btn) => {
-      const active = btn.dataset.circleTrigger === circle.triggerMode;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-checked', String(active));
     });
@@ -4793,7 +4768,7 @@
       elBtnCircleCyclesInc.disabled = circle.cyclesPerChange >= 32;
     }
     if (elCircleAutoUnit) {
-      elCircleAutoUnit.textContent = isBars ? '小節換調' : '圈換調';
+      elCircleAutoUnit.textContent = '小節換調';
     }
     if (elCircleAutoNextPill) {
       elCircleAutoNextPill.textContent = `下調 ${nextKey}`;
@@ -4807,16 +4782,14 @@
       elBtnCircleAutoToggle.classList.toggle('is-running', enabled);
       elBtnCircleAutoToggle.setAttribute('aria-pressed', String(enabled));
       if (enabled) {
-        const runningSource = isBars ? MetronomeEngine.isPlaying() : Boolean(autoplayTimer);
+        const runningSource = MetronomeEngine.isPlaying();
         const curNum = Math.min(circle.cyclesPerChange, circleAutoProgress.completedCycles + 1);
-        const unit = isBars ? '小節' : '圈';
         elBtnCircleAutoToggle.textContent = runningSource
-          ? `⏹ 停止換調 · 第 ${curNum}/${circle.cyclesPerChange} ${unit} → ${nextKey}`
-          : `⏹ 停止換調（請啟動${isBars ? '節拍器' : '自動步進'}）`;
+          ? `⏹ 停止換調 · 第 ${curNum}/${circle.cyclesPerChange} 小節 → ${nextKey}`
+          : '⏹ 停止換調（請啟動節拍器）';
       } else {
         const dirText = isFourth ? '↺ 四度' : '↻ 五度';
-        const unit = isBars ? '小節' : '圈';
-        elBtnCircleAutoToggle.textContent = `▶ 啟動（每 ${circle.cyclesPerChange} ${unit} ${dirText}）`;
+        elBtnCircleAutoToggle.textContent = `▶ 啟動（每 ${circle.cyclesPerChange} 小節 ${dirText}）`;
       }
     }
   }
@@ -4916,19 +4889,12 @@
       inputModule.dispatchAction('SET_CIRCLE_AUTO_ENABLED', true);
       const latest = StateStore.getState();
       const dirText = latest.circle.direction === 'fourth' ? '↺ 四度進行' : '↻ 五度進行';
-      if (latest.circle.triggerMode === 'bars') {
-        if (!MetronomeEngine.isPlaying()) {
-          MetronomeEngine.start();
-        } else {
-          circleAutoProgress.seenFirstBeat = true;
-        }
-        showToast(`已啟動自動換調：每 ${latest.circle.cyclesPerChange} 小節 ${dirText}`);
+      if (!MetronomeEngine.isPlaying()) {
+        MetronomeEngine.start();
       } else {
-        if (!autoplayTimer) {
-          toggleAutoplay();
-        }
-        showToast(`已啟動自動換調：每 ${latest.circle.cyclesPerChange} 圈行進 ${dirText}`);
+        circleAutoProgress.seenFirstBeat = true;
       }
+      showToast(`已啟動自動換調：每 ${latest.circle.cyclesPerChange} 小節 ${dirText}`);
       refreshCircleTurntablesOnly(StateStore.getState());
     } else {
       inputModule.dispatchAction('SET_CIRCLE_AUTO_ENABLED', false);
@@ -5227,37 +5193,13 @@
     );
   }
 
-  function stopAutoplay(silent = true) {
-    if (autoplayTimer) {
-      clearInterval(autoplayTimer);
-      autoplayTimer = null;
-    }
-    elBtnVoicingAutoplay.classList.remove('is-playing');
-    elBtnVoicingAutoplay.setAttribute('aria-pressed', 'false');
-    elBtnVoicingAutoplay.textContent = '▶ 自動步進';
-    if (StateStore.getState().circle.triggerMode === 'voicing') {
-      resetCircleAutoProgress(false);
-      refreshCircleTurntablesOnly(StateStore.getState());
-    }
-    if (!silent) showToast('已停止自動步進');
-  }
-
   function getPracticeContext(state) {
     const triad = MusicTheory.buildTriad(
       state.chord.rootPc,
       state.chord.triadType,
       state.display.accidentalPref
     );
-    const isTraversalMode = Boolean(state.voicing.traversalEnabled);
-    const isCrossingMode = isTraversalMode && state.voicing.direction === 'crossing';
-
-    // 同弦組行進（Up / Down / Up & Down）：保留「全部弦」按鈕狀態，但實際行進預設鎖定 1-2-3 弦（或目前所選單一弦組）
-    // Crossing Board 跨弦行進：一律在全部 4 組弦間同把位垂直跨弦
-    const effectiveStringSet = isCrossingMode
-      ? 'all'
-      : isTraversalMode && state.filters.stringSet === 'all'
-        ? '1-2-3'
-        : state.filters.stringSet;
+    const effectiveStringSet = state.filters.stringSet;
 
     const allMatchedVoicings = MusicTheory.findCloseVoicings(triad, {
       stringSet: effectiveStringSet,
@@ -5267,140 +5209,19 @@
       maxFret: state.filters.maxFret
     });
     const inRangeVoicings = allMatchedVoicings.filter((v) => v.inFretRange);
-    const sequence = MusicTheory.buildTraversalSequence(inRangeVoicings, state.voicing.direction, {
-      minFret: state.filters.minFret,
-      maxFret: state.filters.maxFret,
-      totalFrets: state.fretboard.maxFrets
-    });
-    const safeStep = sequence.length > 0 ? state.voicing.stepIndex % sequence.length : 0;
-    const currentStepEntry = sequence[safeStep] || null;
-    const activeVoicing = currentStepEntry
-      ? inRangeVoicings[currentStepEntry.voicingIndex] || null
-      : null;
 
     return {
       triad,
       effectiveStringSet,
-      isCrossingMode,
+      isCrossingMode: false,
       allMatchedVoicings,
       inRangeVoicings,
-      sequence,
-      safeStep,
-      currentStepEntry,
-      activeVoicing,
-      activeColumnVoicingIds: currentStepEntry?.columnVoicingIds || null
+      sequence: [],
+      safeStep: 0,
+      currentStepEntry: null,
+      activeVoicing: null,
+      activeColumnVoicingIds: null
     };
-  }
-
-  function stepVoicing(delta) {
-    const state = StateStore.getState();
-
-    // 若原本在全指板模式直接點 ◀ / ▶，以開啟行進後的有效弦組計算序列並進入單步聚焦模式
-    if (!state.voicing.traversalEnabled) {
-      const nextCtx = getPracticeContext({
-        ...state,
-        voicing: { ...state.voicing, traversalEnabled: true }
-      });
-      if (nextCtx.sequence.length === 0) return;
-      selectedCellKey = null;
-      StateStore.update((s) => {
-        s.voicing.traversalEnabled = true;
-        s.voicing.viewStyle = 'step';
-        s.voicing.stepIndex = delta < 0 ? nextCtx.sequence.length - 1 : 0;
-      });
-      return;
-    }
-
-    const { sequence } = getPracticeContext(state);
-    if (sequence.length === 0) return;
-
-    const nextStep = (state.voicing.stepIndex + delta + sequence.length) % sequence.length;
-    selectedCellKey = null;
-    inputModule.dispatchAction('SET_VOICING_STEP_INDEX', nextStep);
-  }
-
-  function toggleAutoplay() {
-    if (autoplayTimer) {
-      stopAutoplay(false);
-      return;
-    }
-
-    const state = StateStore.getState();
-    const { sequence } = getPracticeContext({
-      ...state,
-      voicing: { ...state.voicing, traversalEnabled: true }
-    });
-    if (sequence.length === 0) {
-      showToast('目前條件下無完整把位，無法啟動自動步進');
-      return;
-    }
-
-    // 僅有 1 組把位（例如鎖定單一轉位如原位 R）時：
-    // 若五度圈已設為「行進」模式，直接自動連動五度圈換調並啟動步進；否則提示使用者可改「全部轉位」或切「行進換調」
-    let autoLinkedCircle = false;
-    if (sequence.length === 1) {
-      if (state.circle.triggerMode === 'voicing') {
-        if (!state.circle.autoEnabled) {
-          inputModule.dispatchAction('SET_CIRCLE_AUTO_ENABLED', true);
-          autoLinkedCircle = true;
-        }
-      } else {
-        showToast('目前篩選下僅 1 組把位：請將轉位切為「全部」，或於五度圈選「行進」自動換調');
-        return;
-      }
-    }
-
-    // 啟動自動步進時自動切入單步聚焦模式
-    const latestState = StateStore.getState();
-    if (!latestState.voicing.traversalEnabled || latestState.voicing.viewStyle !== 'step') {
-      inputModule.dispatchAction('SET_VOICING_VIEW_STYLE', 'step');
-    }
-
-    const intervalMs = latestState.voicing.autoplayMs || 2500;
-    elBtnVoicingAutoplay.classList.add('is-playing');
-    elBtnVoicingAutoplay.setAttribute('aria-pressed', 'true');
-    elBtnVoicingAutoplay.textContent = '⏸ 暫停步進';
-
-    if (autoLinkedCircle) {
-      const dirText = latestState.circle.direction === 'fourth' ? '↺ 四度' : '↻ 五度';
-      showToast(`已啟動自動步進並連動五度圈（每 ${latestState.circle.cyclesPerChange} 圈 ${dirText}）`);
-    } else {
-      showToast(`已啟動自動步進（每 ${(intervalMs / 1000).toFixed(1)} 秒）`);
-    }
-
-    autoplayTimer = setInterval(() => {
-      const latest = StateStore.getState();
-      if (!latest.voicing.traversalEnabled || latest.ui.activeTab !== 'view-fretboard') {
-        stopAutoplay(true);
-        return;
-      }
-      const { sequence: latestSeq } = getPracticeContext(latest);
-      if (latestSeq.length === 0) return;
-
-      if (latest.circle.autoEnabled && latest.circle.triggerMode === 'voicing') {
-        const nextStep = (latest.voicing.stepIndex + 1) % latestSeq.length;
-        if (nextStep === 0) {
-          circleAutoProgress.completedCycles += 1;
-          if (circleAutoProgress.completedCycles >= latest.circle.cyclesPerChange) {
-            circleAutoProgress.completedCycles = 0;
-            const step = latest.circle.direction === 'fourth' ? -1 : 1;
-            selectedCellKey = null;
-            inputModule.dispatchAction('STEP_CIRCLE_OF_FIFTHS', {
-              step,
-              source: 'auto-circle',
-              immediateOnCurrentBeat: false
-            });
-            return;
-          }
-          stepVoicing(1);
-          refreshCircleTurntablesOnly(StateStore.getState());
-          return;
-        }
-      }
-      stepVoicing(1);
-    }, intervalMs);
-
-    refreshCircleTurntablesOnly(StateStore.getState());
   }
 
   function buildRootSelectorButtons() {
@@ -5745,10 +5566,7 @@
       : baseInRangeVoicings;
     const activeVoicing = isProgActive ? focusedProgShape : baseCtx.activeVoicing;
 
-    const isTraversalMode = isProgActive ? false : Boolean(state.voicing.traversalEnabled);
-    if (!isTraversalMode && autoplayTimer) {
-      stopAutoplay(true);
-    }
+    const isTraversalMode = false;
 
     // 1. 分頁切換
     tabButtons.forEach((btn) => {
@@ -5799,33 +5617,13 @@
       elRailChordAuditionText.textContent = isAuditionOn ? '換調試聽：開' : '換調試聽：關';
     }
 
-    const isVoicingDrawerOpen = Boolean(state.voicing.drawerOpen) && !isProgActive;
-    document.body.classList.toggle(
-      'has-bottom-drawer',
-      isFretboardTab && (isVoicingDrawerOpen || isProgActive)
-    );
+    document.body.classList.toggle('has-bottom-drawer', isFretboardTab && isProgActive);
 
     renderProgressionBarUi(state, progCtx);
     if (activePopoverName === 'progression') {
       renderProgressionEditorModal(state);
     }
 
-    if (elCloseVoicingBar) {
-      elCloseVoicingBar.hidden = !isVoicingDrawerOpen;
-    }
-    if (elBtnToggleVoicingDrawer) {
-      elBtnToggleVoicingDrawer.classList.toggle('is-open', isVoicingDrawerOpen);
-      elBtnToggleVoicingDrawer.setAttribute('aria-expanded', String(isVoicingDrawerOpen));
-    }
-    if (elVoicingDrawerBtnText) {
-      elVoicingDrawerBtnText.textContent = isVoicingDrawerOpen ? '收合行進' : '行進';
-    }
-    if (elBtnDockVoicing) {
-      elBtnDockVoicing.classList.toggle('is-open', isVoicingDrawerOpen);
-    }
-    if (elDockVoicingLabel) {
-      elDockVoicingLabel.textContent = isVoicingDrawerOpen ? '收合行進' : '行進';
-    }
     if (elDockChordLabel) {
       elDockChordLabel.textContent = triad.displayName;
     }
@@ -5912,51 +5710,7 @@
       btn.classList.toggle('is-active', isMatch);
     });
 
-    // 5. 下方「行進 Up & Down」常駐控制條狀態
-    directionButtons.forEach((btn) => {
-      const active = btn.dataset.direction === state.voicing.direction;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', String(active));
-    });
-
-    const effectiveViewStyle = isTraversalMode ? state.voicing.viewStyle : 'off';
-    viewStyleButtons.forEach((btn) => {
-      const active = btn.dataset.viewstyle === effectiveViewStyle;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', String(active));
-    });
-
-    if (activeVoicing && currentStepEntry) {
-      let phaseIcon = currentStepEntry.phase === 'up' ? '▲ Up' : '▼ Down';
-      if (isCrossingMode) {
-        const colPrefix =
-          currentStepEntry.columnCount > 1 ? `把位${currentStepEntry.columnIndex + 1} ` : '';
-        phaseIcon =
-          currentStepEntry.phase === 'cross-down'
-            ? `${colPrefix}跨弦↓`
-            : `${colPrefix}跨弦↑`;
-      }
-      const fretsText = activeVoicing.notes.map((n) => n.fret).join('-');
-      const setTag =
-        isCrossingMode || state.filters.stringSet === 'all'
-          ? ` [${activeVoicing.stringSetId}弦]`
-          : '';
-      elVoicingStepLabel.textContent = isTraversalMode
-        ? `${safeStep + 1}/${sequence.length} · ${phaseIcon} · ${activeVoicing.inversion.nameZh}${setTag} (${fretsText})`
-        : `共 ${inRangeVoicings.length} 把位 · 按 ▶ 開始步進`;
-      elBtnVoicingPrev.disabled = sequence.length <= 1;
-      elBtnVoicingNext.disabled = sequence.length <= 1;
-      // 只要至少有 1 組把位（或正在播放中）就保持「自動步進」可點擊，避免單轉位搭配五度圈換調時被鎖死
-      elBtnVoicingAutoplay.disabled = !autoplayTimer && sequence.length === 0;
-    } else {
-      elVoicingStepLabel.textContent = '目前條件無完整把位';
-      elBtnVoicingPrev.disabled = true;
-      elBtnVoicingNext.disabled = true;
-      elBtnVoicingAutoplay.disabled = true;
-    }
-
     elSelectAccidental.value = state.display.accidentalPref;
-    elSelectAutoplayMs.value = String(state.voicing.autoplayMs);
 
     // 6. 極簡和弦標題與組成音圖例
     elChordTitle.textContent = triad.displayName;
@@ -6210,7 +5964,6 @@
           showToast('匯入失敗：這不是有效的吉他三和弦練習器備份檔');
           return;
         }
-        stopAutoplay(true);
         selectedCellKey = null;
         StateStore.replaceState(parsed);
         showToast('已成功還原 JSON 備份設定');
@@ -6432,16 +6185,12 @@
     elBtnRailMetroMore?.addEventListener('click', () => openPopover('metro'));
     elBtnRailSettings?.addEventListener('click', () => {
       closePopover();
-      stopAutoplay(true);
       inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-settings');
     });
 
     elBtnDockChord?.addEventListener('click', () => openPopover('chord'));
     elBtnDockFilter?.addEventListener('click', () => openPopover('filter'));
     elBtnDockMetro?.addEventListener('click', () => openPopover('metro'));
-    elBtnDockVoicing?.addEventListener('click', () => {
-      inputModule.dispatchAction('TOGGLE_VOICING_DRAWER');
-    });
     const handleToggleProgression = () => {
       selectedCellKey = null;
       resetProgressionBarProgress(MetronomeEngine.isPlaying());
@@ -6535,7 +6284,6 @@
     elBtnProgModalDone?.addEventListener('click', closePopover);
     elBtnDockSettings?.addEventListener('click', () => {
       closePopover();
-      stopAutoplay(true);
       inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-settings');
     });
 
@@ -7117,13 +6865,6 @@
         }
 
         // === 外接鍵盤輔助快捷鍵（不與 Bank 1 四鍵衝突） ===
-        if (keyLower === 'p' || safeCode === 'KeyP') {
-          preventIfPossible();
-          if (repeat) return true;
-          toggleAutoplay();
-          return true;
-        }
-
         if (keyLower === 'c' || safeCode === 'KeyC') {
           preventIfPossible();
           if (repeat) return true;
@@ -7368,13 +7109,6 @@
       });
     });
 
-    circleTriggerButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        resetCircleAutoProgress(false);
-        inputModule.dispatchAction('SET_CIRCLE_TRIGGER_MODE', btn.dataset.circleTrigger);
-      });
-    });
-
     elBtnCircleCyclesDec?.addEventListener('click', () => {
       resetCircleAutoProgress(MetronomeEngine.isPlaying());
       inputModule.dispatchAction('NUDGE_CIRCLE_CYCLES', -1);
@@ -7476,34 +7210,12 @@
       inputModule.dispatchAction('NUDGE_MAX_FRET', 1);
     });
 
-    directionButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedCellKey = null;
-        inputModule.dispatchAction('SET_VOICING_DIRECTION', btn.dataset.direction);
-      });
-    });
-
-    viewStyleButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        inputModule.dispatchAction('SET_VOICING_VIEW_STYLE', btn.dataset.viewstyle);
-      });
-    });
-
-    elBtnVoicingPrev.addEventListener('click', () => stepVoicing(-1));
-    elBtnVoicingNext.addEventListener('click', () => stepVoicing(1));
-    elBtnVoicingAutoplay.addEventListener('click', toggleAutoplay);
-
-    elBtnToggleVoicingDrawer?.addEventListener('click', () => {
-      inputModule.dispatchAction('TOGGLE_VOICING_DRAWER');
-    });
-
     elNetworkStatus?.addEventListener('click', () => {
       showToast(getDetailedNetworkStatusText());
     });
 
     tabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (btn.dataset.target !== 'view-fretboard') stopAutoplay(true);
         inputModule.dispatchAction('SET_ACTIVE_TAB', btn.dataset.target);
       });
     });
@@ -7511,14 +7223,6 @@
     elSelectAccidental.addEventListener('change', () => {
       inputModule.dispatchAction('SET_ACCIDENTAL_PREF', elSelectAccidental.value);
       showToast('已更新升降記號顯示偏好');
-    });
-
-    elSelectAutoplayMs.addEventListener('change', () => {
-      const wasPlaying = Boolean(autoplayTimer);
-      stopAutoplay(true);
-      inputModule.dispatchAction('SET_AUTOPLAY_MS', Number(elSelectAutoplayMs.value));
-      if (wasPlaying) toggleAutoplay();
-      showToast('已更新自動步進間隔');
     });
 
     elBtnExportHeader?.addEventListener('click', exportAppStateJson);
@@ -7533,7 +7237,6 @@
         return;
       }
       MetronomeEngine.stop();
-      stopAutoplay(true);
       selectedCellKey = null;
       StateStore.reset();
       showToast('已重設為預設值');

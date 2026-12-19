@@ -318,7 +318,7 @@
               </button>
             </div>
 
-            <!-- 左下快捷鍵（進行 / 篩選 / 行進 / 設定） -->
+            <!-- 左下快捷鍵（進行 / 篩選 / 設定） -->
             <div class="rail-tool-grid" aria-label="進階功能聚合入口">
               <button
                 type="button"
@@ -334,17 +334,7 @@
                 <span aria-hidden="true">🎛</span>
                 <span id="rail-filter-label">篩選</span>
               </button>
-              <button
-                type="button"
-                id="btn-toggle-voicing-drawer"
-                class="btn rail-tool-btn"
-                aria-expanded="false"
-                aria-controls="close-voicing-bar"
-              >
-                <span aria-hidden="true">⇅</span>
-                <span id="voicing-drawer-btn-text">行進</span>
-              </button>
-              <button type="button" id="btn-rail-settings" class="btn rail-tool-btn">
+              <button type="button" id="btn-rail-settings" class="btn rail-tool-btn rail-tool-btn-wide">
                 <span aria-hidden="true">⚙</span>
                 <span>設定</span>
               </button>
@@ -442,37 +432,6 @@
               </div>
             </div>
 
-            <!-- 底部可展開抽屜：Close Voicings 行進控制列 -->
-            <div id="close-voicing-bar" class="control-row control-row-voicing" hidden>
-              <div class="tool-group">
-                <span class="control-label" id="direction-label">行進</span>
-                <div class="segmented-group segmented-group-4" role="radiogroup" aria-labelledby="direction-label">
-                  <button type="button" class="seg-btn" data-direction="up" role="radio" aria-checked="false" title="同三條弦由低把位上行">Up ▲</button>
-                  <button type="button" class="seg-btn" data-direction="down" role="radio" aria-checked="false" title="同三條弦由高把位下行">Down ▼</button>
-                  <button type="button" class="seg-btn" data-direction="up-down" role="radio" aria-checked="false" title="同三條弦上行至頂再折返下行">Up &amp; Down ⇅</button>
-                  <button type="button" class="seg-btn" data-direction="crossing" role="radio" aria-checked="false" title="Crossing Board：同把位垂直跨 4-5-6 ↔ 1-2-3 弦">Crossing ⇄</button>
-                </div>
-              </div>
-
-              <div class="tool-group">
-                <span class="control-label" id="viewstyle-label">檢視</span>
-                <div class="segmented-group segmented-group-3" role="radiogroup" aria-labelledby="viewstyle-label">
-                  <button type="button" class="seg-btn" data-viewstyle="off" role="radio" aria-checked="false">全指板</button>
-                  <button type="button" class="seg-btn" data-viewstyle="all" role="radio" aria-checked="false">全部把位</button>
-                  <button type="button" class="seg-btn" data-viewstyle="step" role="radio" aria-checked="false">單步聚焦</button>
-                </div>
-              </div>
-
-              <div class="tool-group voicing-stepper" aria-label="Close Voicings 單步控制">
-                <button type="button" id="btn-voicing-prev" class="btn btn-step" aria-label="上一個把位" title="上一個把位（方向鍵 ←）">◀</button>
-                <span id="voicing-step-label" class="step-readout">—</span>
-                <button type="button" id="btn-voicing-next" class="btn btn-step" aria-label="下一個把位" title="下一個把位（方向鍵 →）">▶</button>
-                <button type="button" id="btn-voicing-autoplay" class="btn btn-autoplay" aria-pressed="false" title="切換自動步進（快捷鍵 P）">
-                  ▶ 自動步進
-                </button>
-              </div>
-            </div>
-
             <!-- 底部可展開抽屜：和弦進行串接（Voice Leading）控制條 -->
             <div id="progression-bar" class="progression-bar" aria-label="和弦進行串接控制" hidden>
               <div class="prog-toolbar">
@@ -533,10 +492,6 @@
                   <button type="button" id="btn-dock-progression" class="btn dock-btn">
                     <span aria-hidden="true">🎼</span>
                     <span id="dock-progression-label">進行</span>
-                  </button>
-                  <button type="button" id="btn-dock-voicing" class="btn dock-btn">
-                    <span aria-hidden="true">⇅</span>
-                    <span id="dock-voicing-label">行進</span>
                   </button>
                   <button type="button" id="btn-dock-settings" class="btn dock-btn dock-btn-icon" aria-label="設定與備份" title="設定 / 備份">
                     ⚙
@@ -599,15 +554,6 @@
                 <option value="auto">自動（依和弦樂理慣例，如 C Minor 顯示 E♭）</option>
                 <option value="sharp">一律優先升記號（♯）</option>
                 <option value="flat">一律優先降記號（♭）</option>
-              </select>
-            </div>
-
-            <div class="setting-field">
-              <label for="select-autoplay-ms">Close Voicings 自動步進間隔</label>
-              <select id="select-autoplay-ms">
-                <option value="1500">快速（1.5 秒）</option>
-                <option value="2500">適中（2.5 秒）</option>
-                <option value="4000">慢速（4.0 秒）</option>
               </select>
             </div>
 
@@ -858,7 +804,6 @@
 
             <div class="pedal-extra-bar" aria-label="額外外接鍵盤輔助快捷鍵">
               <span class="pedal-extra-title">外接鍵盤／進階自訂輔助鍵：</span>
-              <span class="pedal-extra-item"><kbd class="pedal-kbd pedal-kbd-sm">P</kbd> 自動步進播放</span>
               <span class="pedal-extra-item"><kbd class="pedal-kbd pedal-kbd-sm">C</kbd> 五度圈自動換調</span>
               <span class="pedal-extra-item"><kbd class="pedal-kbd pedal-kbd-sm">−</kbd> / <kbd class="pedal-kbd pedal-kbd-sm">=</kbd> BPM ±5</span>
               <span class="pedal-extra-item"><kbd class="pedal-kbd pedal-kbd-sm">↑</kbd> / <kbd class="pedal-kbd pedal-kbd-sm">↓</kbd> BPM ±1</span>
@@ -921,10 +866,6 @@
               <div class="segmented-group circle-auto-seg" role="radiogroup" aria-label="自動換調方向">
                 <button type="button" class="seg-btn circle-dir-btn" data-circle-dir="fourth" role="radio" aria-checked="true">↺ 四度</button>
                 <button type="button" class="seg-btn circle-dir-btn" data-circle-dir="fifth" role="radio" aria-checked="false">↻ 五度</button>
-              </div>
-              <div class="segmented-group circle-auto-seg" role="radiogroup" aria-label="循環計算方式">
-                <button type="button" class="seg-btn circle-trigger-btn" data-circle-trigger="bars" role="radio" aria-checked="true">小節</button>
-                <button type="button" class="seg-btn circle-trigger-btn" data-circle-trigger="voicing" role="radio" aria-checked="false">行進</button>
               </div>
             </div>
 

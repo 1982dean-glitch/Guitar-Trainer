@@ -5322,6 +5322,10 @@ body.is-hanon-tab .app-header {
   gap: 4px;
 }
 
+.left-rail .rail-tool-btn-wide {
+  grid-column: 1 / -1;
+}
+
 /* 2. 收合側欄（數位譜架）右上大型節拍燈條防溢出修正 */
 .hud-metro-bar {
   width: auto;
