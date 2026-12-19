@@ -941,14 +941,32 @@
     };
   }
 
-  const TIME_SIGNATURE_BEATS = { '2/4': 2, '3/4': 3, '4/4': 4, '6/8': 6 };
+  const TIME_SIGNATURE_META = {
+    '2/4':  { beatsPerBar: 2, beatQuarterRatio: 1,   isCompound: false },
+    '3/4':  { beatsPerBar: 3, beatQuarterRatio: 1,   isCompound: false },
+    '4/4':  { beatsPerBar: 4, beatQuarterRatio: 1,   isCompound: false },
+    '3/8':  { beatsPerBar: 3, beatQuarterRatio: 0.5, isCompound: false },
+    '6/8':  { beatsPerBar: 2, beatQuarterRatio: 1.5, isCompound: true },
+    '9/8':  { beatsPerBar: 3, beatQuarterRatio: 1.5, isCompound: true },
+    '12/8': { beatsPerBar: 4, beatQuarterRatio: 1.5, isCompound: true }
+  };
+  const TIME_SIGNATURE_BEATS = Object.fromEntries(
+    Object.entries(TIME_SIGNATURE_META).map(([k, v]) => [k, v.beatsPerBar])
+  );
+  function getTimeSigTicksPerBeat(timeSig, tpq = 4) {
+    const meta = TIME_SIGNATURE_META[timeSig] || TIME_SIGNATURE_META['4/4'];
+    return Math.max(1, Math.round(tpq * meta.beatQuarterRatio));
+  }
+  function getTimeSigTicksPerBar(timeSig, tpq = 4) {
+    const meta = TIME_SIGNATURE_META[timeSig] || TIME_SIGNATURE_META['4/4'];
+    return Math.max(1, Math.round(meta.beatsPerBar * tpq * meta.beatQuarterRatio));
+  }
   const VALID_BEAT_STATES = ['strong', 'normal', 'sync', 'rest'];
 
   function createDefaultBeatStates(timeSig) {
     const count = TIME_SIGNATURE_BEATS[timeSig] || 4;
     return Array.from({ length: count }, (_, idx) => {
       if (idx === 0) return 'strong';
-      if (timeSig === '6/8' && idx === 3) return 'normal';
       return 'normal';
     });
   }
@@ -7656,13 +7674,16 @@
         rawCourse?.timeSignature && TIME_SIGNATURE_BEATS[rawCourse.timeSignature]
           ? rawCourse.timeSignature
           : '4/4';
+      const timeSigMeta = TIME_SIGNATURE_META[timeSignature] || TIME_SIGNATURE_META['4/4'];
       const ticksPerQuarter = Number(rawCourse?.ticksPerQuarter) === 12 ? 12 : SUBDIVS_PER_BEAT;
-      const defaultTicksBySig = (TIME_SIGNATURE_BEATS[timeSignature] || 4) * ticksPerQuarter;
+      const ticksPerBeat = getTimeSigTicksPerBeat(timeSignature, ticksPerQuarter);
+      const isCompoundMeter = Boolean(timeSigMeta.isCompound);
+      const defaultTicksBySig = getTimeSigTicksPerBar(timeSignature, ticksPerQuarter);
       const ticksPerBar =
         Number.isFinite(Number(rawCourse?.ticksPerBar)) && Number(rawCourse.ticksPerBar) > 0
           ? Math.round(Number(rawCourse.ticksPerBar))
           : defaultTicksBySig;
-      const beatsPerBar = Math.max(1, Math.round(ticksPerBar / ticksPerQuarter));
+      const beatsPerBar = Math.max(1, Math.round(ticksPerBar / ticksPerBeat));
       const lessonNotes = Array.isArray(rawCourse?.lessonNotes)
         ? rawCourse.lessonNotes.filter((line) => typeof line === 'string' && line.trim().length > 0)
         : [];
@@ -7704,7 +7725,7 @@
           Number.isFinite(Number(rawBar.ticksPerBar)) && Number(rawBar.ticksPerBar) > 0
             ? Math.round(Number(rawBar.ticksPerBar))
             : ticksPerBar;
-        const barBeats = Math.max(1, Math.round(barTicks / ticksPerQuarter));
+        const barBeats = Math.max(1, Math.ceil(barTicks / ticksPerBeat));
         let tickCursor = 0;
 
         const barNotes = (Array.isArray(rawBar.notes) ? rawBar.notes : []).map((rawNt) => {
@@ -7916,6 +7937,8 @@
         tempoHint: rawCourse.tempoHint || '',
         timeSignature,
         ticksPerQuarter,
+        ticksPerBeat,
+        isCompoundMeter,
         ticksPerBar,
         beatsPerBar,
         lessonNotes,
@@ -8323,13 +8346,14 @@
         clef.textContent = '𝄞';
         svg.appendChild(clef);
 
-        // 拍號（僅全曲第 1 行繪製一次）
+        // 拍號（僅全曲第 1 行繪製一次；支援 12/8 兩位數分子微調字體寬度）
         if (rowIdx === 0) {
           const [sigTop, sigBottom] = String(data.timeSignature || '4/4').split('/');
+          const topFontSize = (sigTop || '').length >= 2 ? 12 : 13.5;
           const meterTop = createSvg('text', {
             x: 49, y: getStaffY(8) + 4,
             'text-anchor': 'middle',
-            fill: theme.meter, 'font-size': 13.5, 'font-weight': 800, 'font-family': 'serif'
+            fill: theme.meter, 'font-size': topFontSize, 'font-weight': 800, 'font-family': 'serif'
           });
           meterTop.textContent = sigTop || '4';
           svg.appendChild(meterTop);
@@ -8371,9 +8395,15 @@
 
         // 逐小節繪製小節線、編號、和弦、橫樑與音符
         const tpq = data.ticksPerQuarter || SUBDIVS_PER_BEAT;
+        const tpb = data.ticksPerBeat || tpq;
         barGeoms.forEach(({ bar, barIdx, localIdx, barLeftX, barRightX, tickW }) => {
           const barNotes = bar.notes;
-          const barBeats = bar.beatsPerBar || data.beatsPerBar || 4;
+          const barTicks = bar.ticksPerBar || data.ticksPerBar || (tpq * 4);
+          // 連桿分組單位：複拍子(6/8,9/8,12/8)以附點四分音符(tpb=6/18)為一組；3/8拍整小節為一組；單拍子(2/4,3/4,4/4)以四分音符(tpq)為一組
+          const beamGroupTicks = data.timeSignature === '3/8'
+            ? Math.max(tpb, barTicks)
+            : (data.isCompoundMeter ? tpb : tpq);
+          const beamGroupCount = Math.max(1, Math.ceil(barTicks / beamGroupTicks));
           const leftX = barLeftX;
           const chordMarkers = rowChordMarkersByBar.get(barIdx) || [];
 
@@ -8433,8 +8463,8 @@
         });
 
         shortNotesByVoice.forEach((voiceShortNotes, voiceKey) => {
-          for (let beat = 0; beat < barBeats; beat++) {
-            const beatShorts = voiceShortNotes.filter((n) => Math.floor(n.startTickInBar / tpq) === beat);
+          for (let grpIdx = 0; grpIdx < beamGroupCount; grpIdx++) {
+            const beatShorts = voiceShortNotes.filter((n) => Math.floor(n.startTickInBar / beamGroupTicks) === grpIdx);
             if (!beatShorts.length) continue;
 
             // 同聲部同 tick 和弦齊奏歸入同一個時間槽（slot），共用同一根符桿與橫樑
@@ -8507,7 +8537,7 @@
                 }));
 
                 if (runIsTriplet) {
-                  const grpKey = `${voiceKey}:${runSlots[0].notes[0].tuplet?.groupId || `beat-${beat}`}`;
+                  const grpKey = `${voiceKey}:${runSlots[0].notes[0].tuplet?.groupId || `grp-${grpIdx}`}`;
                   drawnTupletGroups.add(grpKey);
                   const tLbl = createSvg('text', {
                     class: 'hanon-tuplet-num',
@@ -8560,7 +8590,7 @@
               } else {
                 const soloSlot = runSlots[0];
                 const sx = getSlotStemX(soloSlot);
-                const stubDir = soloSlot.startTick % tpq >= tpq / 2 ? -1 : 1;
+                const stubDir = soloSlot.startTick % beamGroupTicks >= beamGroupTicks / 2 ? -1 : 1;
                 svg.appendChild(createSvg('line', {
                   x1: sx, y1: beamY, x2: sx + stubDir * 8, y2: beamY,
                   stroke: theme.beam, 'stroke-width': 2.4
@@ -8760,13 +8790,14 @@
           }
 
           const dBeats = nt.durationTicks / tpq;
+          const isDottedWhole = Math.abs(dBeats - 6) < 1e-6;
           const isWhole = dBeats >= 4 - 1e-6;
           const isDottedHalf = Math.abs(dBeats - 3) < 1e-6;
           const isHalf = Math.abs(dBeats - 2) < 1e-6;
           const isDottedQuarter = Math.abs(dBeats - 1.5) < 1e-6;
           const isDottedEighth = Math.abs(dBeats - 0.75) < 1e-6;
           const isHollow = isWhole || isDottedHalf || isHalf;
-          const hasDot = isDottedHalf || isDottedQuarter || isDottedEighth;
+          const hasDot = isDottedWhole || isDottedHalf || isDottedQuarter || isDottedEighth;
           const beamInfo = beamLayoutByIdx.get(nt.globalIdx);
 
           const hitGroup = createSvg('g', {
@@ -9010,7 +9041,7 @@
             activeNoteIndices = new Set([nt.globalIdx]);
             const curBpm = StateStore.getState().metronome.bpm || 72;
             const playDurTicks = nt.playDurationTicks || nt.durationTicks;
-            const sustainSec = Math.max(0.45, (playDurTicks * (60 / curBpm / tpq)) * 0.92);
+            const sustainSec = Math.max(0.45, (playDurTicks * (60 / curBpm / tpb)) * 0.92);
             MetronomeEngine.playHanonPluck(nt.midi, sustainSec, { fromUserGesture: true });
             showNoteBubble(nt, e.currentTarget);
             syncScoreHighlights();
@@ -9202,7 +9233,7 @@
         btn.appendChild(leftSpan);
 
         const cTpq = Number(c.ticksPerQuarter) === 12 ? 12 : SUBDIVS_PER_BEAT;
-        const defTicks = (TIME_SIGNATURE_BEATS[c.timeSignature] || 4) * cTpq;
+        const defTicks = getTimeSigTicksPerBar(c.timeSignature, cTpq);
         const barCount = Array.isArray(c.bars) && c.bars.length > 0
           ? c.bars.length
           : (Array.isArray(c.events) && c.events.length > 0
@@ -9544,24 +9575,47 @@
       if (elPlayText) elPlayText.textContent = '停止';
 
       const initTpq = initData.ticksPerQuarter || SUBDIVS_PER_BEAT;
+      const initTpb = initData.ticksPerBeat || initTpq;
       let nextTargetPerfMs = performance.now();
 
-      const toMetronomeSubIdx = (tickInBeat, tpq) => {
-        if (tpq === 4) return tickInBeat;
-        if (tpq === 12) {
-          if (tickInBeat === 0) return 0;
+      const toMetronomeSubIdx = (tickInBeat, tpb, isCompound) => {
+        if (tickInBeat === 0) return 0;
+        if (isCompound) {
+          // 複拍子(6/8, 9/8, 12/8)：每大拍 = 附點四分音符（tpb=6 或 18），三等分為八分音符
+          if (tpb === 6) {
+            if (tickInBeat === 2 || tickInBeat === 4) return 2;
+            if (tickInBeat === 1 || tickInBeat === 3 || tickInBeat === 5) return 1;
+            return -1;
+          }
+          if (tpb === 18) {
+            if (tickInBeat === 6 || tickInBeat === 12) return 2;
+            if (tickInBeat === 3 || tickInBeat === 9 || tickInBeat === 15) return 1;
+            return -1;
+          }
+          return -1;
+        }
+        // 3/8 拍（每拍 = 八分音符，tpb=2 或 6）
+        if (tpb === 2) {
+          return tickInBeat === 1 ? 2 : -1;
+        }
+        if (tpb === 6) {
+          return tickInBeat === 3 ? 2 : -1;
+        }
+        // 2/4, 3/4, 4/4（每拍 = 四分音符，tpb=4 或 12）
+        if (tpb === 4) return tickInBeat;
+        if (tpb === 12) {
           if (tickInBeat === 3) return 1;
           if (tickInBeat === 6) return 2;
           if (tickInBeat === 9) return 3;
           return -1;
         }
-        return tickInBeat === 0 ? 0 : -1;
+        return -1;
       };
 
       const scheduleNextTick = () => {
         if (!isHanonPlaying) return;
         const liveBpm = StateStore.getState().metronome?.bpm || 72;
-        const liveTickMs = (60 / liveBpm / initTpq) * 1000;
+        const liveTickMs = (60 / liveBpm / initTpb) * 1000;
         nextTargetPerfMs += liveTickMs;
         const now = performance.now();
         if (nextTargetPerfMs < now - liveTickMs) {
@@ -9587,6 +9641,8 @@
           return;
         }
         const tpq = data.ticksPerQuarter || SUBDIVS_PER_BEAT;
+        const tpb = data.ticksPerBeat || tpq;
+        const isCompound = Boolean(data.isCompoundMeter);
         const insertBlankBar = Boolean(state.hanon?.insertBlankBar);
         const loop = getLoopBounds(state.hanon, data.bars.length);
         const subdivMode = state.metronome?.subdivision || 'quarter';
@@ -9595,7 +9651,7 @@
         const activeBarObj = data.bars[currentBarIndex] || data.bars[0];
         const barTicks = activeBarObj?.ticksPerBar || data.ticksPerBar || (DEFAULT_TICKS_PER_BAR * (tpq / SUBDIVS_PER_BEAT));
         const blankBarTicks = data.ticksPerBar || (DEFAULT_TICKS_PER_BAR * (tpq / SUBDIVS_PER_BEAT));
-        const beatsPerBar = activeBarObj?.beatsPerBar || data.beatsPerBar || 4;
+        const beatsPerBar = data.beatsPerBar || activeBarObj?.beatsPerBar || 4;
         const getNextBarIdx = (barIdx) => {
           const next = barIdx + 1;
           if (loop.enabled) {
@@ -9619,8 +9675,8 @@
           } else if (blankTickIndex < blankBarTicks - 1) {
             blankTickIndex += 1;
             activeNoteIndex = -1;
-            const beatZeroIdx = Math.floor(blankTickIndex / tpq);
-            const subZeroIdx = toMetronomeSubIdx(blankTickIndex % tpq, tpq);
+            const beatZeroIdx = Math.floor(blankTickIndex / tpb);
+            const subZeroIdx = toMetronomeSubIdx(blankTickIndex % tpb, tpb, isCompound);
             const beatNum = beatZeroIdx + 1;
             MetronomeEngine.playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode, soundMode, curBpm);
             if (subZeroIdx === 0) {
@@ -9696,11 +9752,15 @@
         }
 
         const bar = data.bars[currentBarIndex];
-        const curBarBeats = bar?.beatsPerBar || data.beatsPerBar || 4;
-        const fullBarBeats = data.beatsPerBar || curBarBeats;
-        const beatOffset = bar?.isPickup ? Math.max(0, fullBarBeats - curBarBeats) : 0;
-        const beatZeroIdx = beatOffset + Math.floor(currentTickInBar / tpq);
-        const subZeroIdx = toMetronomeSubIdx(currentTickInBar % tpq, tpq);
+        const fullBarBeats = data.beatsPerBar || bar?.beatsPerBar || 4;
+        const fullBarTicks = data.ticksPerBar || (fullBarBeats * tpb);
+        const curBarTicks = bar?.ticksPerBar || fullBarTicks;
+        // 弱起拍以完整小節尾端對齊，確保任意長度弱起（含複拍子單八分弱起）進入第 1 小節皆準確落於重音第 1 拍
+        const virtualTickInFullBar = bar?.isPickup
+          ? Math.max(0, fullBarTicks - curBarTicks) + currentTickInBar
+          : currentTickInBar;
+        const beatZeroIdx = Math.floor(virtualTickInFullBar / tpb);
+        const subZeroIdx = toMetronomeSubIdx(virtualTickInFullBar % tpb, tpb, isCompound);
         MetronomeEngine.playSyncedSubdivision(beatZeroIdx, subZeroIdx, subdivMode, soundMode, curBpm);
         if (subZeroIdx === 0) {
           updateBeatDots(beatZeroIdx, false, fullBarBeats);
@@ -9736,7 +9796,7 @@
           });
           mergedPlucks.forEach(({ midi, totalPlayTicks }) => {
             const liveBpm = StateStore.getState().metronome?.bpm || curBpm || 72;
-            const liveTickMs = (60 / liveBpm / tpq) * 1000;
+            const liveTickMs = (60 / liveBpm / tpb) * 1000;
             const sustainSec = Math.max(0.28, (totalPlayTicks * liveTickMs / 1000) * 0.94);
             MetronomeEngine.playHanonPluck(midi, sustainSec);
           });

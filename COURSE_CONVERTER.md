@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.5`
+- **規範版本**：`v1.6`
 - **更新日期**：`2026-12-19`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.5）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.6）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.6 (2026-12-19)`：正式升級 **3/8、6/8、9/8、12/8 拍支援**——沿用 `ticksPerQuarter`（`4`｜`12`）架構，`3/8` 支援三個八分音符拍點、`6/8`／`9/8`／`12/8` 支援附點四分音符複拍子分組與節拍器重音；同步支援弱起拍、不完整尾小節、三聲部、連結線、提前消音與十六分音符；新增範例 13（3/8 拍）、範例 14（6/8 複拍子）。
   - `v1.5 (2026-12-19)`：正式升級 **三聲部獨立節奏（`voice: 1 | 2 | 3`）** 與 **記譜／實際發聲時值分離（`playDuration`）**——支援三聲部獨立符桿／連桿／休止符垂直分層、聲部交錯不互換、同聲部跨小節連結線、同聲部和弦齊奏、同弦提前消音與跨聲部同弦同音合併發聲；清除舊版文件殘留之三連音與不完整尾小節矛盾條文；新增範例 10～12。
   - `v1.4 (2026-12-19)`：正式升級 **三連音（Triplets）支援**——新增選填課程欄位 `ticksPerQuarter`（`4` 預設｜`12` 三連音精度）與事件欄位 `tuplet: { actual: 3, normal: 2, groupId? }`；主程式同步升級三連音數字 `3` 連桿／括號繪製與零累積誤差 `performance.now()` 排程器；新增單聲部與多聲部三連音正式範例（範例 8、9），100% 向下相容既有 `v1.3` 課程。
   - `v1.3 (2026-12-19)`：支援 `♮` 還原記號、`endingTicks` 不完整尾小節、附點八分休止符、`%`／`／`／1st-2nd Ending／D.C. al Fine 直接展開授權與 5 級處理分類。
@@ -31,13 +32,21 @@
 ### 1. 現行引擎「已支援」項目
 - **教材分類（`book`）**：僅支援 `"hanon"`（平鋪目錄）與 `"classical"`（三層可折疊階層目錄：`chapter` → `unit` → 單曲）。
 - **琴格範圍（`fret`）**：**`0 ～ 22`**（`getActiveData()` 與 `renderFretboard()` 上限皆為 22 格；超過 22 格會被自動截斷為 22）。
-- **單拍子拍號（`timeSignature`）**：
-  - `"2/4"`（每小節 `8 ticks`，2 拍）
-  - `"3/4"`（每小節 `12 ticks`，3 拍）
-  - `"4/4"`（每小節 `16 ticks`，4 拍，預設值）
+- **完整拍號支援（`timeSignature`，沿用 `ticksPerQuarter: 4 | 12` 架構）**：
+
+| 拍號 | 主拍單位（BPM 對應拍點） | 每小節主拍數 | `TPQ = 4` 每小節 ticks | `TPQ = 12` 每小節 ticks | 連桿分組與節拍器重音 |
+|---|---|---:|---:|---:|---|
+| `"2/4"` | 四分音符（`♩`） | 2 | `8` | `24` | 每拍 4/12 ticks；強－弱 |
+| `"3/4"` | 四分音符（`♩`） | 3 | `12` | `36` | 每拍 4/12 ticks；強－弱－弱 |
+| `"4/4"` | 四分音符（`♩`，預設） | 4 | `16` | `48` | 每拍 4/12 ticks；強－弱－次強－弱 |
+| `"3/8"` | 八分音符（`♪`） | 3 | `6` | `18` | 整小節 3 個八分音符連桿；3 個八分拍點（強－弱－弱） |
+| `"6/8"` | 附點四分音符（`♩.`，複二拍） | 2 | `12` | `36` | 每組 3 個八分音符（6/18 ticks）；2 大拍（強－弱），細分三等分八分 |
+| `"9/8"` | 附點四分音符（`♩.`，複三拍） | 3 | `18` | `54` | 每組 3 個八分音符（6/18 ticks）；3 大拍（強－弱－弱），細分三等分八分 |
+| `"12/8"` | 附點四分音符（`♩.`，複四拍） | 4 | `24` | `72` | 每組 3 個八分音符（6/18 ticks）；4 大拍（強－弱－次強－弱），細分三等分八分 |
+
 - **Ticks 整數拍值基準（支援 `ticksPerQuarter: 4` 與 `ticksPerQuarter: 12`）**：
-  - **`ticksPerQuarter: 4`（預設，可省略）**：`2/4`=8、`3/4`=12、`4/4`=16；合法 `duration` 為 `[1, 2, 3, 4, 6, 8, 12, 16]`（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16）。
-  - **`ticksPerQuarter: 12`（含三連音課程專用）**：`2/4`=24、`3/4`=36、`4/4`=48；合法 `duration` 為 `[3, 4, 6, 8, 9, 12, 18, 24, 36, 48]`（16分=3、**8分三連音=4**、8分=6、**4分三連音=8**、附點8分=9、4分=12、附點4分=18、2分=24、附點2分=36、全=48）。
+  - **`ticksPerQuarter: 4`（預設，可省略）**：合法 `duration` 為 `[1, 2, 3, 4, 6, 8, 12, 16, 18, 24]`（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16、9/8滿小節休止=18、12/8附點全音符／滿小節休止=24）。
+  - **`ticksPerQuarter: 12`（含三連音課程專用）**：合法 `duration` 為 `[3, 4, 6, 8, 9, 12, 18, 24, 36, 48, 54, 72]`（16分=3、**8分三連音=4**、8分=6、**4分三連音=8**、附點8分=9、4分=12、附點4分=18、2分=24、附點2分=36、全=48、9/8滿小節休止=54、12/8附點全音符／滿小節休止=72）。
 - **三連音群組標記（`tuplet`）**：
   - 於三連音事件（含三連音內的休止符）標註 `"tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" }`（`groupId` 選填但建議填寫，格式如 `"b1-q1"` 表示第 1 小節第 1 拍）。
   - 一拍內八分三連音起點精確為 `0, 4, 8`，下一拍準確從 `12` 開始；播放器以 `performance.now()` 零累積誤差排程，長曲播放無漂移。
@@ -49,15 +58,15 @@
 - **還原記號（`accidental: "♮"`）**：
   - 完整支援同小節內先升降、再還原之顯示（`pitch` 填自然音如 `"F4"`，並填 `"accidental": "♮"`）。
 
-### 2. 五級能力與轉錄處理分類（v1.5 正式授權表）
+### 2. 五級能力與轉錄處理分類（v1.6 正式授權表）
 
 | 分類 | 項目 | 規則與做法 |
 |---|---|---|
-| **① 現行引擎已支援** | 2/4・3/4・4/4 拍、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**三聲部獨立節奏（`voice: 1\|2\|3`）與聲部交錯**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **① 現行引擎已支援** | **2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**三聲部獨立節奏（`voice: 1\|2\|3`）與聲部交錯**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
 | **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
-| **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **省略原譜多聲部休止符**（註：v1.5 已支援用 `voice` 保留多聲部休止符，應優先完整保留，僅於使用者明確指示省略時才省略）<br>3. **使用 `playDuration` 縮短實際發聲時間**（僅於核對原譜確認無合理替代弦格、且符合本規範第 二.3 節同弦重疊處理原則或獲使用者授權時使用，並須於報告列明位置） | 未獲授權且無法依原譜確定者先放 `pending/`；符合授權條件者於 `report-<batchId>.json` 記錄 `authorizedOverrides` 與 `earlyMutePositions` |
-| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. `6/8`、`3/8`、`9/8`、`12/8` 拍（複拍子）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
-| **⑤ 未來預計支援** | 複拍子（`6/8`、`9/8`、`12/8`、`3/8`）、原生反覆記號（Repeat / 1st-2nd Ending）、圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、裝飾音與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
+| **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **省略原譜多聲部休止符**（註：v1.5+ 已支援用 `voice` 保留多聲部休止符，應優先完整保留，僅於使用者明確指示省略時才省略）<br>3. **使用 `playDuration` 縮短實際發聲時間**（僅於核對原譜確認無合理替代弦格、且符合本規範第 二.3 節同弦重疊處理原則或獲使用者授權時使用，並須於報告列明位置） | 未獲授權且無法依原譜確定者先放 `pending/`；符合授權條件者於 `report-<batchId>.json` 記錄 `authorizedOverrides` 與 `earlyMutePositions` |
+| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. 非常規拍號（如 `5/4`、`7/8`、`2/2` 等未列於 Schema 者）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
+| **⑤ 未來預計支援** | 原生反覆記號（Repeat / 1st-2nd Ending）、圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、裝飾音與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
 
 ### 3. 三聲部獨立節奏（`voice`）、同弦提前消音（`playDuration`）與聲部規則（v1.5 新增）
 - **三聲部獨立節奏（`voice: 1 | 2 | 3`）**：
@@ -167,7 +176,7 @@
 2. **ID 唯一性**：同一批次與目標既有資料庫中不得重複 `id`，且批次檔外層 key 須等於物件內 `id`。
 3. **事件排序驗證**：`events[]` 嚴格遵守 `bar` 升冪 → `tick` 升冪 → `string` 升冪（同 `(bar, tick, string)` 跨聲部同音時依 `voice` 升冪；休止符置末並依 `voice` 升冪）。
 4. **拍號、弱起拍、不完整尾小節與完整記譜時間覆蓋驗證**：
-   - `timeSignature` 僅允許 `"2/4"`、`"3/4"`、`"4/4"`；`ticksPerQuarter` 僅允許 `4`（預設）或 `12`。
+   - `timeSignature` 允許 `"2/4"`、`"3/4"`、`"4/4"`、`"3/8"`、`"6/8"`、`"9/8"`、`"12/8"`；`ticksPerQuarter` 僅允許 `4`（預設）或 `12`。
    - **記譜完整性一律依 `duration` 核對**（不受 `playDuration` 影響）：
      - `bar: 0` 僅於 `pickupTicks > 0` 時允許，`0 .. pickupTicks - 1` 須完整覆蓋。
      - 若設定 `endingTicks > 0`（且 `< barTicks`），最後一小節長度為 `endingTicks`，`0 .. endingTicks - 1` 須完整覆蓋。
@@ -580,6 +589,69 @@
     { "bar": 2, "tick": 0, "duration": 4, "isRest": true, "voice": 1 },
     { "bar": 2, "tick": 4, "duration": 8, "string": 2, "fret": 0, "pitch": "B3", "voice": 1, "rh": "m" },
     { "bar": 2, "tick": 4, "duration": 8, "string": 3, "fret": 2, "pitch": "A3", "voice": 2, "rh": "i", "lh": "2" }
+  ]
+}
+```
+
+### 範例 13：Classical 3/8 拍（含八分弱起拍、不完整尾小節、十六分音符與雙聲部）
+```json
+{
+  "id": "cl-ex-meter-3-8",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "三八拍（3/8）",
+  "order": 113,
+  "code": "DP-38",
+  "title": "3/8 拍弱起、十六分音符與雙聲部範例",
+  "description": "3/8 拍每小節 6 ticks（三個八分音符拍點），含 2 ticks 八分弱起拍、十六分音符與 4 ticks 互補不完整尾小節。",
+  "tempoHint": "♪=108~132",
+  "timeSignature": "3/8",
+  "pickupTicks": 2,
+  "endingTicks": 4,
+  "bpm": 116,
+  "tonicPc": 0,
+  "events": [
+    { "bar": 0, "tick": 0, "duration": 2, "string": 3, "fret": 0, "pitch": "G3", "voice": 1, "rh": "i" },
+    { "bar": 0, "tick": 0, "duration": 2, "isRest": true, "voice": 3 },
+    { "bar": 1, "tick": 0, "duration": 4, "string": 5, "fret": 3, "pitch": "C3", "voice": 3, "rh": "p" },
+    { "bar": 1, "tick": 0, "duration": 1, "isRest": true, "voice": 1 },
+    { "bar": 1, "tick": 1, "duration": 1, "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 2, "duration": 1, "string": 2, "fret": 1, "pitch": "C4", "voice": 1, "rh": "m" },
+    { "bar": 1, "tick": 3, "duration": 1, "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 4, "duration": 2, "string": 3, "fret": 0, "pitch": "G3", "voice": 1, "rh": "i" },
+    { "bar": 1, "tick": 4, "duration": 2, "isRest": true, "voice": 3 },
+    { "bar": 2, "tick": 0, "duration": 4, "string": 2, "fret": 1, "pitch": "C4", "voice": 1, "rh": "m" },
+    { "bar": 2, "tick": 0, "duration": 4, "string": 5, "fret": 3, "pitch": "C3", "voice": 3, "rh": "p" }
+  ]
+}
+```
+
+### 範例 14：Classical 6/8 複拍子（附點四分 2 大拍分組、三聲部與跨小節連結線）
+```json
+{
+  "id": "cl-ex-meter-6-8",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "複拍子（6/8・9/8・12/8）",
+  "order": 114,
+  "code": "DP-68",
+  "title": "6/8 複拍子船歌織體範例",
+  "description": "6/8 拍每小節 12 ticks（2 個附點四分音符大拍，每大拍 6 ticks 連桿分組），低音持續附點二分音符（12 ticks）並跨小節連結。",
+  "tempoHint": "♩.=56~72",
+  "timeSignature": "6/8",
+  "bpm": 64,
+  "tonicPc": 0,
+  "events": [
+    { "bar": 1, "tick": 0,  "duration": 2,  "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 0,  "duration": 12, "string": 5, "fret": 3, "pitch": "C3", "voice": 3, "rh": "p", "tieToNext": true },
+    { "bar": 1, "tick": 2,  "duration": 2,  "string": 2, "fret": 1, "pitch": "C4", "voice": 1, "rh": "m" },
+    { "bar": 1, "tick": 4,  "duration": 2,  "string": 3, "fret": 0, "pitch": "G3", "voice": 1, "rh": "i" },
+    { "bar": 1, "tick": 6,  "duration": 2,  "string": 1, "fret": 3, "pitch": "G4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 8,  "duration": 2,  "string": 2, "fret": 1, "pitch": "C4", "voice": 1, "rh": "m" },
+    { "bar": 1, "tick": 10, "duration": 2,  "string": 3, "fret": 0, "pitch": "G3", "voice": 1, "rh": "i" },
+    { "bar": 2, "tick": 0,  "duration": 6,  "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 2, "tick": 0,  "duration": 12, "string": 5, "fret": 3, "pitch": "C3", "voice": 3 },
+    { "bar": 2, "tick": 6,  "duration": 6,  "isRest": true, "voice": 1 }
   ]
 }
 ```

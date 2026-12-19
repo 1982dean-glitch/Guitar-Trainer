@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.5.json",
-  "title": "Guitar Trainer Course Delivery Schema (v1.5)",
-  "description": "正式課程 JSON 交付規格，支援三聲部獨立節奏 (voice: 1|2|3)、記譜與實際發聲時值分離 (playDuration)、ticksPerQuarter (4|12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與分類一致之批次交付檔。",
+  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.6.json",
+  "title": "Guitar Trainer Course Delivery Schema (v1.6)",
+  "description": "正式課程 JSON 交付規格，支援 2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍、三聲部獨立節奏 (voice: 1|2|3)、記譜與實際發聲時值分離 (playDuration)、ticksPerQuarter (4|12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與分類一致之批次交付檔。",
   "oneOf": [
     { "$ref": "#/$defs/ClassicalCourse" },
     { "$ref": "#/$defs/HanonCourse" },
@@ -17,13 +17,13 @@
     },
     "SupportedDurationTicks4": {
       "type": "integer",
-      "enum": [1, 2, 3, 4, 6, 8, 12, 16],
-      "description": "ticksPerQuarter=4 時之合法拍值（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16）。"
+      "enum": [1, 2, 3, 4, 6, 8, 12, 16, 18, 24],
+      "description": "ticksPerQuarter=4 時之合法拍值（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16、9/8滿小節休止=18、12/8附點全音符或滿小節休止=24）。"
     },
     "SupportedDurationTicks12": {
       "type": "integer",
-      "enum": [3, 4, 6, 8, 9, 12, 18, 24, 36, 48],
-      "description": "ticksPerQuarter=12 時之合法拍值（16分=3、8分三連音=4、8分=6、4分三連音=8、附點8分=9、4分=12、附點4分=18、2分=24、附點2分=36、全=48）。"
+      "enum": [3, 4, 6, 8, 9, 12, 18, 24, 36, 48, 54, 72],
+      "description": "ticksPerQuarter=12 時之合法拍值（16分=3、8分三連音=4、8分=6、4分三連音=8、附點8分=9、4分=12、附點4分=18、2分=24、附點2分=36、全=48、9/8滿小節休止=54、12/8附點全音符或滿小節休止=72）。"
     },
     "TupletInfo": {
       "type": "object",
@@ -41,7 +41,7 @@
       "properties": {
         "bar": { "type": "integer", "minimum": 0 },
         "tick": { "type": "integer", "minimum": 0 },
-        "duration": { "type": "integer", "enum": [1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48] },
+        "duration": { "type": "integer", "enum": [1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 54, 72] },
         "playDuration": { "type": "integer", "minimum": 1, "description": "選填。實際發聲與指板亮燈時值（ticks），必須大於 0 且不超過 duration；省略時預設等於 duration。" },
         "voice": { "type": "integer", "enum": [1, 2, 3], "description": "選填。聲部編號：1=高音旋律、2=中音伴奏、3=低音聲部；省略時採自動判斷向下相容模式。" },
         "isRest": { "const": false },
@@ -66,7 +66,7 @@
       "properties": {
         "bar": { "type": "integer", "minimum": 0 },
         "tick": { "type": "integer", "minimum": 0 },
-        "duration": { "type": "integer", "enum": [1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48] },
+        "duration": { "type": "integer", "enum": [1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 54, 72] },
         "voice": { "type": "integer", "enum": [1, 2, 3], "description": "選填。休止符所屬聲部編號（1=高音、2=中音、3=低音）；多聲部休止符會自動垂直分層且不中斷他聲部發聲。" },
         "isRest": { "const": true },
         "tuplet": { "$ref": "#/$defs/TupletInfo" },
@@ -87,7 +87,7 @@
         "title": { "type": "string", "minLength": 1 },
         "description": { "type": "string" },
         "tempoHint": { "type": "string" },
-        "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4"] },
+        "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4", "3/8", "6/8", "9/8", "12/8"] },
         "ticksPerQuarter": { "type": "integer", "enum": [4, 12], "default": 4 },
         "pickupTicks": { "type": "integer", "minimum": 0, "default": 0 },
         "endingTicks": { "type": "integer", "minimum": 0, "default": 0 },
@@ -193,7 +193,7 @@
         "title": { "type": "string", "minLength": 1 },
         "description": { "type": "string" },
         "tempoHint": { "type": "string" },
-        "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4"] },
+        "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4", "3/8", "6/8", "9/8", "12/8"] },
         "ticksPerBar": { "type": "integer", "minimum": 1 },
         "lessonNotes": {
           "type": "array",
@@ -211,7 +211,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "classical" },
         "generatedAt": { "type": "string", "minLength": 1 },
@@ -227,7 +227,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "hanon" },
         "generatedAt": { "type": "string", "minLength": 1 },
