@@ -6721,6 +6721,7 @@
     const elSelectLoopStart = document.getElementById('select-hanon-loop-start');
     const elSelectLoopEnd = document.getElementById('select-hanon-loop-end');
     const elNoteBubble = document.getElementById('hanon-note-bubble');
+    const elBlankBanner = document.getElementById('hanon-blank-banner');
     const elBtnPlay = document.getElementById('btn-hanon-play');
     const elPlayIcon = document.getElementById('hanon-play-icon');
     const elPlayText = document.getElementById('hanon-play-text');
@@ -6745,6 +6746,8 @@
     let isHanonPlaying = false;
     let inBlankBar = false;
     let blankTickIndex = -1;
+    let blankBarIndex = 0;
+    let blankBarsTotal = 1;
     let resumeNoteIndex = 0;
     let completedBarIndex = -1;
     let currentBarIndex = 0;
@@ -8733,6 +8736,22 @@
       renderFretboard(state, data);
     }
 
+    function updateBlankBanner(beatNum = 0, beatsPerBar = 4) {
+      if (!elBlankBanner) return;
+      if (!isHanonPlaying || !inBlankBar) {
+        elBlankBanner.hidden = true;
+        elBlankBanner.textContent = '';
+        return;
+      }
+      const nextBarLabel = `準備接第 ${resumeBarIndex + 1} 小節`;
+      const barPrefix =
+        blankBarsTotal > 1
+          ? `⏱ 空小節 ${blankBarIndex + 1} / ${blankBarsTotal}`
+          : '⏱ 空小節';
+      elBlankBanner.textContent = `${barPrefix} · 第 ${beatNum}/${beatsPerBar} 拍（${nextBarLabel}）`;
+      elBlankBanner.hidden = false;
+    }
+
     function stopPlay() {
       isHanonPlaying = false;
       if (playTimer) {
@@ -8745,6 +8764,8 @@
       activeNoteIndices.clear();
       inBlankBar = false;
       blankTickIndex = -1;
+      blankBarIndex = 0;
+      blankBarsTotal = 1;
       resumeNoteIndex = 0;
       completedBarIndex = -1;
       currentBarIndex = 0;
@@ -8760,6 +8781,7 @@
       if (elPlayIcon) elPlayIcon.textContent = '▶';
       if (elPlayText) elPlayText.textContent = '開始';
       updateBeatDots(-1, false);
+      updateBlankBanner(0, 4);
       if (elScoreStage) {
         elScoreStage.dataset.hanonPhase = 'idle';
         elScoreStage.dataset.hanonBlankBeat = '0';
@@ -8856,6 +8878,9 @@
           if (!insertBlankBar) {
             inBlankBar = false;
             blankTickIndex = -1;
+            blankBarIndex = 0;
+            blankBarsTotal = 1;
+            updateBlankBanner(0, beatsPerBar);
             currentBarIndex = resumeBarIndex;
             currentTickInBar = 0;
           } else if (blankTickIndex < blankBarTicks - 1) {
@@ -8868,30 +8893,54 @@
             if (subZeroIdx === 0) {
               updateBeatDots(beatZeroIdx, true, beatsPerBar);
             }
+            updateBlankBanner(beatNum, beatsPerBar);
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
               elScoreStage.dataset.hanonBlankBeat = String(beatNum);
             }
             syncScoreHighlights();
             return;
+          } else if (blankBarIndex < blankBarsTotal - 1) {
+            blankBarIndex += 1;
+            blankTickIndex = 0;
+            activeNoteIndex = -1;
+            MetronomeEngine.playSyncedSubdivision(0, 0, subdivMode, soundMode, curBpm);
+            updateBeatDots(0, true, beatsPerBar);
+            updateBlankBanner(1, beatsPerBar);
+            if (elScoreStage) {
+              elScoreStage.dataset.hanonPhase = 'blank';
+              elScoreStage.dataset.hanonBlankBeat = '1';
+            }
+            syncScoreHighlights();
+            return;
           } else {
             inBlankBar = false;
             blankTickIndex = -1;
+            blankBarIndex = 0;
+            blankBarsTotal = 1;
+            updateBlankBanner(0, beatsPerBar);
             currentBarIndex = resumeBarIndex;
             currentTickInBar = 0;
           }
         } else if (currentTickInBar >= barTicks - 1) {
           const nextBarIndex = getNextBarIdx(currentBarIndex);
-          if (insertBlankBar) {
+          const isLoopCycleEnd = loop.enabled && currentBarIndex >= loop.endIdx;
+          const shouldEnterBlank = insertBlankBar && (!loop.enabled || isLoopCycleEnd);
+          if (shouldEnterBlank) {
             completedBarIndex = Math.min(data.bars.length - 1, Math.max(0, currentBarIndex));
             resumeBarIndex = nextBarIndex;
             resumeNoteIndex = data.bars[nextBarIndex]?.startNoteIndex ?? 0;
+            blankBarsTotal = loop.enabled
+              ? Math.max(1, loop.endIdx - loop.startIdx + 1)
+              : 1;
+            blankBarIndex = 0;
             inBlankBar = true;
             blankTickIndex = 0;
             activeNoteIndex = -1;
             activeNoteIndices.clear();
             MetronomeEngine.playSyncedSubdivision(0, 0, subdivMode, soundMode, curBpm);
             updateBeatDots(0, true, beatsPerBar);
+            updateBlankBanner(1, beatsPerBar);
             if (elScoreStage) {
               elScoreStage.dataset.hanonPhase = 'blank';
               elScoreStage.dataset.hanonBlankBeat = '1';
