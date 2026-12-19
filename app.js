@@ -6824,6 +6824,7 @@
       }
 
       const pickupTicks = Math.max(0, Math.round(Number(rawCourse.pickupTicks) || 0));
+      const endingTicks = Math.max(0, Math.round(Number(rawCourse.endingTicks) || 0));
       const eventsByBar = new Map();
       let maxBarNum = 1;
 
@@ -6846,11 +6847,12 @@
           return (Number(a.string ?? a.s) || 6) - (Number(c.string ?? c.s) || 6);
         });
         const isPickup = b === 0;
+        const isEndingBar = !isPickup && b === maxBarNum && endingTicks > 0 && endingTicks < defaultTicksPerBar;
         const barTicks = isPickup
           ? (pickupTicks > 0
             ? pickupTicks
             : Math.max(4, rawEvents.reduce((mx, ev) => Math.max(mx, (Number(ev.tick) || 0) + (Number(ev.duration ?? ev.durationTicks) || 4)), 0)))
-          : defaultTicksPerBar;
+          : (isEndingBar ? endingTicks : defaultTicksPerBar);
 
         let minF = 22;
         let maxF = 0;
@@ -7821,6 +7823,13 @@
                 'stroke-width': 1.8,
                 'stroke-linecap': 'round'
               }));
+              if (dTicks === 3) {
+                hitGroup.appendChild(createSvg('circle', {
+                  class: 'hanon-rest-symbol',
+                  cx: cx + 7.5, cy: getStaffY(7), r: 1.7,
+                  fill: restColor
+                }));
+              }
             } else {
               // 十六分休止符
               const midY = getStaffY(6);

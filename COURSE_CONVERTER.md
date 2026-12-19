@@ -1,11 +1,12 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.2`
+- **規範版本**：`v1.3`
 - **更新日期**：`2026-12-19`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.3）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
-  - `v1.2 (2026-12-19)`：完成最終一致性修正——修正弱起拍 `tick >= 0` 與完整時間覆蓋、修正所有範例遵守 `bar → tick → string` 升冪排序、確立未標示弦格與降級處理之「嚴格零猜測／需授權」原則（方案 A）、新增連結線時間連續性與同弦同格檢查、建立機器可讀 `doc/course-schema.json`、補充 Hanon 缺 `book` 欄位分類規則、將進度表拆分為 `codex-progress.json` 與 `ag-imported.json` 分責分檔（方案 A）、區分 4 層驗證狀態並實測全部 7 組範例通過驗證。
+  - `v1.3 (2026-12-19)`：配合 DP 第五批需求同步升級主程式與規範——(1) Schema `accidental` 納入還原記號 `"♮"`；(2) 主程式與 Schema 正式支援選填 `endingTicks`（不完整尾小節，與弱起拍無縫循環）與附點八分休止符（`duration: 3`）；(3) 確立「`%` 重複前小節、`／` 和弦斜線、第一／第二結尾、D.C. al Fine」列為 **Codex 可直接展開**；(4) Schema 強制 `BatchDelivery` 外層 `book` 與內層課程一致且限制 `duration` 枚舉為 `[1,2,3,4,6,8,12,16]`；(5) 明確區分 5 級處理分類、補齊完整批次範例與輔助檔結構定義。
+  - `v1.2 (2026-12-19)`：完成一致性修正（弱起拍 `tick >= 0`、範例排序、`course-schema.json`、分責進度檔、四層驗證狀態）。
   - `v1.1 (2026-12-19)`：新增 `course-inbox/` 本機交接目錄流轉機制、唯一 `id` 防重疊比對規則與進度表規格。
   - `v1.0 (2026-12-19)`：依據現行 `app.js` 實際程式碼完成全面技術複核，確立雙方分工、僅保留 `hanon` 與 `classical`、明確區分引擎支援邊界與提供 7 組範例。
 
@@ -34,11 +35,23 @@
   - `"4/4"`（每小節 `16 ticks`，4 拍，預設值）
 - **Ticks 整數拍值基準（16 分音符 = 1 tick）**：
   - `1`（十六分）、`2`（八分）、`3`（附點八分）、`4`（四分）、`6`（附點四分）、`8`（二分）、`12`（附點二分）、`16`（全音符）。
-- **弱起拍（Pickup Measure）**：
-  - 課程層級設定 `pickupTicks > 0` 且事件標記 `bar: 0`。
-  - 多小節排版時自動依 `pickupTicks / barTicks` 比例縮窄併入第一行左側並標示「弱」，節拍器自動由尾拍起算對齊第 1 小節重音。
+- **弱起拍與不完整尾小節（`pickupTicks` / `endingTicks`）**：
+  - 課程層級可設 `pickupTicks > 0`（`bar: 0` 為弱起拍）與 **`endingTicks > 0`**（最後一小節實際長度，須小於標準小節 ticks）。
+  - 多小節排版自動依比例縮窄弱起拍與不完整尾小節；循環播放時尾小節播完直接無縫銜接 `bar: 0`，不再額外補休止符等待。
 - **休止符（`isRest: true`）**：
-  - 支援繪製全、二分、附點二分、四分、附點四分、八分、十六分休止符；播放時靜音、不亮指板，且不會中斷另一聲部正在延音的指板高亮。
+  - 完整支援繪製 **`[1, 2, 3, 4, 6, 8, 12, 16]`** 全系列休止符（含附點八分休止符 `3`、附點四分 `6`、附點二分 `12`）；播放時靜音、不亮指板，且不會中斷另一聲部正在延音的指板高亮。
+- **還原記號（`accidental: "♮"`）**：
+  - 完整支援同小節內先升降、再還原之顯示（`pitch` 填自然音如 `"F4"`，並填 `"accidental": "♮"`）。
+
+### 2. 五級能力與轉錄處理分類（v1.3 正式授權表）
+
+| 分類 | 項目 | 規則與做法 |
+|---|---|---|
+| **① 現行引擎已支援** | 2/4・3/4・4/4 拍、0～22 格、音符與休止符 `[1,2,3,4,6,8,12,16]`、`pickupTicks`、`endingTicks`、`♮/♯/♭`、雙聲部、和弦齊奏、跨小節連結線、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
+| **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **多聲部重疊休止符省略** | 預設先放 `pending/`；若使用者已於當次任務授權（如指定第 1 把位、授權省略重疊聲部休止符），方可處理並於報告 `authorizedOverrides` 記錄 |
+| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. `6/8`、`3/8`、`9/8`、`12/8` 拍<br>3. 三連音與非整數 ticks<br>4. 三聲部獨立節奏或聲部交錯 | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
+| **⑤ 未來預計支援** | `voice` 獨立欄位、複拍子與三連音、原生反覆記號、圓滑線（Slur）、力度記號（`p/mf/f`）、保持按弦記號（`×----`） | 力度與保持按弦記號目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
 - **連結線（`tieToNext: true`）**：
   - 支援同小節與跨小節連結線弧線（同排跨小節無縫相接）；播放時自動累加延音時值（含長音動態衰減包絡），目標音不重複撥弦、不渲染撥弦記號、指板維持高亮。
   - **引擎實作註記**：現行 `app.js` 是依「後方第一顆相同 `midi` 音高的非休止符事件」進行連結線配對（不看 `voice`）；因此轉錄端須嚴格通過「時間連續性 ＋ 同弦同格」驗證以避免配對錯位。
@@ -113,20 +126,39 @@
 
 - **零漏零重比對方式**：將 `codex-progress.json`（`status === "ready"`）與 `ag-imported.json`（已匯入 `id` 清單）取差集，即可立即確認是否有遺漏匯入；匯入前亦自動比對正式資料庫 `id`，若已存在則先請使用者確認覆蓋或跳過。
 
-### 2. 交付檔案格式（須符合 [doc/course-schema.json](./doc/course-schema.json)）
+### 2. 交付檔案格式與輔助檔結構（須符合 [doc/course-schema.json](./doc/course-schema.json)）
 - **單曲交付**：`course-inbox/ready/<id>.json`
-- **批次交付**：`course-inbox/ready/batch-<batchId>.json`
+- **批次交付**：`course-inbox/ready/batch-<batchId>.json`（外層 `book` 必須與內層所有課程分類一致，以下為可直接通過 Schema 的完整範例）：
 ```json
 {
-  "schemaVersion": "1.2",
-  "batchId": "20261219-ch1",
+  "schemaVersion": "1.3",
+  "batchId": "20261219-sample",
   "book": "classical",
-  "generatedAt": "2026-12-19T12:00:00+08:00",
+  "generatedAt": "2026-12-19T13:30:00+08:00",
   "courses": {
-    "cl-c1-01": { "...": "..." }
+    "cl-ex-natural": {
+      "id": "cl-ex-natural",
+      "book": "classical",
+      "chapter": "DP",
+      "unit": "半音階與還原記號",
+      "order": 50,
+      "code": "DP-50",
+      "title": "升記號與還原記號範例",
+      "timeSignature": "4/4",
+      "events": [
+        { "bar": 1, "tick": 0, "duration": 4, "string": 1, "fret": 1, "pitch": "F4", "rh": "i" },
+        { "bar": 1, "tick": 4, "duration": 4, "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "rh": "m" },
+        { "bar": 1, "tick": 8, "duration": 4, "string": 1, "fret": 1, "pitch": "F4", "accidental": "♮", "rh": "i" },
+        { "bar": 1, "tick": 12, "duration": 4, "isRest": true }
+      ]
+    }
   }
 }
 ```
+- **輔助檔結構簡規**：
+  - `course-inbox/codex-progress.json`（僅 Codex 寫入）：`{ schemaVersion, owner: "codex", updatedAt, items: [{ id, code, title, book, sourcePage, status: "ready"|"pending", file, notes }] }`
+  - `course-inbox/ag-imported.json`（僅 AG 寫入）：`{ schemaVersion, owner: "antigravity", updatedAt, imported: [{ id, code, batchId, sourceFile, importedAt, gitCommit, cacheVersion, engineTest }] }`
+  - `course-inbox/pending/<tempId>.json`（待確認草稿）：保留已辨識的課程欄位，並於外層或對應報告附註 `pendingReason` 與 `candidateOptions`（待使用者確認後再轉正式檔移入 `ready/`）。
 
 ### 3. 強制驗證規則（交付至 `ready/` 前 Codex 必須 100% 通過）
 1. **JSON Schema 驗證**：完全符合 [doc/course-schema.json](./doc/course-schema.json)（無多餘未定義欄位、型別與枚舉皆合法）。
@@ -134,8 +166,10 @@
 3. **事件排序驗證**：`events[]` 嚴格遵守 `bar` 升冪 → `tick` 升冪 → `string` 升冪（休止符置末）。
 4. **拍號、弱起拍與完整時間覆蓋驗證**：
    - `timeSignature` 僅允許 `"2/4"`（8）、`"3/4"`（12）、`"4/4"`（16）。
-   - **弱起拍（`bar: 0`）**：僅於 `pickupTicks > 0` 時允許；`tick` 為**非負整數（`tick >= 0`）**、`duration` 為**正整數（`duration >= 1`）**、`tick + duration <= pickupTicks`，且 `0 .. pickupTicks - 1` 每個 tick 皆須至少被 1 個事件覆蓋。
-   - **正拍小節（`bar >= 1`）**：`tick >= 0`、`duration >= 1`、`tick + duration <= barTicks`，且 `0 .. barTicks - 1` 每個 tick 皆須至少被 1 個事件覆蓋，不得出現時間空洞。
+   - **弱起拍（`bar: 0`）與不完整尾小節（`endingTicks`）**：
+     - `bar: 0` 僅於 `pickupTicks > 0` 時允許，`0 .. pickupTicks - 1` 須完整覆蓋。
+     - 若設定 `endingTicks > 0`（且 `< barTicks`），最後一小節長度為 `endingTicks`，`0 .. endingTicks - 1` 須完整覆蓋。
+     - 其餘正拍小節 `0 .. barTicks - 1` 須完整覆蓋，且音符與休止符之 `duration` 均須屬於 `[1, 2, 3, 4, 6, 8, 12, 16]`。
 5. **同弦不重疊驗證**：同一 `bar` 內、相同 `string` 的任意兩事件，必須滿足 `prev.tick + prev.duration <= next.tick`。
 6. **弦格與音高一致性驗證**：
    - `1 <= string <= 6`、`0 <= fret <= 22`。
@@ -249,7 +283,7 @@
 }
 ```
 
-### 範例 3：Classical 弱起拍（3/4 拍 1 拍弱起；尾小節滿 3 拍範例）
+### 範例 3：Classical 弱起拍與不完整尾小節（`pickupTicks: 4` + `endingTicks: 8` 無縫循環）
 ```json
 {
   "id": "cl-ex-pickup",
@@ -258,19 +292,19 @@
   "unit": "單元 2：弱起拍練習",
   "order": 11,
   "code": "CL-11",
-  "title": "3/4 拍一拍弱起圓舞曲",
-  "description": "從第 3 拍弱起進入，第 1 小節重音準確落在第 1 拍。",
+  "title": "3/4 拍一拍弱起與互補尾小節圓舞曲",
+  "description": "從第 3 拍弱起進入，尾小節 2 拍（endingTicks: 8），循環播放無縫接回弱起拍。",
   "tempoHint": "♩=72",
   "timeSignature": "3/4",
   "pickupTicks": 4,
+  "endingTicks": 8,
   "bpm": 72,
   "tonicPc": 0,
   "events": [
     { "bar": 0, "tick": 0, "duration": 4, "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "lh": "0" },
     { "bar": 1, "tick": 0, "duration": 8, "string": 1, "fret": 3, "pitch": "G4", "rh": "a", "lh": "3" },
     { "bar": 1, "tick": 8, "duration": 4, "string": 1, "fret": 1, "pitch": "F4", "rh": "m", "lh": "1" },
-    { "bar": 2, "tick": 0, "duration": 8, "string": 2, "fret": 1, "pitch": "C4", "rh": "i", "lh": "1" },
-    { "bar": 2, "tick": 8, "duration": 4, "isRest": true }
+    { "bar": 2, "tick": 0, "duration": 8, "string": 2, "fret": 1, "pitch": "C4", "rh": "i", "lh": "1" }
   ]
 }
 ```
