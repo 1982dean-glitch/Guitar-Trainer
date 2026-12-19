@@ -6861,6 +6861,8 @@
           const isRest = Boolean(ev.isRest) || (ev.string == null && ev.s == null && ev.fret == null && ev.f == null);
           const durationTicks = Math.max(1, Math.round(Number(ev.duration ?? ev.durationTicks) || 4));
           const startTickInBar = Math.max(0, Math.round(Number(ev.tick) || 0));
+          const rawVoice = Number(ev.voice);
+          const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 ? rawVoice : null;
           const tuplet = ev.tuplet && Number(ev.tuplet.actual) >= 2
             ? {
                 actual: Math.round(Number(ev.tuplet.actual)),
@@ -6873,7 +6875,9 @@
               isRest: true,
               s: null,
               f: null,
+              voice,
               durationTicks,
+              playDurationTicks: durationTicks,
               startTickInBar,
               tuplet
             };
@@ -6882,16 +6886,22 @@
           const f = Math.max(0, Math.min(24, Number(ev.fret ?? ev.f) || 0));
           if (f < minF) minF = f;
           if (f > maxF) maxF = f;
+          const rawPlayDur = Number(ev.playDuration);
+          const playDurationTicks = Number.isFinite(rawPlayDur) && rawPlayDur >= 1
+            ? Math.min(durationTicks, Math.max(1, Math.round(rawPlayDur)))
+            : durationTicks;
           const parsed = parsePitchString(ev.pitch);
           const lhRaw = ev.lh != null ? String(ev.lh).trim() : '';
           return {
             isRest: false,
             s,
             f,
+            voice,
             fg: ev.fg != null ? String(ev.fg) : lhRaw,
             lh: lhRaw,
             rh: ev.rh || '',
             durationTicks,
+            playDurationTicks,
             startTickInBar,
             tuplet,
             noteName: ev.noteName || parsed.noteName || '',
@@ -7022,10 +7032,17 @@
 
         const barNotes = (Array.isArray(rawBar.notes) ? rawBar.notes : []).map((rawNt) => {
           const durationTicks = Math.max(1, Number(rawNt.durationTicks) || 1);
+          const rawPlayDur = Number(rawNt.playDurationTicks ?? rawNt.playDuration);
+          const playDurationTicks = Number.isFinite(rawPlayDur) && rawPlayDur >= 1
+            ? Math.min(durationTicks, Math.max(1, Math.round(rawPlayDur)))
+            : durationTicks;
           const durationBeats = durationTicks / ticksPerQuarter;
           const hasExplicitTick = Number.isFinite(Number(rawNt.startTickInBar));
           const startTickInBar = hasExplicitTick ? Math.max(0, Math.round(Number(rawNt.startTickInBar))) : tickCursor;
           const endTickInBar = startTickInBar + durationTicks;
+          const endPlayTickInBar = startTickInBar + playDurationTicks;
+          const rawVoice = Number(rawNt.voice);
+          const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 ? rawVoice : null;
           if (!hasExplicitTick) {
             tickCursor = endTickInBar;
           } else if (endTickInBar > tickCursor) {
@@ -7038,6 +7055,7 @@
               isRest: true,
               s: null,
               f: null,
+              voice,
               fg: '',
               rh: '',
               pk: '',
@@ -7050,13 +7068,15 @@
               tuplet: rawNt.tuplet || null,
               tieToNext: false,
               isTiedContinuation: false,
-              voiceRole: 'single',
+              voiceRole: voice === 1 ? 'upper' : (voice === 2 ? 'middle' : (voice === 3 ? 'lower' : 'single')),
               fgStackIndex: 0,
               noteheadDx: 0,
               durationTicks,
+              playDurationTicks: durationTicks,
               durationBeats,
               startTickInBar,
               endTickInBar,
+              endPlayTickInBar: endTickInBar,
               barIndex: barIdx,
               globalIdx,
               step: 6
@@ -7077,10 +7097,12 @@
           const rhRaw = typeof rawNt.rh === 'string' ? rawNt.rh.trim().toLowerCase() : '';
           const rh = ['p', 'i', 'm', 'a'].includes(rhRaw) ? rhRaw : '';
           const pk = rh ? '' : (startTickInBar % 2 === 0 ? '⊓' : '∨');
+          const initialVoiceRole = voice === 1 ? 'upper' : (voice === 2 ? 'middle' : (voice === 3 ? 'lower' : 'single'));
           const enriched = {
             isRest: false,
             s,
             f,
+            voice,
             fg: rawNt.fg !== undefined && rawNt.fg !== null ? String(rawNt.fg) : '空',
             lh: rawNt.lh !== undefined && rawNt.lh !== null ? String(rawNt.lh) : '',
             rh,
@@ -7096,13 +7118,16 @@
             isTiedContinuation: false,
             tiedFromPrevBar: false,
             tiedToGlobalIdx: -1,
-            voiceRole: 'single',
+            voiceRole: initialVoiceRole,
+            hasUpperAtSameTick: false,
             fgStackIndex: 0,
             noteheadDx: 0,
             durationTicks,
+            playDurationTicks,
             durationBeats,
             startTickInBar,
             endTickInBar,
+            endPlayTickInBar,
             barIndex: barIdx,
             globalIdx,
             step: midiToTrebleStaffStep(midi, noteName)
@@ -7112,7 +7137,8 @@
           return enriched;
         });
 
-        // 雙聲部／和弦同 tick 音符角色標記（上聲部朝上、下聲部朝下，指法不重疊）
+        // 多聲部／和弦同 tick 音符角色標記（若有明確 voice 則嚴格依 voice 決定角色、支援聲部交錯不互換；無 voice 則向下相容自動判斷）
+        const hasExplicitVoices = barNotes.some((nt) => nt.voice !== null);
         const notesByTick = new Map();
         barNotes.forEach((nt) => {
           if (nt.isRest) return;
@@ -7121,9 +7147,18 @@
         });
         notesByTick.forEach((group) => {
           if (group.length < 2) return;
-          group.sort((a, b) => b.midi - a.midi);
+          const hasVoice1 = group.some((n) => n.voice === 1);
+          group.sort((a, b) => {
+            if (hasExplicitVoices && a.voice !== b.voice) {
+              return (a.voice ?? 9) - (b.voice ?? 9);
+            }
+            return b.midi - a.midi;
+          });
           group.forEach((nt, idx) => {
-            nt.voiceRole = idx === 0 ? 'upper' : 'lower';
+            if (nt.voice === null) {
+              nt.voiceRole = idx === 0 ? 'upper' : 'lower';
+            }
+            nt.hasUpperAtSameTick = hasVoice1 && nt.voice !== 1;
             nt.fgStackIndex = idx;
             if (idx > 0 && Math.abs(group[idx - 1].step - nt.step) <= 1) {
               nt.noteheadDx = 9.5;
@@ -7134,6 +7169,7 @@
         bars.push({
           barNumber: rawBar.barNumber !== undefined ? rawBar.barNumber : barIdx + 1,
           isPickup: Boolean(rawBar.isPickup) || Number(rawBar.barNumber) === 0,
+          hasExplicitVoices,
           chord: rawBar.chord || '',
           chords: Array.isArray(rawBar.chords) ? rawBar.chords : [],
           tonicPc,
@@ -7146,20 +7182,36 @@
         });
       });
 
-      // 連結線（Tie）跨音／跨小節配對
+      // 連結線（Tie）跨音／跨小節配對（若指定 voice 則優先同聲部配對，支援三聲部獨立連結線）
       for (let i = 0; i < notes.length; i++) {
         const src = notes[i];
         if (!src || src.isRest || !src.tieToNext) continue;
-        for (let j = i + 1; j < notes.length; j++) {
-          const dst = notes[j];
-          if (!dst || dst.isRest) continue;
-          if (dst.midi === src.midi) {
-            src.tiedToGlobalIdx = dst.globalIdx;
-            dst.isTiedContinuation = true;
-            if (dst.barIndex !== src.barIndex) {
-              dst.tiedFromPrevBar = true;
+        let matchedDst = null;
+        if (src.voice !== null) {
+          for (let j = i + 1; j < notes.length; j++) {
+            const dst = notes[j];
+            if (!dst || dst.isRest) continue;
+            if (dst.voice === src.voice && dst.midi === src.midi) {
+              matchedDst = dst;
+              break;
             }
-            break;
+          }
+        }
+        if (!matchedDst) {
+          for (let j = i + 1; j < notes.length; j++) {
+            const dst = notes[j];
+            if (!dst || dst.isRest) continue;
+            if (dst.midi === src.midi && (src.voice === null || dst.voice === null || dst.voice === src.voice)) {
+              matchedDst = dst;
+              break;
+            }
+          }
+        }
+        if (matchedDst) {
+          src.tiedToGlobalIdx = matchedDst.globalIdx;
+          matchedDst.isTiedContinuation = true;
+          if (matchedDst.barIndex !== src.barIndex) {
+            matchedDst.tiedFromPrevBar = true;
           }
         }
       }
@@ -7666,135 +7718,171 @@
             svg.appendChild(chEl);
           });
 
-        // 依拍子（0..barBeats-1）為短時值真實音符（!isRest && durationBeats <= 0.5，含八分三連音）建立橫樑配置
+        // 依聲部與拍子（0..barBeats-1）為短時值真實音符（!isRest && durationBeats <= 0.5，含八分三連音）建立獨立橫樑配置
         const beamLayoutByIdx = new Map();
         const drawnTupletGroups = new Set();
         const isTripletEvent = (n) =>
           Boolean(n.tuplet && n.tuplet.actual === 3) || (tpq === 12 && (n.durationTicks === 4 || n.durationTicks === 8));
+        const getVoiceKey = (n) => (n.voice === 1 || n.voice === 2 || n.voice === 3 ? `v${n.voice}` : 'auto');
 
-        for (let beat = 0; beat < barBeats; beat++) {
-          const beatShorts = barNotes.filter(
-            (n) => !n.isRest && n.durationBeats <= 0.5 + 1e-6 && Math.floor(n.startTickInBar / tpq) === beat
-          );
-          if (!beatShorts.length) continue;
+        const shortNotesByVoice = new Map();
+        barNotes.forEach((n) => {
+          if (n.isRest || n.durationBeats > 0.5 + 1e-6) return;
+          const vk = getVoiceKey(n);
+          if (!shortNotesByVoice.has(vk)) shortNotesByVoice.set(vk, []);
+          shortNotesByVoice.get(vk).push(n);
+        });
 
-          const runs = [];
-          let curRun = [beatShorts[0]];
-          for (let i = 1; i < beatShorts.length; i++) {
-            const prev = beatShorts[i - 1];
-            const cur = beatShorts[i];
-            const sameTriplet = isTripletEvent(prev) === isTripletEvent(cur);
-            if (cur.startTickInBar === prev.endTickInBar && sameTriplet) {
-              curRun.push(cur);
-            } else {
-              runs.push(curRun);
-              curRun = [cur];
-            }
-          }
-          runs.push(curRun);
+        shortNotesByVoice.forEach((voiceShortNotes, voiceKey) => {
+          for (let beat = 0; beat < barBeats; beat++) {
+            const beatShorts = voiceShortNotes.filter((n) => Math.floor(n.startTickInBar / tpq) === beat);
+            if (!beatShorts.length) continue;
 
-          runs.forEach((run) => {
-            const avgStep = run.reduce((acc, n) => acc + n.step, 0) / run.length;
-            const hasUpperVoice = run.some((n) => n.voiceRole === 'upper');
-            const stemUp = hasUpperVoice ? true : avgStep < 6;
-            const beamY = stemUp
-              ? Math.min(...run.map((n) => getStaffY(n.step))) - 20
-              : Math.max(...run.map((n) => getStaffY(n.step))) + 20;
-            const bOff = stemUp ? 4.5 : -4.5;
-            const getStemX = (n) =>
-              leftX + n.startTickInBar * tickW + tickW / 2 + (n.noteheadDx || 0) + (stemUp ? 4.5 : -4.5);
-            const runIsTriplet = run.length >= 2 && run.every((n) => isTripletEvent(n));
-
-            run.forEach((n) => {
-              beamLayoutByIdx.set(n.globalIdx, { stemUp, beamY, hasTripletNumeral: runIsTriplet });
+            // 同聲部同 tick 和弦齊奏歸入同一個時間槽（slot），共用同一根符桿與橫樑
+            const slotMap = new Map();
+            beatShorts.forEach((n) => {
+              if (!slotMap.has(n.startTickInBar)) slotMap.set(n.startTickInBar, []);
+              slotMap.get(n.startTickInBar).push(n);
             });
-
-            if (run.length >= 2) {
-              const xFirst = getStemX(run[0]);
-              const xLast = getStemX(run[run.length - 1]);
-              svg.appendChild(createSvg('line', {
-                x1: xFirst,
-                y1: beamY,
-                x2: xLast,
-                y2: beamY,
-                stroke: theme.beam,
-                'stroke-width': 2.4
+            const slots = Array.from(slotMap.entries())
+              .sort((a, b) => a[0] - b[0])
+              .map(([tick, slotNotes]) => ({
+                startTick: tick,
+                endTick: Math.min(...slotNotes.map((n) => n.endTickInBar)),
+                durationBeats: Math.min(...slotNotes.map((n) => n.durationBeats)),
+                isTriplet: slotNotes.every((n) => isTripletEvent(n)),
+                notes: slotNotes
               }));
 
-              if (runIsTriplet) {
-                const grpKey = run[0].tuplet?.groupId || `beat-${beat}`;
-                drawnTupletGroups.add(grpKey);
-                const tLbl = createSvg('text', {
-                  class: 'hanon-tuplet-num',
-                  x: (xFirst + xLast) / 2,
-                  y: stemUp ? beamY - 5 : beamY + 12,
-                  'text-anchor': 'middle',
-                  fill: theme.beam,
-                  'font-size': 11,
-                  'font-weight': 800,
-                  'font-style': 'italic',
-                  'font-family': 'Georgia, serif'
-                });
-                tLbl.textContent = String(run[0].tuplet?.actual || 3);
-                svg.appendChild(tLbl);
+            const runs = [];
+            let curRun = [slots[0]];
+            for (let i = 1; i < slots.length; i++) {
+              const prev = slots[i - 1];
+              const cur = slots[i];
+              const sameTriplet = prev.isTriplet === cur.isTriplet;
+              if (cur.startTick === prev.endTick && sameTriplet) {
+                curRun.push(cur);
+              } else {
+                runs.push(curRun);
+                curRun = [cur];
               }
+            }
+            runs.push(curRun);
 
-              let idx = 0;
-              while (idx < run.length) {
-                if (run[idx].durationBeats <= 0.25 + 1e-6) {
-                  let endIdx = idx;
-                  while (endIdx + 1 < run.length && run[endIdx + 1].durationBeats <= 0.25 + 1e-6) {
-                    endIdx += 1;
-                  }
-                  if (endIdx > idx) {
-                    svg.appendChild(createSvg('line', {
-                      x1: getStemX(run[idx]),
-                      y1: beamY + bOff,
-                      x2: getStemX(run[endIdx]),
-                      y2: beamY + bOff,
-                      stroke: theme.beam,
-                      'stroke-width': 2.4
-                    }));
-                  } else {
-                    const sx = getStemX(run[idx]);
-                    const stubDir = idx === 0 ? 1 : -1;
-                    svg.appendChild(createSvg('line', {
-                      x1: sx,
-                      y1: beamY + bOff,
-                      x2: sx + stubDir * 8,
-                      y2: beamY + bOff,
-                      stroke: theme.beam,
-                      'stroke-width': 2.4
-                    }));
-                  }
-                  idx = endIdx + 1;
-                } else {
-                  idx += 1;
-                }
+            runs.forEach((runSlots) => {
+              const flatNotes = runSlots.flatMap((sl) => sl.notes);
+              const avgStep = flatNotes.reduce((acc, n) => acc + n.step, 0) / flatNotes.length;
+              const hasUpperVoice = flatNotes.some((n) => n.voiceRole === 'upper');
+              let stemUp;
+              if (voiceKey === 'v1') {
+                stemUp = true;
+              } else if (voiceKey === 'v2' || voiceKey === 'v3') {
+                stemUp = false;
+              } else {
+                stemUp = hasUpperVoice ? true : avgStep < 6;
               }
-            } else {
-              const solo = run[0];
-              const sx = getStemX(solo);
-              const stubDir = solo.startTickInBar % tpq >= tpq / 2 ? -1 : 1;
-              svg.appendChild(createSvg('line', {
-                x1: sx, y1: beamY, x2: sx + stubDir * 8, y2: beamY,
-                stroke: theme.beam, 'stroke-width': 2.4
-              }));
-              if (solo.durationBeats <= 0.25 + 1e-6) {
+              const beamY = stemUp
+                ? Math.min(...flatNotes.map((n) => getStaffY(n.step))) - 20
+                : Math.max(...flatNotes.map((n) => getStaffY(n.step))) + 20;
+              const bOff = stemUp ? 4.5 : -4.5;
+              const getSlotStemX = (sl) => {
+                const anchor = sl.notes[0];
+                return leftX + sl.startTick * tickW + tickW / 2 + (anchor.noteheadDx || 0) + (stemUp ? 4.5 : -4.5);
+              };
+              const runIsTriplet = runSlots.length >= 2 && runSlots.every((sl) => sl.isTriplet);
+
+              flatNotes.forEach((n) => {
+                beamLayoutByIdx.set(n.globalIdx, { stemUp, beamY, hasTripletNumeral: runIsTriplet });
+              });
+
+              if (runSlots.length >= 2) {
+                const xFirst = getSlotStemX(runSlots[0]);
+                const xLast = getSlotStemX(runSlots[runSlots.length - 1]);
                 svg.appendChild(createSvg('line', {
-                  x1: sx, y1: beamY + bOff, x2: sx + stubDir * 8, y2: beamY + bOff,
+                  x1: xFirst,
+                  y1: beamY,
+                  x2: xLast,
+                  y2: beamY,
+                  stroke: theme.beam,
+                  'stroke-width': 2.4
+                }));
+
+                if (runIsTriplet) {
+                  const grpKey = `${voiceKey}:${runSlots[0].notes[0].tuplet?.groupId || `beat-${beat}`}`;
+                  drawnTupletGroups.add(grpKey);
+                  const tLbl = createSvg('text', {
+                    class: 'hanon-tuplet-num',
+                    x: (xFirst + xLast) / 2,
+                    y: stemUp ? beamY - 5 : beamY + 12,
+                    'text-anchor': 'middle',
+                    fill: theme.beam,
+                    'font-size': 11,
+                    'font-weight': 800,
+                    'font-style': 'italic',
+                    'font-family': 'Georgia, serif'
+                  });
+                  tLbl.textContent = String(runSlots[0].notes[0].tuplet?.actual || 3);
+                  svg.appendChild(tLbl);
+                }
+
+                let idx = 0;
+                while (idx < runSlots.length) {
+                  if (runSlots[idx].durationBeats <= 0.25 + 1e-6) {
+                    let endIdx = idx;
+                    while (endIdx + 1 < runSlots.length && runSlots[endIdx + 1].durationBeats <= 0.25 + 1e-6) {
+                      endIdx += 1;
+                    }
+                    if (endIdx > idx) {
+                      svg.appendChild(createSvg('line', {
+                        x1: getSlotStemX(runSlots[idx]),
+                        y1: beamY + bOff,
+                        x2: getSlotStemX(runSlots[endIdx]),
+                        y2: beamY + bOff,
+                        stroke: theme.beam,
+                        'stroke-width': 2.4
+                      }));
+                    } else {
+                      const sx = getSlotStemX(runSlots[idx]);
+                      const stubDir = idx === 0 ? 1 : -1;
+                      svg.appendChild(createSvg('line', {
+                        x1: sx,
+                        y1: beamY + bOff,
+                        x2: sx + stubDir * 8,
+                        y2: beamY + bOff,
+                        stroke: theme.beam,
+                        'stroke-width': 2.4
+                      }));
+                    }
+                    idx = endIdx + 1;
+                  } else {
+                    idx += 1;
+                  }
+                }
+              } else {
+                const soloSlot = runSlots[0];
+                const sx = getSlotStemX(soloSlot);
+                const stubDir = soloSlot.startTick % tpq >= tpq / 2 ? -1 : 1;
+                svg.appendChild(createSvg('line', {
+                  x1: sx, y1: beamY, x2: sx + stubDir * 8, y2: beamY,
                   stroke: theme.beam, 'stroke-width': 2.4
                 }));
+                if (soloSlot.durationBeats <= 0.25 + 1e-6) {
+                  svg.appendChild(createSvg('line', {
+                    x1: sx, y1: beamY + bOff, x2: sx + stubDir * 8, y2: beamY + bOff,
+                    stroke: theme.beam, 'stroke-width': 2.4
+                  }));
+                }
               }
-            }
-          });
-        }
+            });
+          }
+        });
 
-        // 未連桿的三連音群組（例如含休止符或四分＋八分三連音）：繪製方括號與數字 3
+        // 未連桿的三連音群組（例如含休止符或四分＋八分三連音）：依聲部繪製方括號與數字 3
         const tupletGroupMap = new Map();
         barNotes.forEach((nt) => {
           if (!isTripletEvent(nt)) return;
-          const grpKey = nt.tuplet?.groupId || `beat-${Math.floor(nt.startTickInBar / tpq)}`;
+          const vk = getVoiceKey(nt);
+          const grpKey = `${vk}:${nt.tuplet?.groupId || `beat-${Math.floor(nt.startTickInBar / tpq)}`}`;
           if (drawnTupletGroups.has(grpKey)) return;
           if (!tupletGroupMap.has(grpKey)) tupletGroupMap.set(grpKey, []);
           tupletGroupMap.get(grpKey).push(nt);
@@ -7844,30 +7932,39 @@
 
             const restColor = theme.stem;
             const dBeats = nt.durationTicks / tpq;
+            // 多聲部休止符垂直分層：Voice 1 偏上、Voice 2 置中、Voice 3 偏下，避免遮擋他聲部音符
+            const restBaseStep = bar.hasExplicitVoices && nt.voice !== null
+              ? (nt.voice === 1 ? 9 : (nt.voice === 3 ? 3 : 6))
+              : 6;
+            const restMidY = getStaffY(restBaseStep);
+            const restDotY = getStaffY(restBaseStep + 1);
             if (dBeats >= 4 - 1e-6) {
-              // 全休止符：懸掛於第四線下方
+              // 全休止符：單聲部懸掛於第四線下方；多聲部隨聲部分層
+              const wholeRestStep = bar.hasExplicitVoices && nt.voice !== null
+                ? (nt.voice === 1 ? 10 : (nt.voice === 3 ? 4 : 8))
+                : 8;
               hitGroup.appendChild(createSvg('rect', {
                 class: 'hanon-rest-symbol',
-                x: cx - 6, y: getStaffY(8), width: 12, height: 4.8, rx: 0.8,
+                x: cx - 6, y: getStaffY(wholeRestStep), width: 12, height: 4.8, rx: 0.8,
                 fill: restColor
               }));
             } else if (dBeats >= 2 - 1e-6) {
-              // 二分休止符（含附點二分休止符 3 拍）：坐落於第三線上方
+              // 二分休止符（含附點二分休止符 3 拍）：坐落於基準線上方
               hitGroup.appendChild(createSvg('rect', {
                 class: 'hanon-rest-symbol',
-                x: cx - 6, y: getStaffY(6) - 4.8, width: 12, height: 4.8, rx: 0.8,
+                x: cx - 6, y: restMidY - 4.8, width: 12, height: 4.8, rx: 0.8,
                 fill: restColor
               }));
               if (Math.abs(dBeats - 3) < 1e-6) {
                 hitGroup.appendChild(createSvg('circle', {
                   class: 'hanon-rest-symbol',
-                  cx: cx + 9.5, cy: getStaffY(7), r: 1.9,
+                  cx: cx + 9.5, cy: restDotY, r: 1.9,
                   fill: restColor
                 }));
               }
             } else if (dBeats >= 1 - 1e-6) {
               // 四分休止符（經典向量路徑，跨平台字型不缺字）
-              const midY = getStaffY(6);
+              const midY = restMidY;
               hitGroup.appendChild(createSvg('path', {
                 class: 'hanon-rest-symbol',
                 d: `M ${cx - 2.5} ${midY - 12} L ${cx + 3.8} ${midY - 4.5} L ${cx - 1.8} ${midY + 1.5} L ${cx + 3.5} ${midY + 7.5} C ${cx - 0.5} ${midY + 6.5} ${cx - 3.2} ${midY + 9} ${cx - 0.5} ${midY + 13}`,
@@ -7880,13 +7977,13 @@
               if (Math.abs(dBeats - 1.5) < 1e-6) {
                 hitGroup.appendChild(createSvg('circle', {
                   class: 'hanon-rest-symbol',
-                  cx: cx + 8.5, cy: getStaffY(7), r: 1.8,
+                  cx: cx + 8.5, cy: restDotY, r: 1.8,
                   fill: restColor
                 }));
               }
             } else if (dBeats >= 0.3) {
               // 八分休止符（含八分三連音休止與附點八分休止）
-              const midY = getStaffY(6);
+              const midY = restMidY;
               hitGroup.appendChild(createSvg('circle', {
                 class: 'hanon-rest-symbol',
                 cx: cx - 2.2, cy: midY - 3.5, r: 2.3,
@@ -7903,13 +8000,13 @@
               if (Math.abs(dBeats - 0.75) < 1e-6) {
                 hitGroup.appendChild(createSvg('circle', {
                   class: 'hanon-rest-symbol',
-                  cx: cx + 7.5, cy: getStaffY(7), r: 1.7,
+                  cx: cx + 7.5, cy: restDotY, r: 1.7,
                   fill: restColor
                 }));
               }
             } else {
               // 十六分休止符
-              const midY = getStaffY(6);
+              const midY = restMidY;
               hitGroup.appendChild(createSvg('circle', {
                 class: 'hanon-rest-symbol',
                 cx: cx - 1.5, cy: midY - 5.5, r: 2.1,
@@ -7996,7 +8093,9 @@
             : (showFingering ? (fgY - 11) : rowVisualBottom) - 6;
 
           if (beamInfo) {
-            const stemUp = nt.voiceRole === 'upper' ? true : (nt.voiceRole === 'lower' ? false : beamInfo.stemUp);
+            const stemUp = nt.voiceRole === 'upper'
+              ? true
+              : (nt.voiceRole === 'lower' || nt.voiceRole === 'middle' ? false : beamInfo.stemUp);
             const sx = noteCx + (stemUp ? 4.5 : -4.5);
             hitGroup.appendChild(createSvg('line', {
               class: 'hanon-stem',
@@ -8007,7 +8106,9 @@
               ? beamInfo.beamY - (beamInfo.hasTripletNumeral ? 17 : 8)
               : Math.min(getStaffY(10), cy) - 12;
           } else if (!isWhole) {
-            const stemUp = nt.voiceRole === 'upper' ? true : (nt.voiceRole === 'lower' ? false : nt.step < 6);
+            const stemUp = nt.voiceRole === 'upper'
+              ? true
+              : (nt.voiceRole === 'lower' || nt.voiceRole === 'middle' ? false : nt.step < 6);
             const sx = noteCx + (stemUp ? 4.5 : -4.5);
             const stemEndY = stemUp ? cy - 22 : cy + 22;
             hitGroup.appendChild(createSvg('line', {
@@ -8025,6 +8126,9 @@
           if (nt.voiceRole === 'lower') {
             rhX = noteCx + 12;
             rhY = Math.min(cy + 14, lowerRhMaxY);
+          } else if (nt.voiceRole === 'middle' && nt.hasUpperAtSameTick) {
+            rhX = noteCx + 11;
+            rhY = Math.min(cy - 6, lowerRhMaxY);
           } else {
             rhY = pkY;
           }
@@ -8103,7 +8207,9 @@
           // 連結線（Tie）SVG 弧線（若目標音在同一行則直接跨小節線無縫相接）
           if (nt.tieToNext) {
             const targetCxInRow = rowNoteCxMap.get(nt.tiedToGlobalIdx);
-            const tieCurveDir = nt.voiceRole === 'lower' || nt.step < 6 ? 1 : -1;
+            const tieCurveDir = nt.voiceRole === 'lower' || nt.voiceRole === 'middle'
+              ? 1
+              : (nt.voiceRole === 'upper' ? -1 : (nt.step < 6 ? 1 : -1));
             const tieY = cy + tieCurveDir * 6.5;
             const x1 = noteCx + 5;
             const x2 = targetCxInRow !== undefined
@@ -8120,11 +8226,13 @@
               'stroke-linecap': 'round'
             }));
           }
-          if (nt.tiedFromPrevBar && !rowNoteCxMap.has(nt.globalIdx - 1)) {
+          if (nt.tiedFromPrevBar) {
             const srcNote = data.notes.find((cand) => cand.tiedToGlobalIdx === nt.globalIdx);
             const srcInSameRow = srcNote && rowNoteCxMap.has(srcNote.globalIdx);
             if (!srcInSameRow) {
-              const tieCurveDir = nt.voiceRole === 'lower' || nt.step < 6 ? 1 : -1;
+              const tieCurveDir = nt.voiceRole === 'lower' || nt.voiceRole === 'middle'
+                ? 1
+                : (nt.voiceRole === 'upper' ? -1 : (nt.step < 6 ? 1 : -1));
               const tieY = cy + tieCurveDir * 6.5;
               const x2 = noteCx - 5;
               const x1 = Math.max(leftX - 10, x2 - 22);
@@ -8200,7 +8308,8 @@
             activeNoteIndex = nt.globalIdx;
             activeNoteIndices = new Set([nt.globalIdx]);
             const curBpm = StateStore.getState().metronome.bpm || 72;
-            const sustainSec = Math.max(0.45, (nt.durationTicks * (60 / curBpm / tpq)) * 0.92);
+            const playDurTicks = nt.playDurationTicks || nt.durationTicks;
+            const sustainSec = Math.max(0.45, (playDurTicks * (60 / curBpm / tpq)) * 0.92);
             MetronomeEngine.playHanonPluck(nt.midi, sustainSec, { fromUserGesture: true });
             showNoteBubble(nt, e.currentTarget);
             syncScoreHighlights();
@@ -8810,27 +8919,36 @@
         }
 
         const hitNotes = bar.notes.filter((n) => n.startTickInBar === currentTickInBar);
+        // 使用 endPlayTickInBar 決定實際發聲與指板亮燈範圍（支援 playDuration 提前消音，且休止符不中斷他聲部延音）
         const soundingNotes = bar.notes.filter(
-          (n) => n.startTickInBar <= currentTickInBar && currentTickInBar < n.endTickInBar
+          (n) => n.startTickInBar <= currentTickInBar && currentTickInBar < (n.endPlayTickInBar ?? n.endTickInBar)
         );
         if (soundingNotes.length > 0) {
           activeNoteIndices = new Set(soundingNotes.map((n) => n.globalIdx));
           activeNoteIndex = (hitNotes[0] || soundingNotes[0]).globalIdx;
         }
         if (hitNotes.length > 0 && state.hanon?.playNotes !== false) {
+          // 同一時間、同弦同音的跨聲部事件合併為單次發聲（取較長實際發聲時值，避免重複觸發音訊）
+          const mergedPlucks = new Map();
           hitNotes.forEach((hitNote) => {
             if (hitNote.isRest || hitNote.midi === null || hitNote.isTiedContinuation) return;
-            // 若有連結線，加總後續連結音符時值以平滑延音
-            let totalTicks = hitNote.durationTicks;
+            let totalPlayTicks = hitNote.playDurationTicks ?? hitNote.durationTicks;
             let cursor = hitNote;
             while (cursor && cursor.tieToNext && cursor.tiedToGlobalIdx >= 0) {
               const nextNt = data.notes[cursor.tiedToGlobalIdx];
               if (!nextNt) break;
-              totalTicks += nextNt.durationTicks;
+              totalPlayTicks += (nextNt.playDurationTicks ?? nextNt.durationTicks);
               cursor = nextNt;
             }
-            const sustainSec = Math.max(0.28, (totalTicks * tickDurationMs / 1000) * 0.94);
-            MetronomeEngine.playHanonPluck(hitNote.midi, sustainSec);
+            const pluckKey = `${hitNote.s}-${hitNote.f}`;
+            const prev = mergedPlucks.get(pluckKey);
+            if (!prev || totalPlayTicks > prev.totalPlayTicks) {
+              mergedPlucks.set(pluckKey, { midi: hitNote.midi, totalPlayTicks });
+            }
+          });
+          mergedPlucks.forEach(({ midi, totalPlayTicks }) => {
+            const sustainSec = Math.max(0.28, (totalPlayTicks * tickDurationMs / 1000) * 0.94);
+            MetronomeEngine.playHanonPluck(midi, sustainSec);
           });
         }
 

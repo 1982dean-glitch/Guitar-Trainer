@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.4`
+- **規範版本**：`v1.5`
 - **更新日期**：`2026-12-19`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.4）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.5）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.5 (2026-12-19)`：正式升級 **三聲部獨立節奏（`voice: 1 | 2 | 3`）** 與 **記譜／實際發聲時值分離（`playDuration`）**——支援三聲部獨立符桿／連桿／休止符垂直分層、聲部交錯不互換、同聲部跨小節連結線、同聲部和弦齊奏、同弦提前消音與跨聲部同弦同音合併發聲；清除舊版文件殘留之三連音與不完整尾小節矛盾條文；新增範例 10～12。
   - `v1.4 (2026-12-19)`：正式升級 **三連音（Triplets）支援**——新增選填課程欄位 `ticksPerQuarter`（`4` 預設｜`12` 三連音精度）與事件欄位 `tuplet: { actual: 3, normal: 2, groupId? }`；主程式同步升級三連音數字 `3` 連桿／括號繪製與零累積誤差 `performance.now()` 排程器；新增單聲部與多聲部三連音正式範例（範例 8、9），100% 向下相容既有 `v1.3` 課程。
   - `v1.3 (2026-12-19)`：支援 `♮` 還原記號、`endingTicks` 不完整尾小節、附點八分休止符、`%`／`／`／1st-2nd Ending／D.C. al Fine 直接展開授權與 5 級處理分類。
   - `v1.2 (2026-12-19)`：完成一致性修正（弱起拍 `tick >= 0`、範例排序、`course-schema.json`、分責進度檔、四層驗證狀態）。
@@ -48,50 +49,46 @@
 - **還原記號（`accidental: "♮"`）**：
   - 完整支援同小節內先升降、再還原之顯示（`pitch` 填自然音如 `"F4"`，並填 `"accidental": "♮"`）。
 
-### 2. 五級能力與轉錄處理分類（v1.3 正式授權表）
+### 2. 五級能力與轉錄處理分類（v1.5 正式授權表）
 
 | 分類 | 項目 | 規則與做法 |
 |---|---|---|
-| **① 現行引擎已支援** | 2/4・3/4・4/4 拍、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、雙聲部、和弦齊奏、跨小節連結線、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **① 現行引擎已支援** | 2/4・3/4・4/4 拍、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**三聲部獨立節奏（`voice: 1\|2\|3`）與聲部交錯**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
 | **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
-| **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **多聲部重疊休止符省略** | 預設先放 `pending/`；若使用者已於當次任務授權（如指定第 1 把位、授權省略重疊聲部休止符），方可處理並於報告 `authorizedOverrides` 記錄 |
-| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. `6/8`、`3/8`、`9/8`、`12/8` 拍<br>3. 五連音／七連音等非整數 ticks<br>4. 三聲部獨立節奏或聲部交錯 | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
-| **⑤ 未來預計支援** | `voice` 獨立欄位、複拍子與三連音、原生反覆記號、圓滑線（Slur）、力度記號（`p/mf/f`）、保持按弦記號（`×----`） | 力度與保持按弦記號目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
+| **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **省略原譜多聲部休止符**（註：v1.5 已支援用 `voice` 保留多聲部休止符，應優先完整保留，僅於使用者明確指示省略時才省略）<br>3. **使用 `playDuration` 縮短實際發聲時間**（僅於核對原譜確認無合理替代弦格、且符合本規範第 二.3 節同弦重疊處理原則或獲使用者授權時使用，並須於報告列明位置） | 未獲授權且無法依原譜確定者先放 `pending/`；符合授權條件者於 `report-<batchId>.json` 記錄 `authorizedOverrides` 與 `earlyMutePositions` |
+| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. `6/8`、`3/8`、`9/8`、`12/8` 拍（複拍子）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
+| **⑤ 未來預計支援** | 複拍子（`6/8`、`9/8`、`12/8`、`3/8`）、原生反覆記號（Repeat / 1st-2nd Ending）、圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、裝飾音與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
+
+### 3. 三聲部獨立節奏（`voice`）、同弦提前消音（`playDuration`）與聲部規則（v1.5 新增）
+- **三聲部獨立節奏（`voice: 1 | 2 | 3`）**：
+  - `voice: 1`＝高音旋律（符桿朝上、休止符垂直偏上）；`voice: 2`＝中音伴奏（符桿朝下、休止符置中）；`voice: 3`＝低音聲部（符桿朝下、`rh` 位於符幹右側安全下限、休止符垂直偏下）。
+  - 省略 `voice` 時 100% 向下相容舊版自動判斷模式，既有課程無需重轉。
+  - **聲部交錯不互換**：凡事件標註 `voice`，引擎嚴格依 `voice` 繪製符桿、獨立連桿、休止符位置與同聲部連結線，絕不因音高暫時交錯而對調聲部。
+  - **同聲部和弦齊奏**：同一 `(bar, tick, voice)` 的多個音符共用同一符桿與連桿。
+  - **多聲部休止符**：支援不同聲部的音符與休止符時間重疊；休止符靜音且絕不中斷其他聲部的發聲與指板高亮。
+- **記譜時值與實際發聲時間分離（`playDuration`）**：
+  - `duration`：完整保留原譜記譜時值（用於五線譜繪製與小節記譜時間覆蓋驗證）。
+  - `playDuration`（選填，僅非休止符事件）：控制實際 Web Audio 發聲秒數與 6 弦指板亮燈結束點；省略時預設等於 `duration`；必填為正整數且 **`1 <= playDuration <= duration`**。
+- **同弦重疊處理原則（7 點優先順序，嚴禁全面解除同弦重疊檢查）**：
+  1. 優先核對原譜音高、時值、指法與聲部是否辨識正確。
+  2. 如有符合原譜把位的合理替代弦格，**優先改用替代弦格**。
+  3. 確定必須於同弦提前消音時，才使用 `playDuration` 縮短前音實際發聲時間（保留 `duration` 記譜時值）。
+  4. **同一時間、同一條弦出現不同音高**，一律視為錯誤，不得交付至 `ready/`。
+  5. **同一時間、同弦同音的跨聲部事件**（如 Voice 1 與 Voice 2 在同一 `(bar, tick)` 指向相同 `string` 與 `fret`）：引擎會自動**合併為單次 Web Audio 發聲**（取較長之有效發聲時值），避免重複觸發音訊造成相位失真。
+  6. **`tieToNext` 與提前消音不得互相矛盾**：凡標註 `tieToNext: true` 之起始音，禁止設定 `playDuration < duration`（必須完整延音至下一個連結目標音）。
+  7. 轉錄端凡使用 `playDuration` 之小節與拍點，必須於 `report-<batchId>.json` 明確列出（`earlyMutePositions`）。
 - **連結線（`tieToNext: true`）**：
-  - 支援同小節與跨小節連結線弧線（同排跨小節無縫相接）；播放時自動累加延音時值（含長音動態衰減包絡），目標音不重複撥弦、不渲染撥弦記號、指板維持高亮。
-  - **引擎實作註記**：現行 `app.js` 是依「後方第一顆相同 `midi` 音高的非休止符事件」進行連結線配對（不看 `voice`）；因此轉錄端須嚴格通過「時間連續性 ＋ 同弦同格」驗證以避免配對錯位。
-- **雙聲部與和弦齊奏（Polyphony）**：
-  - 同一 `(bar, tick)` 支援多顆音符同時發聲、同時亮顯 6 弦指板紅點、獨立計算各自 `startTick + duration`（長音低音不被短音高音切斷）。
-  - 引擎自動依同 tick 音高排序：最高音設為上聲部（符幹朝上、`rh` 在譜上方），其餘設為下聲部（符幹朝下、`rh` 位於符幹右側並做 Y 軸安全上限防重疊），相鄰二度音自動水平錯開符頭。
+  - 支援同小節與跨小節連結線弧線（同排跨小節無縫相接）；播放時自動累加實際發聲時值（含長音動態衰減包絡），目標音不重複撥弦、不渲染撥弦記號、指板維持高亮。
+  - **同聲部配對**：當事件指定 `voice` 時，引擎優先配對後方第一顆「同 `voice` 且同 `midi`」之非休止符事件；未指定 `voice` 時退回既有「後方第一顆同 `midi`」配對。
 - **音高與同音異名（`pitch` / `noteName` / `accidental`）**：
   - **實際發聲 MIDI 一律由 `string` + `fret` 計算**（標準調弦實際音高：`1=E4(64)`, `2=B3(59)`, `3=G3(55)`, `4=D3(50)`, `5=A2(45)`, `6=E2(40)`）。
-  - `pitch` 須填寫**吉他實際發聲音高（Sounding Pitch）**（例：5 弦 3 格 `"C3"`、2 弦 1 格 `"C4"`、1 弦空弦 `"E4"`）；引擎繪製高音譜表時會自動移高八度（`midi + 12`），並依 `pitch` / `noteName` 字母與升降記號精確處理同音異名（如 `C♯` vs `D♭`、`B♯`、`C♭`）。
+  - `pitch` 須填寫**吉他實際發聲音高（Sounding Pitch）**（例：5 弦 3 格 `"C3"`、2 弦 1 格 `"C4"`、1 弦空弦 `"E4"`）；引擎繪製高音譜表時會自動移高八度（`midi + 12`），並依 `pitch` / `noteName` 字母與升降還原記號（`♯/♭/♮`）精確處理同音異名。
 - **指法與輔助標記**：
   - `rh`：右手撥弦指法（`"p"`、`"i"`、`"m"`、`"a"`）。
   - `lh`：左手按弦指法（`"0"`、`"1"`、`"2"`、`"3"`、`"4"`）；`hanon` 舊格式亦相容 `fg`（`"空"`、`"食"`、`"中"`、`"無"`、`"小"`）。
   - `chord`：小節頂部和弦標記（例：`"CM7"`、`"Dm7"`）。
   - `circledString`：譜底圈號數字（例：`5`、`8`）。
   - `lessonNotes`：課前重點說明條列。
-
-### 2. 現行引擎「尚未支援」項目與嚴格授權原則（方案 A）
-| 項目 | 現行引擎實際行為 | Codex 轉錄處理原則（預設嚴格零猜測） |
-|---|---|---|
-| **琴格 23～24 格** | 會被截斷為 `22` 格，指板僅繪製至 22 格 | 嚴格限制 `0 <= fret <= 22`；若原譜出現 23～24 格須移入 `pending/` |
-| **`voice` 欄位 / 三聲部獨立排版 / 聲部交錯** | 引擎不讀取 `voice`；同 tick 僅依 MIDI 音高分上下，若聲部交錯會自動對調符幹方向 | 僅保證雙聲部與和弦齊奏；三聲部獨立節奏或聲部交錯曲目須移入 `pending/` 或於報告標註限制 |
-| **原譜未標示弦格且有多種把位選擇** | 發聲與指板依賴 `string` + `fret` | **未經使用者授權不得自行決定把位**：須先移入 `pending/` 並列出候選把位；**僅於使用者於當次任務明確授權指定把位（如第 1 把位 0～4 格）時**，方可自動編配並於報告標記 `inferredFingering: true` |
-| **不完整尾小節** | 僅 `bar: 0` 支援自訂 `pickupTicks`，所有正拍小節（含尾小節）固定為標準拍數 | **未經使用者授權不得擅自補音或補休止符**：預設移入 `pending/`；**僅於使用者明確授權**（如同意於尾小節補齊休止符湊滿整小節）時方可降級處理並記錄於報告 |
-| **多聲部重疊休止符** | 休止符統一繪製於五線譜中央（`step = 6`），不區分聲部上下 | **未經使用者授權不得擅自刪減原譜休止符**：預設移入 `pending/` 請使用者確認；授權後才可省略重疊聲部休止符並於報告記錄 |
-| **6/8 複拍子標準模式** | 雖有 `'6/8': 6`，但引擎以 `6 × 4 = 24 ticks` 且 BPM = 八分音符運算，並非標準複拍子（12 ticks、附點四分 = 1 拍） | **暫不將 6/8 納入標準自動轉錄**；遇 6/8 曲目須移入 `pending/` |
-| **3/8、9/8、12/8 拍** | `TIME_SIGNATURE_BEATS` 未定義，會 fallback 成 `4/4` | 一律移入 `pending/`，不得交付至 `ready/` |
-| **三連音與非整數 ticks** | `tick` 與 `duration` 強制 `Math.round()` 取整數 | 含三連音或非整數拍值之曲目一律移入 `pending/` |
-| **圓滑線（Slur / H / P）、反覆記號（Repeat / D.C. / D.S.）、力度（`p/mf/f`）、延長記號（Fermata）、裝飾音、琶音線** | 引擎皆無對應欄位與渲染／播放邏輯 | **不可偽造欄位或宣稱已支援**；須於報告 `omittedNotations` 詳列省略記號並可附註於 `lessonNotes`。含反覆記號者未經授權不得擅自展開小節 |
-| **同弦音符時間重疊** | 播放不會自動消音前音，TAB 同 tick 同弦會重疊 | 驗證規則**強制禁止**同一 `(bar, string)` 發生時間重疊 |
-
-### 3. 未來預計支援（預留設計方向）
-- 獨立 `voice` 欄位（`1` / `2` / `3`）與跨聲部連結線精準配對。
-- 複拍子（`6/8`、`9/8`、`12/8`、`3/8`）與三連音。
-- 不完整尾小節自訂 `barTicks`。
-- 反覆記號（Repeat / 1st & 2nd Ending）與圓滑線（Slur）視覺標記。
 
 ---
 
@@ -168,21 +165,28 @@
 ### 3. 強制驗證規則（交付至 `ready/` 前 Codex 必須 100% 通過）
 1. **JSON Schema 驗證**：完全符合 [doc/course-schema.json](./doc/course-schema.json)（無多餘未定義欄位、型別與枚舉皆合法）。
 2. **ID 唯一性**：同一批次與目標既有資料庫中不得重複 `id`，且批次檔外層 key 須等於物件內 `id`。
-3. **事件排序驗證**：`events[]` 嚴格遵守 `bar` 升冪 → `tick` 升冪 → `string` 升冪（休止符置末）。
-4. **拍號、弱起拍與完整時間覆蓋驗證**：
-   - `timeSignature` 僅允許 `"2/4"`（8）、`"3/4"`（12）、`"4/4"`（16）。
-   - **弱起拍（`bar: 0`）與不完整尾小節（`endingTicks`）**：
+3. **事件排序驗證**：`events[]` 嚴格遵守 `bar` 升冪 → `tick` 升冪 → `string` 升冪（同 `(bar, tick, string)` 跨聲部同音時依 `voice` 升冪；休止符置末並依 `voice` 升冪）。
+4. **拍號、弱起拍、不完整尾小節與完整記譜時間覆蓋驗證**：
+   - `timeSignature` 僅允許 `"2/4"`、`"3/4"`、`"4/4"`；`ticksPerQuarter` 僅允許 `4`（預設）或 `12`。
+   - **記譜完整性一律依 `duration` 核對**（不受 `playDuration` 影響）：
      - `bar: 0` 僅於 `pickupTicks > 0` 時允許，`0 .. pickupTicks - 1` 須完整覆蓋。
      - 若設定 `endingTicks > 0`（且 `< barTicks`），最後一小節長度為 `endingTicks`，`0 .. endingTicks - 1` 須完整覆蓋。
-     - 其餘正拍小節 `0 .. barTicks - 1` 須完整覆蓋，且音符與休止符之 `duration` 均須屬於 `[1, 2, 3, 4, 6, 8, 12, 16]`。
-5. **同弦不重疊驗證**：同一 `bar` 內、相同 `string` 的任意兩事件，必須滿足 `prev.tick + prev.duration <= next.tick`。
+     - 其餘正拍小節 `0 .. barTicks - 1` 須完整覆蓋，且音符與休止符之 `duration` 均須符合所屬 `ticksPerQuarter` 之合法拍值集合。
+5. **同弦實際發聲不重疊驗證（依 `playDuration ?? duration` 核對）**：
+   - 凡填寫 `playDuration` 時，必須滿足 `1 <= playDuration <= duration`（正整數）。
+   - 同一 `bar` 內、相同 `string` 的任意兩非休止符事件：
+     - 若起點不同（`prev.tick < next.tick`）：必須滿足 **`prev.tick + (prev.playDuration ?? prev.duration) <= next.tick`**。
+     - 若起點相同（`prev.tick === next.tick`）：
+       - **不同音高（`prev.fret !== next.fret`）**：一律視為錯誤，禁止交付！
+       - **同弦同音跨聲部齊奏（`prev.fret === next.fret && prev.voice !== next.voice`）**：允許記譜，由引擎合併為單次發聲（取較長 `playDuration ?? duration`），且須確保該音結束前不被同弦後續音符重疊。
 6. **弦格與音高一致性驗證**：
    - `1 <= string <= 6`、`0 <= fret <= 22`。
    - `MIDI = openMidi[string] + fret` 必須與 `pitch`（Sounding Pitch）換算之 MIDI 100% 一致。
 7. **連結線（`tieToNext`）嚴格驗證**：
-   - 若事件標註 `tieToNext: true`，其後方必須存在連結目標音 `dst`，且同時滿足：
+   - 若事件標註 `tieToNext: true`，必須滿足：
+     - **不得與提前消音矛盾**：不得設定 `playDuration < duration`。
      - **時間連續性**：同小節須滿足 `src.tick + src.duration === dst.tick`；跨小節須滿足 `src.tick + src.duration === srcBarTicks` 且 `dst.bar === src.bar + 1 && dst.tick === 0`。
-     - **同弦同格同音高**：`src.string === dst.string && src.fret === dst.fret && src.midi === dst.midi`。
+     - **同聲部、同弦同格同音高**：若指定 `voice`，須 `src.voice === dst.voice`；且必須 `src.string === dst.string && src.fret === dst.fret && src.midi === dst.midi`。
      - **無重複撥弦標記**：`dst` 不得填寫 `rh`。
 
 ### 4. 四層驗證狀態區分與報告格式（`course-inbox/reports/report-<batchId>.json`）
@@ -487,6 +491,95 @@
     { "bar": 1, "tick": 36, "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q4" } },
     { "bar": 1, "tick": 40, "duration": 4,  "string": 2, "fret": 1, "pitch": "C4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q4" } },
     { "bar": 1, "tick": 44, "duration": 4,  "string": 3, "fret": 0, "pitch": "G3", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q4" } }
+  ]
+}
+```
+
+### 範例 10：Classical 三聲部獨立節奏（3/4 拍，持續低音 `voice: 3` ＋ 八分內聲部 `voice: 2` ＋ 四分旋律 `voice: 1`）
+```json
+{
+  "id": "cl-ex-three-voices",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "三聲部獨立節奏",
+  "order": 110,
+  "code": "DP-V3",
+  "title": "三聲部獨立節奏範例（Giuliani Moderato 織體）",
+  "description": "3/4 拍三聲部織體：低音 C3 持續 3 拍（voice 3）、中音 G3 走各拍後半拍（voice 2）、高音 G4／E4 走第 2 與第 3 拍（voice 1）。",
+  "tempoHint": "♩=72~96",
+  "timeSignature": "3/4",
+  "bpm": 80,
+  "tonicPc": 0,
+  "events": [
+    { "bar": 1, "tick": 0,  "duration": 12, "string": 5, "fret": 3, "pitch": "C3", "voice": 3, "rh": "p", "lh": "3" },
+    { "bar": 1, "tick": 0,  "duration": 4,  "isRest": true, "voice": 1 },
+    { "bar": 1, "tick": 2,  "duration": 2,  "string": 3, "fret": 0, "pitch": "G3", "voice": 2, "rh": "i" },
+    { "bar": 1, "tick": 4,  "duration": 4,  "string": 1, "fret": 3, "pitch": "G4", "voice": 1, "rh": "a", "lh": "4" },
+    { "bar": 1, "tick": 6,  "duration": 2,  "string": 3, "fret": 0, "pitch": "G3", "voice": 2, "rh": "i" },
+    { "bar": 1, "tick": 8,  "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 10, "duration": 2,  "string": 3, "fret": 0, "pitch": "G3", "voice": 2, "rh": "i" }
+  ]
+}
+```
+
+### 範例 11：Classical 同弦提前消音 `playDuration`（同弦同音重彈與同弦換格）
+```json
+{
+  "id": "cl-ex-play-duration",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "多聲部同弦提前消音",
+  "order": 111,
+  "code": "DP-PD",
+  "title": "記譜時值與實際發聲時值分離範例（playDuration）",
+  "description": "保留原譜完整記譜時值 duration，透過 playDuration 提前結束同弦前音，讓同弦後續同音重彈（第 1 小節）與換格音（第 2 小節）正常接續發聲。",
+  "tempoHint": "♩=66~80",
+  "timeSignature": "4/4",
+  "bpm": 72,
+  "tonicPc": 4,
+  "events": [
+    { "bar": 1, "tick": 0,  "duration": 4, "string": 1, "fret": 1, "pitch": "F4", "accidental": "♮", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 0,  "duration": 4, "string": 6, "fret": 0, "pitch": "E2", "voice": 3, "rh": "p" },
+    { "bar": 1, "tick": 4,  "duration": 2, "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 4,  "duration": 4, "playDuration": 2, "string": 2, "fret": 0, "pitch": "B3", "voice": 2, "rh": "m" },
+    { "bar": 1, "tick": 4,  "duration": 4, "string": 3, "fret": 1, "pitch": "G#3", "accidental": "♯", "voice": 2, "rh": "i" },
+    { "bar": 1, "tick": 6,  "duration": 2, "string": 2, "fret": 0, "pitch": "B3", "voice": 1, "rh": "m" },
+    { "bar": 1, "tick": 8,  "duration": 8, "string": 2, "fret": 3, "pitch": "D4", "voice": 1, "rh": "m" },
+    { "bar": 1, "tick": 8,  "duration": 8, "string": 5, "fret": 0, "pitch": "A2", "voice": 3, "rh": "p" },
+    { "bar": 2, "tick": 0,  "duration": 8, "string": 5, "fret": 0, "pitch": "A2", "voice": 3, "rh": "p" },
+    { "bar": 2, "tick": 0,  "duration": 8, "isRest": true, "voice": 1 },
+    { "bar": 2, "tick": 8,  "duration": 8, "playDuration": 4, "string": 2, "fret": 1, "pitch": "C4", "voice": 2, "rh": "m", "lh": "1" },
+    { "bar": 2, "tick": 12, "duration": 4, "string": 2, "fret": 3, "pitch": "D4", "voice": 1, "rh": "m", "lh": "3" }
+  ]
+}
+```
+
+### 範例 12：Classical 跨聲部休止符與跨小節獨立連結線（含聲部交錯）
+```json
+{
+  "id": "cl-ex-cross-voice-tie",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "跨聲部休止符與連結線",
+  "order": 112,
+  "code": "DP-VT",
+  "title": "三聲部跨小節連結線、休止符與聲部交錯範例",
+  "description": "示範 voice 3 低音與 voice 2 中音跨小節各自獨立連結延音，voice 1 休止符不中斷他聲部發聲，且聲部交錯時維持原聲部符桿方向。",
+  "tempoHint": "♩=66~84",
+  "timeSignature": "3/4",
+  "bpm": 72,
+  "tonicPc": 4,
+  "events": [
+    { "bar": 1, "tick": 0, "duration": 4, "string": 2, "fret": 0, "pitch": "B3", "voice": 1, "rh": "m" },
+    { "bar": 1, "tick": 0, "duration": 12, "string": 6, "fret": 0, "pitch": "E2", "voice": 3, "rh": "p", "tieToNext": true },
+    { "bar": 1, "tick": 4, "duration": 4, "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
+    { "bar": 1, "tick": 4, "duration": 8, "string": 3, "fret": 0, "pitch": "G3", "voice": 2, "rh": "i", "tieToNext": true },
+    { "bar": 1, "tick": 8, "duration": 4, "isRest": true, "voice": 1 },
+    { "bar": 2, "tick": 0, "duration": 4, "string": 3, "fret": 0, "pitch": "G3", "voice": 2 },
+    { "bar": 2, "tick": 0, "duration": 12, "string": 6, "fret": 0, "pitch": "E2", "voice": 3 },
+    { "bar": 2, "tick": 0, "duration": 4, "isRest": true, "voice": 1 },
+    { "bar": 2, "tick": 4, "duration": 8, "string": 2, "fret": 0, "pitch": "B3", "voice": 1, "rh": "m" },
+    { "bar": 2, "tick": 4, "duration": 8, "string": 3, "fret": 2, "pitch": "A3", "voice": 2, "rh": "i", "lh": "2" }
   ]
 }
 ```
