@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.2.json",
+  "title": "Guitar Trainer Course Delivery Schema (v1.2)",
+  "description": "正式課程 JSON 交付規格，涵蓋 Classical 單曲（events[]）、Hanon 單曲（bars[]）與批次交付檔（batch）。",
+  "oneOf": [
+    { "$ref": "#/$defs/ClassicalCourse" },
+    { "$ref": "#/$defs/HanonCourse" },
+    { "$ref": "#/$defs/BatchDelivery" }
+  ],
+  "$defs": {
+    "PitchString": {
+      "type": "string",
+      "pattern": "^[A-Ga-g][#♯b♭]?-?[0-9]+$",
+      "description": "吉他實際發聲音高（Sounding Pitch），如 E4、C#4、Bb3、C3。"
+    },
+    "ClassicalNoteEvent": {
+      "type": "object",
+      "required": ["bar", "tick", "duration", "string", "fret", "pitch"],
+      "properties": {
+        "bar": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 0 },
+        "duration": { "type": "integer", "minimum": 1 },
+        "isRest": { "const": false },
+        "string": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "fret": { "type": "integer", "minimum": 0, "maximum": 22 },
+        "pitch": { "$ref": "#/$defs/PitchString" },
+        "noteName": { "type": "string" },
+        "accidental": { "type": "string", "enum": ["", "#", "♯", "b", "♭"] },
+        "tieToNext": { "type": "boolean" },
+        "rh": { "type": "string", "enum": ["p", "i", "m", "a"] },
+        "lh": { "type": "string", "enum": ["0", "1", "2", "3", "4"] },
+        "fg": { "type": "string" },
+        "chord": { "type": "string" },
+        "circledString": { "type": ["integer", "string"] }
+      },
+      "additionalProperties": false
+    },
+    "ClassicalRestEvent": {
+      "type": "object",
+      "required": ["bar", "tick", "duration", "isRest"],
+      "properties": {
+        "bar": { "type": "integer", "minimum": 0 },
+        "tick": { "type": "integer", "minimum": 0 },
+        "duration": { "type": "integer", "minimum": 1 },
+        "isRest": { "const": true },
+        "chord": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "ClassicalCourse": {
+      "type": "object",
+      "required": ["id", "book", "chapter", "unit", "order", "code", "title", "timeSignature", "events"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "book": { "const": "classical" },
+        "chapter": { "type": "string", "minLength": 1 },
+        "unit": { "type": "string", "minLength": 1 },
+        "order": { "type": "integer", "minimum": 1 },
+        "code": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "tempoHint": { "type": "string" },
+        "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4"] },
+        "pickupTicks": { "type": "integer", "minimum": 0, "default": 0 },
+        "bpm": { "type": "integer", "minimum": 40, "maximum": 240 },
+        "tonicPc": { "type": "integer", "minimum": 0, "maximum": 11 },
+        "lessonNotes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/ClassicalNoteEvent" },
+              { "$ref": "#/$defs/ClassicalRestEvent" }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "HanonNote": {
+      "type": "object",
+      "required": ["s", "f", "durationTicks"],
+      "properties": {
+        "s": { "type": ["integer", "null"], "minimum": 1, "maximum": 6 },
+        "f": { "type": ["integer", "null"], "minimum": 0, "maximum": 22 },
+        "fg": { "type": "string" },
+        "rh": { "type": "string", "enum": ["", "p", "i", "m", "a"] },
+        "isRest": { "type": "boolean" },
+        "durationTicks": { "type": "integer", "minimum": 1 },
+        "noteName": { "type": "string" },
+        "accidental": { "type": "string" },
+        "chord": { "type": "string" },
+        "circledString": { "type": ["integer", "string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "HanonBar": {
+      "type": "object",
+      "required": ["barNumber", "notes"],
+      "properties": {
+        "barNumber": { "type": "integer", "minimum": 0 },
+        "tonicPc": { "type": "integer", "minimum": 0, "maximum": 11 },
+        "minFret": { "type": "integer", "minimum": 0, "maximum": 22 },
+        "maxFret": { "type": "integer", "minimum": 0, "maximum": 22 },
+        "ticksPerBar": { "type": "integer", "minimum": 1 },
+        "chord": { "type": "string" },
+        "chords": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tick", "label"],
+            "properties": {
+              "tick": { "type": "integer", "minimum": 0 },
+              "label": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/HanonNote" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "HanonCourse": {
+      "type": "object",
+      "required": ["id", "code", "title", "bars"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "book": { "const": "hanon" },
+        "code": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "tempoHint": { "type": "string" },
+        "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4"] },
+        "ticksPerBar": { "type": "integer", "minimum": 1 },
+        "lessonNotes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "bars": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/HanonBar" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "BatchDelivery": {
+      "type": "object",
+      "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
+      "properties": {
+        "schemaVersion": { "const": "1.2" },
+        "batchId": { "type": "string", "minLength": 1 },
+        "book": { "type": "string", "enum": ["classical", "hanon"] },
+        "generatedAt": { "type": "string", "minLength": 1 },
+        "courses": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "oneOf": [
+              { "$ref": "#/$defs/ClassicalCourse" },
+              { "$ref": "#/$defs/HanonCourse" }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
