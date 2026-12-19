@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.6`
+- **規範版本**：`v1.7`
 - **更新日期**：`2026-12-19`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.6）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.7）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.7 (2026-12-19)`：正式升級 **第四聲部（`voice: 1 | 2 | 3 | 4`）** 與 **三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**——採記譜與實際演奏分離設計，完整保留原譜裝飾音符號、臨時記號與主音時值，播放與指板動態同步且零小節時間偏移；新增範例 15～18。
   - `v1.6 (2026-12-19)`：正式升級 **3/8、6/8、9/8、12/8 拍支援**——沿用 `ticksPerQuarter`（`4`｜`12`）架構，`3/8` 支援三個八分音符拍點、`6/8`／`9/8`／`12/8` 支援附點四分音符複拍子分組與節拍器重音；同步支援弱起拍、不完整尾小節、三聲部、連結線、提前消音與十六分音符；新增範例 13（3/8 拍）、範例 14（6/8 複拍子）。
   - `v1.5 (2026-12-19)`：正式升級 **三聲部獨立節奏（`voice: 1 | 2 | 3`）** 與 **記譜／實際發聲時值分離（`playDuration`）**——支援三聲部獨立符桿／連桿／休止符垂直分層、聲部交錯不互換、同聲部跨小節連結線、同聲部和弦齊奏、同弦提前消音與跨聲部同弦同音合併發聲；清除舊版文件殘留之三連音與不完整尾小節矛盾條文；新增範例 10～12。
   - `v1.4 (2026-12-19)`：正式升級 **三連音（Triplets）支援**——新增選填課程欄位 `ticksPerQuarter`（`4` 預設｜`12` 三連音精度）與事件欄位 `tuplet: { actual: 3, normal: 2, groupId? }`；主程式同步升級三連音數字 `3` 連桿／括號繪製與零累積誤差 `performance.now()` 排程器；新增單聲部與多聲部三連音正式範例（範例 8、9），100% 向下相容既有 `v1.3` 課程。
@@ -58,23 +59,35 @@
 - **還原記號（`accidental: "♮"`）**：
   - 完整支援同小節內先升降、再還原之顯示（`pitch` 填自然音如 `"F4"`，並填 `"accidental": "♮"`）。
 
-### 2. 五級能力與轉錄處理分類（v1.6 正式授權表）
+### 2. 五級能力與轉錄處理分類（v1.7 正式授權表）
 
 | 分類 | 項目 | 規則與做法 |
 |---|---|---|
-| **① 現行引擎已支援** | **2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**三聲部獨立節奏（`voice: 1\|2\|3`）與聲部交錯**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **① 現行引擎已支援** | **2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**四聲部獨立節奏（`voice: 1\|2\|3\|4`）與聲部交錯**、**三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
 | **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
 | **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **省略原譜多聲部休止符**（註：v1.5+ 已支援用 `voice` 保留多聲部休止符，應優先完整保留，僅於使用者明確指示省略時才省略）<br>3. **使用 `playDuration` 縮短實際發聲時間**（僅於核對原譜確認無合理替代弦格、且符合本規範第 二.3 節同弦重疊處理原則或獲使用者授權時使用，並須於報告列明位置） | 未獲授權且無法依原譜確定者先放 `pending/`；符合授權條件者於 `report-<batchId>.json` 記錄 `authorizedOverrides` 與 `earlyMutePositions` |
 | **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. 非常規拍號（如 `5/4`、`7/8`、`2/2` 等未列於 Schema 者）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
-| **⑤ 未來預計支援** | 原生反覆記號（Repeat / 1st-2nd Ending）、圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、裝飾音與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
+| **⑤ 未來預計支援** | 原生反覆記號（Repeat / 1st-2nd Ending）、獨立圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、迴音（Turn）與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
 
-### 3. 三聲部獨立節奏（`voice`）、同弦提前消音（`playDuration`）與聲部規則（v1.5 新增）
-- **三聲部獨立節奏（`voice: 1 | 2 | 3`）**：
-  - `voice: 1`＝高音旋律（符桿朝上、休止符垂直偏上）；`voice: 2`＝中音伴奏（符桿朝下、休止符置中）；`voice: 3`＝低音聲部（符桿朝下、`rh` 位於符幹右側安全下限、休止符垂直偏下）。
-  - 省略 `voice` 時 100% 向下相容舊版自動判斷模式，既有課程無需重轉。
-  - **聲部交錯不互換**：凡事件標註 `voice`，引擎嚴格依 `voice` 繪製符桿、獨立連桿、休止符位置與同聲部連結線，絕不因音高暫時交錯而對調聲部。
-  - **同聲部和弦齊奏**：同一 `(bar, tick, voice)` 的多個音符共用同一符桿與連桿。
-  - **多聲部休止符**：支援不同聲部的音符與休止符時間重疊；休止符靜音且絕不中斷其他聲部的發聲與指板高亮。
+### 3. 四聲部獨立節奏（`voice`）、裝飾音（`ornament`）與同弦提前消音（`playDuration`）（v1.7 更新）
+- **四聲部獨立節奏（`voice: 1 | 2 | 3 | 4`）**：
+  - 支援最多 4 個獨立聲部（`1`=高音旋律、`2`=中高內聲部、`3`=中低／低音聲部、`4`=第四聲部持續低音）；100% 向下相容既有 1～3 聲部與無 `voice` 課程。
+  - 在 1～3 聲部小節中，`voice: 3` 維持低音角色（`rh` 右移安全下限、休止符偏下）；在含 `voice: 4` 的四聲部小節中，`voice: 4` 接手低音角色，休止符自動四層垂直分佈（`9 / 7 / 5 / 2`），各聲部獨立連桿、獨立跨小節連結線且聲部交錯絕不互換。
+- **三種裝飾音（`ornament` 選填物件，僅非休止符事件；記譜與演奏分離、零小節時間偏移）**：
+  - 主音維持原譜 `bar`、`tick`、`duration`（記譜時間覆蓋一律只看主音 `duration`，絕不造成小節偏移）：
+  - **1. Grace Notes 倚音（`type: "grace"`）**：
+    - `notes`（必填，1～4 個 `{ string, fret, pitch, accidental?, rh?, lh? }`）：依序於主音左側繪製縮小倚音符頭、斜線（`slash`，預設 `true`）、臨時記號、小弧線與小號 TAB 格數。
+    - `style`（選填，`"slur"` 預設｜`"pluck"`）：`"slur"` 為同弦圓滑奏（實線弧線），`"pluck"` 為跨弦分撥（虛線弧線）。
+    - 播放時從主音開頭借用極短演奏時間（總長不超過主音時值 42%），指板即時亮起橘金色倚音格位，隨即切回主音紅點。
+  - **2. Trill 顫音（`type: "trill"`）**：
+    - `aux`（必填，`{ string, fret, pitch, accidental? }`）：上方輔助音（若有 `accidental` 則繪製如 `tr♯` / `tr♮`）。
+    - `speed`（選填，`"16th"` 預設｜`"32nd"`）與 `startOnUpper`（選填，預設 `false`，自該主音開始交替）。
+    - 播放時於主音總發聲時間（含 `tieToNext` 累加）內快速交替主音與 `aux`，最後穩收於主音，指板同步閃動輔助音與主音。
+  - **3. Mordente 波音（`type: "mordent"`）**：
+    - `aux`（必填，`{ string, fret, pitch, accidental? }`）：輔助音。
+    - `direction`（選填，`"upper"` 預設上波音｜`"lower"` 下波音加豎線）。
+    - 播放時於主音開頭快速演奏「主音 → 輔助音 → 主音（持續至結束）」，總長 100% 等於主音原時值。
+  - **裝飾音驗證規則**：`ornament.notes[]` 與 `ornament.aux` 的每顆音皆須通過 `1 <= string <= 6`、`0 <= fret <= 22` 與 `MIDI(string, fret) === MIDI(pitch)` 一致性檢查；**嚴禁將教材的「演奏示範譜」疊加成同時發聲的額外聲部**，應直接轉錄記譜譜面並掛上 `ornament`。
 - **記譜時值與實際發聲時間分離（`playDuration`）**：
   - `duration`：完整保留原譜記譜時值（用於五線譜繪製與小節記譜時間覆蓋驗證）。
   - `playDuration`（選填，僅非休止符事件）：控制實際 Web Audio 發聲秒數與 6 弦指板亮燈結束點；省略時預設等於 `duration`；必填為正整數且 **`1 <= playDuration <= duration`**。
@@ -652,6 +665,143 @@
     { "bar": 2, "tick": 0,  "duration": 6,  "string": 1, "fret": 0, "pitch": "E4", "voice": 1, "rh": "a" },
     { "bar": 2, "tick": 0,  "duration": 12, "string": 5, "fret": 3, "pitch": "C3", "voice": 3 },
     { "bar": 2, "tick": 6,  "duration": 6,  "isRest": true, "voice": 1 }
+  ]
+}
+```
+
+### 範例 15：Classical 第四聲部獨立節奏（`voice: 1..4`，含跨小節持續低音連結線）
+```json
+{
+  "id": "cl-ex-four-voices",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "四聲部對位",
+  "order": 115,
+  "code": "DP-V4",
+  "title": "四聲部獨立時值與跨小節持續低音範例（Sor Prelude in B Minor 織體）",
+  "description": "3/4 拍四聲部織體：voice 1 高音 D4、voice 2 內聲部八分 B3、voice 3 次低音 F♯3、voice 4 持續低音 B2 跨小節連結。",
+  "tempoHint": "♩=72~96",
+  "timeSignature": "3/4",
+  "bpm": 80,
+  "tonicPc": 11,
+  "events": [
+    { "bar": 1, "tick": 0,  "duration": 8,  "string": 2, "fret": 3, "pitch": "D4",  "voice": 1, "lh": "2" },
+    { "bar": 1, "tick": 0,  "duration": 12, "string": 5, "fret": 2, "pitch": "B2",  "voice": 4, "rh": "p", "lh": "1", "tieToNext": true },
+    { "bar": 1, "tick": 2,  "duration": 2,  "string": 3, "fret": 4, "pitch": "B3",  "voice": 2, "lh": "4" },
+    { "bar": 1, "tick": 4,  "duration": 8,  "string": 4, "fret": 4, "pitch": "F#3", "accidental": "♯", "voice": 3, "lh": "3" },
+    { "bar": 1, "tick": 6,  "duration": 2,  "string": 3, "fret": 4, "pitch": "B3",  "voice": 2 },
+    { "bar": 1, "tick": 8,  "duration": 4,  "string": 2, "fret": 3, "pitch": "D4",  "voice": 1 },
+    { "bar": 1, "tick": 10, "duration": 2,  "string": 3, "fret": 4, "pitch": "B3",  "voice": 2 },
+    { "bar": 2, "tick": 0,  "duration": 12, "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "voice": 1, "lh": "1" },
+    { "bar": 2, "tick": 0,  "duration": 12, "string": 5, "fret": 2, "pitch": "B2",  "voice": 4 }
+  ]
+}
+```
+
+### 範例 16：Classical 裝飾音 — Grace Notes 倚音（同弦圓滑奏 `slur` 與跨弦分撥 `pluck`）
+```json
+{
+  "id": "cl-ex-orn-grace",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "裝飾音（Ornaments）",
+  "order": 116,
+  "code": "DP-GR",
+  "title": "倚音範例（同弦圓滑奏與跨弦分撥）",
+  "description": "第 1 小節為同弦圓滑倚音（style: slur），第 2 小節為跨弦分別撥奏倚音（style: pluck），均不改變主音小節時間。",
+  "tempoHint": "♩=66~84",
+  "timeSignature": "4/4",
+  "bpm": 72,
+  "tonicPc": 0,
+  "events": [
+    {
+      "bar": 1, "tick": 0, "duration": 4, "string": 1, "fret": 0, "pitch": "E4", "rh": "a",
+      "ornament": {
+        "type": "grace", "slash": true, "style": "slur",
+        "notes": [{ "string": 1, "fret": 1, "pitch": "F4", "lh": "1" }]
+      }
+    },
+    {
+      "bar": 1, "tick": 4, "duration": 4, "string": 1, "fret": 5, "pitch": "A4", "rh": "a",
+      "ornament": {
+        "type": "grace", "slash": true, "style": "slur",
+        "notes": [{ "string": 1, "fret": 3, "pitch": "G4", "lh": "1" }]
+      }
+    },
+    { "bar": 1, "tick": 8, "duration": 8, "string": 1, "fret": 0, "pitch": "E4", "rh": "a" },
+    {
+      "bar": 2, "tick": 0, "duration": 8, "string": 3, "fret": 2, "pitch": "A3", "rh": "m",
+      "ornament": {
+        "type": "grace", "slash": true, "style": "pluck",
+        "notes": [{ "string": 4, "fret": 0, "pitch": "D3", "rh": "p" }]
+      }
+    },
+    { "bar": 2, "tick": 8, "duration": 8, "isRest": true }
+  ]
+}
+```
+
+### 範例 17：Classical 裝飾音 — Trill 顫音（`type: "trill"`）
+```json
+{
+  "id": "cl-ex-orn-trill",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "裝飾音（Ornaments）",
+  "order": 117,
+  "code": "DP-TR",
+  "title": "顫音範例（F♯4 與 G♯4 快速交替）",
+  "description": "保留全音符 F♯4 記譜時值，上方標註 tr 並於原時值內快速交替 F♯4 與 G♯4，最後收於 F♯4。",
+  "tempoHint": "♩=66~80",
+  "timeSignature": "4/4",
+  "bpm": 72,
+  "tonicPc": 4,
+  "events": [
+    {
+      "bar": 1, "tick": 0, "duration": 16, "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "rh": "i", "lh": "1",
+      "ornament": {
+        "type": "trill",
+        "aux": { "string": 1, "fret": 4, "pitch": "G#4", "accidental": "♯" },
+        "speed": "16th",
+        "startOnUpper": false
+      }
+    }
+  ]
+}
+```
+
+### 範例 18：Classical 裝飾音 — Mordente 波音（`type: "mordent"`）
+```json
+{
+  "id": "cl-ex-orn-mordent",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "裝飾音（Ornaments）",
+  "order": 118,
+  "code": "DP-MD",
+  "title": "波音範例（主音 → 上方輔助音 → 主音）",
+  "description": "保留原主音記譜時值與臨時記號，播放時於開頭快速演奏主音、輔助音、主音三音型。",
+  "tempoHint": "♩=66~84",
+  "timeSignature": "4/4",
+  "bpm": 72,
+  "tonicPc": 0,
+  "events": [
+    {
+      "bar": 1, "tick": 0, "duration": 8, "string": 1, "fret": 0, "pitch": "E4", "rh": "a",
+      "ornament": {
+        "type": "mordent",
+        "direction": "upper",
+        "aux": { "string": 1, "fret": 1, "pitch": "F4" }
+      }
+    },
+    {
+      "bar": 1, "tick": 8, "duration": 8, "string": 2, "fret": 3, "pitch": "D4", "rh": "m",
+      "ornament": {
+        "type": "mordent",
+        "direction": "upper",
+        "aux": { "string": 2, "fret": 4, "pitch": "D#4", "accidental": "♯" }
+      }
+    }
   ]
 }
 ```

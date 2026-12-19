@@ -7431,6 +7431,8 @@
 
     let activeNoteIndex = -1;
     let activeNoteIndices = new Set();
+    let activeOrnamentTimers = new Set();
+    let activeOrnamentFbNotes = [];
     let playTimer = null;
     let isHanonPlaying = false;
     let inBlankBar = false;
@@ -7502,8 +7504,76 @@
       };
     }
 
+    function clearOrnamentTimers() {
+      activeOrnamentTimers.forEach((tid) => clearTimeout(tid));
+      activeOrnamentTimers.clear();
+      activeOrnamentFbNotes = [];
+    }
+
+    function normalizeOrnamentNote(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const s = Math.max(1, Math.min(6, Number(raw.string ?? raw.s) || 1));
+      const f = Math.max(0, Math.min(22, Number(raw.fret ?? raw.f) || 0));
+      const strInfo = MusicTheory.STANDARD_STRINGS[s - 1] || MusicTheory.STANDARD_STRINGS[5];
+      const midi = strInfo.openMidi + f;
+      const pc = ((midi % 12) + 12) % 12;
+      const parsed = parsePitchString(raw.pitch);
+      const noteName = raw.noteName || parsed.noteName || NOTE_NAMES_BY_PC[pc] || 'C';
+      const accidental = raw.accidental != null ? String(raw.accidental) : parsed.accidental;
+      const rhRaw = typeof raw.rh === 'string' ? raw.rh.trim().toLowerCase() : '';
+      const rh = ['p', 'i', 'm', 'a'].includes(rhRaw) ? rhRaw : '';
+      const lh = raw.lh != null ? String(raw.lh).trim() : '';
+      return {
+        s,
+        f,
+        midi,
+        pc,
+        noteName,
+        accidental,
+        rh,
+        lh,
+        step: midiToTrebleStaffStep(midi, noteName)
+      };
+    }
+
+    function normalizeOrnament(rawOrn) {
+      if (!rawOrn || typeof rawOrn !== 'object') return null;
+      const type = String(rawOrn.type || '').trim().toLowerCase();
+      if (type === 'grace') {
+        const rawNotes = Array.isArray(rawOrn.notes) ? rawOrn.notes.slice(0, 4) : [];
+        const gNotes = rawNotes.map(normalizeOrnamentNote).filter(Boolean);
+        if (!gNotes.length) return null;
+        return {
+          type: 'grace',
+          slash: rawOrn.slash !== false,
+          style: rawOrn.style === 'pluck' ? 'pluck' : 'slur',
+          notes: gNotes
+        };
+      }
+      if (type === 'trill') {
+        const aux = normalizeOrnamentNote(rawOrn.aux || rawOrn.upper);
+        if (!aux) return null;
+        return {
+          type: 'trill',
+          aux,
+          speed: rawOrn.speed === '32nd' ? '32nd' : '16th',
+          startOnUpper: Boolean(rawOrn.startOnUpper)
+        };
+      }
+      if (type === 'mordent') {
+        const aux = normalizeOrnamentNote(rawOrn.aux);
+        if (!aux) return null;
+        return {
+          type: 'mordent',
+          direction: rawOrn.direction === 'lower' ? 'lower' : 'upper',
+          aux
+        };
+      }
+      return null;
+    }
+
     /**
-     * 向下相容轉接器：將新版 `events[]`（支援弱起拍、雙聲部、連結線、休止符）
+     * 向下相容轉接器：將新版 `events[]`（支援弱起拍、多聲部、連結線、休止符、裝飾音）
      * 或舊版 `bars[]` 統一正規化為內部渲染與播放管線使用的小節陣列。
      */
     function normalizeRawCourse(rawCourse, defaultTicksPerBar) {
@@ -7557,7 +7627,19 @@
           const durationTicks = Math.max(1, Math.round(Number(ev.duration ?? ev.durationTicks) || 4));
           const startTickInBar = Math.max(0, Math.round(Number(ev.tick) || 0));
           const rawVoice = Number(ev.voice);
-          const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 ? rawVoice : null;
+          const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 || rawVoice === 4 ? rawVoice : null;
+          const ornament = !isRest ? normalizeOrnament(ev.ornament) : null;
+          if (ornament) {
+            if (ornament.type === 'grace') {
+              ornament.notes.forEach((gn) => {
+                if (gn.f < minF) minF = gn.f;
+                if (gn.f > maxF) maxF = gn.f;
+              });
+            } else if (ornament.aux) {
+              if (ornament.aux.f < minF) minF = ornament.aux.f;
+              if (ornament.aux.f > maxF) maxF = ornament.aux.f;
+            }
+          }
           const tuplet = ev.tuplet && Number(ev.tuplet.actual) >= 2
             ? {
                 actual: Math.round(Number(ev.tuplet.actual)),
@@ -7599,6 +7681,7 @@
             playDurationTicks,
             startTickInBar,
             tuplet,
+            ornament,
             noteName: ev.noteName || parsed.noteName || '',
             accidental: ev.accidental != null ? ev.accidental : parsed.accidental,
             tieToNext: Boolean(ev.tieToNext),
@@ -7740,7 +7823,8 @@
           const endTickInBar = startTickInBar + durationTicks;
           const endPlayTickInBar = startTickInBar + playDurationTicks;
           const rawVoice = Number(rawNt.voice);
-          const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 ? rawVoice : null;
+          const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 || rawVoice === 4 ? rawVoice : null;
+          const ornament = !rawNt.isRest && rawNt.ornament ? (rawNt.ornament.type ? rawNt.ornament : normalizeOrnament(rawNt.ornament)) : null;
           if (!hasExplicitTick) {
             tickCursor = endTickInBar;
           } else if (endTickInBar > tickCursor) {
@@ -7766,7 +7850,7 @@
               tuplet: rawNt.tuplet || null,
               tieToNext: false,
               isTiedContinuation: false,
-              voiceRole: voice === 1 ? 'upper' : (voice === 2 ? 'middle' : (voice === 3 ? 'lower' : 'single')),
+              voiceRole: voice === 1 ? 'upper' : (voice === 2 ? 'middle' : (voice === 3 ? 'lower' : (voice === 4 ? 'lower' : 'single'))),
               fgStackIndex: 0,
               noteheadDx: 0,
               durationTicks,
@@ -7795,7 +7879,7 @@
           const rhRaw = typeof rawNt.rh === 'string' ? rawNt.rh.trim().toLowerCase() : '';
           const rh = ['p', 'i', 'm', 'a'].includes(rhRaw) ? rhRaw : '';
           const pk = rh ? '' : (startTickInBar % 2 === 0 ? '⊓' : '∨');
-          const initialVoiceRole = voice === 1 ? 'upper' : (voice === 2 ? 'middle' : (voice === 3 ? 'lower' : 'single'));
+          const initialVoiceRole = voice === 1 ? 'upper' : (voice === 2 ? 'middle' : (voice === 3 ? 'lower' : (voice === 4 ? 'lower' : 'single')));
           const enriched = {
             isRest: false,
             s,
@@ -7812,6 +7896,7 @@
             chord: rawNt.chord || '',
             circledString: rawNt.circledString !== undefined ? rawNt.circledString : null,
             tuplet: rawNt.tuplet || null,
+            ornament,
             tieToNext: Boolean(rawNt.tieToNext),
             isTiedContinuation: false,
             tiedFromPrevBar: false,
@@ -7835,8 +7920,15 @@
           return enriched;
         });
 
-        // 多聲部／和弦同 tick 音符角色標記（若有明確 voice 則嚴格依 voice 決定角色、支援聲部交錯不互換；無 voice 則向下相容自動判斷）
+        // 多聲部（1～4 聲部）／和弦同 tick 音符角色標記（若有明確 voice 則嚴格依 voice 決定角色、支援聲部交錯不互換；無 voice 則向下相容自動判斷）
         const hasExplicitVoices = barNotes.some((nt) => nt.voice !== null);
+        const hasFourthVoice = barNotes.some((nt) => nt.voice === 4);
+        if (hasFourthVoice) {
+          barNotes.forEach((nt) => {
+            if (nt.voice === 3) nt.voiceRole = 'middle-low';
+            else if (nt.voice === 4) nt.voiceRole = 'lower';
+          });
+        }
         const notesByTick = new Map();
         barNotes.forEach((nt) => {
           if (nt.isRest) return;
@@ -7868,6 +7960,7 @@
           barNumber: rawBar.barNumber !== undefined ? rawBar.barNumber : barIdx + 1,
           isPickup: Boolean(rawBar.isPickup) || Number(rawBar.barNumber) === 0,
           hasExplicitVoices,
+          hasFourthVoice,
           chord: rawBar.chord || '',
           chords: Array.isArray(rawBar.chords) ? rawBar.chords : [],
           tonicPc,
@@ -8452,7 +8545,7 @@
         const drawnTupletGroups = new Set();
         const isTripletEvent = (n) =>
           Boolean(n.tuplet && n.tuplet.actual === 3) || (tpq === 12 && (n.durationTicks === 4 || n.durationTicks === 8));
-        const getVoiceKey = (n) => (n.voice === 1 || n.voice === 2 || n.voice === 3 ? `v${n.voice}` : 'auto');
+        const getVoiceKey = (n) => (n.voice === 1 || n.voice === 2 || n.voice === 3 || n.voice === 4 ? `v${n.voice}` : 'auto');
 
         const shortNotesByVoice = new Map();
         barNotes.forEach((n) => {
@@ -8505,7 +8598,7 @@
               let stemUp;
               if (voiceKey === 'v1') {
                 stemUp = true;
-              } else if (voiceKey === 'v2' || voiceKey === 'v3') {
+              } else if (voiceKey === 'v2' || voiceKey === 'v3' || voiceKey === 'v4') {
                 stemUp = false;
               } else {
                 stemUp = hasUpperVoice ? true : avgStep < 6;
@@ -8661,16 +8754,20 @@
 
             const restColor = theme.stem;
             const dBeats = nt.durationTicks / tpq;
-            // 多聲部休止符垂直分層：Voice 1 偏上、Voice 2 置中、Voice 3 偏下，避免遮擋他聲部音符
+            // 多聲部休止符垂直分層：支援 1～3 聲部(9/6/3)與 1～4 聲部(9/7/5/2)，避免遮擋他聲部音符
             const restBaseStep = bar.hasExplicitVoices && nt.voice !== null
-              ? (nt.voice === 1 ? 9 : (nt.voice === 3 ? 3 : 6))
+              ? (bar.hasFourthVoice
+                ? (nt.voice === 1 ? 9 : (nt.voice === 2 ? 7 : (nt.voice === 3 ? 5 : 2)))
+                : (nt.voice === 1 ? 9 : (nt.voice === 3 ? 3 : 6)))
               : 6;
             const restMidY = getStaffY(restBaseStep);
             const restDotY = getStaffY(restBaseStep + 1);
             if (dBeats >= 4 - 1e-6) {
               // 全休止符：單聲部懸掛於第四線下方；多聲部隨聲部分層
               const wholeRestStep = bar.hasExplicitVoices && nt.voice !== null
-                ? (nt.voice === 1 ? 10 : (nt.voice === 3 ? 4 : 8))
+                ? (bar.hasFourthVoice
+                  ? (nt.voice === 1 ? 10 : (nt.voice === 2 ? 8 : (nt.voice === 3 ? 6 : 3)))
+                  : (nt.voice === 1 ? 10 : (nt.voice === 3 ? 4 : 8)))
                 : 8;
               hitGroup.appendChild(createSvg('rect', {
                 class: 'hanon-rest-symbol',
@@ -8823,10 +8920,11 @@
             ? (tabTop - 7) - 6
             : (showFingering ? (fgY - 11) : rowVisualBottom) - 6;
 
+          const isDownVoice = nt.voiceRole === 'lower' || nt.voiceRole === 'middle' || nt.voiceRole === 'middle-low';
           if (beamInfo) {
             const stemUp = nt.voiceRole === 'upper'
               ? true
-              : (nt.voiceRole === 'lower' || nt.voiceRole === 'middle' ? false : beamInfo.stemUp);
+              : (isDownVoice ? false : beamInfo.stemUp);
             const sx = noteCx + (stemUp ? 4.5 : -4.5);
             hitGroup.appendChild(createSvg('line', {
               class: 'hanon-stem',
@@ -8839,7 +8937,7 @@
           } else if (!isWhole) {
             const stemUp = nt.voiceRole === 'upper'
               ? true
-              : (nt.voiceRole === 'lower' || nt.voiceRole === 'middle' ? false : nt.step < 6);
+              : (isDownVoice ? false : nt.step < 6);
             const sx = noteCx + (stemUp ? 4.5 : -4.5);
             const stemEndY = stemUp ? cy - 22 : cy + 22;
             hitGroup.appendChild(createSvg('line', {
@@ -8857,7 +8955,7 @@
           if (nt.voiceRole === 'lower') {
             rhX = noteCx + 12;
             rhY = Math.min(cy + 14, lowerRhMaxY);
-          } else if (nt.voiceRole === 'middle' && nt.hasUpperAtSameTick) {
+          } else if ((nt.voiceRole === 'middle' || nt.voiceRole === 'middle-low') && nt.hasUpperAtSameTick) {
             rhX = noteCx + 11;
             rhY = Math.min(cy - 6, lowerRhMaxY);
           } else {
@@ -8935,10 +9033,142 @@
             }));
           }
 
+          // 裝飾音渲染（v1.7：Grace Note 倚音、Trill 顫音、Mordent 波音，保留原主音記譜位置零偏移）
+          if (nt.ornament) {
+            const orn = nt.ornament;
+            const ornY = Math.min(getStaffY(10) - 10, pkY - 4);
+            if (orn.type === 'grace' && Array.isArray(orn.notes) && orn.notes.length > 0) {
+              const gCount = orn.notes.length;
+              const gStepX = 9.5;
+              const gStartX = noteCx - 10 - (gCount - 1) * gStepX;
+              const gCoords = orn.notes.map((gn, gi) => ({
+                gn,
+                gx: gStartX + gi * gStepX,
+                gy: getStaffY(gn.step)
+              }));
+              const gBeamY = Math.min(...gCoords.map((c) => c.gy)) - 13;
+              gCoords.forEach(({ gn, gx, gy }) => {
+                for (let ls = 0; ls >= gn.step; ls -= 2) {
+                  hitGroup.appendChild(createSvg('line', {
+                    x1: gx - 5, y1: getStaffY(ls), x2: gx + 5, y2: getStaffY(ls),
+                    stroke: theme.ledgerLine, 'stroke-width': 0.9
+                  }));
+                }
+                for (let ls = 12; ls <= gn.step; ls += 2) {
+                  hitGroup.appendChild(createSvg('line', {
+                    x1: gx - 5, y1: getStaffY(ls), x2: gx + 5, y2: getStaffY(ls),
+                    stroke: theme.ledgerLine, 'stroke-width': 0.9
+                  }));
+                }
+                if (gn.accidental) {
+                  const gAcc = createSvg('text', {
+                    x: gx - 6.5, y: gy + 3,
+                    'text-anchor': 'middle', fill: theme.accidental,
+                    'font-size': 9.5, 'font-weight': 700
+                  });
+                  gAcc.textContent = gn.accidental;
+                  hitGroup.appendChild(gAcc);
+                }
+                hitGroup.appendChild(createSvg('ellipse', {
+                  class: 'hanon-ornament-grace',
+                  cx: gx, cy: gy, rx: 3.1, ry: 2.2,
+                  transform: `rotate(-18 ${gx} ${gy})`,
+                  fill: theme.noteNormal
+                }));
+                const gsx = gx + 2.8;
+                hitGroup.appendChild(createSvg('line', {
+                  x1: gsx, y1: gy, x2: gsx, y2: gCount > 1 ? gBeamY : gy - 13,
+                  stroke: theme.stem, 'stroke-width': 1
+                }));
+                if (gCount === 1) {
+                  hitGroup.appendChild(createSvg('path', {
+                    d: `M ${gsx} ${gy - 13} Q ${gsx + 4.5} ${gy - 10} ${gsx + 3.5} ${gy - 6}`,
+                    fill: 'none', stroke: theme.stem, 'stroke-width': 1.1
+                  }));
+                  if (orn.slash) {
+                    hitGroup.appendChild(createSvg('line', {
+                      x1: gsx - 3, y1: gy - 7, x2: gsx + 5, y2: gy - 13,
+                      stroke: theme.stem, 'stroke-width': 1.1
+                    }));
+                  }
+                }
+                if (showTab) {
+                  const gty = tabTop + (gn.s - 1) * tabGap;
+                  hitGroup.appendChild(createSvg('rect', {
+                    x: gx - 5.5, y: gty - 5.5, width: 11, height: 11, rx: 2.5,
+                    fill: theme.tabBg
+                  }));
+                  const gft = createSvg('text', {
+                    x: gx, y: gty + 3,
+                    'text-anchor': 'middle', fill: theme.tabTextNormal,
+                    'font-size': 9.5, 'font-weight': 700, 'font-family': 'monospace'
+                  });
+                  gft.textContent = String(gn.f);
+                  hitGroup.appendChild(gft);
+                }
+              });
+              if (gCount > 1) {
+                const bx1 = gCoords[0].gx + 2.8;
+                const bx2 = gCoords[gCount - 1].gx + 2.8;
+                hitGroup.appendChild(createSvg('line', {
+                  x1: bx1, y1: gBeamY, x2: bx2, y2: gBeamY,
+                  stroke: theme.stem, 'stroke-width': 1.8
+                }));
+              }
+              const firstG = gCoords[0];
+              const slurY1 = firstG.gy + 4;
+              const slurY2 = cy + 4.5;
+              const slurMidX = (firstG.gx + noteCx) / 2;
+              const slurCtrlY = Math.max(slurY1, slurY2) + 5;
+              hitGroup.appendChild(createSvg('path', {
+                d: `M ${firstG.gx} ${slurY1} Q ${slurMidX} ${slurCtrlY} ${noteCx - 3.5} ${slurY2}`,
+                fill: 'none', stroke: theme.stem, 'stroke-width': 1.1,
+                'stroke-dasharray': orn.style === 'pluck' ? '2 1.5' : ''
+              }));
+            } else if (orn.type === 'trill') {
+              const trText = createSvg('text', {
+                class: 'hanon-ornament-symbol',
+                x: noteCx - 2, y: ornY,
+                'text-anchor': 'middle', fill: theme.picking,
+                'font-size': 12.5, 'font-weight': 800, 'font-style': 'italic', 'font-family': 'Georgia, serif'
+              });
+              trText.textContent = orn.aux?.accidental ? `tr${orn.aux.accidental}` : 'tr';
+              hitGroup.appendChild(trText);
+              const waveW = Math.min(28, Math.max(12, nt.durationTicks * tickW * 0.55));
+              hitGroup.appendChild(createSvg('path', {
+                d: `M ${noteCx + 7} ${ornY - 3} q 2.5 -2.5 5 0 t 5 0 t ${Math.max(4, waveW - 10)} 0`,
+                fill: 'none', stroke: theme.picking, 'stroke-width': 1.15
+              }));
+            } else if (orn.type === 'mordent') {
+              const mx = noteCx;
+              const my = ornY - 2;
+              hitGroup.appendChild(createSvg('path', {
+                class: 'hanon-ornament-symbol',
+                d: `M ${mx - 8} ${my + 1} L ${mx - 4.5} ${my - 3} L ${mx - 1} ${my + 1} L ${mx + 2.5} ${my - 3} L ${mx + 6} ${my + 1} L ${mx + 8.5} ${my - 2}`,
+                fill: 'none', stroke: theme.picking, 'stroke-width': 1.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+              }));
+              if (orn.direction === 'lower') {
+                hitGroup.appendChild(createSvg('line', {
+                  x1: mx, y1: my - 5.5, x2: mx, y2: my + 3.5,
+                  stroke: theme.picking, 'stroke-width': 1.3
+                }));
+              }
+              if (orn.aux?.accidental) {
+                const mAcc = createSvg('text', {
+                  x: mx, y: my - 6.5,
+                  'text-anchor': 'middle', fill: theme.accidental,
+                  'font-size': 9.5, 'font-weight': 700
+                });
+                mAcc.textContent = orn.aux.accidental;
+                hitGroup.appendChild(mAcc);
+              }
+            }
+          }
+
           // 連結線（Tie）SVG 弧線（若目標音在同一行則直接跨小節線無縫相接）
           if (nt.tieToNext) {
             const targetCxInRow = rowNoteCxMap.get(nt.tiedToGlobalIdx);
-            const tieCurveDir = nt.voiceRole === 'lower' || nt.voiceRole === 'middle'
+            const tieCurveDir = isDownVoice
               ? 1
               : (nt.voiceRole === 'upper' ? -1 : (nt.step < 6 ? 1 : -1));
             const tieY = cy + tieCurveDir * 6.5;
@@ -8961,7 +9191,7 @@
             const srcNote = data.notes.find((cand) => cand.tiedToGlobalIdx === nt.globalIdx);
             const srcInSameRow = srcNote && rowNoteCxMap.has(srcNote.globalIdx);
             if (!srcInSameRow) {
-              const tieCurveDir = nt.voiceRole === 'lower' || nt.voiceRole === 'middle'
+              const tieCurveDir = isDownVoice
                 ? 1
                 : (nt.voiceRole === 'upper' ? -1 : (nt.step < 6 ? 1 : -1));
               const tieY = cy + tieCurveDir * 6.5;
@@ -9041,8 +9271,14 @@
             activeNoteIndices = new Set([nt.globalIdx]);
             const curBpm = StateStore.getState().metronome.bpm || 72;
             const playDurTicks = nt.playDurationTicks || nt.durationTicks;
-            const sustainSec = Math.max(0.45, (playDurTicks * (60 / curBpm / tpb)) * 0.92);
-            MetronomeEngine.playHanonPluck(nt.midi, sustainSec, { fromUserGesture: true });
+            const clickTickMs = (60 / curBpm / tpb) * 1000;
+            if (nt.ornament) {
+              clearOrnamentTimers();
+              scheduleOrnamentedPluck(nt, playDurTicks, clickTickMs, StateStore.getState(), true);
+            } else {
+              const sustainSec = Math.max(0.45, (playDurTicks * clickTickMs / 1000) * 0.92);
+              MetronomeEngine.playHanonPluck(nt.midi, sustainSec, { fromUserGesture: true });
+            }
             showNoteBubble(nt, e.currentTarget);
             syncScoreHighlights();
             renderFretboard(StateStore.getState(), getActiveData(StateStore.getState()));
@@ -9192,6 +9428,112 @@
         tx.textContent = cur.noteName;
         activeLayer.appendChild(tx);
       });
+
+      // 裝飾音即時動態高亮點（橘金色，與主音紅點區分，隨倚音／顫音／波音同步切換）
+      activeOrnamentFbNotes.forEach((ornNt) => {
+        if (!ornNt || ornNt.s == null || ornNt.f == null) return;
+        const cx = getFretX(ornNt.f);
+        const cy = topY + (ornNt.s - 1) * strGap;
+        const isMultiChar = String(ornNt.noteName || '').length >= 2;
+        activeLayer.appendChild(createSvg('circle', {
+          cx, cy, r: 9.5, fill: '#f59e0b', stroke: '#fef3c7', 'stroke-width': 2
+        }));
+        const tx = createSvg('text', {
+          x: cx, y: cy + (isMultiChar ? 3.4 : 4),
+          'text-anchor': 'middle', fill: '#0f172a',
+          'font-size': isMultiChar ? 9.5 : 11, 'font-weight': 800
+        });
+        tx.textContent = ornNt.noteName || '';
+        activeLayer.appendChild(tx);
+      });
+    }
+
+    function scheduleOrnamentedPluck(hitNote, totalPlayTicks, liveTickMs, state, fromUserGesture = false) {
+      const orn = hitNote.ornament;
+      const totalMs = Math.max(180, totalPlayTicks * liveTickMs);
+      const pluckOpt = fromUserGesture ? { fromUserGesture: true } : {};
+
+      const scheduleTimer = (fn, delayMs) => {
+        const tid = setTimeout(() => {
+          activeOrnamentTimers.delete(tid);
+          fn();
+        }, Math.max(0, Math.round(delayMs)));
+        activeOrnamentTimers.add(tid);
+      };
+
+      const setOrnamentFb = (noteObj) => {
+        activeOrnamentFbNotes = noteObj ? [noteObj] : [];
+        const liveSt = StateStore.getState();
+        renderFretboard(liveSt, getActiveData(liveSt));
+      };
+
+      if (!orn) {
+        const sustainSec = Math.max(0.28, (totalMs / 1000) * 0.94);
+        MetronomeEngine.playHanonPluck(hitNote.midi, sustainSec, pluckOpt);
+        return;
+      }
+
+      if (orn.type === 'grace' && Array.isArray(orn.notes) && orn.notes.length > 0) {
+        const gNotes = orn.notes;
+        const maxBorrowMs = totalMs * 0.42;
+        const stepMs = Math.min(72, Math.max(38, maxBorrowMs / gNotes.length));
+        gNotes.forEach((gn, idx) => {
+          const triggerAt = idx * stepMs;
+          const runGrace = () => {
+            MetronomeEngine.playHanonPluck(gn.midi, Math.max(0.14, (stepMs * 1.15) / 1000), idx === 0 ? pluckOpt : {});
+            setOrnamentFb(gn);
+          };
+          if (triggerAt <= 0) runGrace();
+          else scheduleTimer(runGrace, triggerAt);
+        });
+        const mainStartMs = gNotes.length * stepMs;
+        const mainRemainSec = Math.max(0.22, ((totalMs - mainStartMs) / 1000) * 0.94);
+        scheduleTimer(() => {
+          setOrnamentFb(null);
+          MetronomeEngine.playHanonPluck(hitNote.midi, mainRemainSec);
+        }, mainStartMs);
+        return;
+      }
+
+      if (orn.type === 'trill' && orn.aux) {
+        const baseStepMs = orn.speed === '32nd' ? 68 : 95;
+        const stepMs = Math.min(130, Math.max(55, baseStepMs));
+        const steps = Math.max(3, Math.floor((totalMs * 0.88) / stepMs));
+        for (let i = 0; i < steps; i++) {
+          const isLast = i === steps - 1;
+          const useAux = isLast ? false : (orn.startOnUpper ? i % 2 === 0 : i % 2 === 1);
+          const targetMidi = useAux ? orn.aux.midi : hitNote.midi;
+          const segSec = isLast
+            ? Math.max(0.2, ((totalMs - i * stepMs) / 1000) * 0.94)
+            : Math.max(0.12, (stepMs * 1.15) / 1000);
+          const fire = () => {
+            MetronomeEngine.playHanonPluck(targetMidi, segSec, i === 0 ? pluckOpt : {});
+            setOrnamentFb(useAux ? orn.aux : null);
+          };
+          if (i === 0) fire();
+          else scheduleTimer(fire, i * stepMs);
+        }
+        scheduleTimer(() => setOrnamentFb(null), totalMs * 0.96);
+        return;
+      }
+
+      if (orn.type === 'mordent' && orn.aux) {
+        const stepMs = Math.min(72, Math.max(42, totalMs * 0.18));
+        MetronomeEngine.playHanonPluck(hitNote.midi, Math.max(0.14, (stepMs * 1.15) / 1000), pluckOpt);
+        scheduleTimer(() => {
+          MetronomeEngine.playHanonPluck(orn.aux.midi, Math.max(0.14, (stepMs * 1.15) / 1000));
+          setOrnamentFb(orn.aux);
+        }, stepMs);
+        scheduleTimer(() => {
+          setOrnamentFb(null);
+          const remainSec = Math.max(0.24, ((totalMs - stepMs * 2) / 1000) * 0.94);
+          MetronomeEngine.playHanonPluck(hitNote.midi, remainSec);
+        }, stepMs * 2);
+        return;
+      }
+
+      const fallbackSec = Math.max(0.28, (totalMs / 1000) * 0.94);
+      MetronomeEngine.playHanonPluck(hitNote.midi, fallbackSec, pluckOpt);
     }
 
     function renderCourseList(activeExId, bookId = 'hanon') {
@@ -9500,6 +9842,7 @@
         clearTimeout(playTimer);
         playTimer = null;
       }
+      clearOrnamentTimers();
       MetronomeEngine.stopHanonVoices();
       WakeLockManager.syncWakeLock();
       activeNoteIndex = -1;
@@ -9790,15 +10133,14 @@
             }
             const pluckKey = `${hitNote.s}-${hitNote.f}`;
             const prev = mergedPlucks.get(pluckKey);
-            if (!prev || totalPlayTicks > prev.totalPlayTicks) {
-              mergedPlucks.set(pluckKey, { midi: hitNote.midi, totalPlayTicks });
+            if (!prev || totalPlayTicks > prev.totalPlayTicks || (!prev.hitNote.ornament && hitNote.ornament)) {
+              mergedPlucks.set(pluckKey, { hitNote, totalPlayTicks });
             }
           });
-          mergedPlucks.forEach(({ midi, totalPlayTicks }) => {
+          mergedPlucks.forEach(({ hitNote, totalPlayTicks }) => {
             const liveBpm = StateStore.getState().metronome?.bpm || curBpm || 72;
             const liveTickMs = (60 / liveBpm / tpb) * 1000;
-            const sustainSec = Math.max(0.28, (totalPlayTicks * liveTickMs / 1000) * 0.94);
-            MetronomeEngine.playHanonPluck(midi, sustainSec);
+            scheduleOrnamentedPluck(hitNote, totalPlayTicks, liveTickMs, state, false);
           });
         }
 
