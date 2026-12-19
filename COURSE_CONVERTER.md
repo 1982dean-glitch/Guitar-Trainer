@@ -1,11 +1,12 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.3`
+- **規範版本**：`v1.4`
 - **更新日期**：`2026-12-19`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.3）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.4）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
-  - `v1.3 (2026-12-19)`：配合 DP 第五批需求同步升級主程式與規範——(1) Schema `accidental` 納入還原記號 `"♮"`；(2) 主程式與 Schema 正式支援選填 `endingTicks`（不完整尾小節，與弱起拍無縫循環）與附點八分休止符（`duration: 3`）；(3) 確立「`%` 重複前小節、`／` 和弦斜線、第一／第二結尾、D.C. al Fine」列為 **Codex 可直接展開**；(4) Schema 強制 `BatchDelivery` 外層 `book` 與內層課程一致且限制 `duration` 枚舉為 `[1,2,3,4,6,8,12,16]`；(5) 明確區分 5 級處理分類、補齊完整批次範例與輔助檔結構定義。
+  - `v1.4 (2026-12-19)`：正式升級 **三連音（Triplets）支援**——新增選填課程欄位 `ticksPerQuarter`（`4` 預設｜`12` 三連音精度）與事件欄位 `tuplet: { actual: 3, normal: 2, groupId? }`；主程式同步升級三連音數字 `3` 連桿／括號繪製與零累積誤差 `performance.now()` 排程器；新增單聲部與多聲部三連音正式範例（範例 8、9），100% 向下相容既有 `v1.3` 課程。
+  - `v1.3 (2026-12-19)`：支援 `♮` 還原記號、`endingTicks` 不完整尾小節、附點八分休止符、`%`／`／`／1st-2nd Ending／D.C. al Fine 直接展開授權與 5 級處理分類。
   - `v1.2 (2026-12-19)`：完成一致性修正（弱起拍 `tick >= 0`、範例排序、`course-schema.json`、分責進度檔、四層驗證狀態）。
   - `v1.1 (2026-12-19)`：新增 `course-inbox/` 本機交接目錄流轉機制、唯一 `id` 防重疊比對規則與進度表規格。
   - `v1.0 (2026-12-19)`：依據現行 `app.js` 實際程式碼完成全面技術複核，確立雙方分工、僅保留 `hanon` 與 `classical`、明確區分引擎支援邊界與提供 7 組範例。
@@ -33,8 +34,12 @@
   - `"2/4"`（每小節 `8 ticks`，2 拍）
   - `"3/4"`（每小節 `12 ticks`，3 拍）
   - `"4/4"`（每小節 `16 ticks`，4 拍，預設值）
-- **Ticks 整數拍值基準（16 分音符 = 1 tick）**：
-  - `1`（十六分）、`2`（八分）、`3`（附點八分）、`4`（四分）、`6`（附點四分）、`8`（二分）、`12`（附點二分）、`16`（全音符）。
+- **Ticks 整數拍值基準（支援 `ticksPerQuarter: 4` 與 `ticksPerQuarter: 12`）**：
+  - **`ticksPerQuarter: 4`（預設，可省略）**：`2/4`=8、`3/4`=12、`4/4`=16；合法 `duration` 為 `[1, 2, 3, 4, 6, 8, 12, 16]`（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16）。
+  - **`ticksPerQuarter: 12`（含三連音課程專用）**：`2/4`=24、`3/4`=36、`4/4`=48；合法 `duration` 為 `[3, 4, 6, 8, 9, 12, 18, 24, 36, 48]`（16分=3、**8分三連音=4**、8分=6、**4分三連音=8**、附點8分=9、4分=12、附點4分=18、2分=24、附點2分=36、全=48）。
+- **三連音群組標記（`tuplet`）**：
+  - 於三連音事件（含三連音內的休止符）標註 `"tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" }`（`groupId` 選填但建議填寫，格式如 `"b1-q1"` 表示第 1 小節第 1 拍）。
+  - 一拍內八分三連音起點精確為 `0, 4, 8`，下一拍準確從 `12` 開始；播放器以 `performance.now()` 零累積誤差排程，長曲播放無漂移。
 - **弱起拍與不完整尾小節（`pickupTicks` / `endingTicks`）**：
   - 課程層級可設 `pickupTicks > 0`（`bar: 0` 為弱起拍）與 **`endingTicks > 0`**（最後一小節實際長度，須小於標準小節 ticks）。
   - 多小節排版自動依比例縮窄弱起拍與不完整尾小節；循環播放時尾小節播完直接無縫銜接 `bar: 0`，不再額外補休止符等待。
@@ -47,10 +52,10 @@
 
 | 分類 | 項目 | 規則與做法 |
 |---|---|---|
-| **① 現行引擎已支援** | 2/4・3/4・4/4 拍、0～22 格、音符與休止符 `[1,2,3,4,6,8,12,16]`、`pickupTicks`、`endingTicks`、`♮/♯/♭`、雙聲部、和弦齊奏、跨小節連結線、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **① 現行引擎已支援** | 2/4・3/4・4/4 拍、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、雙聲部、和弦齊奏、跨小節連結線、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
 | **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
 | **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **多聲部重疊休止符省略** | 預設先放 `pending/`；若使用者已於當次任務授權（如指定第 1 把位、授權省略重疊聲部休止符），方可處理並於報告 `authorizedOverrides` 記錄 |
-| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. `6/8`、`3/8`、`9/8`、`12/8` 拍<br>3. 三連音與非整數 ticks<br>4. 三聲部獨立節奏或聲部交錯 | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
+| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. `6/8`、`3/8`、`9/8`、`12/8` 拍<br>3. 五連音／七連音等非整數 ticks<br>4. 三聲部獨立節奏或聲部交錯 | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
 | **⑤ 未來預計支援** | `voice` 獨立欄位、複拍子與三連音、原生反覆記號、圓滑線（Slur）、力度記號（`p/mf/f`）、保持按弦記號（`×----`） | 力度與保持按弦記號目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
 - **連結線（`tieToNext: true`）**：
   - 支援同小節與跨小節連結線弧線（同排跨小節無縫相接）；播放時自動累加延音時值（含長音動態衰減包絡），目標音不重複撥弦、不渲染撥弦記號、指板維持高亮。
@@ -417,6 +422,71 @@
         { "s": 4, "f": 2, "fg": "中", "durationTicks": 2, "noteName": "E", "accidental": "" }
       ]
     }
+  ]
+}
+```
+
+### 範例 8：Classical 單聲部八分三連音（`ticksPerQuarter: 12`，4/4 拍 48 ticks，混用普通音符與休止符）
+```json
+{
+  "id": "cl-ex-triplet-mono",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "三連音練習（Triplets）",
+  "order": 101,
+  "code": "DP-T1",
+  "title": "單聲部八分三連音與四分音符混用範例",
+  "description": "每四分音符 12 ticks，八分三連音每音 4 ticks（起點 0、4、8），下一拍精準自 12 開始。",
+  "tempoHint": "♩=66~84",
+  "timeSignature": "4/4",
+  "ticksPerQuarter": 12,
+  "pickupTicks": 0,
+  "bpm": 72,
+  "tonicPc": 0,
+  "events": [
+    { "bar": 1, "tick": 0,  "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" } },
+    { "bar": 1, "tick": 4,  "duration": 4,  "string": 1, "fret": 1, "pitch": "F4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" } },
+    { "bar": 1, "tick": 8,  "duration": 4,  "string": 1, "fret": 3, "pitch": "G4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" } },
+    { "bar": 1, "tick": 12, "duration": 12, "string": 1, "fret": 0, "pitch": "E4", "rh": "i" },
+    { "bar": 1, "tick": 24, "duration": 4,  "string": 2, "fret": 1, "pitch": "C4", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q3" } },
+    { "bar": 1, "tick": 28, "duration": 4,  "string": 2, "fret": 3, "pitch": "D4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q3" } },
+    { "bar": 1, "tick": 32, "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q3" } },
+    { "bar": 1, "tick": 36, "duration": 12, "isRest": true }
+  ]
+}
+```
+
+### 範例 9：Classical 多聲部三連音（持續低音 `duration: 48` 搭配連續 4 組高音八分三連音）
+```json
+{
+  "id": "cl-ex-triplet-poly",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "三連音練習（Triplets）",
+  "order": 102,
+  "code": "DP-T2",
+  "title": "持續低音搭配連續四組八分三連音範例",
+  "description": "4/4 拍共 48 ticks，低音 C3 持續整小節（48 ticks），上方連續 4 組八分三連音共 12 個音。",
+  "tempoHint": "♩=60~80",
+  "timeSignature": "4/4",
+  "ticksPerQuarter": 12,
+  "pickupTicks": 0,
+  "bpm": 72,
+  "tonicPc": 0,
+  "events": [
+    { "bar": 1, "tick": 0,  "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" } },
+    { "bar": 1, "tick": 0,  "duration": 48, "string": 5, "fret": 3, "pitch": "C3", "rh": "p", "lh": "3" },
+    { "bar": 1, "tick": 4,  "duration": 4,  "string": 2, "fret": 1, "pitch": "C4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" } },
+    { "bar": 1, "tick": 8,  "duration": 4,  "string": 3, "fret": 0, "pitch": "G3", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q1" } },
+    { "bar": 1, "tick": 12, "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q2" } },
+    { "bar": 1, "tick": 16, "duration": 4,  "string": 2, "fret": 1, "pitch": "C4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q2" } },
+    { "bar": 1, "tick": 20, "duration": 4,  "string": 3, "fret": 0, "pitch": "G3", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q2" } },
+    { "bar": 1, "tick": 24, "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q3" } },
+    { "bar": 1, "tick": 28, "duration": 4,  "string": 2, "fret": 1, "pitch": "C4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q3" } },
+    { "bar": 1, "tick": 32, "duration": 4,  "string": 3, "fret": 0, "pitch": "G3", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q3" } },
+    { "bar": 1, "tick": 36, "duration": 4,  "string": 1, "fret": 0, "pitch": "E4", "rh": "a", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q4" } },
+    { "bar": 1, "tick": 40, "duration": 4,  "string": 2, "fret": 1, "pitch": "C4", "rh": "m", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q4" } },
+    { "bar": 1, "tick": 44, "duration": 4,  "string": 3, "fret": 0, "pitch": "G3", "rh": "i", "tuplet": { "actual": 3, "normal": 2, "groupId": "b1-q4" } }
   ]
 }
 ```

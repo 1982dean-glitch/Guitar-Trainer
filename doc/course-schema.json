@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.3.json",
-  "title": "Guitar Trainer Course Delivery Schema (v1.3)",
-  "description": "正式課程 JSON 交付規格，涵蓋 Classical 單曲（events[]）、Hanon 單曲（bars[]）與分類一致之批次交付檔（ClassicalBatch / HanonBatch）。",
+  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.4.json",
+  "title": "Guitar Trainer Course Delivery Schema (v1.4)",
+  "description": "正式課程 JSON 交付規格，支援 ticksPerQuarter (4 | 12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與分類一致之批次交付檔。",
   "oneOf": [
     { "$ref": "#/$defs/ClassicalCourse" },
     { "$ref": "#/$defs/HanonCourse" },
@@ -15,10 +15,25 @@
       "pattern": "^[A-Ga-g][#♯b♭]?-?[0-9]+$",
       "description": "吉他實際發聲音高（Sounding Pitch），如 E4、C#4、Bb3、C3。"
     },
-    "SupportedDurationTicks": {
+    "SupportedDurationTicks4": {
       "type": "integer",
       "enum": [1, 2, 3, 4, 6, 8, 12, 16],
-      "description": "現行引擎完整支援之整數拍值（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16）。"
+      "description": "ticksPerQuarter=4 時之合法拍值（16分=1、8分=2、附點8分=3、4分=4、附點4分=6、2分=8、附點2分=12、全=16）。"
+    },
+    "SupportedDurationTicks12": {
+      "type": "integer",
+      "enum": [3, 4, 6, 8, 9, 12, 18, 24, 36, 48],
+      "description": "ticksPerQuarter=12 時之合法拍值（16分=3、8分三連音=4、8分=6、4分三連音=8、附點8分=9、4分=12、附點4分=18、2分=24、附點2分=36、全=48）。"
+    },
+    "TupletInfo": {
+      "type": "object",
+      "required": ["actual", "normal"],
+      "properties": {
+        "actual": { "const": 3 },
+        "normal": { "const": 2 },
+        "groupId": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
     },
     "ClassicalNoteEvent": {
       "type": "object",
@@ -26,7 +41,7 @@
       "properties": {
         "bar": { "type": "integer", "minimum": 0 },
         "tick": { "type": "integer", "minimum": 0 },
-        "duration": { "$ref": "#/$defs/SupportedDurationTicks" },
+        "duration": { "type": "integer", "enum": [1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48] },
         "isRest": { "const": false },
         "string": { "type": "integer", "minimum": 1, "maximum": 6 },
         "fret": { "type": "integer", "minimum": 0, "maximum": 22 },
@@ -34,6 +49,7 @@
         "noteName": { "type": "string" },
         "accidental": { "type": "string", "enum": ["", "#", "♯", "b", "♭", "♮"] },
         "tieToNext": { "type": "boolean" },
+        "tuplet": { "$ref": "#/$defs/TupletInfo" },
         "rh": { "type": "string", "enum": ["p", "i", "m", "a"] },
         "lh": { "type": "string", "enum": ["0", "1", "2", "3", "4"] },
         "fg": { "type": "string" },
@@ -48,8 +64,9 @@
       "properties": {
         "bar": { "type": "integer", "minimum": 0 },
         "tick": { "type": "integer", "minimum": 0 },
-        "duration": { "$ref": "#/$defs/SupportedDurationTicks" },
+        "duration": { "type": "integer", "enum": [1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48] },
         "isRest": { "const": true },
+        "tuplet": { "$ref": "#/$defs/TupletInfo" },
         "chord": { "type": "string" }
       },
       "additionalProperties": false
@@ -68,6 +85,7 @@
         "description": { "type": "string" },
         "tempoHint": { "type": "string" },
         "timeSignature": { "type": "string", "enum": ["2/4", "3/4", "4/4"] },
+        "ticksPerQuarter": { "type": "integer", "enum": [4, 12], "default": 4 },
         "pickupTicks": { "type": "integer", "minimum": 0, "default": 0 },
         "endingTicks": { "type": "integer", "minimum": 0, "default": 0 },
         "bpm": { "type": "integer", "minimum": 40, "maximum": 240 },
@@ -84,6 +102,32 @@
               { "$ref": "#/$defs/ClassicalNoteEvent" },
               { "$ref": "#/$defs/ClassicalRestEvent" }
             ]
+          }
+        }
+      },
+      "if": {
+        "properties": { "ticksPerQuarter": { "const": 12 } },
+        "required": ["ticksPerQuarter"]
+      },
+      "then": {
+        "properties": {
+          "events": {
+            "items": {
+              "properties": {
+                "duration": { "$ref": "#/$defs/SupportedDurationTicks12" }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "events": {
+            "items": {
+              "properties": {
+                "duration": { "$ref": "#/$defs/SupportedDurationTicks4" }
+              }
+            }
           }
         }
       },
@@ -164,7 +208,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "classical" },
         "generatedAt": { "type": "string", "minLength": 1 },
@@ -180,7 +224,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "hanon" },
         "generatedAt": { "type": "string", "minLength": 1 },
