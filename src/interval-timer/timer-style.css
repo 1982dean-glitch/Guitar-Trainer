@@ -321,10 +321,10 @@ body.it-dock-open .stage-main {
 
 .it-dock-layout {
   display: grid;
-  grid-template-columns: minmax(265px, 315px) minmax(0, 1fr) 196px;
+  grid-template-columns: 132px minmax(0, 1fr) 152px 190px;
   align-items: center;
-  gap: 14px;
-  padding: 10px 14px;
+  gap: 12px;
+  padding: 8px 14px;
   background: linear-gradient(180deg, rgba(21, 32, 53, 0.96), rgba(13, 21, 38, 0.98));
   border: 1px solid var(--it-border);
   border-radius: 16px;
@@ -342,18 +342,18 @@ body.it-dock-open .stage-main {
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), 0 0 24px rgba(245, 158, 11, 0.14);
 }
 
-/* ==================== 左側：大字體倒數環 + 進行中資訊 ==================== */
+/* ==================== 左側：放大倒數環 ==================== */
 .it-left-zone {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   min-width: 0;
 }
 
 .it-ring-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 122px;
+  height: 122px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -392,7 +392,7 @@ body.it-dock-open .stage-main {
 }
 
 .it-time-display {
-  font-size: 1.3rem;
+  font-size: 1.72rem;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -449,6 +449,31 @@ body.it-dock-open .stage-main {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.it-preset-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.it-preset-zone .it-preset-select-sm {
+  width: 100%;
+  min-height: 44px !important;
+  height: 44px !important;
+}
+
+.it-preset-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.it-preset-actions .it-btn-icon {
+  width: 100%;
+  min-height: 44px !important;
 }
 
 .it-preset-inline {

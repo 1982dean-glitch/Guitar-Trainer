@@ -8,7 +8,9 @@
 export const STORAGE_KEYS = {
   PRESETS: 'gt_interval_presets_v1',
   ACTIVE_PRESET_ID: 'gt_interval_active_id_v1',
+  WARMUP_DEFAULT_VER: 'gt_interval_warmup_ver_v1',
 };
+const CURRENT_WARMUP_DEFAULT_VER = '20261219_v1';
 
 export const AUDIO_DB_NAME = 'gt_interval_audio_db';
 export const AUDIO_DB_VERSION = 1;
@@ -143,6 +145,16 @@ export function createDefaultPresets() {
               enableTickEverySec: false,
               enableCountdownBeep: true,
             },
+            {
+              id: 'int_wu_2_2',
+              label: 'Rest',
+              durationSec: 15,
+              startSoundId: 'none',
+              soundId: 'beep_short',
+              color: '#3b82f6',
+              enableTickEverySec: false,
+              enableCountdownBeep: true,
+            },
           ],
         },
         {
@@ -194,7 +206,7 @@ export function createDefaultPresets() {
             {
               id: 'int_wu_5_1',
               label: '指型',
-              durationSec: 90,
+              durationSec: 70,
               startSoundId: 'bell_high',
               soundId: 'beep_short',
               color: '#ec4899',
@@ -329,6 +341,7 @@ export class TimerStorage {
       if (!raw) {
         const defaults = createDefaultPresets().map((p) => ensurePresetGroups(p));
         this.savePresets(defaults);
+        localStorage.setItem(STORAGE_KEYS.WARMUP_DEFAULT_VER, CURRENT_WARMUP_DEFAULT_VER);
         return defaults;
       }
       const parsed = JSON.parse(raw);
@@ -339,10 +352,24 @@ export class TimerStorage {
       ) {
         const defaults = createDefaultPresets().map((p) => ensurePresetGroups(p));
         this.savePresets(defaults);
+        localStorage.setItem(STORAGE_KEYS.WARMUP_DEFAULT_VER, CURRENT_WARMUP_DEFAULT_VER);
         return defaults;
       }
+
+      let normalized = parsed.map((preset) => ensurePresetGroups(preset));
+      if (localStorage.getItem(STORAGE_KEYS.WARMUP_DEFAULT_VER) !== CURRENT_WARMUP_DEFAULT_VER) {
+        const latestWarmup = ensurePresetGroups(createDefaultPresets()[0]);
+        const idx = normalized.findIndex((p) => p.id === latestWarmup.id);
+        if (idx >= 0) {
+          normalized[idx] = latestWarmup;
+        } else {
+          normalized.unshift(latestWarmup);
+        }
+        this.savePresets(normalized);
+        localStorage.setItem(STORAGE_KEYS.WARMUP_DEFAULT_VER, CURRENT_WARMUP_DEFAULT_VER);
+      }
       // 確保既有資料皆補齊 groups 與 enableTickEverySec / enableCountdownBeep 預設欄位
-      return parsed.map((preset) => ensurePresetGroups(preset));
+      return normalized;
     } catch (err) {
       console.warn('[IntervalTimer] 讀取 localStorage 失敗，使用預設值:', err);
       return createDefaultPresets();
