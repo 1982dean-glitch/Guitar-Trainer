@@ -486,8 +486,8 @@ export class IntervalTrainerUI {
         </div>
 
         <div class="iv-stage">
-          <section class="iv-hero-card" aria-live="polite">
-            <div class="iv-hero-left">
+          <section class="iv-hero-grid" aria-live="polite">
+            <div class="iv-hero-card iv-hero-left">
               <div class="iv-phase-row">
                 <span id="iv-phase-badge" class="iv-phase-badge">模唱與彈奏</span>
                 <div id="iv-beat-dots" class="iv-beat-dots" hidden>
@@ -496,41 +496,63 @@ export class IntervalTrainerUI {
                   <span class="iv-beat-dot" data-beat="2"></span>
                   <span class="iv-beat-dot" data-beat="3"></span>
                 </div>
-                <span id="iv-pedal-hint" class="iv-pedal-hint">L1：A 揭曉/下題 · B 重播 · C 跳題 · D 切模式</span>
+                <span id="iv-meta-pill" class="iv-meta-pill">↑ 上行 · 0–4 格</span>
               </div>
 
-              <div class="iv-prompt-main">
-                <span id="iv-prompt-arrow" class="iv-prompt-arrow">↑</span>
-                <strong id="iv-prompt-code" class="iv-prompt-code">M3</strong>
-                <span id="iv-prompt-full" class="iv-prompt-full">Major 3rd</span>
+              <div class="iv-prompt-row">
+                <div class="iv-prompt-main">
+                  <span id="iv-prompt-arrow" class="iv-prompt-arrow">↑</span>
+                  <strong id="iv-prompt-code" class="iv-prompt-code">M3</strong>
+                  <span id="iv-prompt-full" class="iv-prompt-full">Major 3rd</span>
+                </div>
+
+                <div id="iv-note-row" class="iv-note-row">
+                  <span id="iv-note-text" class="iv-note-text">Root: C</span>
+                </div>
               </div>
 
-              <div id="iv-note-row" class="iv-note-row">
-                <span id="iv-note-text" class="iv-note-text">Root: C</span>
-              </div>
-              <div id="iv-error-banner" class="iv-error-banner" hidden></div>
-            </div>
-
-            <div class="iv-hero-actions">
               <div id="iv-auto-bpm-box" class="iv-auto-bpm-box" hidden>
+                <span class="iv-auto-bpm-label">節拍速度</span>
                 <button type="button" id="iv-bpm-dec" class="btn iv-mini-btn" aria-label="降低 BPM">−</button>
                 <span id="iv-bpm-value" class="iv-bpm-value">72 BPM</span>
                 <button type="button" id="iv-bpm-inc" class="btn iv-mini-btn" aria-label="提高 BPM">+</button>
               </div>
 
-              <button type="button" id="iv-btn-replay" class="btn iv-action-btn iv-btn-secondary">
-                <span aria-hidden="true">🔊</span>
-                <span>重播</span>
+              <div id="iv-error-banner" class="iv-error-banner" hidden></div>
+            </div>
+
+            <!-- 方案 2：右側 2×2 藍牙踏板對應大鍵（A / B / C / D） -->
+            <div class="iv-pedal-pad" aria-label="音程操作與踏板對應鍵">
+              <button type="button" id="iv-btn-primary" class="btn iv-pad-btn iv-pad-primary">
+                <span class="iv-pad-main">
+                  <span id="iv-primary-icon" aria-hidden="true">👁</span>
+                  <span id="iv-primary-label">揭曉答案</span>
+                </span>
+                <kbd class="iv-pad-key">A</kbd>
               </button>
 
-              <button type="button" id="iv-btn-primary" class="btn iv-action-btn iv-btn-primary">
-                <span id="iv-primary-icon" aria-hidden="true">👁</span>
-                <span id="iv-primary-label">揭曉答案</span>
+              <button type="button" id="iv-btn-replay" class="btn iv-pad-btn iv-pad-secondary">
+                <span class="iv-pad-main">
+                  <span aria-hidden="true">🔊</span>
+                  <span>重播</span>
+                </span>
+                <kbd class="iv-pad-key">B</kbd>
               </button>
 
-              <button type="button" id="iv-btn-skip" class="btn iv-action-btn iv-btn-ghost">
-                <span aria-hidden="true">⏭</span>
-                <span>換題</span>
+              <button type="button" id="iv-btn-skip" class="btn iv-pad-btn iv-pad-secondary">
+                <span class="iv-pad-main">
+                  <span aria-hidden="true">⏭</span>
+                  <span>換題</span>
+                </span>
+                <kbd class="iv-pad-key">C</kbd>
+              </button>
+
+              <button type="button" id="iv-btn-cycle-mode" class="btn iv-pad-btn iv-pad-secondary">
+                <span class="iv-pad-main">
+                  <span aria-hidden="true">🔄</span>
+                  <span>切模式</span>
+                </span>
+                <kbd class="iv-pad-key">D</kbd>
               </button>
             </div>
           </section>
@@ -680,7 +702,7 @@ export class IntervalTrainerUI {
       phaseBadge: this.mountEl.querySelector('#iv-phase-badge'),
       beatDotsWrap: this.mountEl.querySelector('#iv-beat-dots'),
       beatDots: Array.from(this.mountEl.querySelectorAll('.iv-beat-dot')),
-      pedalHint: this.mountEl.querySelector('#iv-pedal-hint'),
+      metaPill: this.mountEl.querySelector('#iv-meta-pill'),
       promptArrow: this.mountEl.querySelector('#iv-prompt-arrow'),
       promptCode: this.mountEl.querySelector('#iv-prompt-code'),
       promptFull: this.mountEl.querySelector('#iv-prompt-full'),
@@ -696,6 +718,7 @@ export class IntervalTrainerUI {
       primaryIcon: this.mountEl.querySelector('#iv-primary-icon'),
       primaryLabel: this.mountEl.querySelector('#iv-primary-label'),
       btnSkip: this.mountEl.querySelector('#iv-btn-skip'),
+      btnCycleMode: this.mountEl.querySelector('#iv-btn-cycle-mode'),
       fbCaption: this.mountEl.querySelector('#iv-fb-caption'),
       fbHost: this.mountEl.querySelector('#iv-fretboard-svg-host'),
       earPad: this.mountEl.querySelector('#iv-ear-pad'),
@@ -776,6 +799,10 @@ export class IntervalTrainerUI {
 
     this.els.btnSkip.addEventListener('click', () => {
       this.handlePedal('C', 1);
+    });
+
+    this.els.btnCycleMode.addEventListener('click', () => {
+      this.handlePedal('D', 1);
     });
 
     this.els.bpmDec.addEventListener('click', () => {
@@ -948,16 +975,24 @@ export class IntervalTrainerUI {
     this.els.bpmValue.textContent = `${this.config.autoBpm} BPM`;
     this.els.beatDotsWrap.hidden = mode !== 'auto';
 
+    if (this.els.metaPill) {
+      const dirLabel =
+        this.config.direction === 'down'
+          ? '↓ 下行'
+          : this.config.direction === 'both'
+            ? '⇅ 雙向'
+            : '↑ 上行';
+      this.els.metaPill.textContent = `${dirLabel} · ${this.config.minFret}–${this.config.maxFret} 格`;
+    }
+
     if (mode === 'auto') {
       this.els.beatDots.forEach((dot, idx) => {
         dot.classList.toggle('is-lit', this.autoRunning && idx === this.autoBeatInBar);
         dot.classList.toggle('is-accent', idx === 0);
       });
-      this.els.pedalHint.textContent = 'L1：A 開始/暫停 · B 重播 · C 換題 · D 切模式';
       this.els.primaryIcon.textContent = this.autoRunning ? '⏸' : '▶';
       this.els.primaryLabel.textContent = this.autoRunning ? '暫停循環' : '開始循環';
     } else {
-      this.els.pedalHint.textContent = 'L1：A 揭曉/下題 · B 重播 · C 跳題 · D 切模式';
       if (q && q.revealed) {
         this.els.primaryIcon.textContent = '⏭';
         this.els.primaryLabel.textContent = '下一題';

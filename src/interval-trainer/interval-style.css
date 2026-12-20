@@ -5,6 +5,10 @@
   min-height: 0;
 }
 
+.iv-mount [hidden] {
+  display: none !important;
+}
+
 .iv-shell {
   display: flex;
   flex-direction: column;
@@ -92,30 +96,118 @@
   min-height: 0;
 }
 
+.iv-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
 .iv-hero-card {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 16px 20px;
+  gap: 10px;
+  padding: 14px 18px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
 }
 
 .iv-hero-left {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 240px;
+  min-width: 0;
 }
 
 .iv-phase-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iv-meta-pill {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.iv-prompt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.iv-pedal-pad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.iv-pad-btn {
+  min-height: 54px;
+  padding: 0 14px;
+  border-radius: 13px;
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.iv-pad-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.iv-pad-key {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: inherit;
+}
+
+.iv-pad-primary {
+  background: var(--accent-strong);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.iv-pad-primary .iv-pad-key {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.iv-pad-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.iv-pad-secondary .iv-pad-key {
+  background: var(--bg-control);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.iv-auto-bpm-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 6px;
 }
 
 .iv-phase-badge {
@@ -693,6 +785,9 @@
 }
 
 @media (max-width: 720px) {
+  .iv-hero-grid {
+    grid-template-columns: 1fr;
+  }
   .iv-mode-full {
     display: none;
   }

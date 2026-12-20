@@ -24,18 +24,30 @@
 </head>
 <body tabindex="-1">
   <div class="app-shell" tabindex="-1">
-    <!-- 頂部導覽列（於「練習計時」與「設定 / 備份」分頁顯示；指板練習分頁自動隱藏以最大化舞台） -->
-    <header class="app-header">
-      <div class="brand">
-        <img src="./icons/icon.svg" alt="" class="brand-icon" width="32" height="32">
-        <div class="brand-text">
-          <h1 class="brand-title">Guitar Trainer</h1>
-          <span class="brand-subtitle">視譜 · 音程 · 和弦練習 · 標準調弦 E A D G B E</span>
+    <!-- 全站統一超薄頂部導覽列（方案 B：最左 Logo＋設定，練習分頁往右，共用計時／L1／接踏板） -->
+    <header class="app-header app-header-slim">
+      <div class="header-left">
+        <div class="brand brand-slim">
+          <img src="./icons/icon.svg" alt="Guitar Trainer" class="brand-icon" width="28" height="28">
+          <h1 class="sr-only">Guitar Trainer</h1>
         </div>
+
+        <button
+          type="button"
+          id="tab-btn-settings"
+          class="tab-btn header-settings-btn"
+          data-target="view-settings"
+          aria-controls="view-settings"
+          aria-selected="false"
+          title="設定與雲端備份"
+        >
+          <span class="tab-icon" aria-hidden="true">⚙</span>
+          <span class="tab-label">設定</span>
+        </button>
       </div>
 
       <div class="header-actions">
-        <nav class="header-nav" aria-label="主功能導覽">
+        <nav class="header-nav" aria-label="主練習導覽">
           <button
             type="button"
             id="tab-btn-hanon"
@@ -71,18 +83,6 @@
             <span class="tab-icon" aria-hidden="true">🎸</span>
             <span class="tab-label">和弦</span>
           </button>
-
-          <button
-            type="button"
-            id="tab-btn-settings"
-            class="tab-btn"
-            data-target="view-settings"
-            aria-controls="view-settings"
-            aria-selected="false"
-          >
-            <span class="tab-icon" aria-hidden="true">⚙</span>
-            <span class="tab-label">設定</span>
-          </button>
         </nav>
 
         <button
@@ -97,18 +97,31 @@
         >
           <span class="it-top-toggle-dot" aria-hidden="true"></span>
           <span aria-hidden="true">⏱️</span>
-          <span class="it-top-toggle-label">計時器</span>
+          <span class="it-top-toggle-label">計時</span>
         </button>
 
         <button
           type="button"
           id="btn-header-pedal-layer"
           class="btn btn-pedal-layer-badge is-layer-1"
-          title="目前踏板功能層（點擊手動切換，或長按踩釘 D 0.6 秒切換）"
+          title="目前踏板功能層（點擊手動切換，或長按踩釘 C／D 0.6 秒切換）"
         >
           <span aria-hidden="true">🦶</span>
           <span class="pedal-layer-text">L1</span>
         </button>
+
+        <input
+          type="text"
+          id="pedal-key-sink-header"
+          class="pedal-capture-input header-pedal-sink"
+          inputmode="none"
+          placeholder="🦶 接踏板"
+          aria-label="點擊此欄位以接收藍牙腳踏板訊號"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        >
 
         <button
           type="button"
@@ -134,10 +147,7 @@
           <div class="hanon-toolbar hanon-toolbar-compact">
             <div class="hanon-row-single">
               <div class="hanon-single-left">
-                <div class="hanon-brand">
-                  <img src="./icons/icon.svg" alt="" width="20" height="20">
-                  <span id="hanon-subtitle" class="sr-only">EX-1 · C 大調音階把位練習</span>
-                </div>
+                <span id="hanon-subtitle" class="sr-only">EX-1 · C 大調音階把位練習</span>
 
                 <button type="button" id="btn-hanon-courses" class="btn hanon-toggle-btn hanon-course-btn" title="開啟課程目錄">
                   <span aria-hidden="true">📚</span>
@@ -156,30 +166,6 @@
                   <span aria-hidden="true">📖</span>
                   <span>重點</span>
                 </button>
-              </div>
-
-              <div class="hanon-single-pedal" aria-label="藍牙腳踏板接收">
-                <button
-                  type="button"
-                  id="btn-hanon-pedal-layer"
-                  class="btn btn-pedal-layer-badge is-layer-1"
-                  title="目前踏板功能層（點擊手動切換，或長按踩釘 C／D 0.6 秒切換）"
-                >
-                  <span aria-hidden="true">🦶</span>
-                  <span class="pedal-layer-text">L1</span>
-                </button>
-                <input
-                  type="text"
-                  id="pedal-key-sink-hanon"
-                  class="pedal-capture-input"
-                  inputmode="none"
-                  placeholder="🦶 接踏板"
-                  aria-label="點擊此欄位以接收藍牙腳踏板訊號"
-                  autocomplete="off"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                >
               </div>
 
               <div class="hanon-single-transport" aria-label="節拍器與小節循環">
@@ -211,10 +197,6 @@
                   <span aria-hidden="true">⚙</span>
                   <span class="hanon-toolbox-trigger-text">工具箱</span>
                 </button>
-
-                <button type="button" id="btn-hanon-to-intervals" class="btn hanon-nav-btn" data-jump-intervals title="切換至音程互動練習">🎵 音程</button>
-
-                <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至和弦指板練習">🎸 和弦</button>
 
                 <button type="button" id="btn-hanon-play" class="btn metro-play-btn hanon-play-btn" aria-pressed="false">
                   <span id="hanon-play-icon" aria-hidden="true">▶</span>
@@ -366,15 +348,6 @@
                   <h2 id="chord-title" class="chord-title">C Major</h2>
                   <span id="chord-formula" class="chord-formula">1 - 3 - 5</span>
                   <span id="prog-next-pill" class="prog-next-pill" hidden>下個：V · G</span>
-                  <button
-                    type="button"
-                    id="btn-stage-pedal-layer"
-                    class="btn btn-pedal-layer-badge is-layer-1"
-                    title="目前踏板功能層（點擊手動切換，或長按踩釘 D 0.6 秒切換）"
-                  >
-                    <span aria-hidden="true">🦶</span>
-                    <span class="pedal-layer-text">L1</span>
-                  </button>
                 </div>
                 <div id="chord-tones-legend" class="tones-legend" aria-label="和弦組成音與色碼圖例"></div>
               </div>
@@ -394,51 +367,6 @@
                   </button>
                   <div id="hud-beat-pads" class="hud-beat-pads" role="group" aria-label="大型互動節拍燈格"></div>
                 </div>
-                <button
-                  type="button"
-                  id="hud-network-status"
-                  class="btn status-dot-mini status-online"
-                  title="已連線（點擊查看同步狀態）"
-                  aria-label="連線狀態"
-                >
-                  <span class="status-dot" aria-hidden="true"></span>
-                </button>
-              </div>
-
-              <div class="it-stage-right-group">
-                <button
-                  type="button"
-                  id="btn-stage-interval-timer"
-                  class="btn it-top-toggle-btn"
-                  data-it-dock-toggle
-                  aria-controls="interval-timer-dock"
-                  aria-expanded="false"
-                  aria-pressed="false"
-                  title="顯示或暫時隱藏底部間隔計時器（隱藏時背景持續倒數）"
-                >
-                  <span class="it-top-toggle-dot" aria-hidden="true"></span>
-                  <span aria-hidden="true">⏱️</span>
-                  <span class="it-top-toggle-label">計時器</span>
-                </button>
-                <button
-                  type="button"
-                  id="btn-stage-to-intervals"
-                  class="btn stage-hanon-btn"
-                  data-jump-intervals
-                  title="切換至音程互動練習"
-                >
-                  <span aria-hidden="true">🎵</span>
-                  <span>音程</span>
-                </button>
-                <button
-                  type="button"
-                  id="btn-stage-to-hanon"
-                  class="btn stage-hanon-btn"
-                  title="切換至視譜練習"
-                >
-                  <span aria-hidden="true">🎼</span>
-                  <span>視譜</span>
-                </button>
               </div>
             </div>
 

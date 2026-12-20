@@ -160,6 +160,74 @@ canvas {
   text-overflow: ellipsis;
 }
 
+.app-header-slim {
+  padding-top: calc(max(env(safe-area-inset-top), 4px) + 2px);
+  padding-bottom: 5px;
+  gap: 8px;
+}
+
+.header-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.brand-slim {
+  gap: 0;
+}
+
+.header-settings-btn {
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  gap: 5px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-control);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.header-settings-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+}
+
+.header-pedal-sink {
+  width: 96px;
+  min-width: 88px;
+  min-height: var(--touch-min);
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.header-pedal-sink::placeholder {
+  color: #fde68a;
+  opacity: 0.95;
+  font-size: 13.5px;
+}
+
+.header-pedal-sink:focus {
+  outline: none;
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -2700,26 +2768,22 @@ body.is-focus-mode .fretboard-stage.is-standard {
  * 提案 B + C 融合版：左側直向工作欄 ↔ 滿寬純淨譜架＋大型節拍燈＋底部懸浮 Dock
  * ========================================================================== */
 
-/* 在「指板練習」分頁隱藏頂部 Header，讓雙態工作台享受完整 100dvh 視窗高度 */
+/* 全站統一保留超薄頂部導覽列，讓視譜／音程／和弦／設定操作一致 */
 body.is-fretboard-tab {
   background: radial-gradient(circle at 60% 0%, #13213c 0%, #080e1a 65%);
 }
 
-body.is-fretboard-tab .app-header {
-  display: none;
-}
-
 body.is-fretboard-tab .app-main {
-  padding-top: max(calc(env(safe-area-inset-top) + 12px), 14px);
-  padding-right: calc(18px + env(safe-area-inset-right));
-  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  padding-top: 8px;
+  padding-right: calc(16px + env(safe-area-inset-right));
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
   padding-left: calc(14px + env(safe-area-inset-left));
   overflow: hidden;
 }
 
 @media all and (display-mode: standalone) {
   body.is-fretboard-tab .app-main {
-    padding-top: max(calc(env(safe-area-inset-top) + 12px), 24px);
+    padding-top: 8px;
   }
 }
 
@@ -3760,12 +3824,8 @@ body.has-bottom-drawer .stage-main .tone-hero-note {
 }
 
 /* ==========================================================================
- * 吉他哈農視譜主畫面（iPad 橫向寬螢幕最佳化）
+ * 吉他哈農視譜主畫面（iPad 橫向寬螢幕最佳化，共用頂部超薄導覽列）
  * ========================================================================== */
-body.is-hanon-tab .app-header {
-  display: none;
-}
-
 .hanon-shell {
   display: flex;
   flex-direction: column;
