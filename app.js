@@ -942,6 +942,7 @@
   }
 
   const TIME_SIGNATURE_META = {
+    '2/2':  { beatsPerBar: 2, beatQuarterRatio: 2,   isCompound: false },
     '2/4':  { beatsPerBar: 2, beatQuarterRatio: 1,   isCompound: false },
     '3/4':  { beatsPerBar: 3, beatQuarterRatio: 1,   isCompound: false },
     '4/4':  { beatsPerBar: 4, beatQuarterRatio: 1,   isCompound: false },
@@ -7466,14 +7467,15 @@
       return node;
     }
 
-    // 精確計算高音譜表音位（含 B♯ / C♭ 等跨八度同音異名）
+    // 精確計算高音譜表音位（含 B♯ / C♭ 與 F𝄪 重升等跨八度同音異名）
     function midiToTrebleStaffStep(midi, noteName) {
       if (typeof noteName === 'string' && noteName.length > 0) {
         const letter = noteName.charAt(0).toUpperCase();
         if (Object.prototype.hasOwnProperty.call(DIATONIC_LETTER_TO_STEP, letter)) {
           const rest = noteName.slice(1);
           let accOffset = 0;
-          if (rest.includes('♯') || rest.includes('#')) accOffset = 1;
+          if (rest.includes('𝄪') || rest.includes('##') || rest.includes('♯♯') || rest.includes('x')) accOffset = 2;
+          else if (rest.includes('♯') || rest.includes('#')) accOffset = 1;
           else if (rest.includes('♭') || rest.includes('b')) accOffset = -1;
           const naturalWrittenMidi = (midi + 12) - accOffset;
           const octave = Math.floor(naturalWrittenMidi / 12) - 1;
@@ -7486,22 +7488,67 @@
       return (octave - 4) * 7 + (DIATONIC_PC_TO_STEP[pc] ?? 0);
     }
 
+    function normalizeAccidentalSymbol(rawAcc) {
+      if (!rawAcc) return '';
+      const s = String(rawAcc).trim();
+      if (s === '𝄪' || s === '##' || s === '♯♯' || s === 'x') return '𝄪';
+      if (s === '#' || s === '♯') return '♯';
+      if (s === 'b' || s === '♭') return '♭';
+      if (s === '♮') return '♮';
+      return s;
+    }
+
     function parsePitchString(pitchStr) {
       if (typeof pitchStr !== 'string' || !pitchStr.trim()) {
         return { noteName: '', accidental: '', pitchLabel: '' };
       }
-      const m = pitchStr.trim().match(/^([A-Ga-g])([#♯b♭]?)(-?\d+)?$/);
+      const m = pitchStr.trim().match(/^([A-Ga-g])(##|♯♯|𝄪|x|[#♯b♭])?(-?\d+)?$/u);
       if (!m) {
         return { noteName: pitchStr.trim(), accidental: '', pitchLabel: pitchStr.trim() };
       }
       const letter = m[1].toUpperCase();
-      const rawAcc = m[2] || '';
-      const acc = rawAcc === '#' || rawAcc === '♯' ? '♯' : (rawAcc === 'b' || rawAcc === '♭' ? '♭' : '');
+      const acc = normalizeAccidentalSymbol(m[2] || '');
       return {
         noteName: `${letter}${acc}`,
         accidental: acc,
         pitchLabel: `${letter}${acc}${m[3] || ''}`
       };
+    }
+
+    // 跨平台 SVG 臨時記號渲染（重升記號 𝄪 採向量繪製，避免系統字型缺字）
+    function appendAccidentalSvg(parent, rawAcc, x, y, color, fontSize = 12, className = 'hanon-acc') {
+      const acc = normalizeAccidentalSymbol(rawAcc);
+      if (!acc) return;
+      if (acc === '𝄪') {
+        const scale = fontSize / 12;
+        const r = 3.2 * scale;
+        const g = createSvg('g', { class: className });
+        g.appendChild(createSvg('line', {
+          x1: x - r, y1: y - r, x2: x + r, y2: y + r,
+          stroke: color, 'stroke-width': 1.25 * scale, 'stroke-linecap': 'round'
+        }));
+        g.appendChild(createSvg('line', {
+          x1: x + r, y1: y - r, x2: x - r, y2: y + r,
+          stroke: color, 'stroke-width': 1.25 * scale, 'stroke-linecap': 'round'
+        }));
+        [[-r, -r], [r, -r], [-r, r], [r, r]].forEach(([dx, dy]) => {
+          g.appendChild(createSvg('circle', {
+            cx: x + dx, cy: y + dy, r: 1.05 * scale, fill: color
+          }));
+        });
+        parent.appendChild(g);
+        return;
+      }
+      const el = createSvg('text', {
+        class: className,
+        x, y: y + (fontSize * 0.33),
+        'text-anchor': 'middle',
+        fill: color,
+        'font-size': fontSize,
+        'font-weight': 700
+      });
+      el.textContent = acc;
+      parent.appendChild(el);
     }
 
     function clearOrnamentTimers() {
@@ -7519,7 +7566,7 @@
       const pc = ((midi % 12) + 12) % 12;
       const parsed = parsePitchString(raw.pitch);
       const noteName = raw.noteName || parsed.noteName || NOTE_NAMES_BY_PC[pc] || 'C';
-      const accidental = raw.accidental != null ? String(raw.accidental) : parsed.accidental;
+      const accidental = raw.accidental != null ? normalizeAccidentalSymbol(raw.accidental) : parsed.accidental;
       const rhRaw = typeof raw.rh === 'string' ? raw.rh.trim().toLowerCase() : '';
       const rh = ['p', 'i', 'm', 'a'].includes(rhRaw) ? rhRaw : '';
       const lh = raw.lh != null ? String(raw.lh).trim() : '';
@@ -7683,7 +7730,7 @@
             tuplet,
             ornament,
             noteName: ev.noteName || parsed.noteName || '',
-            accidental: ev.accidental != null ? ev.accidental : parsed.accidental,
+            accidental: ev.accidental != null ? normalizeAccidentalSymbol(ev.accidental) : parsed.accidental,
             tieToNext: Boolean(ev.tieToNext),
             chord: ev.chord || '',
             circledString: ev.circledString
@@ -8439,25 +8486,39 @@
         clef.textContent = '𝄞';
         svg.appendChild(clef);
 
-        // 拍號（僅全曲第 1 行繪製一次；支援 12/8 兩位數分子微調字體寬度）
+        // 拍號（僅全曲第 1 行繪製一次；2/2 拍繪製割拍記號 alla breve，12/8 兩位數分子微調字體寬度）
         if (rowIdx === 0) {
-          const [sigTop, sigBottom] = String(data.timeSignature || '4/4').split('/');
-          const topFontSize = (sigTop || '').length >= 2 ? 12 : 13.5;
-          const meterTop = createSvg('text', {
-            x: 49, y: getStaffY(8) + 4,
-            'text-anchor': 'middle',
-            fill: theme.meter, 'font-size': topFontSize, 'font-weight': 800, 'font-family': 'serif'
-          });
-          meterTop.textContent = sigTop || '4';
-          svg.appendChild(meterTop);
+          if (data.timeSignature === '2/2') {
+            const cutC = createSvg('text', {
+              x: 49, y: getStaffY(6) + 6,
+              'text-anchor': 'middle',
+              fill: theme.meter, 'font-size': 18, 'font-weight': 800, 'font-family': 'Georgia, serif'
+            });
+            cutC.textContent = 'C';
+            svg.appendChild(cutC);
+            svg.appendChild(createSvg('line', {
+              x1: 49.5, y1: getStaffY(9) - 2, x2: 49.5, y2: getStaffY(3) + 2,
+              stroke: theme.meter, 'stroke-width': 1.5
+            }));
+          } else {
+            const [sigTop, sigBottom] = String(data.timeSignature || '4/4').split('/');
+            const topFontSize = (sigTop || '').length >= 2 ? 12 : 13.5;
+            const meterTop = createSvg('text', {
+              x: 49, y: getStaffY(8) + 4,
+              'text-anchor': 'middle',
+              fill: theme.meter, 'font-size': topFontSize, 'font-weight': 800, 'font-family': 'serif'
+            });
+            meterTop.textContent = sigTop || '4';
+            svg.appendChild(meterTop);
 
-          const meterBottom = createSvg('text', {
-            x: 49, y: getStaffY(4) + 4,
-            'text-anchor': 'middle',
-            fill: theme.meter, 'font-size': 13.5, 'font-weight': 800, 'font-family': 'serif'
-          });
-          meterBottom.textContent = sigBottom || '4';
-          svg.appendChild(meterBottom);
+            const meterBottom = createSvg('text', {
+              x: 49, y: getStaffY(4) + 4,
+              'text-anchor': 'middle',
+              fill: theme.meter, 'font-size': 13.5, 'font-weight': 800, 'font-family': 'serif'
+            });
+            meterBottom.textContent = sigBottom || '4';
+            svg.appendChild(meterBottom);
+          }
         }
 
         const endLineY = showTab ? tabBottom : staffBottomY;
@@ -8990,16 +9051,7 @@
           }
 
           if (nt.accidental) {
-            const accEl = createSvg('text', {
-              class: 'hanon-acc',
-              x: noteCx - 9, y: cy + 4,
-              'text-anchor': 'middle',
-              fill: theme.accidental,
-              'font-size': 12,
-              'font-weight': 700
-            });
-            accEl.textContent = nt.accidental;
-            hitGroup.appendChild(accEl);
+            appendAccidentalSvg(hitGroup, nt.accidental, noteCx - 9.5, cy, theme.accidental, 12, 'hanon-acc');
           }
 
           if (isHollow) {
@@ -9061,13 +9113,7 @@
                   }));
                 }
                 if (gn.accidental) {
-                  const gAcc = createSvg('text', {
-                    x: gx - 6.5, y: gy + 3,
-                    'text-anchor': 'middle', fill: theme.accidental,
-                    'font-size': 9.5, 'font-weight': 700
-                  });
-                  gAcc.textContent = gn.accidental;
-                  hitGroup.appendChild(gAcc);
+                  appendAccidentalSvg(hitGroup, gn.accidental, gx - 6.5, gy, theme.accidental, 9.5, 'hanon-acc');
                 }
                 hitGroup.appendChild(createSvg('ellipse', {
                   class: 'hanon-ornament-grace',
@@ -9154,13 +9200,7 @@
                 }));
               }
               if (orn.aux?.accidental) {
-                const mAcc = createSvg('text', {
-                  x: mx, y: my - 6.5,
-                  'text-anchor': 'middle', fill: theme.accidental,
-                  'font-size': 9.5, 'font-weight': 700
-                });
-                mAcc.textContent = orn.aux.accidental;
-                hitGroup.appendChild(mAcc);
+                appendAccidentalSvg(hitGroup, orn.aux.accidental, mx, my - 9, theme.accidental, 9.5, 'hanon-acc');
               }
             }
           }
@@ -9943,6 +9983,19 @@
         }
         if (tpb === 6) {
           return tickInBeat === 3 ? 2 : -1;
+        }
+        // 2/2 拍（alla breve，每主拍 = 二分音符，tpb=8 或 24）
+        if (tpb === 8) {
+          if (tickInBeat === 2) return 1;
+          if (tickInBeat === 4) return 2;
+          if (tickInBeat === 6) return 3;
+          return -1;
+        }
+        if (tpb === 24) {
+          if (tickInBeat === 6) return 1;
+          if (tickInBeat === 12) return 2;
+          if (tickInBeat === 18) return 3;
+          return -1;
         }
         // 2/4, 3/4, 4/4（每拍 = 四分音符，tpb=4 或 12）
         if (tpb === 4) return tickInBeat;

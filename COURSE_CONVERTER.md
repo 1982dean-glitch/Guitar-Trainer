@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.7`
-- **更新日期**：`2026-12-19`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.7）
+- **規範版本**：`v1.8`
+- **更新日期**：`2026-12-20`
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.8）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.8 (2026-12-20)`：正式新增 **2/2 拍（alla breve / 割拍記號）** 與 **重升記號（`𝄪` / `##` / `x`）**——`2/2` 以二分音符為主拍（`TPQ=4` 每主拍 8／每小節 16 ticks，`TPQ=12` 每主拍 24／每小節 48 ticks），譜面顯示割拍記號，節拍器與速度依二分音符計算並完整支援弱起拍與不完整尾小節；重升記號保留原譜音名拼音（如 `F𝄪4` 繪於 F 音位並以跨平台向量繪製 `𝄪`，發聲 MIDI 同 G4）；新增範例 19（2/2 拍）、範例 20（重升記號）。
   - `v1.7 (2026-12-19)`：正式升級 **第四聲部（`voice: 1 | 2 | 3 | 4`）** 與 **三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**——採記譜與實際演奏分離設計，完整保留原譜裝飾音符號、臨時記號與主音時值，播放與指板動態同步且零小節時間偏移；新增範例 15～18。
   - `v1.6 (2026-12-19)`：正式升級 **3/8、6/8、9/8、12/8 拍支援**——沿用 `ticksPerQuarter`（`4`｜`12`）架構，`3/8` 支援三個八分音符拍點、`6/8`／`9/8`／`12/8` 支援附點四分音符複拍子分組與節拍器重音；同步支援弱起拍、不完整尾小節、三聲部、連結線、提前消音與十六分音符；新增範例 13（3/8 拍）、範例 14（6/8 複拍子）。
   - `v1.5 (2026-12-19)`：正式升級 **三聲部獨立節奏（`voice: 1 | 2 | 3`）** 與 **記譜／實際發聲時值分離（`playDuration`）**——支援三聲部獨立符桿／連桿／休止符垂直分層、聲部交錯不互換、同聲部跨小節連結線、同聲部和弦齊奏、同弦提前消音與跨聲部同弦同音合併發聲；清除舊版文件殘留之三連音與不完整尾小節矛盾條文；新增範例 10～12。
@@ -37,6 +38,7 @@
 
 | 拍號 | 主拍單位（BPM 對應拍點） | 每小節主拍數 | `TPQ = 4` 每小節 ticks | `TPQ = 12` 每小節 ticks | 連桿分組與節拍器重音 |
 |---|---|---:|---:|---:|---|
+| `"2/2"` | 二分音符（`𝅗𝅥`，alla breve） | 2 | `16`（每拍 `8`） | `48`（每拍 `24`） | 譜面繪割拍記號；短音每四分（4/12 ticks）連桿；2 大拍（強－弱） |
 | `"2/4"` | 四分音符（`♩`） | 2 | `8` | `24` | 每拍 4/12 ticks；強－弱 |
 | `"3/4"` | 四分音符（`♩`） | 3 | `12` | `36` | 每拍 4/12 ticks；強－弱－弱 |
 | `"4/4"` | 四分音符（`♩`，預設） | 4 | `16` | `48` | 每拍 4/12 ticks；強－弱－次強－弱 |
@@ -56,17 +58,18 @@
   - 多小節排版自動依比例縮窄弱起拍與不完整尾小節；循環播放時尾小節播完直接無縫銜接 `bar: 0`，不再額外補休止符等待。
 - **休止符（`isRest: true`）**：
   - 完整支援繪製 **`[1, 2, 3, 4, 6, 8, 12, 16]`** 全系列休止符（含附點八分休止符 `3`、附點四分 `6`、附點二分 `12`）；播放時靜音、不亮指板，且不會中斷另一聲部正在延音的指板高亮。
-- **還原記號（`accidental: "♮"`）**：
-  - 完整支援同小節內先升降、再還原之顯示（`pitch` 填自然音如 `"F4"`，並填 `"accidental": "♮"`）。
+- **還原記號（`accidental: "♮"`）與重升記號（`accidental: "𝄪"`）**：
+  - 完整支援同小節內先升降／重升、再還原之顯示：`pitch` 須保留原譜拼音（如 `"F𝄪4"` 或 `"F##4"`，統一正規化顯示為 `F𝄪`；還原時 `pitch` 填 `"F4"`＋`"accidental": "♮"`，或降回單升時填 `"F#4"`＋`"accidental": "♯"`）。
+  - 重升記號發聲 MIDI 為自然音 `+2` 半音（例：`F𝄪4` = MIDI 67，與 `G4` 同音高，對應 1 弦 3 格），但五線譜音符頭精準繪製於 F 音位並於左側以跨平台向量繪製 `𝄪`，指板亦標示 `F𝄪`。
 
-### 2. 五級能力與轉錄處理分類（v1.7 正式授權表）
+### 2. 五級能力與轉錄處理分類（v1.8 正式授權表）
 
 | 分類 | 項目 | 規則與做法 |
 |---|---|---|
-| **① 現行引擎已支援** | **2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**四聲部獨立節奏（`voice: 1\|2\|3\|4`）與聲部交錯**、**三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **① 現行引擎已支援** | **2/2・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**四聲部獨立節奏（`voice: 1\|2\|3\|4`）與聲部交錯**、**三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**、**重升記號（`𝄪`／`##`／`x`）**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭/𝄪`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
 | **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
 | **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **省略原譜多聲部休止符**（註：v1.5+ 已支援用 `voice` 保留多聲部休止符，應優先完整保留，僅於使用者明確指示省略時才省略）<br>3. **使用 `playDuration` 縮短實際發聲時間**（僅於核對原譜確認無合理替代弦格、且符合本規範第 二.3 節同弦重疊處理原則或獲使用者授權時使用，並須於報告列明位置） | 未獲授權且無法依原譜確定者先放 `pending/`；符合授權條件者於 `report-<batchId>.json` 記錄 `authorizedOverrides` 與 `earlyMutePositions` |
-| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. 非常規拍號（如 `5/4`、`7/8`、`2/2` 等未列於 Schema 者）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
+| **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. 非常規拍號（如 `5/4`、`7/8` 等未列於 Schema 者）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
 | **⑤ 未來預計支援** | 原生反覆記號（Repeat / 1st-2nd Ending）、獨立圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、迴音（Turn）與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
 
 ### 3. 四聲部獨立節奏（`voice`）、裝飾音（`ornament`）與同弦提前消音（`playDuration`）（v1.7 更新）
@@ -189,7 +192,7 @@
 2. **ID 唯一性**：同一批次與目標既有資料庫中不得重複 `id`，且批次檔外層 key 須等於物件內 `id`。
 3. **事件排序驗證**：`events[]` 嚴格遵守 `bar` 升冪 → `tick` 升冪 → `string` 升冪（同 `(bar, tick, string)` 跨聲部同音時依 `voice` 升冪；休止符置末並依 `voice` 升冪）。
 4. **拍號、弱起拍、不完整尾小節與完整記譜時間覆蓋驗證**：
-   - `timeSignature` 允許 `"2/4"`、`"3/4"`、`"4/4"`、`"3/8"`、`"6/8"`、`"9/8"`、`"12/8"`；`ticksPerQuarter` 僅允許 `4`（預設）或 `12`。
+   - `timeSignature` 允許 `"2/2"`、`"2/4"`、`"3/4"`、`"4/4"`、`"3/8"`、`"6/8"`、`"9/8"`、`"12/8"`；`ticksPerQuarter` 僅允許 `4`（預設）或 `12`。
    - **記譜完整性一律依 `duration` 核對**（不受 `playDuration` 影響）：
      - `bar: 0` 僅於 `pickupTicks > 0` 時允許，`0 .. pickupTicks - 1` 須完整覆蓋。
      - 若設定 `endingTicks > 0`（且 `< barTicks`），最後一小節長度為 `endingTicks`，`0 .. endingTicks - 1` 須完整覆蓋。
@@ -802,6 +805,65 @@
         "aux": { "string": 2, "fret": 4, "pitch": "D#4", "accidental": "♯" }
       }
     }
+  ]
+}
+```
+
+### 範例 19：Classical 2/2 拍（alla breve，二分音符為主拍，含弱起拍與不完整尾小節）
+```json
+{
+  "id": "cl-ex-meter-2-2",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "二二拍（alla breve）",
+  "order": 119,
+  "code": "DP-22",
+  "title": "2/2 割拍範例（二分音符主拍、弱起與尾小節互補）",
+  "description": "2/2 拍每小節 2 個二分音符主拍（TPQ=4 時每拍 8 ticks、每小節 16 ticks），譜面顯示割拍記號，弱起 4 ticks 與尾小節 12 ticks 互補。",
+  "tempoHint": "𝅗𝅥=56~72",
+  "timeSignature": "2/2",
+  "pickupTicks": 4,
+  "endingTicks": 12,
+  "bpm": 60,
+  "tonicPc": 9,
+  "events": [
+    { "bar": 0, "tick": 0,  "duration": 4,  "string": 1, "fret": 0, "pitch": "E4",  "voice": 1, "rh": "a" },
+    { "bar": 0, "tick": 0,  "duration": 4,  "isRest": true, "voice": 3 },
+    { "bar": 1, "tick": 0,  "duration": 8,  "string": 1, "fret": 5, "pitch": "A4",  "voice": 1, "rh": "a", "lh": "4" },
+    { "bar": 1, "tick": 0,  "duration": 16, "string": 5, "fret": 0, "pitch": "A2",  "voice": 3, "rh": "p" },
+    { "bar": 1, "tick": 4,  "duration": 4,  "string": 2, "fret": 2, "pitch": "C#4", "accidental": "♯", "voice": 2, "rh": "m", "lh": "1" },
+    { "bar": 1, "tick": 8,  "duration": 8,  "string": 1, "fret": 4, "pitch": "G#4", "accidental": "♯", "voice": 1, "rh": "a", "lh": "3" },
+    { "bar": 1, "tick": 12, "duration": 4,  "string": 2, "fret": 0, "pitch": "B3",  "voice": 2, "rh": "m" },
+    { "bar": 2, "tick": 0,  "duration": 12, "string": 1, "fret": 5, "pitch": "A4",  "voice": 1, "rh": "a", "lh": "4" },
+    { "bar": 2, "tick": 0,  "duration": 12, "string": 5, "fret": 0, "pitch": "A2",  "voice": 3, "rh": "p" }
+  ]
+}
+```
+
+### 範例 20：Classical 重升記號 `𝄪`（保留原譜拼音 `F𝄪` 與同小節臨時記號還原）
+```json
+{
+  "id": "cl-ex-double-sharp",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "重升記號（𝄪）",
+  "order": 120,
+  "code": "DP-DS",
+  "title": "重升記號 F𝄪 與同小節還原範例（E 大調 3/4 拍）",
+  "description": "保留原譜音名 F𝄪4（1 弦 3 格，MIDI 67 與 G4 同音高），譜面繪於 F 音位並顯示 𝄪，同小節後續還原為 F♯4 或 F♮4。",
+  "tempoHint": "♩=72~96",
+  "timeSignature": "3/4",
+  "bpm": 80,
+  "tonicPc": 4,
+  "events": [
+    { "bar": 1, "tick": 0, "duration": 4,  "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "voice": 1, "rh": "a", "lh": "1" },
+    { "bar": 1, "tick": 0, "duration": 12, "string": 6, "fret": 0, "pitch": "E2",  "voice": 3, "rh": "p" },
+    { "bar": 1, "tick": 4, "duration": 4,  "string": 1, "fret": 3, "pitch": "F𝄪4", "accidental": "𝄪", "voice": 1, "rh": "m", "lh": "2" },
+    { "bar": 1, "tick": 8, "duration": 4,  "string": 1, "fret": 4, "pitch": "G#4", "accidental": "♯", "voice": 1, "rh": "a", "lh": "3" },
+    { "bar": 2, "tick": 0, "duration": 4,  "string": 1, "fret": 3, "pitch": "F𝄪4", "accidental": "𝄪", "voice": 1, "rh": "a", "lh": "2" },
+    { "bar": 2, "tick": 0, "duration": 12, "string": 5, "fret": 2, "pitch": "B2",  "voice": 3, "rh": "p" },
+    { "bar": 2, "tick": 4, "duration": 4,  "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "voice": 1, "rh": "m", "lh": "1" },
+    { "bar": 2, "tick": 8, "duration": 4,  "string": 1, "fret": 1, "pitch": "F4",  "accidental": "♮", "voice": 1, "rh": "i", "lh": "1" }
   ]
 }
 ```
