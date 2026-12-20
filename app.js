@@ -7395,6 +7395,12 @@
     const elCourseBtnLabel = document.getElementById('hanon-course-btn-label');
     const elCoursesPopTitle = document.getElementById('hanon-courses-pop-title');
     const elCourseList = document.getElementById('hanon-course-list');
+    const elCourseToolbar = document.getElementById('hanon-course-toolbar');
+    const elCourseSearch = document.getElementById('hanon-course-search');
+    const elCourseUnitChips = document.getElementById('hanon-course-unit-chips');
+    const elCourseCollapseAll = document.getElementById('hanon-course-collapse-all');
+    let courseSearchQuery = '';
+    let courseActiveUnit = 'ALL';
     const elBtnLessonNotes = document.getElementById('btn-hanon-lesson-notes');
     const elLessonNotesCard = document.getElementById('hanon-lesson-notes-card');
     const elLessonNotesTitle = document.getElementById('hanon-lesson-notes-title');
@@ -9646,9 +9652,12 @@
       elCourseList.innerHTML = '';
       const frag = document.createDocumentFragment();
 
+      if (elCourseToolbar) {
+        elCourseToolbar.hidden = safeBook !== 'classical';
+      }
       if (safeBook === 'classical') {
-        // Classical：三層可折疊階層結構（章節 → 頁碼／單元 → 單首練習曲）
-        const entries = courseOrder
+        // Classical：三層可折疊階層結構（章節 → 單元 → 單首練習曲），支援搜尋與單元膠囊快速篩選
+        const allEntries = courseOrder
           .map((id, idx) => ({ id, c: coursesMap[id] || COURSE_META_FALLBACK[id], idx }))
           .filter((item) => Boolean(item.c))
           .sort((a, b) => {
@@ -9657,12 +9666,53 @@
             return oa - ob;
           });
 
+        // 動態產生單元／調性快速篩選膠囊
+        if (elCourseUnitChips) {
+          const unitCounts = new Map();
+          allEntries.forEach(({ c }) => {
+            const u = c.unit || '未分類單元';
+            unitCounts.set(u, (unitCounts.get(u) || 0) + 1);
+          });
+          if (courseActiveUnit !== 'ALL' && !unitCounts.has(courseActiveUnit)) {
+            courseActiveUnit = 'ALL';
+          }
+          elCourseUnitChips.innerHTML = '';
+          const chipFrag = document.createDocumentFragment();
+          const makeChip = (key, label) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = courseActiveUnit === key ? 'hanon-course-chip is-active' : 'hanon-course-chip';
+            chip.textContent = label;
+            chip.addEventListener('click', () => {
+              courseActiveUnit = key;
+              renderCourseList(activeExId, safeBook);
+            });
+            return chip;
+          };
+          chipFrag.appendChild(makeChip('ALL', `全部 (${allEntries.length})`));
+          unitCounts.forEach((cnt, uName) => {
+            chipFrag.appendChild(makeChip(uName, `${uName} (${cnt})`));
+          });
+          elCourseUnitChips.appendChild(chipFrag);
+        }
+
+        const q = courseSearchQuery.trim().toLowerCase();
+        const entries = allEntries.filter(({ id, c }) => {
+          const uName = c.unit || '未分類單元';
+          if (courseActiveUnit !== 'ALL' && uName !== courseActiveUnit) return false;
+          if (!q) return true;
+          const haystack = `${c.code || id} ${c.title || ''} ${uName} ${c.timeSignature || ''}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
         if (entries.length === 0) {
           const emptyMsg = document.createElement('p');
           emptyMsg.className = 'hanon-note-readout';
           emptyMsg.style.padding = '16px 8px';
           emptyMsg.style.textAlign = 'center';
-          emptyMsg.textContent = `目前「${BOOK_LABELS[safeBook] || safeBook}」尚未匯入課程`;
+          emptyMsg.textContent = q
+            ? `找不到符合「${courseSearchQuery.trim()}」的課程`
+            : `目前「${BOOK_LABELS[safeBook] || safeBook}」尚未匯入課程`;
           frag.appendChild(emptyMsg);
         } else {
         const chapterMap = new Map();
@@ -9675,14 +9725,14 @@
           unitMap.get(unitName).push({ id, c });
         });
 
-        const defaultOpenAll = chapterMap.size <= 3;
+        const isFiltering = Boolean(q) || courseActiveUnit !== 'ALL';
         chapterMap.forEach((unitMap, chName) => {
           const chDetails = document.createElement('details');
           chDetails.className = 'course-tree-chapter';
           const chContainsActive = Array.from(unitMap.values()).some((arr) =>
             arr.some((item) => item.id === activeExId)
           );
-          if (defaultOpenAll || chContainsActive) chDetails.open = true;
+          if (isFiltering || chContainsActive || chapterMap.size === 1) chDetails.open = true;
 
           const chSummary = document.createElement('summary');
           chSummary.className = 'course-tree-chapter-title';
@@ -9697,7 +9747,7 @@
             const unitDetails = document.createElement('details');
             unitDetails.className = 'course-tree-unit';
             const unitContainsActive = items.some((item) => item.id === activeExId);
-            if (defaultOpenAll || unitContainsActive) unitDetails.open = true;
+            if (isFiltering || unitContainsActive) unitDetails.open = true;
 
             const unitSummary = document.createElement('summary');
             unitSummary.className = 'course-tree-unit-title';
@@ -10216,6 +10266,21 @@
     }
 
     function bind() {
+      if (elCourseSearch) {
+        elCourseSearch.addEventListener('input', () => {
+          courseSearchQuery = elCourseSearch.value || '';
+          const st = StateStore.getState();
+          renderCourseList(st.hanon?.exercise || 'ex1', st.hanon?.book || 'hanon');
+        });
+      }
+      if (elCourseCollapseAll) {
+        elCourseCollapseAll.addEventListener('click', () => {
+          if (!elCourseList) return;
+          elCourseList.querySelectorAll('details.course-tree-unit').forEach((d) => {
+            d.open = false;
+          });
+        });
+      }
       bookButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetBook = btn.dataset.book;

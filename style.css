@@ -5484,3 +5484,64 @@ body.is-fretboard-tab.has-bottom-drawer.it-dock-open .prog-cell {
 body.is-fretboard-tab.has-bottom-drawer.it-dock-open .prog-cell-chord {
   font-size: 16px;
 }
+
+/* === 視譜課程目錄搜尋與單元快速篩選（iPad 觸控最佳化） === */
+.hanon-course-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.hanon-course-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.hanon-course-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 16px;
+}
+.hanon-course-search-input::placeholder {
+  color: #94a3b8;
+  font-size: 14px;
+}
+.hanon-course-collapse-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hanon-course-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.hanon-course-chip {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hanon-course-chip.is-active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
