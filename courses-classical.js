@@ -1,5 +1,5 @@
 // Guitar Trainer - Classical 課程資料庫（純前端靜態載入）
-// 由 Antigravity 依 COURSE_CONVERTER.md 規範審核匯入；最後更新：2026-12-20（共 230 堂）
+// 由 Antigravity 依 COURSE_CONVERTER.md 規範審核匯入；最後更新：2026-12-20（共 232 堂）
 window.CLASSICAL_COURSES = {
   "cl-dp-01": {
     "id": "cl-dp-01",
@@ -214906,6 +214906,1123 @@ window.CLASSICAL_COURSES = {
         "fret": 0,
         "pitch": "E2",
         "voice": 3
+      }
+    ]
+  },
+  "cl-dp-233": {
+    "id": "cl-dp-233",
+    "code": "DP-233",
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "自然泛音（Natural Harmonics）",
+    "order": 233,
+    "title": "Table of Harmonics",
+    "timeSignature": "4/4",
+    "ticksPerQuarter": 4,
+    "lessonNotes": [
+      "原譜為無拍號泛音表例，本譜以 4/4 等距格呈現。",
+      "依第一弦至第六弦排列，各弦依序示範第 12、7、5、4、3 格；保留二分音符，各弦最後補二分休止符作排版分隔。",
+      "手指在琴格正上方輕觸琴弦，撥弦後離開接觸點。"
+    ],
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 12,
+        "pitch": "E4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E5",
+          "touchFret": 12,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 7,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 7,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 5,
+        "pitch": "E5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E6",
+          "touchFret": 5,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 4,
+        "pitch": "G#5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G#6",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 3,
+        "pitch": "B5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B6",
+          "touchFret": 3,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 12,
+        "pitch": "B3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B4",
+          "touchFret": 12,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 7,
+        "pitch": "F#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "F#5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 5,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 5,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 4,
+        "pitch": "D#5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D#6",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 3,
+        "pitch": "F#5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "F#6",
+          "touchFret": 3,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 12,
+        "pitch": "G3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G4",
+          "touchFret": 12,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 7,
+        "pitch": "D4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D5",
+          "touchFret": 7,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 5,
+        "pitch": "G4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G5",
+          "touchFret": 5,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 4,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 4,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 3,
+        "pitch": "D5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D6",
+          "touchFret": 3,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 12,
+        "pitch": "D3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D4",
+          "touchFret": 12,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 7,
+        "pitch": "A3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A4",
+          "touchFret": 7,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 5,
+        "pitch": "D4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D5",
+          "touchFret": 5,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 4,
+        "pitch": "F#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "F#5",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 3,
+        "pitch": "A4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A5",
+          "touchFret": 3,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 12,
+        "pitch": "A2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A3",
+          "touchFret": 12,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 7,
+        "pitch": "E3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E4",
+          "touchFret": 7,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 5,
+        "pitch": "A3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A4",
+          "touchFret": 5,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 4,
+        "pitch": "C#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "C#5",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 3,
+        "pitch": "E4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E5",
+          "touchFret": 3,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 12,
+        "pitch": "E2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E3",
+          "touchFret": 12,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 7,
+        "pitch": "B2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B3",
+          "touchFret": 7,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 5,
+        "pitch": "E3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E4",
+          "touchFret": 5,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 4,
+        "pitch": "G#3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G#4",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯"
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 3,
+        "pitch": "B3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B4",
+          "touchFret": 3,
+          "notation": "diamond"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "isRest": true
+      }
+    ]
+  },
+  "cl-dp-234": {
+    "id": "cl-dp-234",
+    "code": "DP-234",
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "自然泛音（Natural Harmonics）",
+    "order": 234,
+    "title": "Harmonics — Exercise",
+    "timeSignature": "4/4",
+    "ticksPerQuarter": 4,
+    "lessonNotes": [
+      "依原譜從第六弦練到第一弦。圈號是弦號，音符上方數字是輕觸格。",
+      "手指輕觸琴弦而不壓到指板；菱形符頭標示自然泛音。"
+    ],
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 12,
+        "pitch": "E2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E3",
+          "touchFret": 12,
+          "notation": "diamond"
+        },
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 5,
+        "pitch": "E3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E4",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 6,
+        "fret": 7,
+        "pitch": "B2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B3",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 7,
+        "pitch": "B2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B3",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 6,
+        "fret": 5,
+        "pitch": "E3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E4",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 6
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 6,
+        "fret": 4,
+        "pitch": "G#3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G#4",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 6
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 12,
+        "pitch": "A2",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A3",
+          "touchFret": 12,
+          "notation": "diamond"
+        },
+        "circledString": 5
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 5,
+        "pitch": "A3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A4",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 5
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 5,
+        "fret": 7,
+        "pitch": "E3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E4",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 7,
+        "pitch": "E3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E4",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 5
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 5,
+        "fret": 5,
+        "pitch": "A3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A4",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 5
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 5,
+        "fret": 4,
+        "pitch": "C#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "C#5",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 5
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 12,
+        "pitch": "D3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D4",
+          "touchFret": 12,
+          "notation": "diamond"
+        },
+        "circledString": 4
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 5,
+        "pitch": "D4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D5",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 4
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 4,
+        "fret": 7,
+        "pitch": "A3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A4",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 4
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 7,
+        "pitch": "A3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "A4",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 4
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 4,
+        "fret": 5,
+        "pitch": "D4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D5",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 4
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 4,
+        "fret": 4,
+        "pitch": "F#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "F#5",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 4
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 12,
+        "pitch": "G3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G4",
+          "touchFret": 12,
+          "notation": "diamond"
+        },
+        "circledString": 3
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 5,
+        "pitch": "G4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G5",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 3
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 3,
+        "fret": 7,
+        "pitch": "D4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 3
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 7,
+        "pitch": "D4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 3
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 3,
+        "fret": 5,
+        "pitch": "G4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G5",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 3
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 3,
+        "fret": 4,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "circledString": 3
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 12,
+        "pitch": "B3",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B4",
+          "touchFret": 12,
+          "notation": "diamond"
+        },
+        "circledString": 2
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 5,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 2
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 2,
+        "fret": 7,
+        "pitch": "F#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "F#5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 2
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 7,
+        "pitch": "F#4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "F#5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 2
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 2,
+        "fret": 5,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 2
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 2,
+        "fret": 4,
+        "pitch": "D#5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "D#6",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 2
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 12,
+        "pitch": "E4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E5",
+          "touchFret": 12,
+          "notation": "diamond"
+        },
+        "circledString": 1
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 5,
+        "pitch": "E5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E6",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 1
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 1,
+        "fret": 7,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 1
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 7,
+        "pitch": "B4",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "B5",
+          "touchFret": 7,
+          "notation": "diamond"
+        },
+        "circledString": 1
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 8,
+        "voice": 1,
+        "string": 1,
+        "fret": 5,
+        "pitch": "E5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "E6",
+          "touchFret": 5,
+          "notation": "diamond"
+        },
+        "circledString": 1
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 16,
+        "voice": 1,
+        "string": 1,
+        "fret": 4,
+        "pitch": "G#5",
+        "harmonic": {
+          "type": "natural",
+          "soundingPitch": "G#6",
+          "touchFret": 4,
+          "notation": "diamond"
+        },
+        "accidental": "♯",
+        "circledString": 1
       }
     ]
   }
