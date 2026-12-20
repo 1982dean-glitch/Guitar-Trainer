@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="專為 iPad 與桌機打造的離線優先吉他練習工具（Guitar Trainer），提供音階與和弦練習">
+  <meta name="description" content="專為 iPad 與桌機打造的離線優先吉他練習工具（Guitar Trainer），提供視譜、音程與和弦練習">
   <meta name="theme-color" content="#080e1a">
   <meta name="color-scheme" content="dark">
 
@@ -29,7 +29,7 @@
         <img src="./icons/icon.svg" alt="" class="brand-icon" width="32" height="32">
         <div class="brand-text">
           <h1 class="brand-title">Guitar Trainer</h1>
-          <span class="brand-subtitle">音階與和弦練習 · 標準調弦 E A D G B E</span>
+          <span class="brand-subtitle">視譜與和弦練習 · 標準調弦 E A D G B E</span>
         </div>
       </div>
 
@@ -44,7 +44,7 @@
             aria-selected="true"
           >
             <span class="tab-icon" aria-hidden="true">🎼</span>
-            <span class="tab-label">音階</span>
+            <span class="tab-label">視譜</span>
           </button>
 
           <button
@@ -56,7 +56,7 @@
             aria-selected="false"
           >
             <span class="tab-icon" aria-hidden="true">🎸</span>
-            <span class="tab-label">指板和弦</span>
+            <span class="tab-label">和弦</span>
           </button>
 
           <button
@@ -68,7 +68,7 @@
             aria-selected="false"
           >
             <span class="tab-icon" aria-hidden="true">⚙</span>
-            <span class="tab-label">設定 / 備份</span>
+            <span class="tab-label">設定</span>
           </button>
         </nav>
 
@@ -409,10 +409,10 @@
                   type="button"
                   id="btn-stage-to-hanon"
                   class="btn stage-hanon-btn"
-                  title="切換至音階視譜練習"
+                  title="切換至視譜練習"
                 >
                   <span aria-hidden="true">🎼</span>
-                  <span>音階</span>
+                  <span>視譜</span>
                 </button>
               </div>
             </div>
@@ -744,41 +744,41 @@
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 A</span>
                     <kbd class="pedal-kbd">Space</kbd>
-                    <span class="pedal-key-desc"><strong>和弦</strong>：節拍器開始／停止｜<strong>音階</strong>：視譜＋節拍器開始／停止</span>
+                    <span class="pedal-key-desc"><strong>和弦</strong>：節拍器開始／停止｜<strong>視譜</strong>：視譜＋節拍器開始／停止</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 B</span>
                     <kbd class="pedal-kbd">T</kbd>
-                    <span class="pedal-key-desc"><strong>和弦</strong>：五度圈逆時針 ↺（進行中：上一和弦）｜<strong>音階</strong>：上一小節把位</span>
+                    <span class="pedal-key-desc"><strong>和弦</strong>：五度圈逆時針 ↺（進行中：上一和弦）｜<strong>視譜</strong>：上一小節把位</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 C</span>
                     <kbd class="pedal-kbd">←</kbd>
-                    <span class="pedal-key-desc"><strong>短按</strong>：和弦五度圈 ↻（進行中：下一和弦） ／ 音階下一小節把位｜<strong>長按 0.6s</strong>：逆向切層</span>
+                    <span class="pedal-key-desc"><strong>短按</strong>：和弦五度圈 ↻（進行中：下一和弦） ／ 視譜下一小節把位｜<strong>長按 0.6s</strong>：逆向切層</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 D</span>
                     <kbd class="pedal-kbd">→</kbd>
-                    <span class="pedal-key-desc"><strong>短按</strong>：和弦循環弦組 ／ 音階區間循環開關｜<strong>長按 0.6s</strong>：正向切層</span>
+                    <span class="pedal-key-desc"><strong>短按</strong>：和弦循環弦組 ／ 視譜區間循環開關｜<strong>長按 0.6s</strong>：正向切層</span>
                   </li>
                 </ul>
               </section>
 
-              <section class="pedal-bank" aria-label="Layer 2 音階進階層">
+              <section class="pedal-bank" aria-label="Layer 2 視譜進階層">
                 <div class="pedal-bank-head">
                   <span class="pedal-bank-tag pedal-bank-tag-l2">Layer 2</span>
-                  <h3>音階進階層（和弦頁預留）</h3>
+                  <h3>視譜進階層（和弦頁預留）</h3>
                 </div>
                 <ul class="pedal-key-list">
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 A</span>
                     <kbd class="pedal-kbd">Space</kbd>
-                    <span class="pedal-key-desc"><strong>音階</strong>：循環切換課程（EX-1 ～ EX-10）</span>
+                    <span class="pedal-key-desc"><strong>視譜</strong>：循環切換課程（EX-1 ～ EX-10）</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 B</span>
                     <kbd class="pedal-kbd">T</kbd>
-                    <span class="pedal-key-desc"><strong>音階</strong>：切換「⏱ 空小節」計數模式</span>
+                    <span class="pedal-key-desc"><strong>視譜</strong>：切換「⏱ 空小節」計數模式</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 C</span>
@@ -1231,7 +1231,7 @@
               <span aria-hidden="true">⏱️</span>
               <span class="it-top-toggle-label">計時器</span>
             </button>
-            <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙ 設定與備份</button>
+            <button type="button" id="btn-hanon-to-settings" class="btn hanon-nav-btn" title="設定與備份">⚙ 設定</button>
           </div>
         </div>
       </div>

@@ -1104,7 +1104,7 @@
       circle: sanitizeCircleState(raw.circle),
       progression: sanitizeProgressionState(raw.progression),
       ui: {
-        activeTab: ['view-hanon', 'view-fretboard', 'view-settings'].includes(activeTab)
+        activeTab: ['view-hanon', 'view-intervals', 'view-scales', 'view-fretboard', 'view-settings'].includes(activeTab)
           ? activeTab
           : 'view-hanon'
       },
@@ -3103,6 +3103,21 @@
             { touchTimestamp: false }
           );
           break;
+        case 'SET_EXTENSION_STATE': {
+          const extKey = payload && typeof payload.key === 'string' ? payload.key : '';
+          if (!extKey) break;
+          const touchTimestamp = payload.touchTimestamp !== false;
+          StateStore.update(
+            (s) => {
+              if (!s.extensions || typeof s.extensions !== 'object') {
+                s.extensions = {};
+              }
+              s.extensions[extKey] = payload.value;
+            },
+            { touchTimestamp }
+          );
+          break;
+        }
         case 'SET_HANON_BOOK':
           StateStore.update((s) => {
             const nextBook = VALID_COURSE_BOOKS.includes(payload) ? payload : 'hanon';
@@ -4719,6 +4734,22 @@
   const rangePresetButtons = Array.from(document.querySelectorAll('.seg-btn[data-range-preset]'));
   const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
   const tabViews = Array.from(document.querySelectorAll('.tab-view'));
+  const tabModuleRegistry = new Map();
+  let lastRenderedTabId = null;
+
+  function registerTabModule(tabId, handlers = {}) {
+    if (!tabId || typeof tabId !== 'string') return;
+    tabModuleRegistry.set(tabId, handlers);
+    const currentState = StateStore.getState();
+    if (currentState?.ui?.activeTab === tabId) {
+      if (typeof handlers.onEnter === 'function') handlers.onEnter(currentState);
+      if (typeof handlers.onRender === 'function') handlers.onRender(currentState);
+    }
+  }
+
+  function getTabModule(tabId) {
+    return tabModuleRegistry.get(tabId) || null;
+  }
 
   let selectedCellKey = null;
   let toastTimer = null;
@@ -5587,25 +5618,43 @@
 
     const isTraversalMode = false;
 
-    // 1. 分頁切換
+    // 1. 分頁切換（若目標 view 尚未掛載於 DOM，安全退回視譜分頁）
+    const hasTargetView = tabViews.some((view) => view.id === state.ui.activeTab);
+    const effectiveActiveTab = hasTargetView ? state.ui.activeTab : 'view-hanon';
+    if (lastRenderedTabId && lastRenderedTabId !== effectiveActiveTab) {
+      const prevModule = tabModuleRegistry.get(lastRenderedTabId);
+      if (prevModule && typeof prevModule.onLeave === 'function') {
+        prevModule.onLeave();
+      }
+      const nextModule = tabModuleRegistry.get(effectiveActiveTab);
+      if (nextModule && typeof nextModule.onEnter === 'function') {
+        nextModule.onEnter(state);
+      }
+    }
+    lastRenderedTabId = effectiveActiveTab;
+
     tabButtons.forEach((btn) => {
-      const active = btn.dataset.target === state.ui.activeTab;
+      const active = btn.dataset.target === effectiveActiveTab;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
     tabViews.forEach((view) => {
-      const active = view.id === state.ui.activeTab;
+      const active = view.id === effectiveActiveTab;
       view.classList.toggle('is-active', active);
       view.hidden = !active;
     });
 
     // 2. 提案 B+C 融合雙態（展開左側直向欄 ↔ 收合滿寬純淨譜架＋底部懸浮 Dock）
-    const isFretboardTab = state.ui.activeTab === 'view-fretboard';
-    const isHanonTab = state.ui.activeTab === 'view-hanon';
+    const isFretboardTab = effectiveActiveTab === 'view-fretboard';
+    const isHanonTab = effectiveActiveTab === 'view-hanon';
+    const isIntervalsTab = effectiveActiveTab === 'view-intervals';
+    const isScalesTab = effectiveActiveTab === 'view-scales';
     const isRailCollapsed = Boolean(state.display.focusMode) && isFretboardTab;
     const isFocusActive = isRailCollapsed;
     document.body.classList.toggle('is-fretboard-tab', isFretboardTab);
     document.body.classList.toggle('is-hanon-tab', isHanonTab);
+    document.body.classList.toggle('is-intervals-tab', isIntervalsTab);
+    document.body.classList.toggle('is-scales-tab', isScalesTab);
     document.body.classList.toggle('is-rail-collapsed', isRailCollapsed);
     document.body.classList.toggle('is-focus-mode', false);
 
@@ -5674,8 +5723,12 @@
     }
 
     renderMetronomeUi(state.metronome);
-    if (typeof HanonModule !== 'undefined' && state.ui.activeTab === 'view-hanon') {
+    if (typeof HanonModule !== 'undefined' && effectiveActiveTab === 'view-hanon') {
       HanonModule.render(state);
+    }
+    const activeTabModule = tabModuleRegistry.get(effectiveActiveTab);
+    if (activeTabModule && typeof activeTabModule.onRender === 'function') {
+      activeTabModule.onRender(state);
     }
 
     typeButtons.forEach((btn) => {
@@ -6494,7 +6547,7 @@
 
       const LAYER_META = {
         1: { shortLabel: 'L1', toastLabel: 'Layer 1（主練習層）' },
-        2: { shortLabel: 'L2', toastLabel: 'Layer 2（音階進階層）' },
+        2: { shortLabel: 'L2', toastLabel: 'Layer 2（視譜進階層）' },
         3: { shortLabel: 'L3', toastLabel: 'Layer 3（預留空層）' }
       };
 
@@ -6724,8 +6777,22 @@
         actionStepCircle(step);
       };
 
+      const dispatchTabModulePedal = (switchKey) => {
+        const activeTabId = getState()?.ui?.activeTab;
+        const mod = tabModuleRegistry.get(activeTabId);
+        if (mod && typeof mod.onPedal === 'function') {
+          const handled = mod.onPedal(switchKey, pedalLayer);
+          if (handled === false) {
+            showEmptyLayerToast();
+          }
+          return true;
+        }
+        return false;
+      };
+
       // Switch C（ArrowLeft）短按依目前分頁與層級執行
       const executeSwitchCShortPress = () => {
+        if (dispatchTabModulePedal('C')) return;
         if (isHanonContext()) {
           if (pedalLayer === 1) hanonActionStepBar(1);
           else if (pedalLayer === 2) hanonActionToggleFingering();
@@ -6741,6 +6808,7 @@
 
       // Switch D（ArrowRight）短按依目前分頁與層級執行
       const executeSwitchDShortPress = () => {
+        if (dispatchTabModulePedal('D')) return;
         if (isHanonContext()) {
           if (pedalLayer === 1) hanonActionToggleLoop();
           else if (pedalLayer === 2) hanonActionToggleFretboard();
@@ -6839,6 +6907,7 @@
         if (isSpaceKey) {
           preventIfPossible(true);
           if (repeat) return true;
+          if (dispatchTabModulePedal('A')) return true;
           if (isHanonContext()) {
             if (pedalLayer === 1) hanonActionTogglePlay();
             else if (pedalLayer === 2) hanonActionCycleCourse();
@@ -6855,6 +6924,7 @@
         if (keyLower === 't' || safeCode === 'KeyT') {
           preventIfPossible();
           if (repeat) return true;
+          if (dispatchTabModulePedal('B')) return true;
           if (isHanonContext()) {
             if (pedalLayer === 1) hanonActionStepBar(-1);
             else if (pedalLayer === 2) hanonActionToggleBlankBar();
@@ -7271,7 +7341,10 @@
     StateStore,
     StoragePersistence,
     inputModule,
-    CloudSyncAdapter
+    CloudSyncAdapter,
+    showToast,
+    registerTabModule,
+    getTabModule
   };
 
   /* ==========================================================================
@@ -10635,7 +10708,13 @@
   })();
 
   window.TriadTrainer.HanonModule = HanonModule;
-  WakeLockManager.setCondition(() => MetronomeEngine.isPlaying() || HanonModule.isPlaying());
+  WakeLockManager.setCondition(() => {
+    if (MetronomeEngine.isPlaying() || HanonModule.isPlaying()) return true;
+    for (const mod of tabModuleRegistry.values()) {
+      if (typeof mod.isAudioActive === 'function' && mod.isAudioActive()) return true;
+    }
+    return false;
+  });
 
   function init() {
     buildRootSelectorButtons();
