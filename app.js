@@ -7850,12 +7850,18 @@
           const lhRaw = ev.lh != null ? String(ev.lh).trim() : '';
           const harmonic = ev.harmonic && typeof ev.harmonic === 'object' && ev.harmonic.soundingPitch
             ? {
-                type: 'natural',
+                type: ev.harmonic.type === 'artificial' ? 'artificial' : 'natural',
                 soundingPitch: String(ev.harmonic.soundingPitch).trim(),
-                touchFret: Number.isFinite(Number(ev.harmonic.touchFret)) ? Math.round(Number(ev.harmonic.touchFret)) : f,
-                notation: ev.harmonic.notation === 'harm' ? 'harm' : 'diamond'
+                touchFret: Number.isFinite(Number(ev.harmonic.touchFret))
+                  ? Math.round(Number(ev.harmonic.touchFret))
+                  : (ev.harmonic.type === 'artificial' ? f + 12 : f),
+                notation: ev.harmonic.notation === 'harm' || ev.harmonic.type === 'artificial' ? 'harm' : 'diamond'
               }
             : null;
+          if (harmonic && Number.isFinite(harmonic.touchFret)) {
+            if (harmonic.touchFret < minF) minF = harmonic.touchFret;
+            if (harmonic.touchFret > maxF) maxF = Math.min(22, harmonic.touchFret);
+          }
           return {
             isRest: false,
             s,
@@ -9202,6 +9208,17 @@
             appendAccidentalSvg(hitGroup, nt.accidental, noteCx - 9.5, cy, theme.accidental, 12, 'hanon-acc');
           }
 
+          if (nt.isHarmonic && nt.harmonic?.type === 'artificial') {
+            const hLbl = createSvg('text', {
+              class: 'hanon-ornament-symbol',
+              x: noteCx, y: Math.min(getStaffY(10) - 10, pkY - 3),
+              'text-anchor': 'middle', fill: '#38bdf8',
+              'font-size': 9.5, 'font-weight': 700
+            });
+            hLbl.textContent = `Harm.${nt.harmonic.touchFret}`;
+            hitGroup.appendChild(hLbl);
+          }
+
           if (nt.isHarmonic && nt.harmonic?.notation !== 'harm') {
             const dx = isWhole ? 6.2 : 5.6;
             const dy = 4.2;
@@ -9616,12 +9633,13 @@
         if (!cur || cur.isRest || cur.s === null || cur.f === null) return;
         const cx = getFretX(cur.f);
         const cy = topY + (cur.s - 1) * strGap;
-        const labelText = cur.isHarmonic ? `◇${cur.noteName}` : cur.noteName;
+        const isArtificialHarm = cur.isHarmonic && cur.harmonic?.type === 'artificial';
+        const labelText = cur.isHarmonic && !isArtificialHarm ? `◇${cur.noteName}` : cur.noteName;
         const isMultiChar = labelText.length >= 2;
         activeLayer.appendChild(createSvg('circle', {
           cx, cy, r: 10.5,
-          fill: cur.isHarmonic ? '#0284c7' : '#ef4444',
-          stroke: cur.isHarmonic ? '#bae6fd' : '#fecaca',
+          fill: cur.isHarmonic && !isArtificialHarm ? '#0284c7' : '#ef4444',
+          stroke: cur.isHarmonic && !isArtificialHarm ? '#bae6fd' : '#fecaca',
           'stroke-width': 2
         }));
         const tx = createSvg('text', {
@@ -9631,6 +9649,24 @@
         });
         tx.textContent = labelText;
         activeLayer.appendChild(tx);
+
+        // 人工泛音：於同一弦額外提示右手輕觸格（青藍色 ◇ 標記）
+        if (isArtificialHarm && Number.isFinite(cur.harmonic.touchFret)) {
+          const tFret = Math.max(0, Math.min(totalFrets, cur.harmonic.touchFret));
+          const tCx = getFretX(tFret);
+          const tLabel = `◇${tFret}`;
+          activeLayer.appendChild(createSvg('circle', {
+            cx: tCx, cy, r: 10,
+            fill: '#0284c7', stroke: '#bae6fd', 'stroke-width': 2
+          }));
+          const tTx = createSvg('text', {
+            x: tCx, y: cy + 3.6,
+            'text-anchor': 'middle', fill: '#ffffff',
+            'font-size': tLabel.length >= 3 ? 8.5 : 10, 'font-weight': 800
+          });
+          tTx.textContent = tLabel;
+          activeLayer.appendChild(tTx);
+        }
       });
 
       // 裝飾音即時動態高亮點（橘金色，與主音紅點區分，隨倚音／顫音／波音同步切換）

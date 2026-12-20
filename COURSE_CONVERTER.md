@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.9`
+- **規範版本**：`v1.10`
 - **更新日期**：`2026-12-20`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.9）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.10）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.10 (2026-12-20)`：正式新增 **八度人工泛音（Artificial Harmonics，`harmonic.type: "artificial"`）** 支援——外層 `string`、`fret`、`pitch` 記錄弦號、左手按格與原譜記譜音高；`harmonic.touchFret` 記錄右手輕觸格（`fret + 12`），`harmonic.soundingPitch` 記錄實際播放音高（比按弦音高一個八度）；譜面保留普通符頭並標註 `Harm.<touchFret>`，指板同時提示左手按格（紅點）與右手輕觸格（青藍 `◇`），播放只觸發一次泛音實音；新增範例 22。
   - `v1.9 (2026-12-20)`：正式新增 **自然泛音（Natural Harmonics，`harmonic`）** 支援——保留原譜記譜音高（`pitch`）、弦號（`string`）與輕觸格（`fret` / `touchFret`），並以 `harmonic.soundingPitch` 控制實際發聲 MIDI（如第 6 弦輕觸 12 格發音 `E3`）；五線譜繪製菱形符頭 `◇`、指板提示輕觸格位 `◇`；同時明訂「無拍號表例」以 `4/4` 等距格呈現之規則，新增範例 21。
   - `v1.8 (2026-12-20)`：正式新增 **2/2 拍（alla breve / 割拍記號）** 與 **重升記號（`𝄪` / `##` / `x`）**——`2/2` 以二分音符為主拍（`TPQ=4` 每主拍 8／每小節 16 ticks，`TPQ=12` 每主拍 24／每小節 48 ticks），譜面顯示割拍記號，節拍器與速度依二分音符計算並完整支援弱起拍與不完整尾小節；重升記號保留原譜音名拼音（如 `F𝄪4` 繪於 F 音位並以跨平台向量繪製 `𝄪`，發聲 MIDI 同 G4）；新增範例 19（2/2 拍）、範例 20（重升記號）。
   - `v1.7 (2026-12-19)`：正式升級 **第四聲部（`voice: 1 | 2 | 3 | 4`）** 與 **三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**——採記譜與實際演奏分離設計，完整保留原譜裝飾音符號、臨時記號與主音時值，播放與指板動態同步且零小節時間偏移；新增範例 15～18。
@@ -59,10 +60,14 @@
   - 多小節排版自動依比例縮窄弱起拍與不完整尾小節；循環播放時尾小節播完直接無縫銜接 `bar: 0`，不再額外補休止符等待。
 - **休止符（`isRest: true`）**：
   - 完整支援繪製 **`[1, 2, 3, 4, 6, 8, 12, 16]`** 全系列休止符（含附點八分休止符 `3`、附點四分 `6`、附點二分 `12`）；播放時靜音、不亮指板，且不會中斷另一聲部正在延音的指板高亮。
-- **自然泛音（`harmonic` 物件，v1.9 新增）**：
-  - 結構：`{ "type": "natural", "soundingPitch": "E3", "touchFret": 12, "notation": "diamond" }`（`touchFret` 選填預設等於 `fret`，`notation` 選填預設 `"diamond"`）。
-  - **記譜與實音分離**：外層 `pitch` 填原譜記譜音高（決定五線譜音位）、`string` 與 `fret` 填輕觸弦號與格數（指板提示 `◇` 輕觸位置）、`harmonic.soundingPitch` 填實際發聲音高（例如第 6 弦輕觸第 12 格為 `"E3"`、輕觸第 5 格為 `"E4"`；**泛音事件不套用 `MIDI(string, fret) === MIDI(pitch)` 之實音押弦檢查**）。
-  - **無拍號表例之呈現規則**：如 P.93 上半部「30 個自然泛音表例」原譜未印拍號時，請使用 `"timeSignature": "4/4"` 作為等距展示格（每小節放 4 顆四分音符或依弦分組補休止符湊滿 16 ticks），並於 `lessonNotes` 註明「原譜為無拍號泛音表例，本譜以 4/4 等距格呈現」。
+- **自然泛音與八度人工泛音（`harmonic` 物件，v1.9／v1.10）**：
+  - **自然泛音（`type: "natural"`）**：`{ "type": "natural", "soundingPitch": "E3", "touchFret": 12, "notation": "diamond" }`（`touchFret` 選填預設等於 `fret`，`notation` 選填預設 `"diamond"`）。
+    - 外層 `pitch` 填原譜記譜音高（決定五線譜音位）、`string` 與 `fret` 填輕觸弦號與格數（指板提示 `◇` 輕觸位置）、`harmonic.soundingPitch` 填實際發聲音高（**自然泛音不套用 `MIDI(string, fret) === MIDI(pitch)` 之實音押弦檢查**）。
+    - **無拍號表例之呈現規則**：如 P.93 上半部「30 個自然泛音表例」原譜未印拍號時，請使用 `"timeSignature": "4/4"` 作為等距展示格（湊滿 16 ticks），並於 `lessonNotes` 註明「原譜為無拍號泛音表例，本譜以 4/4 等距格呈現」。
+  - **八度人工泛音（`type: "artificial"`，v1.10 新增）**：`{ "type": "artificial", "touchFret": 14, "soundingPitch": "B3", "notation": "harm" }`（`notation` 預設 `"harm"`）。
+    - 外層 `string`、`fret`、`pitch` 分別記錄**弦號、左手按格、原譜記譜音高**（`MIDI(string, fret) === MIDI(pitch)` 必須一致）。
+    - `harmonic.touchFret` 記錄右手輕觸格（八度人工泛音為 `fret + 12`），`harmonic.soundingPitch` 記錄實際播放音高（比按弦音高一個八度，`MIDI(soundingPitch) === MIDI(string, fret) + 12`）。
+    - 譜面保留普通符頭並標示 `Harm.<touchFret>`，指板同時提示左手按格（紅點）與右手輕觸格（青藍 `◇<touchFret>`），播放只觸發一次泛音實音。
 - **還原記號（`accidental: "♮"`）與重升記號（`accidental: "𝄪"`）**：
   - 完整支援同小節內先升降／重升、再還原之顯示：`pitch` 須保留原譜拼音（如 `"F𝄪4"` 或 `"F##4"`，統一正規化顯示為 `F𝄪`；還原時 `pitch` 填 `"F4"`＋`"accidental": "♮"`，或降回單升時填 `"F#4"`＋`"accidental": "♯"`）。
   - 重升記號發聲 MIDI 為自然音 `+2` 半音（例：`F𝄪4` = MIDI 67，與 `G4` 同音高，對應 1 弦 3 格），但五線譜音符頭精準繪製於 F 音位並於左側以跨平台向量繪製 `𝄪`，指板亦標示 `F𝄪`。
@@ -907,6 +912,38 @@
     },
     {
       "bar": 1, "tick": 12, "duration": 4, "isRest": true }
+  ]
+}
+```
+
+### 範例 22：Classical 八度人工泛音（`harmonic.type: "artificial"`，左手按格＋右手輕觸格＋高八度實音）
+```json
+{
+  "id": "cl-ex-artificial-harmonics",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "人工泛音（Artificial Harmonics）",
+  "order": 122,
+  "code": "DP-H2",
+  "title": "八度人工泛音範例（左手按格＋右手觸格＋高八度實音）",
+  "description": "外層 string/fret/pitch 記錄左手按格與原譜音高，harmonic.touchFret 記錄右手輕觸格（fret + 12），harmonic.soundingPitch 記錄實際高八度實音。",
+  "tempoHint": "♩=60~80",
+  "timeSignature": "3/4",
+  "bpm": 72,
+  "tonicPc": 4,
+  "events": [
+    {
+      "bar": 1, "tick": 0, "duration": 4, "string": 6, "fret": 0, "pitch": "E2", "rh": "p",
+      "harmonic": { "type": "artificial", "touchFret": 12, "soundingPitch": "E3", "notation": "harm" }
+    },
+    {
+      "bar": 1, "tick": 4, "duration": 4, "string": 5, "fret": 2, "pitch": "B2", "rh": "p", "lh": "1",
+      "harmonic": { "type": "artificial", "touchFret": 14, "soundingPitch": "B3", "notation": "harm" }
+    },
+    {
+      "bar": 1, "tick": 8, "duration": 4, "string": 4, "fret": 2, "pitch": "E3", "rh": "p", "lh": "1",
+      "harmonic": { "type": "artificial", "touchFret": 14, "soundingPitch": "E4", "notation": "harm" }
+    }
   ]
 }
 ```
