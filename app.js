@@ -7634,6 +7634,19 @@
       };
     }
 
+    function pitchStringToMidi(pitchStr) {
+      if (typeof pitchStr !== 'string' || !pitchStr.trim()) return null;
+      const m = pitchStr.trim().match(/^([A-Ga-g])(##|♯♯|𝄪|x|[#♯b♭])?(-?\d+)$/u);
+      if (!m) return null;
+      const semiMap = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+      let semi = semiMap[m[1].toUpperCase()];
+      const acc = normalizeAccidentalSymbol(m[2] || '');
+      if (acc === '𝄪') semi += 2;
+      else if (acc === '♯') semi += 1;
+      else if (acc === '♭') semi -= 1;
+      return (Number(m[3]) + 1) * 12 + semi;
+    }
+
     // 跨平台 SVG 臨時記號渲染（重升記號 𝄪 採向量繪製，避免系統字型缺字）
     function appendAccidentalSvg(parent, rawAcc, x, y, color, fontSize = 12, className = 'hanon-acc') {
       const acc = normalizeAccidentalSymbol(rawAcc);
@@ -7835,6 +7848,14 @@
             : durationTicks;
           const parsed = parsePitchString(ev.pitch);
           const lhRaw = ev.lh != null ? String(ev.lh).trim() : '';
+          const harmonic = ev.harmonic && typeof ev.harmonic === 'object' && ev.harmonic.soundingPitch
+            ? {
+                type: 'natural',
+                soundingPitch: String(ev.harmonic.soundingPitch).trim(),
+                touchFret: Number.isFinite(Number(ev.harmonic.touchFret)) ? Math.round(Number(ev.harmonic.touchFret)) : f,
+                notation: ev.harmonic.notation === 'harm' ? 'harm' : 'diamond'
+              }
+            : null;
           return {
             isRest: false,
             s,
@@ -7848,6 +7869,8 @@
             startTickInBar,
             tuplet,
             ornament,
+            harmonic,
+            writtenPitch: ev.pitch || '',
             noteName: ev.noteName || parsed.noteName || '',
             accidental: ev.accidental != null ? normalizeAccidentalSymbol(ev.accidental) : parsed.accidental,
             tieToNext: Boolean(ev.tieToNext),
@@ -8037,7 +8060,11 @@
           const s = Math.max(1, Math.min(6, Number(rawNt.s) || 6));
           const f = Math.max(0, Math.min(22, Number(rawNt.f) || 0));
           const strInfo = MusicTheory.STANDARD_STRINGS[s - 1] || MusicTheory.STANDARD_STRINGS[5];
-          const midi = strInfo.openMidi + f;
+          const baseMidi = strInfo.openMidi + f;
+          const harmonic = rawNt.harmonic && rawNt.harmonic.soundingPitch ? rawNt.harmonic : null;
+          const soundingMidi = harmonic ? (pitchStringToMidi(harmonic.soundingPitch) ?? baseMidi) : baseMidi;
+          const writtenMidi = harmonic && rawNt.writtenPitch ? (pitchStringToMidi(rawNt.writtenPitch) ?? baseMidi) : baseMidi;
+          const midi = soundingMidi;
           const pc = ((midi % 12) + 12) % 12;
 
           const noteName = rawNt.noteName || NOTE_NAMES_BY_PC[pc] || 'C';
@@ -8063,6 +8090,8 @@
             circledString: rawNt.circledString !== undefined ? rawNt.circledString : null,
             tuplet: rawNt.tuplet || null,
             ornament,
+            harmonic,
+            isHarmonic: Boolean(harmonic),
             tieToNext: Boolean(rawNt.tieToNext),
             isTiedContinuation: false,
             tiedFromPrevBar: false,
@@ -8079,7 +8108,7 @@
             endPlayTickInBar,
             barIndex: barIdx,
             globalIdx,
-            step: midiToTrebleStaffStep(midi, noteName)
+            step: midiToTrebleStaffStep(writtenMidi, noteName)
           };
           notes.push(enriched);
           globalIdx += 1;
@@ -9173,7 +9202,19 @@
             appendAccidentalSvg(hitGroup, nt.accidental, noteCx - 9.5, cy, theme.accidental, 12, 'hanon-acc');
           }
 
-          if (isHollow) {
+          if (nt.isHarmonic && nt.harmonic?.notation !== 'harm') {
+            const dx = isWhole ? 6.2 : 5.6;
+            const dy = 4.2;
+            const pts = `${noteCx},${cy - dy} ${noteCx + dx},${cy} ${noteCx},${cy + dy} ${noteCx - dx},${cy}`;
+            hitGroup.appendChild(createSvg('polygon', {
+              class: isHollow ? 'hanon-notehead-hollow' : 'hanon-notehead-solid',
+              points: pts,
+              fill: isHollow ? theme.hollowFill : baseColor,
+              stroke: baseColor,
+              'stroke-width': 1.8,
+              'stroke-linejoin': 'round'
+            }));
+          } else if (isHollow) {
             hitGroup.appendChild(createSvg('ellipse', {
               class: 'hanon-notehead-hollow',
               cx: noteCx, cy,
@@ -9575,16 +9616,20 @@
         if (!cur || cur.isRest || cur.s === null || cur.f === null) return;
         const cx = getFretX(cur.f);
         const cy = topY + (cur.s - 1) * strGap;
-        const isMultiChar = cur.noteName.length >= 2;
+        const labelText = cur.isHarmonic ? `◇${cur.noteName}` : cur.noteName;
+        const isMultiChar = labelText.length >= 2;
         activeLayer.appendChild(createSvg('circle', {
-          cx, cy, r: 10.5, fill: '#ef4444', stroke: '#fecaca', 'stroke-width': 2
+          cx, cy, r: 10.5,
+          fill: cur.isHarmonic ? '#0284c7' : '#ef4444',
+          stroke: cur.isHarmonic ? '#bae6fd' : '#fecaca',
+          'stroke-width': 2
         }));
         const tx = createSvg('text', {
           x: cx, y: cy + (isMultiChar ? 3.6 : 4.2),
           'text-anchor': 'middle', fill: '#ffffff',
-          'font-size': isMultiChar ? 10 : 12, 'font-weight': 800
+          'font-size': labelText.length >= 3 ? 8.5 : (isMultiChar ? 10 : 12), 'font-weight': 800
         });
-        tx.textContent = cur.noteName;
+        tx.textContent = labelText;
         activeLayer.appendChild(tx);
       });
 

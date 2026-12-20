@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.8`
+- **規範版本**：`v1.9`
 - **更新日期**：`2026-12-20`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.8）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.9）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.9 (2026-12-20)`：正式新增 **自然泛音（Natural Harmonics，`harmonic`）** 支援——保留原譜記譜音高（`pitch`）、弦號（`string`）與輕觸格（`fret` / `touchFret`），並以 `harmonic.soundingPitch` 控制實際發聲 MIDI（如第 6 弦輕觸 12 格發音 `E3`）；五線譜繪製菱形符頭 `◇`、指板提示輕觸格位 `◇`；同時明訂「無拍號表例」以 `4/4` 等距格呈現之規則，新增範例 21。
   - `v1.8 (2026-12-20)`：正式新增 **2/2 拍（alla breve / 割拍記號）** 與 **重升記號（`𝄪` / `##` / `x`）**——`2/2` 以二分音符為主拍（`TPQ=4` 每主拍 8／每小節 16 ticks，`TPQ=12` 每主拍 24／每小節 48 ticks），譜面顯示割拍記號，節拍器與速度依二分音符計算並完整支援弱起拍與不完整尾小節；重升記號保留原譜音名拼音（如 `F𝄪4` 繪於 F 音位並以跨平台向量繪製 `𝄪`，發聲 MIDI 同 G4）；新增範例 19（2/2 拍）、範例 20（重升記號）。
   - `v1.7 (2026-12-19)`：正式升級 **第四聲部（`voice: 1 | 2 | 3 | 4`）** 與 **三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**——採記譜與實際演奏分離設計，完整保留原譜裝飾音符號、臨時記號與主音時值，播放與指板動態同步且零小節時間偏移；新增範例 15～18。
   - `v1.6 (2026-12-19)`：正式升級 **3/8、6/8、9/8、12/8 拍支援**——沿用 `ticksPerQuarter`（`4`｜`12`）架構，`3/8` 支援三個八分音符拍點、`6/8`／`9/8`／`12/8` 支援附點四分音符複拍子分組與節拍器重音；同步支援弱起拍、不完整尾小節、三聲部、連結線、提前消音與十六分音符；新增範例 13（3/8 拍）、範例 14（6/8 複拍子）。
@@ -58,6 +59,10 @@
   - 多小節排版自動依比例縮窄弱起拍與不完整尾小節；循環播放時尾小節播完直接無縫銜接 `bar: 0`，不再額外補休止符等待。
 - **休止符（`isRest: true`）**：
   - 完整支援繪製 **`[1, 2, 3, 4, 6, 8, 12, 16]`** 全系列休止符（含附點八分休止符 `3`、附點四分 `6`、附點二分 `12`）；播放時靜音、不亮指板，且不會中斷另一聲部正在延音的指板高亮。
+- **自然泛音（`harmonic` 物件，v1.9 新增）**：
+  - 結構：`{ "type": "natural", "soundingPitch": "E3", "touchFret": 12, "notation": "diamond" }`（`touchFret` 選填預設等於 `fret`，`notation` 選填預設 `"diamond"`）。
+  - **記譜與實音分離**：外層 `pitch` 填原譜記譜音高（決定五線譜音位）、`string` 與 `fret` 填輕觸弦號與格數（指板提示 `◇` 輕觸位置）、`harmonic.soundingPitch` 填實際發聲音高（例如第 6 弦輕觸第 12 格為 `"E3"`、輕觸第 5 格為 `"E4"`；**泛音事件不套用 `MIDI(string, fret) === MIDI(pitch)` 之實音押弦檢查**）。
+  - **無拍號表例之呈現規則**：如 P.93 上半部「30 個自然泛音表例」原譜未印拍號時，請使用 `"timeSignature": "4/4"` 作為等距展示格（每小節放 4 顆四分音符或依弦分組補休止符湊滿 16 ticks），並於 `lessonNotes` 註明「原譜為無拍號泛音表例，本譜以 4/4 等距格呈現」。
 - **還原記號（`accidental: "♮"`）與重升記號（`accidental: "𝄪"`）**：
   - 完整支援同小節內先升降／重升、再還原之顯示：`pitch` 須保留原譜拼音（如 `"F𝄪4"` 或 `"F##4"`，統一正規化顯示為 `F𝄪`；還原時 `pitch` 填 `"F4"`＋`"accidental": "♮"`，或降回單升時填 `"F#4"`＋`"accidental": "♯"`）。
   - 重升記號發聲 MIDI 為自然音 `+2` 半音（例：`F𝄪4` = MIDI 67，與 `G4` 同音高，對應 1 弦 3 格），但五線譜音符頭精準繪製於 F 音位並於左側以跨平台向量繪製 `𝄪`，指板亦標示 `F𝄪`。
@@ -864,6 +869,44 @@
     { "bar": 2, "tick": 0, "duration": 12, "string": 5, "fret": 2, "pitch": "B2",  "voice": 3, "rh": "p" },
     { "bar": 2, "tick": 4, "duration": 4,  "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "voice": 1, "rh": "m", "lh": "1" },
     { "bar": 2, "tick": 8, "duration": 4,  "string": 1, "fret": 1, "pitch": "F4",  "accidental": "♮", "voice": 1, "rh": "i", "lh": "1" }
+  ]
+}
+```
+
+### 範例 21：Classical 自然泛音（`harmonic`，含第 6 弦 12/7/5 格實音對應）
+```json
+{
+  "id": "cl-ex-natural-harmonics",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "自然泛音（Natural Harmonics）",
+  "order": 121,
+  "code": "DP-H1",
+  "title": "第 6 弦自然泛音範例（12／7／5 格）",
+  "description": "保留原譜記譜音高與輕觸格，指板以 ◇ 提示輕觸位置，播放使用泛音實際音高（12 格 E3、7 格 B3、5 格 E4）。",
+  "tempoHint": "♩=60~80",
+  "timeSignature": "4/4",
+  "bpm": 72,
+  "tonicPc": 4,
+  "lessonNotes": [
+    "原譜為無拍號泛音表例，本譜以 4/4 等距格呈現。",
+    "左手手指輕觸琴衍正上方琴弦（不壓實），右手撥弦後立即輕放。"
+  ],
+  "events": [
+    {
+      "bar": 1, "tick": 0, "duration": 4, "string": 6, "fret": 12, "pitch": "E2", "rh": "p",
+      "harmonic": { "type": "natural", "soundingPitch": "E3", "touchFret": 12, "notation": "diamond" }
+    },
+    {
+      "bar": 1, "tick": 4, "duration": 4, "string": 6, "fret": 7, "pitch": "E2", "rh": "p",
+      "harmonic": { "type": "natural", "soundingPitch": "B3", "touchFret": 7, "notation": "diamond" }
+    },
+    {
+      "bar": 1, "tick": 8, "duration": 4, "string": 6, "fret": 5, "pitch": "E2", "rh": "p",
+      "harmonic": { "type": "natural", "soundingPitch": "E4", "touchFret": 5, "notation": "diamond" }
+    },
+    {
+      "bar": 1, "tick": 12, "duration": 4, "isRest": true }
   ]
 }
 ```
