@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" href="./icons/icon.svg">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./src/interval-timer/timer-style.css">
+  <link rel="stylesheet" href="./src/interval-trainer/interval-style.css">
 </head>
 <body tabindex="-1">
   <div class="app-shell" tabindex="-1">
@@ -29,7 +30,7 @@
         <img src="./icons/icon.svg" alt="" class="brand-icon" width="32" height="32">
         <div class="brand-text">
           <h1 class="brand-title">Guitar Trainer</h1>
-          <span class="brand-subtitle">視譜與和弦練習 · 標準調弦 E A D G B E</span>
+          <span class="brand-subtitle">視譜 · 音程 · 和弦練習 · 標準調弦 E A D G B E</span>
         </div>
       </div>
 
@@ -45,6 +46,18 @@
           >
             <span class="tab-icon" aria-hidden="true">🎼</span>
             <span class="tab-label">視譜</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-btn-intervals"
+            class="tab-btn"
+            data-target="view-intervals"
+            aria-controls="view-intervals"
+            aria-selected="false"
+          >
+            <span class="tab-icon" aria-hidden="true">🎵</span>
+            <span class="tab-label">音程</span>
           </button>
 
           <button
@@ -198,6 +211,8 @@
                   <span aria-hidden="true">⚙</span>
                   <span class="hanon-toolbox-trigger-text">工具箱</span>
                 </button>
+
+                <button type="button" id="btn-hanon-to-intervals" class="btn hanon-nav-btn" data-jump-intervals title="切換至音程互動練習">🎵 音程</button>
 
                 <button type="button" id="btn-hanon-to-triads" class="btn hanon-nav-btn hanon-chord-switch-btn" title="切換至和弦指板練習">🎸 和弦</button>
 
@@ -404,6 +419,16 @@
                   <span class="it-top-toggle-dot" aria-hidden="true"></span>
                   <span aria-hidden="true">⏱️</span>
                   <span class="it-top-toggle-label">計時器</span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-stage-to-intervals"
+                  class="btn stage-hanon-btn"
+                  data-jump-intervals
+                  title="切換至音程互動練習"
+                >
+                  <span aria-hidden="true">🎵</span>
+                  <span>音程</span>
                 </button>
                 <button
                   type="button"
@@ -744,22 +769,22 @@
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 A</span>
                     <kbd class="pedal-kbd">Space</kbd>
-                    <span class="pedal-key-desc"><strong>和弦</strong>：節拍器開始／停止｜<strong>視譜</strong>：視譜＋節拍器開始／停止</span>
+                    <span class="pedal-key-desc"><strong>和弦</strong>：節拍器開始／停止｜<strong>視譜</strong>：視譜＋節拍器開始／停止｜<strong>音程</strong>：揭曉／下一題（自動模式：開始／暫停）</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 B</span>
                     <kbd class="pedal-kbd">T</kbd>
-                    <span class="pedal-key-desc"><strong>和弦</strong>：五度圈逆時針 ↺（進行中：上一和弦）｜<strong>視譜</strong>：上一小節把位</span>
+                    <span class="pedal-key-desc"><strong>和弦</strong>：五度圈逆時針 ↺（進行中：上一和弦）｜<strong>視譜</strong>：上一小節把位｜<strong>音程</strong>：重播音程示範音</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 C</span>
                     <kbd class="pedal-kbd">←</kbd>
-                    <span class="pedal-key-desc"><strong>短按</strong>：和弦五度圈 ↻（進行中：下一和弦） ／ 視譜下一小節把位｜<strong>長按 0.6s</strong>：逆向切層</span>
+                    <span class="pedal-key-desc"><strong>短按</strong>：和弦五度圈 ↻ ／ 視譜下一小節 ／ <strong>音程</strong>換下一題｜<strong>長按 0.6s</strong>：逆向切層</span>
                   </li>
                   <li class="pedal-key-row">
                     <span class="pedal-switch-badge">踩釘 D</span>
                     <kbd class="pedal-kbd">→</kbd>
-                    <span class="pedal-key-desc"><strong>短按</strong>：和弦循環弦組 ／ 視譜區間循環開關｜<strong>長按 0.6s</strong>：正向切層</span>
+                    <span class="pedal-key-desc"><strong>短按</strong>：和弦循環弦組 ／ 視譜區間循環 ／ <strong>音程</strong>切換三模式（看題→節拍→聽音）｜<strong>長按 0.6s</strong>：正向切層</span>
                   </li>
                 </ul>
               </section>
@@ -811,6 +836,10 @@
             </div>
           </article>
         </div>
+      </section>
+      <!-- 音程互動練習獨立模組舞台（src/interval-trainer/） -->
+      <section id="view-intervals" class="tab-view" aria-labelledby="tab-btn-intervals" hidden>
+        <div id="interval-trainer-mount" class="iv-mount"></div>
       </section>
     </main>
 
@@ -1313,5 +1342,6 @@
   <script src="./courses-classical.js" defer></script>
   <script src="./app.js" defer></script>
   <script type="module" src="./src/interval-timer/timer-bridge.js"></script>
+  <script type="module" src="./src/interval-trainer/interval-bridge.js"></script>
 </body>
 </html>

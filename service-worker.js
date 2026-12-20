@@ -1,6 +1,6 @@
 // Guitar Trainer iPad PWA - Network-First 離線可用 Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號（例如 v2.0 → v2.1 → v2.2）
-const CACHE_NAME = 'guitar-trainer-pwa-v2.37';
+const CACHE_NAME = 'guitar-trainer-pwa-v2.38';
 
 const PRECACHE_ASSETS = [
   './',
@@ -17,7 +17,12 @@ const PRECACHE_ASSETS = [
   './src/interval-timer/timer-storage.js',
   './src/interval-timer/timer-ui.js',
   './src/interval-timer/timer-style.css',
-  './src/interval-timer/timer-bridge.js'
+  './src/interval-timer/timer-bridge.js',
+  './src/interval-trainer/interval-engine.js',
+  './src/interval-trainer/interval-audio.js',
+  './src/interval-trainer/interval-ui.js',
+  './src/interval-trainer/interval-style.css',
+  './src/interval-trainer/interval-bridge.js'
 ];
 
 // 安裝階段：預先快取所有靜態資源並立即接管
