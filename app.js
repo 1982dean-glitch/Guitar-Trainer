@@ -7401,6 +7401,46 @@
     const elCourseCollapseAll = document.getElementById('hanon-course-collapse-all');
     let courseSearchQuery = '';
     let courseActiveUnit = 'ALL';
+    const FAVORITES_STORAGE_KEY = 'gt_hanon_favorites_v1';
+    const RECENT_STORAGE_KEY = 'gt_hanon_recent_v1';
+
+    function getFavoriteSet() {
+      try {
+        const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function toggleFavoriteCourse(id) {
+      const favs = getFavoriteSet();
+      if (favs.has(id)) favs.delete(id);
+      else favs.add(id);
+      try {
+        localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(Array.from(favs)));
+      } catch (_) {}
+      return favs.has(id);
+    }
+
+    function getRecentCourseIds() {
+      try {
+        const raw = localStorage.getItem(RECENT_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.slice(0, 5) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function recordRecentCourse(id) {
+      if (!id) return;
+      const next = [id, ...getRecentCourseIds().filter((x) => x !== id)].slice(0, 5);
+      try {
+        localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+      } catch (_) {}
+    }
     const elBtnLessonNotes = document.getElementById('btn-hanon-lesson-notes');
     const elLessonNotesCard = document.getElementById('hanon-lesson-notes-card');
     const elLessonNotesTitle = document.getElementById('hanon-lesson-notes-title');
@@ -9601,19 +9641,24 @@
         });
       }
 
+      const favSet = getFavoriteSet();
+      const recentIds = getRecentCourseIds();
+
       const buildCourseButton = (id, c) => {
         const isActive = id === activeExId;
+        const row = document.createElement('div');
+        row.className = 'hanon-course-item-row';
+        row.setAttribute('role', 'listitem');
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = isActive ? 'btn btn-primary is-active' : 'btn btn-secondary';
         btn.dataset.courseId = id;
-        btn.setAttribute('role', 'listitem');
         if (isActive) {
           btn.setAttribute('aria-current', 'true');
         }
         btn.style.justifyContent = 'space-between';
         btn.style.textAlign = 'left';
-        btn.style.width = '100%';
         btn.style.padding = '10px 14px';
 
         const leftSpan = document.createElement('span');
@@ -9638,6 +9683,7 @@
 
         btn.addEventListener('click', () => {
           stopPlay();
+          recordRecentCourse(id);
           const prevSig = StateStore.getState().metronome?.timeSignature;
           inputModule.dispatchAction('SET_HANON_EXERCISE', id);
           const nextSig = StateStore.getState().metronome?.timeSignature;
@@ -9646,7 +9692,25 @@
           }
           closePopover();
         });
-        return btn;
+        row.appendChild(btn);
+
+        if (safeBook === 'classical') {
+          const isFav = favSet.has(id);
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = isFav ? 'hanon-course-fav-btn is-fav' : 'hanon-course-fav-btn';
+          favBtn.textContent = isFav ? '★' : '☆';
+          favBtn.title = isFav ? '取消收藏' : '加入我的最愛';
+          favBtn.setAttribute('aria-pressed', String(isFav));
+          favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const nowFav = toggleFavoriteCourse(id);
+            showToast(nowFav ? `已加入我的最愛：${c.code || id}` : `已取消收藏：${c.code || id}`);
+            renderCourseList(activeExId, safeBook);
+          });
+          row.appendChild(favBtn);
+        }
+        return row;
       };
 
       elCourseList.innerHTML = '';
@@ -9655,8 +9719,11 @@
       if (elCourseToolbar) {
         elCourseToolbar.hidden = safeBook !== 'classical';
       }
+      if (elCourseUnitChips) {
+        elCourseUnitChips.hidden = safeBook !== 'classical';
+      }
       if (safeBook === 'classical') {
-        // Classical：三層可折疊階層結構（章節 → 單元 → 單首練習曲），支援搜尋與單元膠囊快速篩選
+        // Classical：寬版雙欄（左側垂直分類：我的最愛／最近練習／全部／各單元；右側搜尋＋可折疊清單）
         const allEntries = courseOrder
           .map((id, idx) => ({ id, c: coursesMap[id] || COURSE_META_FALLBACK[id], idx }))
           .filter((item) => Boolean(item.c))
@@ -9666,40 +9733,60 @@
             return oa - ob;
           });
 
-        // 動態產生單元／調性快速篩選膠囊
+        const favEntries = allEntries.filter(({ id }) => favSet.has(id));
+        const recentEntries = recentIds
+          .map((rid) => allEntries.find((item) => item.id === rid))
+          .filter(Boolean);
+
+        // 動態產生左側垂直分類欄
         if (elCourseUnitChips) {
           const unitCounts = new Map();
           allEntries.forEach(({ c }) => {
             const u = c.unit || '未分類單元';
             unitCounts.set(u, (unitCounts.get(u) || 0) + 1);
           });
-          if (courseActiveUnit !== 'ALL' && !unitCounts.has(courseActiveUnit)) {
+          if (!['ALL', 'FAV', 'RECENT'].includes(courseActiveUnit) && !unitCounts.has(courseActiveUnit)) {
             courseActiveUnit = 'ALL';
           }
           elCourseUnitChips.innerHTML = '';
           const chipFrag = document.createDocumentFragment();
-          const makeChip = (key, label) => {
+          const makeChip = (key, titleText, countNum) => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = courseActiveUnit === key ? 'hanon-course-chip is-active' : 'hanon-course-chip';
-            chip.textContent = label;
+            const lbl = document.createElement('span');
+            lbl.textContent = titleText;
+            const cnt = document.createElement('span');
+            cnt.style.opacity = '0.78';
+            cnt.style.fontSize = '12px';
+            cnt.textContent = String(countNum);
+            chip.appendChild(lbl);
+            chip.appendChild(cnt);
             chip.addEventListener('click', () => {
               courseActiveUnit = key;
               renderCourseList(activeExId, safeBook);
             });
             return chip;
           };
-          chipFrag.appendChild(makeChip('ALL', `全部 (${allEntries.length})`));
+          chipFrag.appendChild(makeChip('FAV', '⭐ 我的最愛', favEntries.length));
+          chipFrag.appendChild(makeChip('RECENT', '🕒 最近練習', recentEntries.length));
+          chipFrag.appendChild(makeChip('ALL', '📚 全部課程', allEntries.length));
+          const sep = document.createElement('div');
+          sep.className = 'hanon-course-sidebar-sep';
+          chipFrag.appendChild(sep);
           unitCounts.forEach((cnt, uName) => {
-            chipFrag.appendChild(makeChip(uName, `${uName} (${cnt})`));
+            chipFrag.appendChild(makeChip(uName, uName, cnt));
           });
           elCourseUnitChips.appendChild(chipFrag);
         }
 
         const q = courseSearchQuery.trim().toLowerCase();
-        const entries = allEntries.filter(({ id, c }) => {
+        const basePool = courseActiveUnit === 'FAV'
+          ? favEntries
+          : (courseActiveUnit === 'RECENT' ? recentEntries : allEntries);
+        const entries = basePool.filter(({ id, c }) => {
           const uName = c.unit || '未分類單元';
-          if (courseActiveUnit !== 'ALL' && uName !== courseActiveUnit) return false;
+          if (!['ALL', 'FAV', 'RECENT'].includes(courseActiveUnit) && uName !== courseActiveUnit) return false;
           if (!q) return true;
           const haystack = `${c.code || id} ${c.title || ''} ${uName} ${c.timeSignature || ''}`.toLowerCase();
           return haystack.includes(q);
@@ -9708,12 +9795,22 @@
         if (entries.length === 0) {
           const emptyMsg = document.createElement('p');
           emptyMsg.className = 'hanon-note-readout';
-          emptyMsg.style.padding = '16px 8px';
+          emptyMsg.style.padding = '24px 12px';
           emptyMsg.style.textAlign = 'center';
-          emptyMsg.textContent = q
-            ? `找不到符合「${courseSearchQuery.trim()}」的課程`
-            : `目前「${BOOK_LABELS[safeBook] || safeBook}」尚未匯入課程`;
+          if (q) {
+            emptyMsg.textContent = `找不到符合「${courseSearchQuery.trim()}」的課程`;
+          } else if (courseActiveUnit === 'FAV') {
+            emptyMsg.textContent = '目前尚未收藏任何課程，點擊曲目右側「☆」即可加入我的最愛';
+          } else if (courseActiveUnit === 'RECENT') {
+            emptyMsg.textContent = '尚無最近練習紀錄，點選任一課程後即會自動記錄最近 5 筆';
+          } else {
+            emptyMsg.textContent = `目前「${BOOK_LABELS[safeBook] || safeBook}」尚未匯入課程`;
+          }
           frag.appendChild(emptyMsg);
+        } else if (courseActiveUnit === 'FAV' || courseActiveUnit === 'RECENT') {
+          entries.forEach(({ id, c }) => {
+            frag.appendChild(buildCourseButton(id, c));
+          });
         } else {
         const chapterMap = new Map();
         entries.forEach(({ id, c }) => {
