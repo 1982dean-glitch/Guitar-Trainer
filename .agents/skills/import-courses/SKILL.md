@@ -77,3 +77,4 @@ description: >-
 2. 確認 JS 語法無誤（例如以 Node 或瀏覽器檢查無 syntax error）。
 3. 依專案規範執行 `git add`、`git commit` 並 `git push` 至 `main` 分支。
 4. 向使用者簡要回報：本次匯入的課程 `id`/`code`、更新後的總堂數、新的 `CACHE_NAME` 版號與 commit hash。
+5. **結案里程碑檢查哨（P.144）**：檢查本次匯入批次（檔名、`sourcePage` 或 `course-inbox/reports/`）是否已到達 **P.144**（本批古典吉他教材終點）；若已達 P.144，務必在回報結尾明顯提醒使用者進行「轉檔與原譜內容出入之全體課程統計及註解討論」。

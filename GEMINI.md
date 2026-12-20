@@ -33,3 +33,9 @@
 ## 5. Service Worker 快取同步規範
 - 每次修改 `index.html`、`style.css`、`app.js` 或任何靜態資源後，**必須同步遞增** `service-worker.js` 中的 `CACHE_NAME` 版號（例如由 `triads-pwa-v58` 遞增為 `triads-pwa-v59`），確保 iPad 離線快取能正確更新。
 - 新增或移除靜態檔案時，必須同步更新 `service-worker.js` 的預先快取陣列 `PRECACHE_ASSETS`。
+
+## 6. 專案里程碑提醒（待辦）
+- **古典吉他教材 P.144 結案統計與註解提醒**：當本批古典吉他教材轉錄至 **P.144** 全部結束（或使用者告知已轉完 P.144）時，務必主動提醒使用者執行以下動作：
+  1. 統計轉檔過程中「與原譜內容有出入」的全部課程（可掃描 `course-inbox/reports/` 內的調整／省略紀錄與 `courses-classical.js` 的 `lessonNotes`）。
+  2. 與使用者討論如何在介面或資料上進行正式備註與註解。
+  *(註：待完成此結案統計與討論後，即可將本待辦條目移除。)*
