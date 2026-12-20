@@ -7586,7 +7586,7 @@
       return node;
     }
 
-    // 精確計算高音譜表音位（含 B♯ / C♭ 與 F𝄪 重升等跨八度同音異名）
+    // 精確計算高音譜表音位（含 B♯ / C♭ 與 F𝄪 重升 / B𝄫 重降等跨八度同音異名）
     function midiToTrebleStaffStep(midi, noteName) {
       if (typeof noteName === 'string' && noteName.length > 0) {
         const letter = noteName.charAt(0).toUpperCase();
@@ -7594,6 +7594,7 @@
           const rest = noteName.slice(1);
           let accOffset = 0;
           if (rest.includes('𝄪') || rest.includes('##') || rest.includes('♯♯') || rest.includes('x')) accOffset = 2;
+          else if (rest.includes('𝄫') || rest.includes('bb') || rest.includes('♭♭')) accOffset = -2;
           else if (rest.includes('♯') || rest.includes('#')) accOffset = 1;
           else if (rest.includes('♭') || rest.includes('b')) accOffset = -1;
           const naturalWrittenMidi = (midi + 12) - accOffset;
@@ -7611,6 +7612,7 @@
       if (!rawAcc) return '';
       const s = String(rawAcc).trim();
       if (s === '𝄪' || s === '##' || s === '♯♯' || s === 'x') return '𝄪';
+      if (s === '𝄫' || s === 'bb' || s === '♭♭') return '𝄫';
       if (s === '#' || s === '♯') return '♯';
       if (s === 'b' || s === '♭') return '♭';
       if (s === '♮') return '♮';
@@ -7621,7 +7623,7 @@
       if (typeof pitchStr !== 'string' || !pitchStr.trim()) {
         return { noteName: '', accidental: '', pitchLabel: '' };
       }
-      const m = pitchStr.trim().match(/^([A-Ga-g])(##|♯♯|𝄪|x|[#♯b♭])?(-?\d+)?$/u);
+      const m = pitchStr.trim().match(/^([A-Ga-g])(##|♯♯|𝄪|x|bb|♭♭|𝄫|[#♯b♭])?(-?\d+)?$/u);
       if (!m) {
         return { noteName: pitchStr.trim(), accidental: '', pitchLabel: pitchStr.trim() };
       }
@@ -7636,18 +7638,19 @@
 
     function pitchStringToMidi(pitchStr) {
       if (typeof pitchStr !== 'string' || !pitchStr.trim()) return null;
-      const m = pitchStr.trim().match(/^([A-Ga-g])(##|♯♯|𝄪|x|[#♯b♭])?(-?\d+)$/u);
+      const m = pitchStr.trim().match(/^([A-Ga-g])(##|♯♯|𝄪|x|bb|♭♭|𝄫|[#♯b♭])?(-?\d+)$/u);
       if (!m) return null;
       const semiMap = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
       let semi = semiMap[m[1].toUpperCase()];
       const acc = normalizeAccidentalSymbol(m[2] || '');
       if (acc === '𝄪') semi += 2;
+      else if (acc === '𝄫') semi -= 2;
       else if (acc === '♯') semi += 1;
       else if (acc === '♭') semi -= 1;
       return (Number(m[3]) + 1) * 12 + semi;
     }
 
-    // 跨平台 SVG 臨時記號渲染（重升記號 𝄪 採向量繪製，避免系統字型缺字）
+    // 跨平台 SVG 臨時記號渲染（重升記號 𝄪 與重降記號 𝄫 採向量／雙符號繪製，避免系統字型缺字）
     function appendAccidentalSvg(parent, rawAcc, x, y, color, fontSize = 12, className = 'hanon-acc') {
       const acc = normalizeAccidentalSymbol(rawAcc);
       if (!acc) return;
@@ -7667,6 +7670,25 @@
           g.appendChild(createSvg('circle', {
             cx: x + dx, cy: y + dy, r: 1.05 * scale, fill: color
           }));
+        });
+        parent.appendChild(g);
+        return;
+      }
+      if (acc === '𝄫') {
+        const scale = fontSize / 12;
+        const offset = 2.6 * scale;
+        const subSize = fontSize * 0.94;
+        const g = createSvg('g', { class: className });
+        [-offset, offset].forEach((dx) => {
+          const fl = createSvg('text', {
+            x: x + dx, y: y + (subSize * 0.33),
+            'text-anchor': 'middle',
+            fill: color,
+            'font-size': subSize,
+            'font-weight': 700
+          });
+          fl.textContent = '♭';
+          g.appendChild(fl);
         });
         parent.appendChild(g);
         return;
@@ -9205,7 +9227,8 @@
           }
 
           if (nt.accidental) {
-            appendAccidentalSvg(hitGroup, nt.accidental, noteCx - 9.5, cy, theme.accidental, 12, 'hanon-acc');
+            const accX = nt.accidental === '𝄫' ? noteCx - 11.2 : noteCx - 9.5;
+            appendAccidentalSvg(hitGroup, nt.accidental, accX, cy, theme.accidental, 12, 'hanon-acc');
           }
 
           if (nt.isHarmonic && nt.harmonic?.type === 'artificial') {

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.10.json",
-  "title": "Guitar Trainer Course Delivery Schema (v1.10)",
-  "description": "正式課程 JSON 交付規格，支援自然泛音與八度人工泛音 (harmonic: natural|artificial)、2/2 (alla breve)・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍、重升記號 (𝄪/##/x)、四聲部獨立節奏 (voice: 1..4)、三種裝飾音 (ornament: grace/trill/mordent)、記譜與發聲分離 (playDuration)、ticksPerQuarter (4|12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與批次交付檔。",
+  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.11.json",
+  "title": "Guitar Trainer Course Delivery Schema (v1.11)",
+  "description": "正式課程 JSON 交付規格，支援自然泛音與八度人工泛音 (harmonic: natural|artificial)、2/2 (alla breve)・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍、重升記號 (𝄪/##/x) 與重降記號 (𝄫/bb)、四聲部獨立節奏 (voice: 1..4)、三種裝飾音 (ornament: grace/trill/mordent)、記譜與發聲分離 (playDuration)、ticksPerQuarter (4|12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與批次交付檔。",
   "oneOf": [
     { "$ref": "#/$defs/ClassicalCourse" },
     { "$ref": "#/$defs/HanonCourse" },
@@ -12,8 +12,8 @@
   "$defs": {
     "PitchString": {
       "type": "string",
-      "pattern": "^[A-Ga-g](##|♯♯|𝄪|x|[#♯b♭])?-?[0-9]+$",
-      "description": "吉他實際發聲音高（Sounding Pitch），保留原譜音名拼音，含重升記號，如 E4、C#4、Bb3、C3、F𝄪4、F##4。"
+      "pattern": "^[A-Ga-g](##|♯♯|𝄪|x|bb|♭♭|𝄫|[#♯b♭])?-?[0-9]+$",
+      "description": "吉他實際發聲音高（Sounding Pitch），保留原譜音名拼音，含重升與重降記號，如 E4、C#4、Bb3、C3、F𝄪4、B𝄫2、B𝄫3（正式格式建議使用 𝄪／𝄫，亦相容 ASCII ##／bb）。"
     },
     "SupportedDurationTicks4": {
       "type": "integer",
@@ -43,7 +43,7 @@
         "fret": { "type": "integer", "minimum": 0, "maximum": 22 },
         "pitch": { "$ref": "#/$defs/PitchString" },
         "noteName": { "type": "string" },
-        "accidental": { "type": "string", "enum": ["", "#", "♯", "b", "♭", "♮", "𝄪", "##", "x"] },
+        "accidental": { "type": "string", "enum": ["", "#", "♯", "b", "♭", "♮", "𝄪", "##", "x", "𝄫", "bb"] },
         "rh": { "type": "string", "enum": ["p", "i", "m", "a"] },
         "lh": { "type": "string", "enum": ["0", "1", "2", "3", "4"] }
       },
@@ -115,7 +115,7 @@
         "fret": { "type": "integer", "minimum": 0, "maximum": 22 },
         "pitch": { "$ref": "#/$defs/PitchString" },
         "noteName": { "type": "string" },
-        "accidental": { "type": "string", "enum": ["", "#", "♯", "b", "♭", "♮", "𝄪", "##", "x"] },
+        "accidental": { "type": "string", "enum": ["", "#", "♯", "b", "♭", "♮", "𝄪", "##", "x", "𝄫", "bb"] },
         "tieToNext": { "type": "boolean" },
         "tuplet": { "$ref": "#/$defs/TupletInfo" },
         "ornament": { "$ref": "#/$defs/OrnamentInfo" },
@@ -281,7 +281,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "classical" },
         "generatedAt": { "type": "string", "minLength": 1 },
@@ -297,7 +297,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "hanon" },
         "generatedAt": { "type": "string", "minLength": 1 },
