@@ -90,6 +90,18 @@ def validate_course(course: dict, existing_ids: set[str]) -> list[str]:
         voice = ev.get("voice")
         if voice is not None and voice not in (1, 2, 3, 4):
             errors.append(f"[{cid}] events[{idx}] voice={voice} 超出 1–4 範圍")
+        arp = ev.get("arpeggio")
+        if arp is not None:
+            if not isinstance(arp, dict):
+                errors.append(f"[{cid}] events[{idx}] arpeggio 必須為物件")
+            else:
+                direction = arp.get("direction", "up")
+                if direction not in ("up", "down"):
+                    errors.append(f"[{cid}] events[{idx}] arpeggio.direction 不合法：{direction}")
+                if "arrow" in arp and not isinstance(arp["arrow"], bool):
+                    errors.append(f"[{cid}] events[{idx}] arpeggio.arrow 必須為布林值")
+                if "groupId" in arp and (not isinstance(arp["groupId"], str) or not arp["groupId"].strip()):
+                    errors.append(f"[{cid}] events[{idx}] arpeggio.groupId 必須為非空字串")
 
     return errors
 

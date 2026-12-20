@@ -7773,6 +7773,17 @@
       return null;
     }
 
+    function normalizeArpeggio(rawArp) {
+      if (!rawArp) return null;
+      if (rawArp === true) return { direction: 'up', arrow: false, groupId: '' };
+      if (typeof rawArp !== 'object') return null;
+      const dirRaw = String(rawArp.direction || 'up').trim().toLowerCase();
+      const direction = dirRaw === 'down' ? 'down' : 'up';
+      const arrow = rawArp.arrow !== undefined ? Boolean(rawArp.arrow) : (direction === 'down');
+      const groupId = rawArp.groupId != null ? String(rawArp.groupId).trim() : '';
+      return { direction, arrow, groupId };
+    }
+
     /**
      * 向下相容轉接器：將新版 `events[]`（支援弱起拍、多聲部、連結線、休止符、裝飾音）
      * 或舊版 `bars[]` 統一正規化為內部渲染與播放管線使用的小節陣列。
@@ -7830,6 +7841,7 @@
           const rawVoice = Number(ev.voice);
           const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 || rawVoice === 4 ? rawVoice : null;
           const ornament = !isRest ? normalizeOrnament(ev.ornament) : null;
+          const arpeggio = !isRest ? normalizeArpeggio(ev.arpeggio) : null;
           if (ornament) {
             if (ornament.type === 'grace') {
               ornament.notes.forEach((gn) => {
@@ -7897,6 +7909,7 @@
             startTickInBar,
             tuplet,
             ornament,
+            arpeggio,
             harmonic,
             writtenPitch: ev.pitch || '',
             noteName: ev.noteName || parsed.noteName || '',
@@ -8042,6 +8055,7 @@
           const rawVoice = Number(rawNt.voice);
           const voice = rawVoice === 1 || rawVoice === 2 || rawVoice === 3 || rawVoice === 4 ? rawVoice : null;
           const ornament = !rawNt.isRest && rawNt.ornament ? (rawNt.ornament.type ? rawNt.ornament : normalizeOrnament(rawNt.ornament)) : null;
+          const arpeggio = !rawNt.isRest && rawNt.arpeggio ? normalizeArpeggio(rawNt.arpeggio) : null;
           if (!hasExplicitTick) {
             tickCursor = endTickInBar;
           } else if (endTickInBar > tickCursor) {
@@ -8118,6 +8132,7 @@
             circledString: rawNt.circledString !== undefined ? rawNt.circledString : null,
             tuplet: rawNt.tuplet || null,
             ornament,
+            arpeggio,
             harmonic,
             isHarmonic: Boolean(harmonic),
             tieToNext: Boolean(rawNt.tieToNext),
@@ -9525,6 +9540,74 @@
           });
           svg.appendChild(hitGroup);
           });
+
+          // 繪製小節內琶音線（Arpeggiation）：垂直波浪線 + 選配方向箭頭
+          const arpeggioGroups = new Map();
+          bar.notes.forEach((nt) => {
+            if (nt.isRest || !nt.arpeggio) return;
+            const gKey = `${nt.startTickInBar}::${nt.arpeggio.groupId || 'default'}`;
+            if (!arpeggioGroups.has(gKey)) arpeggioGroups.set(gKey, []);
+            arpeggioGroups.get(gKey).push(nt);
+          });
+          arpeggioGroups.forEach((grp) => {
+            if (grp.length < 2) return;
+            const arpMeta = grp[0].arpeggio;
+            const steps = grp.map((n) => n.step);
+            const minStep = Math.min(...steps);
+            const maxStep = Math.max(...steps);
+            const topY = getStaffY(maxStep) - 5;
+            const bottomY = getStaffY(minStep) + 5;
+            const spanY = Math.max(12, bottomY - topY);
+
+            const cxBase = leftX + grp[0].startTickInBar * tickW + tickW / 2;
+            const minNoteX = Math.min(...grp.map((n) => cxBase + (n.noteheadDx || 0)));
+            const hasAcc = grp.some((n) => Boolean(n.accidental));
+            const hasWideAcc = grp.some((n) => n.accidental === '𝄫' || n.accidental === '𝄪');
+            const arpX = minNoteX - (hasWideAcc ? 21.5 : (hasAcc ? 18.5 : 11.5));
+
+            const halfWave = 3.5;
+            const amp = 2.1;
+            const segCount = Math.max(3, Math.round(spanY / halfWave));
+            const actualStep = spanY / segCount;
+            let pathD = `M ${arpX} ${topY}`;
+            for (let i = 0; i < segCount; i++) {
+              const y1 = topY + i * actualStep;
+              const y2 = y1 + actualStep;
+              const midY = (y1 + y2) / 2;
+              const dir = i % 2 === 0 ? -1 : 1;
+              pathD += ` Q ${arpX + dir * amp} ${midY} ${arpX} ${y2}`;
+            }
+            const arpColor = theme.stem || '#cbd5e1';
+            svg.appendChild(createSvg('path', {
+              class: 'hanon-arpeggio-wave',
+              d: pathD,
+              fill: 'none',
+              stroke: arpColor,
+              'stroke-width': 1.35,
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round'
+            }));
+
+            if (arpMeta.arrow) {
+              if (arpMeta.direction === 'down') {
+                const tipY = bottomY + 3.8;
+                const baseY = bottomY - 1.2;
+                svg.appendChild(createSvg('polygon', {
+                  class: 'hanon-arpeggio-arrow',
+                  points: `${arpX},${tipY} ${arpX - 3},${baseY} ${arpX + 3},${baseY}`,
+                  fill: arpColor
+                }));
+              } else {
+                const tipY = topY - 3.8;
+                const baseY = topY + 1.2;
+                svg.appendChild(createSvg('polygon', {
+                  class: 'hanon-arpeggio-arrow',
+                  points: `${arpX},${tipY} ${arpX - 3},${baseY} ${arpX + 3},${baseY}`,
+                  fill: arpColor
+                }));
+              }
+            }
+          });
         });
 
         card.appendChild(svg);
@@ -9797,6 +9880,45 @@
 
       const fallbackSec = Math.max(0.28, (totalMs / 1000) * 0.94);
       MetronomeEngine.playHanonPluck(hitNote.midi, fallbackSec, pluckOpt);
+    }
+
+    function scheduleArpeggioGroup(groupItems, liveTickMs, state, fromUserGesture = false) {
+      if (!Array.isArray(groupItems) || groupItems.length === 0) return;
+      if (groupItems.length === 1 || !groupItems[0].hitNote.arpeggio) {
+        groupItems.forEach(({ hitNote, totalPlayTicks }) => {
+          scheduleOrnamentedPluck(hitNote, totalPlayTicks, liveTickMs, state, fromUserGesture);
+        });
+        return;
+      }
+
+      const direction = groupItems[0].hitNote.arpeggio.direction || 'up';
+      const sorted = [...groupItems].sort((a, b) => {
+        if (direction === 'down') {
+          return (b.hitNote.midi - a.hitNote.midi) || (a.hitNote.s - b.hitNote.s);
+        }
+        return (a.hitNote.midi - b.hitNote.midi) || (b.hitNote.s - a.hitNote.s);
+      });
+
+      const minPlayTicks = Math.min(...sorted.map((item) => item.totalPlayTicks));
+      const minPlayMs = Math.max(80, minPlayTicks * liveTickMs);
+      const maxSpanMs = Math.min(180, minPlayMs * 0.45);
+      const stepDelayMs = Math.min(34, maxSpanMs / Math.max(1, sorted.length - 1));
+      const safeTickMs = Math.max(1, liveTickMs);
+
+      sorted.forEach(({ hitNote, totalPlayTicks }, idx) => {
+        const delayMs = idx * stepDelayMs;
+        const remPlayTicks = Math.max(0.5, totalPlayTicks - (delayMs / safeTickMs));
+        if (idx === 0 || delayMs < 1) {
+          scheduleOrnamentedPluck(hitNote, remPlayTicks, liveTickMs, state, fromUserGesture);
+        } else {
+          const tid = setTimeout(() => {
+            activeOrnamentTimers.delete(tid);
+            if (!isHanonPlaying) return;
+            scheduleOrnamentedPluck(hitNote, remPlayTicks, liveTickMs, StateStore.getState(), false);
+          }, Math.round(delayMs));
+          activeOrnamentTimers.add(tid);
+        }
+      });
     }
 
     function renderCourseList(activeExId, bookId = 'hanon') {
@@ -10514,10 +10636,25 @@
               mergedPlucks.set(pluckKey, { hitNote, totalPlayTicks });
             }
           });
-          mergedPlucks.forEach(({ hitNote, totalPlayTicks }) => {
-            const liveBpm = StateStore.getState().metronome?.bpm || curBpm || 72;
-            const liveTickMs = (60 / liveBpm / tpb) * 1000;
+          const liveBpm = StateStore.getState().metronome?.bpm || curBpm || 72;
+          const liveTickMs = (60 / liveBpm / tpb) * 1000;
+          const arpBuckets = new Map();
+          const immediatePlucks = [];
+          mergedPlucks.forEach((item) => {
+            const arp = item.hitNote.arpeggio;
+            if (arp) {
+              const key = `${currentTickInBar}::${arp.groupId || 'default'}`;
+              if (!arpBuckets.has(key)) arpBuckets.set(key, []);
+              arpBuckets.get(key).push(item);
+            } else {
+              immediatePlucks.push(item);
+            }
+          });
+          immediatePlucks.forEach(({ hitNote, totalPlayTicks }) => {
             scheduleOrnamentedPluck(hitNote, totalPlayTicks, liveTickMs, state, false);
+          });
+          arpBuckets.forEach((grp) => {
+            scheduleArpeggioGroup(grp, liveTickMs, state, false);
           });
         }
 

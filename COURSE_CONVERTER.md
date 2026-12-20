@@ -1,10 +1,11 @@
 # Guitar Trainer 課程轉錄與 JSON 交付規範（COURSE_CONVERTER.md）
 
-- **規範版本**：`v1.11`
+- **規範版本**：`v1.12`
 - **更新日期**：`2026-12-20`
-- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.11）
+- **正式 JSON Schema**：[doc/course-schema.json](./doc/course-schema.json)（Draft 2020-12，v1.12）
 - **適用對象**：Codex（課程轉錄與 JSON 產出端）與 Antigravity（主程式開發與匯入發布端）
 - **修訂摘要**：
+  - `v1.12 (2026-12-20)`：正式新增 **琶音線（Arpeggiation，`arpeggio`）** 支援——支援同小節同拍和弦（含跨聲部齊奏）標記為同一琶音組；未標箭頭預設為 `"direction": "up"`（由低音到高音、純垂直波浪線），`"down"` 由高音到低音並於底端顯示向下箭頭（亦可用 `arrow: true/false` 顯式控制）；播放時於同一拍內依序短延遲觸發，嚴格限制總展開時間不超出和弦有效發聲區間且零偏移後續拍點與節拍器；新增範例 24。
   - `v1.11 (2026-12-20)`：正式新增 **重降記號（Double Flat，`𝄫`／`bb`）** 支援——**正式交付格式統一使用 `𝄫`**（如 `pitch: "B𝄫2"`、`pitch: "B𝄫3"`、`accidental: "𝄫"`），引擎與 Schema 亦向下相容 ASCII 寫法（`Bbb2`、`Bbb3`、`accidental: "bb"`）；五線譜保留原音名音位（如 `B`）並以跨平台雙降 SVG 繪製 `𝄫`，發聲按自然音降兩個半音計算（`B𝄫2` = A2 / MIDI 45，`B𝄫3` = A3 / MIDI 57），完整支援同小節內由重降改為單降、再還原之顯示與播放；新增範例 23。
   - `v1.9 (2026-12-20)`：正式新增 **自然泛音（Natural Harmonics，`harmonic`）** 支援——保留原譜記譜音高（`pitch`）、弦號（`string`）與輕觸格（`fret` / `touchFret`），並以 `harmonic.soundingPitch` 控制實際發聲 MIDI（如第 6 弦輕觸 12 格發音 `E3`）；五線譜繪製菱形符頭 `◇`、指板提示輕觸格位 `◇`；同時明訂「無拍號表例」以 `4/4` 等距格呈現之規則，新增範例 21。
   - `v1.8 (2026-12-20)`：正式新增 **2/2 拍（alla breve / 割拍記號）** 與 **重升記號（`𝄪` / `##` / `x`）**——`2/2` 以二分音符為主拍（`TPQ=4` 每主拍 8／每小節 16 ticks，`TPQ=12` 每主拍 24／每小節 48 ticks），譜面顯示割拍記號，節拍器與速度依二分音符計算並完整支援弱起拍與不完整尾小節；重升記號保留原譜音名拼音（如 `F𝄪4` 繪於 F 音位並以跨平台向量繪製 `𝄪`，發聲 MIDI 同 G4）；新增範例 19（2/2 拍）、範例 20（重升記號）。
@@ -71,16 +72,21 @@
 - **還原記號（`accidental: "♮"`）、重升記號（`accidental: "𝄪"`）與重降記號（`accidental: "𝄫"`）**：
   - 完整支援同小節內先升降／重升／重降、再單升單降或還原之顯示：`pitch` 須保留原譜拼音（如 `"F𝄪4"`／`"B𝄫3"`，亦相容 ASCII `"F##4"`／`"Bbb3"`，**正式交付格式請統一使用 `𝄪` 與 `𝄫`**；同小節改為單升／單降時填 `"F#4"`＋`"♯"` 或 `"Bb3"`＋`"♭"`，還原時填 `"F4"`／`"B3"`＋`"accidental": "♮"`）。
   - 重升記號發聲 MIDI 為自然音 `+2` 半音（例：`F𝄪4` = MIDI 67，與 `G4` 同音高，對應 1 弦 3 格）；重降記號發聲 MIDI 為自然音 `-2` 半音（例：`B𝄫2` = MIDI 45 與 `A2` 同音高，對應 5 弦 0 格；`B𝄫3` = MIDI 57 與 `A3` 同音高，對應 3 弦 2 格）。五線譜音符頭精準繪製於原字母音位並於左側以跨平台向量／雙符號繪製 `𝄪` 或 `𝄫`。
+- **琶音線（`arpeggio`）**：
+  - 欄位寫法：於 `ClassicalNoteEvent` 加入 `"arpeggio": { "direction": "up" | "down", "arrow"?: boolean, "groupId"?: string }`（若無特別選項可簡寫為 `{}`）。
+  - **未標箭頭的預設方向**：未指定 `direction`（或僅設 `{}`／`{ "direction": "up" }`）時，預設為 **`"up"`（由低音到高音）** 且不繪製箭頭（純垂直波浪線）；設 `"direction": "down"` 時由高音到低音，並預設於波浪線底端繪製向下箭頭（若需顯示向上箭頭可設 `{ "direction": "up", "arrow": true }`）。
+  - **跨聲部和弦標記方式**：同一小節、同一 `tick` 欲參與同一個琶音組的各聲部事件（例如 `voice: 1` 的高音群與 `voice: 3` 的低音），**各自加上相同的 `arpeggio` 物件**即可；省略 `groupId` 時同拍所有具 `arpeggio` 的音符會自動合併為同一組，若不參與琶音的聲部則不加 `arpeggio`（若同拍需拆兩組，可指定不同 `groupId`）。
+  - **時值與節拍器邊界**：各音符保留原本 `tick`、`duration`、`playDuration` 與休止符不變；播放時僅在該拍內產生短延遲撥奏（單步 `<= 34ms`、總展開不超過最短有效發聲的 `45%` 且上限 `180ms`），絕不影響後續音符、他聲部或節拍器拍點。
 
-### 2. 五級能力與轉錄處理分類（v1.8 正式授權表）
+### 2. 五級能力與轉錄處理分類（v1.12 正式授權表）
 
 | 分類 | 項目 | 規則與做法 |
 |---|---|---|
-| **① 現行引擎已支援** | **2/2・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**四聲部獨立節奏（`voice: 1\|2\|3\|4`）與聲部交錯**、**三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**、**重升記號（`𝄪`／`##`／`x`）與重降記號（`𝄫`／`bb`）**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭/𝄪/𝄫`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
+| **① 現行引擎已支援** | **2/2・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍**、0～22 格、`ticksPerQuarter`（`4`｜`12`）、**三連音（`tuplet: 3:2`）**、**四聲部獨立節奏（`voice: 1\|2\|3\|4`）與聲部交錯**、**三種裝飾音（`ornament`：`grace` 倚音、`trill` 顫音、`mordent` 波音）**、**琶音線（`arpeggio`：上行／下行／跨聲部）**、**重升記號（`𝄪`／`##`／`x`）與重降記號（`𝄫`／`bb`）**、**跨聲部獨立休止符與跨小節連結線**、**同弦提前消音（`playDuration`）與跨聲部同弦同音合併發聲**、`pickupTicks`、`endingTicks`、`♮/♯/♭/𝄪/𝄫`、和弦齊奏、`rh`/`lh`/`chord`/`circledString`/`lessonNotes` | 依 Schema 直接轉錄交付至 `ready/` |
 | **② Codex 可直接轉換處理（已授權）** | 1. **重複前一小節 `%`**<br>2. **和弦重複斜線 `／`**<br>3. **第一／第二結尾（1st & 2nd Endings）**<br>4. **D.C. al Fine** | Codex 直接展開為實際演奏順序與完整事件（第一結尾接弱起拍可自然合併成滿拍小節）；於 `report-<batchId>.json` 記錄展開小節對照即可，不需逐次請示 |
 | **③ 需使用者授權才能轉換** | 1. **原譜未標示弦格且有多種合理把位**<br>2. **省略原譜多聲部休止符**（註：v1.5+ 已支援用 `voice` 保留多聲部休止符，應優先完整保留，僅於使用者明確指示省略時才省略）<br>3. **使用 `playDuration` 縮短實際發聲時間**（僅於核對原譜確認無合理替代弦格、且符合本規範第 二.3 節同弦重疊處理原則或獲使用者授權時使用，並須於報告列明位置） | 未獲授權且無法依原譜確定者先放 `pending/`；符合授權條件者於 `report-<batchId>.json` 記錄 `authorizedOverrides` 與 `earlyMutePositions` |
 | **④ 必須暫緩交付（放 `pending/`）** | 1. 琴格 23～24 格<br>2. 非常規拍號（如 `5/4`、`7/8` 等未列於 Schema 者）<br>3. 五連音／七連音等非整數 ticks<br>4. 同一時間、同一條弦出現**不同音高**（物理上無法演奏之錯誤） | 一律放入 `course-inbox/pending/` 並於報告說明原因，嚴禁放入 `ready/` |
-| **⑤ 未來預計支援** | 原生反覆記號（Repeat / 1st-2nd Ending）、獨立圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）、迴音（Turn）與琶音線 | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
+| **⑤ 未來預計支援** | 原生反覆記號（Repeat / 1st-2nd Ending）、獨立圓滑線（Slur / H / P）、力度記號（`p/mf/f`）、保持按弦記號（`×----`）、延長記號（Fermata）與迴音（Turn） | 力度、保持按弦記號等目前僅寫入 `lessonNotes` 與 `omittedNotations`（注意力度 `p` 不可混入右手拇指 `rh: "p"`） |
 
 ### 3. 四聲部獨立節奏（`voice`）、裝飾音（`ornament`）與同弦提前消音（`playDuration`）（v1.7 更新）
 - **四聲部獨立節奏（`voice: 1 | 2 | 3 | 4`）**：
@@ -968,6 +974,37 @@
     { "bar": 1, "tick": 0,  "duration": 4, "string": 3, "fret": 2, "pitch": "B𝄫3", "accidental": "𝄫", "voice": 1, "rh": "i", "lh": "2" },
     { "bar": 1, "tick": 4,  "duration": 4, "string": 3, "fret": 3, "pitch": "B♭3", "accidental": "♭", "voice": 1, "rh": "m", "lh": "3" },
     { "bar": 1, "tick": 8,  "duration": 8, "string": 2, "fret": 0, "pitch": "B3",  "accidental": "♮", "voice": 1, "rh": "a" }
+  ]
+}
+```
+
+### 範例 24：Classical 琶音線 `arpeggio`（跨聲部上行預設 ＋ 下行箭頭範例）
+```json
+{
+  "id": "cl-ex-arpeggio",
+  "book": "classical",
+  "chapter": "DP",
+  "unit": "琶音線（Arpeggiation）",
+  "order": 124,
+  "code": "DP-ARP",
+  "title": "跨聲部雙向琶音線範例（A 大調 3/4 拍）",
+  "description": "第 1 小節第 1 拍示範跨 voice 1/3 未標箭頭之預設上行琶音（E2 → G#3 → B3）；第 2 小節第 1 拍示範下行琶音（A4 → E4 → C#4 → A2）與後續拍點不偏移。",
+  "tempoHint": "♩=60~80",
+  "timeSignature": "3/4",
+  "bpm": 72,
+  "tonicPc": 9,
+  "events": [
+    { "bar": 1, "tick": 0, "duration": 8, "string": 6, "fret": 0, "pitch": "E2",  "voice": 3, "rh": "p", "arpeggio": { "direction": "up", "groupId": "b1-p1" } },
+    { "bar": 1, "tick": 0, "duration": 8, "string": 3, "fret": 1, "pitch": "G#3", "accidental": "♯", "voice": 1, "rh": "i", "lh": "1", "arpeggio": { "direction": "up", "groupId": "b1-p1" } },
+    { "bar": 1, "tick": 0, "duration": 8, "string": 2, "fret": 0, "pitch": "B3",  "voice": 1, "rh": "m", "arpeggio": { "direction": "up", "groupId": "b1-p1" } },
+    { "bar": 1, "tick": 8, "duration": 4, "string": 1, "fret": 2, "pitch": "F#4", "accidental": "♯", "voice": 1, "rh": "a", "lh": "2" },
+    { "bar": 1, "tick": 8, "duration": 4, "isRest": true, "voice": 3 },
+    { "bar": 2, "tick": 0, "duration": 8, "string": 5, "fret": 0, "pitch": "A2",  "voice": 3, "rh": "p", "arpeggio": { "direction": "down", "groupId": "b2-p1" } },
+    { "bar": 2, "tick": 0, "duration": 8, "string": 2, "fret": 2, "pitch": "C#4", "accidental": "♯", "voice": 1, "rh": "i", "lh": "2", "arpeggio": { "direction": "down", "groupId": "b2-p1" } },
+    { "bar": 2, "tick": 0, "duration": 8, "string": 1, "fret": 0, "pitch": "E4",  "voice": 1, "rh": "m", "arpeggio": { "direction": "down", "groupId": "b2-p1" } },
+    { "bar": 2, "tick": 0, "duration": 8, "string": 1, "fret": 5, "pitch": "A4",  "voice": 1, "rh": "a", "lh": "4", "arpeggio": { "direction": "down", "groupId": "b2-p1" } },
+    { "bar": 2, "tick": 8, "duration": 4, "string": 1, "fret": 0, "pitch": "E4",  "voice": 1, "rh": "m" },
+    { "bar": 2, "tick": 8, "duration": 4, "isRest": true, "voice": 3 }
   ]
 }
 ```

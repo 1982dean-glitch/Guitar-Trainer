@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.11.json",
-  "title": "Guitar Trainer Course Delivery Schema (v1.11)",
-  "description": "正式課程 JSON 交付規格，支援自然泛音與八度人工泛音 (harmonic: natural|artificial)、2/2 (alla breve)・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍、重升記號 (𝄪/##/x) 與重降記號 (𝄫/bb)、四聲部獨立節奏 (voice: 1..4)、三種裝飾音 (ornament: grace/trill/mordent)、記譜與發聲分離 (playDuration)、ticksPerQuarter (4|12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與批次交付檔。",
+  "$id": "https://guitar-trainer.local/schemas/course-schema-v1.12.json",
+  "title": "Guitar Trainer Course Delivery Schema (v1.12)",
+  "description": "正式課程 JSON 交付規格，支援琶音線 (arpeggio)、自然泛音與八度人工泛音 (harmonic: natural|artificial)、2/2 (alla breve)・2/4・3/4・4/4・3/8・6/8・9/8・12/8 拍、重升記號 (𝄪/##/x) 與重降記號 (𝄫/bb)、四聲部獨立節奏 (voice: 1..4)、三種裝飾音 (ornament: grace/trill/mordent)、記譜與發聲分離 (playDuration)、ticksPerQuarter (4|12)、三連音 tuplet 標記、Classical 單曲、Hanon 單曲與批次交付檔。",
   "oneOf": [
     { "$ref": "#/$defs/ClassicalCourse" },
     { "$ref": "#/$defs/HanonCourse" },
@@ -101,6 +101,27 @@
       },
       "additionalProperties": false
     },
+    "ArpeggioInfo": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["up", "down"],
+          "default": "up",
+          "description": "琶音撥奏方向：up=由低音到高音（未標箭頭之預設方向）、down=由高音到低音。"
+        },
+        "arrow": {
+          "type": "boolean",
+          "description": "選填。是否於波浪線端點繪製方向箭頭；省略時 down 預設為 true（底端向下箭頭）、up 預設為 false（純波浪線）。"
+        },
+        "groupId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "選填。跨聲部或同拍分組識別碼；同一小節同 tick 若只有一組琶音可省略（自動合併），需拆組或排除特定聲部時可指定。"
+        }
+      },
+      "additionalProperties": false
+    },
     "ClassicalNoteEvent": {
       "type": "object",
       "required": ["bar", "tick", "duration", "string", "fret", "pitch"],
@@ -119,6 +140,7 @@
         "tieToNext": { "type": "boolean" },
         "tuplet": { "$ref": "#/$defs/TupletInfo" },
         "ornament": { "$ref": "#/$defs/OrnamentInfo" },
+        "arpeggio": { "$ref": "#/$defs/ArpeggioInfo" },
         "harmonic": { "$ref": "#/$defs/HarmonicInfo" },
         "rh": { "type": "string", "enum": ["p", "i", "m", "a"] },
         "lh": { "type": "string", "enum": ["0", "1", "2", "3", "4"] },
@@ -139,6 +161,7 @@
         "isRest": { "const": true },
         "tuplet": { "$ref": "#/$defs/TupletInfo" },
         "ornament": { "$ref": "#/$defs/OrnamentInfo" },
+        "arpeggio": { "$ref": "#/$defs/ArpeggioInfo" },
         "harmonic": { "$ref": "#/$defs/HarmonicInfo" },
         "chord": { "type": "string" }
       },
@@ -281,7 +304,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "1.12"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "classical" },
         "generatedAt": { "type": "string", "minLength": 1 },
@@ -297,7 +320,7 @@
       "type": "object",
       "required": ["schemaVersion", "batchId", "book", "generatedAt", "courses"],
       "properties": {
-        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"] },
+        "schemaVersion": { "enum": ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11", "1.12"] },
         "batchId": { "type": "string", "minLength": 1 },
         "book": { "const": "hanon" },
         "generatedAt": { "type": "string", "minLength": 1 },
