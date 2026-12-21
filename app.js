@@ -7134,6 +7134,28 @@
         cyclePedalLayer(1);
       };
 
+      // 全站防失焦保護：當已點擊「🦶 接踏板」時，點擊按鈕／指板／譜面音符等互動元件不搶走踏板接收焦點
+      const handlePedalKeepFocusPointerDown = (e) => {
+        const active = document.activeElement;
+        if (!active || !active.classList || !active.classList.contains('pedal-capture-input')) {
+          return;
+        }
+        const target = e.target;
+        if (!(target instanceof Element)) return;
+        if (target.closest('input, textarea, select, label, [contenteditable="true"]')) {
+          return;
+        }
+        if (
+          target.closest(
+            'button, a, [role="button"], [role="radio"], [role="tab"], [role="listitem"], ' +
+              '.hanon-note-group, .iv-fb-hit, .popover-overlay, .iv-modal-backdrop'
+          ) ||
+          target.closest('#fretboard-stage svg, #iv-fretboard-svg-host svg')
+        ) {
+          e.preventDefault();
+        }
+      };
+
       pedalLayerButtons.forEach((btn) => {
         btn.addEventListener('click', handleLayerBadgeClick);
       });
@@ -7145,6 +7167,7 @@
       });
 
       // 同時於 window 與 document 的 capture 階段監聽 keydown 與 keyup，避免被 iPadOS 獨立 PWA 預設行為吞掉
+      document.addEventListener('pointerdown', handlePedalKeepFocusPointerDown, true);
       window.addEventListener('keydown', handleKeyDown, true);
       document.addEventListener('keydown', handleKeyDown, true);
       window.addEventListener('keyup', handleKeyUp, true);
@@ -7170,6 +7193,7 @@
             inputEl.removeEventListener('focus', handlePedalSinkFocus);
             inputEl.removeEventListener('blur', handlePedalSinkBlur);
           });
+          document.removeEventListener('pointerdown', handlePedalKeepFocusPointerDown, true);
           window.removeEventListener('keydown', handleKeyDown, true);
           document.removeEventListener('keydown', handleKeyDown, true);
           window.removeEventListener('keyup', handleKeyUp, true);

@@ -1080,25 +1080,6 @@ export class IntervalTrainerUI {
       });
     });
 
-    // 防失焦保護：點擊音程控制鈕、指板與作答鍵時保留右上角「接踏板」輸入焦點
-    const keepPedalFocusOnPointerDown = (e) => {
-      const target = e.target;
-      if (
-        target instanceof Element &&
-        (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA')
-      ) {
-        return;
-      }
-      if (
-        document.activeElement &&
-        document.activeElement.classList &&
-        document.activeElement.classList.contains('pedal-capture-input')
-      ) {
-        e.preventDefault();
-      }
-    };
-    this.mountEl.addEventListener('pointerdown', keepPedalFocusOnPointerDown);
-
     this.els.btnMicEar.addEventListener('click', () => {
       this.toggleEarMic();
     });
