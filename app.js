@@ -4579,13 +4579,16 @@
    * ========================================================================== */
   const elNetworkStatus = document.getElementById('network-status');
   const elNetworkStatusText = document.getElementById('network-status-text');
-  const elRailNetworkStatus = document.getElementById('rail-network-status');
   const elHudNetworkStatus = document.getElementById('hud-network-status');
   const elBtnCircleCcw = document.getElementById('btn-circle-ccw');
   const elBtnCircleCw = document.getElementById('btn-circle-cw');
   const elCircleStage = document.getElementById('circle-stage');
   const elRailCofSlot = document.getElementById('rail-cof-slot');
-  const elBtnRailCirclePop = document.getElementById('btn-rail-circle-pop');
+  const elBtnRailCircleAutoToggle = document.getElementById('btn-rail-circle-auto-toggle');
+  const elRailCircleNextPill = document.getElementById('rail-circle-next-pill');
+  const elBtnRailCircleCyclesDec = document.getElementById('btn-rail-circle-cycles-dec');
+  const elBtnRailCircleCyclesInc = document.getElementById('btn-rail-circle-cycles-inc');
+  const elRailCircleCyclesValue = document.getElementById('rail-circle-cycles-value');
   const circleDirButtons = Array.from(document.querySelectorAll('.circle-dir-btn'));
   const elBtnCircleCyclesDec = document.getElementById('btn-circle-cycles-dec');
   const elBtnCircleCyclesInc = document.getElementById('btn-circle-cycles-inc');
@@ -4609,7 +4612,6 @@
   const elBtnRailMetroMore = document.getElementById('btn-rail-metro-more');
   const elBtnRailFilter = document.getElementById('btn-rail-filter');
   const elRailFilterLabel = document.getElementById('rail-filter-label');
-  const elBtnRailSettings = document.getElementById('btn-rail-settings');
 
   const elBtnHudMetroPlay = document.getElementById('btn-hud-metro-play');
   const elHudMetroBpm = document.getElementById('hud-metro-bpm');
@@ -4620,7 +4622,6 @@
   const elDockChordLabel = document.getElementById('dock-chord-label');
   const elBtnDockFilter = document.getElementById('btn-dock-filter');
   const elBtnDockMetro = document.getElementById('btn-dock-metro');
-  const elBtnDockSettings = document.getElementById('btn-dock-settings');
 
   const elBtnToggleRail = document.getElementById('btn-toggle-rail');
   const elBtnToggleRailIcon = document.getElementById('btn-toggle-rail-icon');
@@ -4811,11 +4812,20 @@
     if (elCircleCyclesValue) {
       elCircleCyclesValue.textContent = String(circle.cyclesPerChange);
     }
+    if (elRailCircleCyclesValue) {
+      elRailCircleCyclesValue.textContent = `${circle.cyclesPerChange}小節`;
+    }
     if (elBtnCircleCyclesDec) {
       elBtnCircleCyclesDec.disabled = circle.cyclesPerChange <= 1;
     }
+    if (elBtnRailCircleCyclesDec) {
+      elBtnRailCircleCyclesDec.disabled = circle.cyclesPerChange <= 1;
+    }
     if (elBtnCircleCyclesInc) {
       elBtnCircleCyclesInc.disabled = circle.cyclesPerChange >= 32;
+    }
+    if (elBtnRailCircleCyclesInc) {
+      elBtnRailCircleCyclesInc.disabled = circle.cyclesPerChange >= 32;
     }
     if (elCircleAutoUnit) {
       elCircleAutoUnit.textContent = '小節換調';
@@ -4823,17 +4833,29 @@
     if (elCircleAutoNextPill) {
       elCircleAutoNextPill.textContent = `下調 ${nextKey}`;
     }
+    if (elRailCircleNextPill) {
+      elRailCircleNextPill.textContent = `下調 ${nextKey}`;
+    }
     if (elToggleCircleAutoAudition) {
       elToggleCircleAutoAudition.checked = Boolean(circle.playChordOnAuto);
     }
 
+    const enabled = Boolean(circle.autoEnabled);
+    const runningSource = MetronomeEngine.isPlaying();
+    const curNum = Math.min(circle.cyclesPerChange, circleAutoProgress.completedCycles + 1);
+
+    if (elBtnRailCircleAutoToggle) {
+      elBtnRailCircleAutoToggle.classList.toggle('is-running', enabled);
+      elBtnRailCircleAutoToggle.setAttribute('aria-pressed', String(enabled));
+      elBtnRailCircleAutoToggle.textContent = enabled
+        ? (runningSource ? `⏹ 換調中 ${curNum}/${circle.cyclesPerChange}` : '⏹ 換調中')
+        : '▶ 自動換調';
+    }
+
     if (elBtnCircleAutoToggle) {
-      const enabled = Boolean(circle.autoEnabled);
       elBtnCircleAutoToggle.classList.toggle('is-running', enabled);
       elBtnCircleAutoToggle.setAttribute('aria-pressed', String(enabled));
       if (enabled) {
-        const runningSource = MetronomeEngine.isPlaying();
-        const curNum = Math.min(circle.cyclesPerChange, circleAutoProgress.completedCycles + 1);
         elBtnCircleAutoToggle.textContent = runningSource
           ? `⏹ 停止換調 · 第 ${curNum}/${circle.cyclesPerChange} 小節 → ${nextKey}`
           : '⏹ 停止換調（請啟動節拍器）';
@@ -4921,11 +4943,6 @@
         handleSelectRoot,
         cofOpts
       );
-    }
-    if (elBtnRailCirclePop) {
-      const autoOn = Boolean(state.circle.autoEnabled);
-      elBtnRailCirclePop.classList.toggle('is-running', autoOn);
-      elBtnRailCirclePop.textContent = autoOn ? '◎ 自動中' : '◎ 自動換調';
     }
     renderCircleAutoUi(state);
   }
@@ -6069,7 +6086,7 @@
     const isSyncing = isOnline && syncInfo.status === 'syncing';
     const statusText = getDetailedNetworkStatusText();
 
-    [elNetworkStatus, elRailNetworkStatus, elHudNetworkStatus].forEach((el) => {
+    [elNetworkStatus, elHudNetworkStatus].forEach((el) => {
       if (!el) return;
       el.classList.toggle('status-online', isOnline && !isSyncing);
       el.classList.toggle('status-syncing', isSyncing);
@@ -6252,13 +6269,18 @@
       inputModule.dispatchAction('TOGGLE_LARGE_CHORD_TONES');
     });
 
-    elBtnRailCirclePop?.addEventListener('click', () => openPopover('chord'));
+    elBtnRailCircleAutoToggle?.addEventListener('click', toggleCircleAutoCycle);
+    elRailCircleNextPill?.addEventListener('click', () => openPopover('chord'));
+    elBtnRailCircleCyclesDec?.addEventListener('click', () => {
+      resetCircleAutoProgress(MetronomeEngine.isPlaying());
+      inputModule.dispatchAction('NUDGE_CIRCLE_CYCLES', -1);
+    });
+    elBtnRailCircleCyclesInc?.addEventListener('click', () => {
+      resetCircleAutoProgress(MetronomeEngine.isPlaying());
+      inputModule.dispatchAction('NUDGE_CIRCLE_CYCLES', 1);
+    });
     elBtnRailFilter?.addEventListener('click', () => openPopover('filter'));
     elBtnRailMetroMore?.addEventListener('click', () => openPopover('metro'));
-    elBtnRailSettings?.addEventListener('click', () => {
-      closePopover();
-      inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-settings');
-    });
 
     elBtnDockChord?.addEventListener('click', () => openPopover('chord'));
     elBtnDockFilter?.addEventListener('click', () => openPopover('filter'));
@@ -6354,10 +6376,6 @@
     });
 
     elBtnProgModalDone?.addEventListener('click', closePopover);
-    elBtnDockSettings?.addEventListener('click', () => {
-      closePopover();
-      inputModule.dispatchAction('SET_ACTIVE_TAB', 'view-settings');
-    });
 
     popCloseButtons.forEach((btn) => {
       btn.addEventListener('click', closePopover);
@@ -6366,10 +6384,8 @@
       if (e.target === elPopoverOverlay) closePopover();
     });
 
-    [elRailNetworkStatus, elHudNetworkStatus].forEach((el) => {
-      el?.addEventListener('click', () => {
-        showToast(getDetailedNetworkStatusText());
-      });
+    elHudNetworkStatus?.addEventListener('click', () => {
+      showToast(getDetailedNetworkStatusText());
     });
 
     // 進階互動節拍器事件（彈窗、左側工作欄、收合態大型節拍燈三處共用）

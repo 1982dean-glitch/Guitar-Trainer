@@ -239,32 +239,42 @@
           <!-- 左側直向常駐工作欄（源自提案 C；點擊右下角「收合側欄」隱藏） -->
           <aside id="left-rail" class="left-rail" aria-label="快速練琴控制欄">
             <div class="rail-sec">
-              <div class="rail-top">
-                <div class="rail-brand">
-                  <img src="./icons/icon.svg" alt="" width="20" height="20">
-                  <span>Guitar Trainer</span>
-                </div>
+              <!-- 頂部自動換調主控列（方案 C） -->
+              <div class="rail-auto-head" aria-label="自動換調控制">
                 <button
                   type="button"
-                  id="btn-rail-circle-pop"
-                  class="btn rail-mini-link"
-                  title="開啟五度圈與自動換調設定"
+                  id="btn-rail-circle-auto-toggle"
+                  class="btn rail-auto-toggle-btn"
+                  aria-pressed="false"
+                  title="啟動或停止五度圈自動換調（快捷鍵 C）"
                 >
-                  ◎ 自動換調
+                  ▶ 自動換調
                 </button>
                 <button
                   type="button"
-                  id="rail-network-status"
-                  class="btn status-dot-mini status-online"
-                  title="已連線（點擊查看同步狀態）"
-                  aria-label="連線狀態"
+                  id="rail-circle-next-pill"
+                  class="btn rail-next-pill"
+                  title="點擊開啟完整五度圈與 12 半音面板"
                 >
-                  <span class="status-dot" aria-hidden="true"></span>
+                  下調 F
                 </button>
               </div>
 
               <!-- 常駐五度圈方向盤（手指拖曳轉動換調，主音永遠置頂 12 點鐘） -->
               <div id="rail-cof-slot" class="rail-cof-slot" aria-label="五度圈方向盤"></div>
+
+              <!-- 展開式自動換調方向與小節微調列 -->
+              <div class="rail-auto-controls" aria-label="自動換調方向與小節設定">
+                <div class="segmented-group rail-auto-dir-seg" role="radiogroup" aria-label="自動換調方向">
+                  <button type="button" class="seg-btn circle-dir-btn" data-circle-dir="fourth" role="radio" aria-checked="true">↺ 四度</button>
+                  <button type="button" class="seg-btn circle-dir-btn" data-circle-dir="fifth" role="radio" aria-checked="false">↻ 五度</button>
+                </div>
+                <div class="rail-auto-bars-stepper" aria-label="每幾小節換調">
+                  <button type="button" id="btn-rail-circle-cycles-dec" class="btn rail-auto-nudge" aria-label="減少換調小節數">−</button>
+                  <span id="rail-circle-cycles-value" class="rail-auto-bars-val">4小節</span>
+                  <button type="button" id="btn-rail-circle-cycles-inc" class="btn rail-auto-nudge" aria-label="增加換調小節數">+</button>
+                </div>
+              </div>
 
               <!-- 三和弦類型快選 4 鍵 -->
               <div class="rail-type-grid" role="radiogroup" aria-label="三和弦類型">
@@ -315,7 +325,7 @@
               </button>
             </div>
 
-            <!-- 左下快捷鍵（進行 / 篩選 / 設定） -->
+            <!-- 左下快捷鍵（進行 / 篩選） -->
             <div class="rail-tool-grid" aria-label="進階功能聚合入口">
               <button
                 type="button"
@@ -330,10 +340,6 @@
               <button type="button" id="btn-rail-filter" class="btn rail-tool-btn">
                 <span aria-hidden="true">🎛</span>
                 <span id="rail-filter-label">篩選</span>
-              </button>
-              <button type="button" id="btn-rail-settings" class="btn rail-tool-btn rail-tool-btn-wide">
-                <span aria-hidden="true">⚙</span>
-                <span>設定</span>
               </button>
             </div>
           </aside>
@@ -446,26 +452,11 @@
                     <span aria-hidden="true">🎼</span>
                     <span id="dock-progression-label">進行</span>
                   </button>
-                  <button type="button" id="btn-dock-settings" class="btn dock-btn dock-btn-icon" aria-label="設定與備份" title="設定 / 備份">
-                    ⚙
-                  </button>
                 </nav>
               </div>
 
               <!-- 右下角統一懸浮膠囊（展開／收合兩態原地切換） -->
               <div class="floating-dock stage-footer-right">
-                <input
-                  type="text"
-                  id="pedal-key-sink"
-                  class="pedal-capture-input"
-                  inputmode="none"
-                  placeholder="🦶 接踏板"
-                  aria-label="點擊此欄位以接收藍牙腳踏板訊號"
-                  autocomplete="off"
-                  autocorrect="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                >
                 <button
                   type="button"
                   id="btn-large-tones"
