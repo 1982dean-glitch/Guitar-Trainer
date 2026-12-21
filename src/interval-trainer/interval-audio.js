@@ -107,11 +107,26 @@ export class IntervalAudioEngine {
   }
 
   /**
+   * 播放單一音符（用於節拍自動模式逐拍拆解，不中斷其他延音）
+   */
+  playSingleNote(midi, durationSec = 0.9, gainLevel = 0.28, fromUserGesture = false) {
+    this.scheduleGuitarTone(midi, 0.01, durationSec, gainLevel, fromUserGesture);
+  }
+
+  /**
+   * 播放雙音合奏（用於節拍自動模式最後 2 拍和聲齊響）
+   */
+  playHarmonic(rootMidi, targetMidi, durationSec = 1.6, fromUserGesture = false) {
+    this.scheduleGuitarTone(rootMidi, 0.01, durationSec, 0.24, fromUserGesture);
+    this.scheduleGuitarTone(targetMidi, 0.022, durationSec, 0.24, fromUserGesture);
+  }
+
+  /**
    * 播放單一基準音
    */
-  playRoot(midi, fromUserGesture = true) {
+  playRoot(midi, fromUserGesture = true, durationSec = 1.35) {
     this.stopAll();
-    this.scheduleGuitarTone(midi, 0.01, 1.35, 0.3, fromUserGesture);
+    this.scheduleGuitarTone(midi, 0.01, durationSec, 0.3, fromUserGesture);
   }
 
   /**

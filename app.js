@@ -6559,15 +6559,15 @@
       let lastHandledKeyupEvent = null;
       let lastKeydownHandledAt = 0;
 
-      // Switch C（ArrowLeft）與 Switch D（ArrowRight）各自獨立的短按／長按 600ms 狀態
+      // Switch C（ArrowRight）與 Switch D（ArrowUp）各自獨立的短按／長按 600ms 狀態
       const createPressSlot = () => ({
         pressed: false,
         longPressTriggered: false,
         timer: null
       });
       const pressSlots = {
-        left: createPressSlot(),
-        right: createPressSlot()
+        right: createPressSlot(),
+        up: createPressSlot()
       };
 
       const isEditableElement = (target) => {
@@ -6594,8 +6594,8 @@
       };
 
       const resetLongPressStates = () => {
-        clearPressSlot(pressSlots.left);
         clearPressSlot(pressSlots.right);
+        clearPressSlot(pressSlots.up);
       };
 
       const updatePedalLayerUi = () => {
@@ -6836,6 +6836,13 @@
         code === 'ArrowRight' ||
         keyCode === 39;
 
+      const isArrowUpEvent = (key, code, keyCode) =>
+        key === 'ArrowUp' ||
+        key === 'Up' ||
+        key === 'UIKeyInputUpArrow' ||
+        code === 'ArrowUp' ||
+        keyCode === 38;
+
       const startLongPressSlot = (slot, layerDelta) => {
         if (slot.pressed) return;
         slot.pressed = true;
@@ -6880,18 +6887,7 @@
           safeKeyCode === 160;
         const isArrowLeft = isArrowLeftEvent(key, safeCode, safeKeyCode);
         const isArrowRight = isArrowRightEvent(key, safeCode, safeKeyCode);
-        const isArrowUp =
-          key === 'ArrowUp' ||
-          key === 'Up' ||
-          key === 'UIKeyInputUpArrow' ||
-          safeCode === 'ArrowUp' ||
-          safeKeyCode === 38;
-        const isArrowDown =
-          key === 'ArrowDown' ||
-          key === 'Down' ||
-          key === 'UIKeyInputDownArrow' ||
-          safeCode === 'ArrowDown' ||
-          safeKeyCode === 40;
+        const isArrowUp = isArrowUpEvent(key, safeCode, safeKeyCode);
 
         const preventIfPossible = (stopProp = false) => {
           if (rawEvent && typeof rawEvent.preventDefault === 'function') {
@@ -6920,9 +6916,9 @@
           return true;
         }
 
-        // Switch B（T / t）
-        if (keyLower === 't' || safeCode === 'KeyT') {
-          preventIfPossible();
+        // Switch B（ArrowLeft 左鍵）
+        if (isArrowLeft) {
+          preventIfPossible(true);
           if (repeat) return true;
           if (dispatchTabModulePedal('B')) return true;
           if (isHanonContext()) {
@@ -6937,19 +6933,19 @@
           return true;
         }
 
-        // Switch C（ArrowLeft）：短按於 keyup 執行；長按滿 600ms 逆向切換 Layer 1 → 3 → 2 → 1
-        if (isArrowLeft) {
-          preventIfPossible(true);
-          if (repeat) return true;
-          startLongPressSlot(pressSlots.left, -1);
-          return true;
-        }
-
-        // Switch D（ArrowRight）：短按於 keyup 執行；長按滿 600ms 正向切換 Layer 1 → 2 → 3 → 1
+        // Switch C（ArrowRight 右鍵）：短按於 keyup 執行；長按滿 600ms 逆向切換 Layer 1 → 3 → 2 → 1
         if (isArrowRight) {
           preventIfPossible(true);
           if (repeat) return true;
-          startLongPressSlot(pressSlots.right, 1);
+          startLongPressSlot(pressSlots.right, -1);
+          return true;
+        }
+
+        // Switch D（ArrowUp 上鍵）：短按於 keyup 執行；長按滿 600ms 正向切換 Layer 1 → 2 → 3 → 1
+        if (isArrowUp) {
+          preventIfPossible(true);
+          if (repeat) return true;
+          startLongPressSlot(pressSlots.up, 1);
           return true;
         }
 
@@ -6983,9 +6979,16 @@
           return true;
         }
 
-        if (isArrowUp || isArrowDown) {
-          preventIfPossible(true);
-          const delta = isArrowUp ? 1 : -1;
+        if (
+          normKey === '[' ||
+          normKey === '{' ||
+          safeCode === 'BracketLeft' ||
+          normKey === ']' ||
+          normKey === '}' ||
+          safeCode === 'BracketRight'
+        ) {
+          preventIfPossible();
+          const delta = normKey === '[' || normKey === '{' || safeCode === 'BracketLeft' ? -1 : 1;
           dispatchAction('NUDGE_METRO_BPM', delta);
           if (isHanonContext()) getHanonApi()?.restartIfPlaying?.();
           showToast(`節拍器速度：${getState().metronome.bpm} BPM`);
@@ -7054,11 +7057,11 @@
         const keyCode = e.keyCode || e.which || 0;
         const code = typeof e.code === 'string' ? e.code : '';
 
-        const isLeft = isArrowLeftEvent(e.key, code, keyCode);
         const isRight = isArrowRightEvent(e.key, code, keyCode);
-        if (!isLeft && !isRight) return;
+        const isUp = isArrowUpEvent(e.key, code, keyCode);
+        if (!isRight && !isUp) return;
 
-        const slot = isLeft ? pressSlots.left : pressSlots.right;
+        const slot = isRight ? pressSlots.right : pressSlots.up;
         if (!slot.pressed) return;
 
         e.preventDefault();
@@ -7069,7 +7072,7 @@
 
         if (!wasLongPress) {
           if (isEditableElement(e.target) || isEditableElement(document.activeElement)) return;
-          if (isLeft) executeSwitchCShortPress();
+          if (isRight) executeSwitchCShortPress();
           else executeSwitchDShortPress();
         }
       };

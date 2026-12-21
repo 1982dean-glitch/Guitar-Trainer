@@ -7,9 +7,9 @@
  *  - 英文音程名稱（預設大調音階組）＋ 音名顯示獨立開關
  *  - 藍牙腳踏板 Layer 1 方案 A：
  *      A (Space): 未揭曉→揭曉；已揭曉→下一題（自動模式：開始/暫停）
- *      B (T):     重播聲音（未揭曉播題目音；已揭曉播標準雙音）
- *      C (←短按): 直接換下一題（跳題）
- *      D (→短按): 循環切換三種模式（看題 → 節拍 → 聽音）
+ *      B (←):     重播聲音（未揭曉播題目音；已揭曉播標準雙音）
+ *      C (→短按): 直接換下一題（跳題）
+ *      D (↑短按): 循環切換三種模式（看題 → 節拍 → 聽音）
  */
 
 import {
@@ -23,6 +23,7 @@ import {
   sanitizeIntervalConfig
 } from './interval-engine.js';
 import { IntervalAudioEngine } from './interval-audio.js';
+import { IntervalPitchDetector } from './interval-pitch.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const EXTENSION_KEY = 'intervalTrainer';
@@ -61,6 +62,19 @@ export class IntervalTrainerUI {
       earCorrect: 0,
       earTotal: 0
     };
+
+    // 離線麥克風音高偵測（聽音找音免手對答案）
+    this.earMicEnabled = false;
+    this.pitchMatchState = { midi: null, sinceMs: 0, lockedQuestionId: null };
+    this.pitchDetector = new IntervalPitchDetector({
+      getAudioContext: this.getAudioContext,
+      onPitch: (frame) => this.handlePitchFrame(frame),
+      onStateChange: (running) => {
+        this.earMicEnabled = running;
+        this.updateMicUi();
+      }
+    });
+    this.audio.attachPitchDetector(this.pitchDetector);
 
     this.buildShell();
     this.bindEvents();
@@ -109,6 +123,7 @@ export class IntervalTrainerUI {
   onLeave() {
     this.isActiveTab = false;
     this.stopAutoLoop(false);
+    this.stopEarMic();
     this.audio.stopAll();
     this.closeSettings();
   }
@@ -192,6 +207,9 @@ export class IntervalTrainerUI {
   setMode(nextMode, fromUserGesture = true) {
     if (this.config.mode === nextMode) return;
     this.stopAutoLoop(false);
+    if (nextMode !== 'ear') {
+      this.stopEarMic();
+    }
     this.audio.stopAll();
     this.updateConfig((c) => {
       c.mode = nextMode;
@@ -231,6 +249,9 @@ export class IntervalTrainerUI {
   playPromptAudio(fromUserGesture = true) {
     if (!this.question) return;
     if (this.config.mode === 'ear') {
+      if (this.earMicEnabled) {
+        this.pitchDetector.muteFor(1750);
+      }
       this.audio.playInterval(
         this.question.rootPos.midi,
         this.question.targetMidi,
@@ -245,6 +266,9 @@ export class IntervalTrainerUI {
   replayAudio(fromUserGesture = true) {
     if (!this.question) return;
     if (this.question.revealed) {
+      if (this.earMicEnabled) {
+        this.pitchDetector.muteFor(2300);
+      }
       this.audio.playInterval(
         this.question.rootPos.midi,
         this.question.targetMidi,
@@ -353,23 +377,42 @@ export class IntervalTrainerUI {
     if (!this.question) return;
     const isAccent = this.autoBeatInBar === 0;
     const revealBarIdx = 1 + this.config.autoThinkBars;
+    const beatSec = 60 / this.config.autoBpm;
 
     if (this.autoBarIndex === 0) {
       this.autoPhase = 'prompt';
       if (isAccent) {
-        this.audio.playRoot(this.question.rootPos.midi, fromUserGesture);
+        const promptDur = Math.max(1.2, beatSec * 2.5);
+        this.audio.playRoot(this.question.rootPos.midi, fromUserGesture, promptDur);
       }
     } else if (this.autoBarIndex < revealBarIdx) {
       this.autoPhase = 'think';
     } else {
       this.autoPhase = 'reveal';
-      if (isAccent && !this.question.revealed) {
-        this.question.revealed = true;
-        this.stats.completed += 1;
-        this.audio.playInterval(
+      if (this.autoBeatInBar === 0) {
+        if (!this.question.revealed) {
+          this.question.revealed = true;
+          this.stats.completed += 1;
+        }
+        this.audio.stopAll();
+        this.audio.playSingleNote(
+          this.question.rootPos.midi,
+          Math.max(0.45, beatSec * 0.92),
+          0.28,
+          fromUserGesture
+        );
+      } else if (this.autoBeatInBar === 1) {
+        this.audio.playSingleNote(
+          this.question.targetMidi,
+          Math.max(0.45, beatSec * 0.92),
+          0.28,
+          fromUserGesture
+        );
+      } else if (this.autoBeatInBar === 2) {
+        this.audio.playHarmonic(
           this.question.rootPos.midi,
           this.question.targetMidi,
-          'melodic',
+          Math.max(1.05, beatSec * 1.85),
           fromUserGesture
         );
       }
@@ -377,6 +420,107 @@ export class IntervalTrainerUI {
 
     this.audio.playBeatClick(isAccent, fromUserGesture);
     this.render();
+  }
+
+  /* ==================== 離線麥克風音高對答案（聽音找音） ==================== */
+  async toggleEarMic() {
+    if (this.earMicEnabled) {
+      this.stopEarMic();
+      this.showToast('已關閉麥克風音高對答案');
+      return;
+    }
+
+    const res = await this.pitchDetector.start();
+    if (!res.ok) {
+      this.showToast(res.reason || '無法啟動麥克風');
+      return;
+    }
+    this.pitchMatchState = { midi: null, sinceMs: 0, lockedQuestionId: null };
+    this.pitchDetector.muteFor(350);
+    this.showToast('🎤 已開啟麥克風：直接彈奏或哼唱目標音即可自動對答案');
+  }
+
+  stopEarMic() {
+    this.pitchMatchState = { midi: null, sinceMs: 0, lockedQuestionId: null };
+    if (this.pitchDetector && this.pitchDetector.isRunning()) {
+      this.pitchDetector.stop();
+    } else {
+      this.earMicEnabled = false;
+      this.updateMicUi();
+    }
+  }
+
+  updateMicUi(frame = null) {
+    if (!this.els?.btnMicEar || !this.els?.micStatus) return;
+    this.els.btnMicEar.classList.toggle('is-active', this.earMicEnabled);
+    this.els.btnMicEar.setAttribute('aria-pressed', String(this.earMicEnabled));
+    this.els.btnMicEar.textContent = this.earMicEnabled ? '🎤 聽音中 (點此關)' : '🎤 彈音對答案';
+
+    this.els.micStatus.hidden = !this.earMicEnabled;
+    if (!this.earMicEnabled) {
+      this.els.micStatus.classList.remove('is-hit');
+      return;
+    }
+
+    if (frame?.muted) {
+      this.els.micStatus.textContent = '🔊 播音中…';
+      this.els.micStatus.classList.remove('is-hit');
+      return;
+    }
+
+    if (frame?.midi !== null && frame?.midi !== undefined) {
+      const sign = frame.cents >= 0 ? '+' : '';
+      const isHit = this.question && !this.question.revealed && frame.midi === this.question.targetMidi && Math.abs(frame.cents) <= 40;
+      this.els.micStatus.textContent = `🎤 ${frame.noteName} (${sign}${frame.cents}c)`;
+      this.els.micStatus.classList.toggle('is-hit', Boolean(isHit));
+    } else {
+      this.els.micStatus.textContent = '🎤 等待彈奏…';
+      this.els.micStatus.classList.remove('is-hit');
+    }
+  }
+
+  handlePitchFrame(frame) {
+    if (!this.earMicEnabled) return;
+    this.updateMicUi(frame);
+
+    if (
+      this.config.mode !== 'ear' ||
+      !this.question ||
+      this.question.revealed ||
+      frame.muted ||
+      frame.midi === null
+    ) {
+      this.pitchMatchState.midi = null;
+      this.pitchMatchState.sinceMs = 0;
+      return;
+    }
+
+    const now = performance.now();
+    const isTargetMatch =
+      frame.midi === this.question.targetMidi && Math.abs(frame.cents) <= 40;
+
+    if (!isTargetMatch) {
+      this.pitchMatchState.midi = null;
+      this.pitchMatchState.sinceMs = 0;
+      return;
+    }
+
+    if (this.pitchMatchState.midi !== frame.midi) {
+      this.pitchMatchState.midi = frame.midi;
+      this.pitchMatchState.sinceMs = now;
+      return;
+    }
+
+    // 連續穩定命中 220ms 自動判定答對
+    if (now - this.pitchMatchState.sinceMs >= 220) {
+      this.pitchMatchState.midi = null;
+      this.pitchMatchState.sinceMs = 0;
+      this.stats.earTotal += 1;
+      this.stats.earCorrect += 1;
+      this.pitchDetector.muteFor(2200);
+      this.revealAnswer(false, { correct: true, byMic: true });
+      this.showToast(`🎤 音準命中！${this.formatIntervalTitle(this.question)}`);
+    }
   }
 
   /* ==================== 模式 3：聽音互動答題 ==================== */
@@ -572,8 +716,14 @@ export class IntervalTrainerUI {
 
           <section id="iv-ear-pad" class="iv-ear-pad" aria-label="聽音作答音程鍵盤" hidden>
             <div class="iv-ear-pad-head">
-              <span class="iv-ear-pad-title">🎧 聽音辨認：直接點選指板格子，或點下方英文音程作答</span>
-              <span id="iv-ear-score" class="iv-ear-score"></span>
+              <span class="iv-ear-pad-title">🎧 聽音辨認：直接彈奏/點指板，或點下方音程作答</span>
+              <div class="iv-ear-head-actions">
+                <span id="iv-mic-status" class="iv-mic-status" hidden>🎤 等待彈奏…</span>
+                <button type="button" id="iv-btn-mic-ear" class="btn iv-mic-btn" aria-pressed="false" title="開啟麥克風：用吉他彈出或哼唱目標音自動對答案（離線可用）">
+                  🎤 彈音對答案
+                </button>
+                <span id="iv-ear-score" class="iv-ear-score"></span>
+              </div>
             </div>
             <div id="iv-ear-buttons" class="iv-ear-buttons"></div>
           </section>
@@ -722,6 +872,8 @@ export class IntervalTrainerUI {
       fbCaption: this.mountEl.querySelector('#iv-fb-caption'),
       fbHost: this.mountEl.querySelector('#iv-fretboard-svg-host'),
       earPad: this.mountEl.querySelector('#iv-ear-pad'),
+      btnMicEar: this.mountEl.querySelector('#iv-btn-mic-ear'),
+      micStatus: this.mountEl.querySelector('#iv-mic-status'),
       earScore: this.mountEl.querySelector('#iv-ear-score'),
       earButtons: this.mountEl.querySelector('#iv-ear-buttons'),
       backdrop: this.mountEl.querySelector('#iv-settings-backdrop'),
@@ -926,6 +1078,29 @@ export class IntervalTrainerUI {
           c.autoThinkBars = Number(btn.dataset.thinkBars);
         }, { regenerate: false, persist: true });
       });
+    });
+
+    // 防失焦保護：點擊音程控制鈕、指板與作答鍵時保留右上角「接踏板」輸入焦點
+    const keepPedalFocusOnPointerDown = (e) => {
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA')
+      ) {
+        return;
+      }
+      if (
+        document.activeElement &&
+        document.activeElement.classList &&
+        document.activeElement.classList.contains('pedal-capture-input')
+      ) {
+        e.preventDefault();
+      }
+    };
+    this.mountEl.addEventListener('pointerdown', keepPedalFocusOnPointerDown);
+
+    this.els.btnMicEar.addEventListener('click', () => {
+      this.toggleEarMic();
     });
 
     this.els.earButtons.addEventListener('click', (e) => {
