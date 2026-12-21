@@ -1,11 +1,14 @@
 // Guitar Trainer iPad PWA - Network-First 離線可用 Service Worker
 // 每次修改 index.html / style.css / app.js 或其他靜態檔案後，務必遞增下方版號（例如 v2.0 → v2.1 → v2.2）
-const CACHE_NAME = 'guitar-trainer-pwa-v2.52';
+const CACHE_NAME = 'guitar-trainer-pwa-v2.53';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './style.css',
+  './styles/base.css',
+  './styles/fretboard.css',
+  './styles/hanon.css',
+  './styles/settings.css',
   './voice-samples.js',
   './hanon-courses.js',
   './courses-classical.js',
