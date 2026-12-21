@@ -136,30 +136,6 @@ canvas {
   flex-shrink: 0;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.brand-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.brand-subtitle {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .app-header-slim {
   padding-top: calc(max(env(safe-area-inset-top), 4px) + 2px);
   padding-bottom: 5px;
@@ -266,13 +242,6 @@ canvas {
   background-color: var(--accent-soft);
   border-color: rgba(56, 189, 248, 0.35);
   color: #e0f2fe;
-}
-
-.header-divider {
-  width: 1px;
-  height: 26px;
-  background-color: var(--border-subtle);
-  margin: 0 2px;
 }
 
 /* 右上角連線／離線純圓點狀態燈號（無文字敘述，維持 44×44 觸控區） */
@@ -415,30 +384,6 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.btn-header-toggle,
-.btn-header-export {
-  background-color: var(--bg-surface-elevated);
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-  font-size: 14px;
-}
-
-.btn-header-toggle.is-active {
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-  color: #e0f2fe;
-}
-
-.circle-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-.btn-header-export:hover,
-.btn-header-toggle:hover {
-  background-color: #273549;
-}
-
 .btn-primary {
   background-color: var(--accent-strong);
   border-color: rgba(125, 211, 252, 0.35);
@@ -470,12 +415,6 @@ button:focus-visible {
 }
 
 /* 緊湊左右雙區控制帶：左（方案 B 根音收合＋全部篩選）｜右（方案 C 進階節拍器） */
-.top-deck-hybrid {
-  display: grid;
-  grid-template-columns: 1.24fr 1fr;
-  gap: 8px;
-  flex-shrink: 0;
-}
 
 .deck-panel {
   background-color: var(--bg-surface);
@@ -507,10 +446,6 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
-.deck-row-tight {
-  gap: 5px;
-}
-
 .mini-label {
   font-size: 12px;
   font-weight: 700;
@@ -520,40 +455,6 @@ button:focus-visible {
 }
 
 /* 方案 B 根音收合器＋彈出式 12 半音快選浮層 */
-.root-picker-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.root-dropdown-btn {
-  min-height: var(--touch-min);
-  padding: 0 11px;
-  background-color: var(--tone-root);
-  border: 1px solid var(--tone-root-ring);
-  color: #ffffff;
-  font-size: 14.5px;
-  font-weight: 800;
-  border-radius: 9px;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.root-dropdown-btn:hover {
-  filter: brightness(1.08);
-}
-
-.btn-mini-step {
-  min-width: 34px;
-  min-height: var(--touch-min);
-  padding: 0 6px;
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 700;
-}
 
 .root-popover {
   position: absolute;
@@ -570,27 +471,6 @@ button:focus-visible {
 
 .root-popover[hidden] {
   display: none !important;
-}
-
-.root-popover-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.btn-popover-close {
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0;
-  border-radius: 8px;
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-muted);
-  font-size: 14px;
 }
 
 .root-popover-grid {
@@ -631,19 +511,6 @@ button:focus-visible {
   background-color: var(--bg-surface-elevated);
   color: var(--text-primary);
   box-shadow: inset 0 0 0 1px var(--accent);
-}
-
-.type-group-compact .type-btn {
-  min-height: var(--touch-min);
-  padding: 0 8px;
-  background-color: transparent;
-  border: none;
-}
-
-.type-group-compact .type-btn.is-active {
-  background-color: var(--accent-strong);
-  color: #ffffff;
-  box-shadow: none;
 }
 
 .chip-btn.is-metro-active {
@@ -824,77 +691,6 @@ button:focus-visible {
 }
 
 /* 清爽放大模式按鈕與還原按鈕容器 */
-.focus-actions-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.chord-meta-left {
-  display: contents;
-}
-
-.chord-sub-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.chord-type-zh-pill {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  padding: 2px 10px;
-  border-radius: 999px;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-strong);
-  white-space: nowrap;
-}
-
-.focus-inspector-slot,
-.focus-cof-slot,
-.focus-metro-slot,
-.btn-focus-restore {
-  display: none;
-}
-
-.footer-right-group {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.fretboard-footer-bar {
-  flex-wrap: nowrap;
-  gap: 10px;
-}
-
-.fretboard-footer-bar .footer-left-group {
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.fretboard-footer-bar .tuning-hint {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.fretboard-footer-bar .note-inspector-inline {
-  max-width: 240px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.footer-inspector-slot {
-  display: inline-flex;
-  align-items: center;
-}
 
 .mini-cof-svg {
   width: 164px;
@@ -911,27 +707,7 @@ button:focus-visible {
   filter: brightness(1.22);
 }
 
-.control-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.control-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  white-space: nowrap;
-  min-width: 34px;
-}
-
 /* 12 半音根音格點 */
-.root-grid {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 5px;
-}
 
 .root-btn {
   min-height: var(--touch-min);
@@ -970,34 +746,6 @@ button:focus-visible {
 }
 
 /* 第 2 列與第 3 列橫向彈性群組 */
-.control-row-tools,
-.control-row-filters {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 7px 12px;
-}
-
-.control-row-filters {
-  padding-top: 7px;
-  border-top: 1px solid rgba(59, 76, 102, 0.45);
-}
-
-.tool-group {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.tool-group-types {
-  flex: 1 1 420px;
-}
-
-.type-group {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
-}
 
 .type-btn {
   min-height: var(--touch-min);
@@ -1008,24 +756,10 @@ button:focus-visible {
   gap: 5px;
 }
 
-.type-btn .type-en {
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-.type-btn .type-zh {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
 .type-btn.is-active {
   background-color: var(--accent-strong);
   border-color: var(--accent);
   color: #ffffff;
-}
-
-.type-btn.is-active .type-zh {
-  color: #e0f2fe;
 }
 
 /* 分段選擇器 */
@@ -1038,10 +772,6 @@ button:focus-visible {
   padding: 2px;
   gap: 2px;
 }
-
-.segmented-group-3 { grid-template-columns: repeat(3, auto); }
-.segmented-group-4 { grid-template-columns: repeat(4, auto); }
-.segmented-group-5 { grid-template-columns: repeat(5, auto); }
 
 .seg-btn {
   min-height: var(--touch-min);
@@ -1062,28 +792,6 @@ button:focus-visible {
 }
 
 /* 把位範圍框選與微調器 */
-.fretrange-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.range-nudge-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 2px;
-}
-
-.nudge-pair {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
 
 .btn-nudge {
   min-width: 36px;
@@ -1096,15 +804,6 @@ button:focus-visible {
   line-height: 1;
 }
 
-.nudge-val {
-  min-width: 26px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
 .nudge-sep {
   color: var(--text-muted);
   font-weight: 700;
@@ -1112,437 +811,12 @@ button:focus-visible {
 }
 
 /* 指板卡片下方：Close Voicings Up & Down 步進條（單鍵收納，點擊展開） */
-.control-row-voicing {
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 8px;
-  margin-top: 2px;
-  padding: 6px 10px;
-  background-color: rgba(15, 23, 42, 0.58);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-}
-
-.control-row-voicing[hidden] {
-  display: none !important;
-}
-
-.fretboard-footer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 10px;
-}
-
-.footer-left-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.btn-voicing-drawer {
-  min-height: var(--touch-min);
-  padding: 0 13px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
-  font-size: 13.5px;
-  font-weight: 700;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.btn-voicing-drawer:hover {
-  background-color: #273549;
-}
-
-.btn-voicing-drawer.is-open {
-  background-color: var(--voicing-soft);
-  border-color: rgba(167, 139, 250, 0.6);
-  color: #ede9fe;
-}
 
 /* 提案 3：Multi Timer 底部單鍵收納按鈕與橫向展開列 */
-.btn-timer-drawer {
-  min-height: var(--touch-min);
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
-  font-size: 13.5px;
-  font-weight: 700;
-  gap: 6px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.btn-timer-drawer:hover {
-  background-color: #273549;
-}
-
-.btn-timer-drawer.is-running {
-  background-color: rgba(16, 185, 129, 0.2);
-  border-color: #34d399;
-  color: #d1fae5;
-}
-
-.btn-timer-drawer.is-open {
-  background-color: rgba(16, 185, 129, 0.28);
-  border-color: #34d399;
-  color: #ecfdf5;
-}
-
-.timer-bottom-drawer {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  margin-top: 2px;
-  padding: 7px 9px;
-  background-color: rgba(15, 23, 42, 0.68);
-  border: 1px solid rgba(52, 211, 153, 0.42);
-  border-radius: var(--radius-sm);
-}
-
-.timer-bottom-drawer[hidden] {
-  display: none !important;
-}
-
-.timer-bottom-list {
-  flex: 1 1 auto;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  min-width: 0;
-}
-
-.bottom-mt-chip {
-  flex: 1 0 215px;
-  max-width: 310px;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 6px 9px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 5px;
-}
-
-.bottom-mt-chip.is-running {
-  border-color: #34d399;
-  background: linear-gradient(150deg, rgba(16, 185, 129, 0.2), rgba(22, 32, 51, 0.96));
-}
-
-.bottom-mt-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.bottom-mt-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bottom-mt-clock {
-  font-size: 18px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-  flex-shrink: 0;
-}
-
-.bottom-mt-chip.is-running .bottom-mt-clock {
-  color: #6ee7b7;
-}
-
-.bottom-mt-controls {
-  display: flex;
-  gap: 4px;
-}
-
-.bottom-mt-controls .btn {
-  min-width: 44px;
-  min-height: var(--touch-min);
-  padding: 0 8px;
-  font-size: 12.5px;
-}
-
-.bottom-mt-side-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.btn-drawer-side {
-  min-height: var(--touch-min);
-  padding: 0 11px;
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-
-.btn-drawer-side.is-playing {
-  background-color: rgba(220, 38, 38, 0.25);
-  border-color: #fca5a5;
-  color: #fecaca;
-}
 
 /* 提案 1：專屬 Multi Timer 課表管理分頁樣式 */
-.timer-page-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.timer-page-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-}
-
-.timer-page-title-group h2 {
-  margin: 0 0 2px;
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.timer-page-title-group span {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.timer-toolbar-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.timer-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 960px) {
-  .timer-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .timer-cards-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.mt-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.mt-card.is-running {
-  border-color: #34d399;
-  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 8px 24px rgba(16, 185, 129, 0.12);
-}
-
-.mt-card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.mt-card-name {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  word-break: break-word;
-}
-
-.mt-card-preset {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-  font-size: 12px;
-  color: #bae6fd;
-  background: rgba(56, 189, 248, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-
-.mt-time-display {
-  font-size: 36px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-  color: var(--text-primary);
-}
-
-.mt-card.is-running .mt-time-display {
-  color: #6ee7b7;
-}
-
-.mt-progress-track {
-  height: 7px;
-  border-radius: 999px;
-  background-color: var(--bg-control);
-  overflow: hidden;
-}
-
-.mt-progress-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #10b981, #38bdf8);
-  transition: width 0.25s linear;
-}
-
-.mt-card-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.mt-card-actions-primary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-.mt-card-actions-primary.is-single {
-  grid-template-columns: 1fr;
-}
-
-.mt-card-actions-secondary {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.mt-card-actions .btn {
-  font-size: 13.5px;
-  padding: 0 8px;
-  white-space: nowrap;
-}
-
-.mt-card-actions-secondary .btn {
-  font-size: 12.5px;
-  padding: 0 6px;
-}
-
-.mt-add-card {
-  border: 1.5px dashed var(--border-strong);
-  background-color: rgba(22, 32, 51, 0.52);
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--text-secondary);
-  gap: 6px;
-  min-height: 190px;
-  cursor: pointer;
-}
-
-.mt-add-card:hover {
-  border-color: var(--accent);
-  background-color: rgba(56, 189, 248, 0.08);
-}
 
 /* 新增／編輯計時器彈窗 */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(2, 6, 23, 0.72);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 80;
-}
-
-.modal-backdrop[hidden] {
-  display: none !important;
-}
-
-.modal-card {
-  width: min(480px, 100%);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
-  padding: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.modal-header h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.modal-time-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.quick-duration-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.btn-quick-dur {
-  font-size: 13px;
-  padding: 0 6px;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.voicing-stepper {
-  gap: 6px;
-}
 
 .btn-step {
   min-width: var(--touch-min);
@@ -1551,82 +825,9 @@ button:focus-visible {
   border-color: var(--border-strong);
 }
 
-.step-readout {
-  min-height: var(--touch-min);
-  display: inline-flex;
-  align-items: center;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  background-color: var(--voicing-soft);
-  border: 1px solid rgba(167, 139, 250, 0.35);
-  color: #ddd6fe;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.btn-autoplay {
-  background-color: var(--bg-control);
-  border-color: var(--border-strong);
-  font-size: 13.5px;
-  white-space: nowrap;
-}
-
-.btn-autoplay.is-playing {
-  background-color: rgba(34, 197, 94, 0.2);
-  border-color: rgba(74, 222, 128, 0.5);
-  color: #bbf7d0;
-}
-
 /* 中央工作區（五度圈 + 6 弦指板並排） */
-.practice-layout {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  min-height: 0;
-}
-
-.practice-layout.has-circle {
-  grid-template-columns: 290px minmax(0, 1fr);
-  align-items: stretch;
-}
 
 /* 五度圈面板 */
-.circle-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 7px 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 5px;
-}
-
-.circle-card[hidden] {
-  display: none;
-}
-
-.circle-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.circle-card-title {
-  margin: 0;
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.circle-card-sub {
-  font-size: 11px;
-  color: var(--text-muted);
-  line-height: 1.2;
-}
 
 .circle-stage {
   flex: 1 1 auto;
@@ -1682,12 +883,6 @@ button:focus-visible {
 
 .cof-center-hit {
   cursor: pointer;
-}
-
-.circle-quick-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
 }
 
 .btn-circle-step {
@@ -1798,42 +993,6 @@ button:focus-visible {
 }
 
 /* 指板核心視覺卡片 */
-.fretboard-card {
-  flex: 1 1 auto;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 8px 14px 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  min-height: 300px;
-  min-width: 0;
-}
-
-.chord-summary-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.chord-summary-top {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
-
-.chord-summary-sub {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
 
 .btn-focus-toggle,
 .btn-large-tones-toggle {
@@ -1981,33 +1140,8 @@ body.is-large-tones #chord-tones-legend {
 }
 
 /* 清爽放大模式下微調大字組成音高度，確保頂部工作台＋6 弦指板單頁完整呈現 */
-body.is-focus-mode .tone-hero-card {
-  min-height: 112px;
-  gap: 12px;
-}
-
-body.is-focus-mode .tone-hero-note {
-  font-size: clamp(78px, 8.6vw, 102px);
-}
-
-body.is-focus-mode .tone-hero-role,
-body.is-focus-mode .tone-hero-degree {
-  font-size: 16px;
-}
 
 /* 清爽最大化模式（Focus Mode）：隱藏頂部與左側控制，指板卡片升級為三欄練琴工作台 */
-body.is-focus-mode .app-header,
-body.is-focus-mode .top-deck-hybrid,
-body.is-focus-mode .circle-card {
-  display: none !important;
-}
-
-body.is-focus-mode .app-main {
-  padding-top: max(calc(env(safe-area-inset-top) + 12px), 26px);
-  padding-right: calc(16px + env(safe-area-inset-right));
-  padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  padding-left: calc(16px + env(safe-area-inset-left));
-}
 
 @media all and (display-mode: standalone) {
   .app-header {
@@ -2015,163 +1149,11 @@ body.is-focus-mode .app-main {
   }
 }
 
-body.is-focus-mode .tab-view {
-  max-width: 100%;
-}
-
-body.is-focus-mode .practice-layout,
-body.is-focus-mode .practice-layout.has-circle {
-  grid-template-columns: 1fr !important;
-  height: 100%;
-}
-
-body.is-focus-mode .fretboard-card {
-  height: 100%;
-  padding: 12px 18px 12px;
-  gap: 8px;
-  border-color: var(--border-strong);
-}
-
 /* 清爽模式頂部三欄：左（重排和弦與度數）｜中（單環主音五度圈）｜右（完整 3 列節拍器） */
-body.is-focus-mode .chord-summary-top {
-  display: grid;
-  grid-template-columns: minmax(276px, 1fr) 168px minmax(430px, 468px);
-  align-items: center;
-  gap: 10px 14px;
-}
-
-body.is-focus-mode .chord-meta-left {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  min-width: 0;
-}
-
-body.is-focus-mode .chord-identity {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-body.is-focus-mode .chord-title {
-  font-size: 26px;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-body.is-focus-mode .chord-formula {
-  white-space: nowrap;
-  font-size: 13px;
-  padding: 2px 10px;
-}
-
-body.is-focus-mode .tones-legend {
-  gap: 5px;
-}
-
-body.is-focus-mode .tone-pill {
-  padding: 3px 9px;
-  font-size: 12.5px;
-  gap: 5px;
-}
-
-body.is-focus-mode .focus-actions-group,
-body.is-focus-mode .btn-focus-toggle,
-body.is-focus-mode .footer-inspector-slot {
-  display: none !important;
-}
-
-body.is-focus-mode .focus-inspector-slot {
-  display: inline-flex;
-  max-width: 100%;
-}
-
-body.is-focus-mode .note-inspector-inline {
-  font-size: 12px;
-  padding: 3px 9px;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-body.is-focus-mode .focus-cof-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 168px;
-  height: 164px;
-}
-
-body.is-focus-mode .focus-metro-slot {
-  display: block;
-  width: 100%;
-}
 
 /* 清爽模式下節拍器精簡為 2 列：隱藏拍號與切分列，保留右上角音符細分與互動拍點墊 */
-body.is-focus-mode #metro-sig-group,
-body.is-focus-mode #metro-row-3 {
-  display: none !important;
-}
-
-body.is-focus-mode .deck-panel-metronome {
-  gap: 8px;
-  padding: 8px 10px;
-}
-
-body.is-focus-mode .fretboard-footer-bar {
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-body.is-focus-mode .footer-left-group {
-  flex-wrap: nowrap;
-  min-width: 0;
-  overflow: hidden;
-}
-
-body.is-focus-mode .tuning-hint {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-body.is-focus-mode .btn-focus-restore {
-  display: inline-flex;
-  flex-shrink: 0;
-  min-height: var(--touch-min);
-  padding: 0 15px;
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent);
-  color: #e0f2fe;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  gap: 6px;
-}
-
-body.is-focus-mode .btn-focus-restore:hover {
-  background-color: rgba(56, 189, 248, 0.26);
-}
-
-body.is-focus-mode .fretboard-stage.is-standard {
-  max-width: 1320px;
-  margin: auto;
-}
 
 /* 窄螢幕／直向平板下清爽模式自適應折行不爆版 */
-@media (max-width: 920px) {
-  body.is-focus-mode .chord-summary-top {
-    grid-template-columns: 1fr auto;
-  }
-
-  body.is-focus-mode .focus-metro-slot {
-    grid-column: 1 / -1;
-  }
-}
 
 .chord-identity {
   display: flex;
@@ -2283,28 +1265,6 @@ body.is-focus-mode .fretboard-stage.is-standard {
 }
 
 /* 當左側五度圈開啟時，縮小標準 0-15 格指板最小寬度以完整呈現 1–6 弦與格號不裁切 */
-.practice-layout.has-circle .fretboard-stage.is-standard {
-  min-width: 640px;
-}
-
-.practice-layout.has-circle .fretboard-card {
-  padding: 6px 10px 6px;
-  gap: 4px;
-}
-
-.practice-layout.has-circle .fretboard-scroll {
-  min-height: 170px;
-  overflow-y: visible;
-}
-
-.practice-layout.has-circle .control-row-voicing {
-  padding: 4px 6px;
-  gap: 4px 6px;
-}
-
-.practice-layout.has-circle .chord-title {
-  font-size: 19px;
-}
 
 .fretboard-svg {
   display: block;
@@ -2331,16 +1291,6 @@ body.is-focus-mode .fretboard-stage.is-standard {
   padding: 2px 9px;
   border-radius: 8px;
   white-space: nowrap;
-}
-
-.fretboard-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
-  font-size: 12.5px;
-  color: var(--text-muted);
 }
 
 .scroll-hint {
@@ -2624,10 +1574,7 @@ body.is-focus-mode .fretboard-stage.is-standard {
 
 /* 1024px 標準 iPad 橫向微調（確保左右雙區精準維持 3 列不折行，指板與行進列一頁完整呈現） */
 @media (max-width: 1180px) {
-  .top-deck-hybrid {
-    grid-template-columns: 1.16fr 1fr;
-    gap: 6px;
-  }
+  
 
   .deck-panel {
     padding: 5px 8px;
@@ -2642,23 +1589,13 @@ body.is-focus-mode .fretboard-stage.is-standard {
     font-size: 11.5px;
   }
 
-  .root-dropdown-btn {
-    padding: 0 8px;
-    font-size: 13px;
-  }
+  
 
-  .btn-mini-step {
-    min-width: 28px;
-    padding: 0 4px;
-  }
+  
 
-  .type-group-compact .type-zh {
-    display: none;
-  }
+  
 
-  .type-group-compact .type-btn {
-    padding: 0 6px;
-  }
+  
 
   .chip-btn {
     padding: 0 5px;
@@ -2692,56 +1629,18 @@ body.is-focus-mode .fretboard-stage.is-standard {
   }
 
   /* 展開後的「行進」控制列在 1024px 寬度下保持俐落單排 */
-  .control-row-voicing {
-    padding: 5px 8px;
-    gap: 5px 6px;
-  }
+  
 
-  .control-row-voicing .seg-btn {
-    padding: 0 6px;
-    font-size: 11.5px;
-  }
+  
 
-  .control-row-voicing .btn-step {
-    min-width: 34px;
-    padding: 0 7px;
-  }
+  
 
-  .control-row-voicing .step-readout {
-    padding: 0 7px;
-    font-size: 11.5px;
-  }
+  
 
-  .control-row-voicing .btn-autoplay {
-    padding: 0 8px;
-    font-size: 11.5px;
-  }
+  
 }
 
 /* 直向平板與較窄螢幕響應式調整 */
-@media (max-width: 1080px) {
-  .brand-subtitle {
-    display: none;
-  }
-}
-
-@media (max-width: 960px) {
-  .top-deck-hybrid {
-    grid-template-columns: 1fr;
-  }
-
-  .practice-layout.has-circle {
-    grid-template-columns: 1fr;
-  }
-
-  .control-row {
-    align-items: flex-start;
-  }
-
-  .control-label {
-    padding-top: 12px;
-  }
-}
 
 @media (max-width: 760px) {
   .header-nav .tab-label,
@@ -2750,19 +1649,14 @@ body.is-focus-mode .fretboard-stage.is-standard {
     display: none;
   }
 
-  .header-divider {
-    display: none;
-  }
+  
 
-  .type-group {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  
 
   .state-summary-list {
     grid-template-columns: 1fr;
   }
 }
-
 
 /* ==========================================================================
  * 提案 B + C 融合版：左側直向工作欄 ↔ 滿寬純淨譜架＋大型節拍燈＋底部懸浮 Dock
@@ -3295,12 +2189,6 @@ body.is-fretboard-tab .tab-view.is-active {
   background: rgba(16, 185, 129, 0.22);
   border-color: #34d399;
   color: #a7f3d0;
-}
-
-.dock-btn-icon {
-  min-width: 44px;
-  padding: 0;
-  font-size: 16px;
 }
 
 .dock-sep {
@@ -3876,21 +2764,6 @@ body.has-bottom-drawer .stage-main .tone-hero-note {
   flex-shrink: 0;
 }
 
-.hanon-header-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-}
-
-.hanon-controls-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 .hanon-toolbar-compact {
   padding: 6px 10px;
 }
@@ -3934,21 +2807,6 @@ body.has-bottom-drawer .stage-main .tone-hero-note {
 .hanon-single-transport,
 .hanon-single-actions {
   flex: 0 0 auto;
-}
-
-.hanon-single-pedal .btn-pedal-layer-badge {
-  padding: 0 10px;
-}
-
-.hanon-single-pedal .pedal-capture-input {
-  width: 96px;
-  padding: 0 8px;
-}
-
-@media (max-width: 1279px) {
-  .hanon-row-single .hanon-brand {
-    display: none;
-  }
 }
 
 .hanon-toolbox-trigger {
@@ -4032,102 +2890,10 @@ body.has-bottom-drawer .stage-main .tone-hero-note {
   gap: 8px;
 }
 
-.hanon-toolbar-compact .hanon-controls-row {
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.hanon-bars-group {
-  display: inline-grid;
-  grid-template-columns: repeat(2, auto);
-}
-
-.hanon-bars-btn {
-  padding: 0 10px;
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-
-.stage-hanon-btn {
-  min-height: var(--touch-min);
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  background-color: rgba(14, 165, 233, 0.16);
-  color: #e0f2fe;
-  font-size: 13.5px;
-  font-weight: 700;
-  gap: 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.stage-hanon-btn:hover {
-  background-color: rgba(14, 165, 233, 0.28);
-}
-
-.hanon-brand {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.hanon-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
 .hanon-subtitle {
   display: inline-block;
   font-size: 12.5px;
   color: var(--text-muted);
-}
-
-.hanon-ex-group {
-  display: inline-grid;
-  grid-template-columns: repeat(2, auto);
-}
-
-.hanon-ex-btn {
-  padding: 0 12px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.hanon-pos-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 2px 6px;
-  min-height: var(--touch-min);
-}
-
-.hanon-nudge {
-  min-width: 38px;
-  min-height: 38px;
-}
-
-.hanon-pos-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-  min-width: 92px;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.hanon-switch-group,
-.hanon-transport,
-.hanon-nav-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .hanon-toggle-btn {
@@ -4309,14 +3075,6 @@ body.has-bottom-drawer .stage-main .tone-hero-note {
 .hanon-score-card[data-score-theme="sepia"] {
   background-color: #e7dcc6;
   border-color: #b5a48b;
-}
-
-.hanon-score-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-shrink: 0;
 }
 
 .hanon-note-readout {
@@ -5412,10 +4170,6 @@ body.has-bottom-drawer .stage-main .tone-hero-note {
   gap: 4px;
 }
 
-.left-rail .rail-tool-btn-wide {
-  grid-column: 1 / -1;
-}
-
 /* 2. 收合側欄（數位譜架）右上大型節拍燈條防溢出修正 */
 .hud-metro-bar {
   width: auto;
@@ -5609,14 +4363,7 @@ body.is-fretboard-tab.has-bottom-drawer.it-dock-open .prog-cell-chord {
   white-space: nowrap;
   flex-shrink: 0;
 }
-.hanon-course-chips {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-}
+
 .hanon-course-chip {
   flex-shrink: 0;
   min-height: 36px;
