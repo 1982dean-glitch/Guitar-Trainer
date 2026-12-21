@@ -6558,6 +6558,9 @@
       let lastHandledKeydownEvent = null;
       let lastHandledKeyupEvent = null;
       let lastKeydownHandledAt = 0;
+      let keepPedalSinkEl = null;
+      let keepPedalFocusUntil = 0;
+      let isRestoringPedalFocus = false;
 
       // Switch C（ArrowRight）與 Switch D（ArrowUp）各自獨立的短按／長按 600ms 狀態
       const createPressSlot = () => ({
@@ -7110,12 +7113,40 @@
           inputEl.id === 'pedal-key-sink-settings'
             ? '✅ 踏板接收中（請直接踩踏板測試）'
             : '✅ 踏板接收中';
+        if (isRestoringPedalFocus) {
+          isRestoringPedalFocus = false;
+          return;
+        }
         showToast(`已進入踏板接收狀態（目前 ${LAYER_META[pedalLayer].shortLabel}）`);
       };
 
       const handlePedalSinkBlur = (e) => {
         const inputEl = e.currentTarget;
         if (!inputEl) return;
+
+        // iPadOS Safari 雙重保險：若剛點擊了譜面音符／按鈕／指板，立即無感歸還焦點
+        if (
+          keepPedalSinkEl === inputEl &&
+          performance.now() < keepPedalFocusUntil &&
+          document.visibilityState === 'visible'
+        ) {
+          setTimeout(() => {
+            if (
+              keepPedalSinkEl === inputEl &&
+              performance.now() < keepPedalFocusUntil &&
+              !isEditableElement(document.activeElement)
+            ) {
+              isRestoringPedalFocus = true;
+              try {
+                inputEl.focus({ preventScroll: true });
+              } catch (_err) {
+                inputEl.focus();
+              }
+            }
+          }, 0);
+          return;
+        }
+
         inputEl.value = '';
         if (inputEl.dataset.defaultPlaceholder) {
           inputEl.placeholder = inputEl.dataset.defaultPlaceholder;
@@ -7143,15 +7174,19 @@
         const target = e.target;
         if (!(target instanceof Element)) return;
         if (target.closest('input, textarea, select, label, [contenteditable="true"]')) {
+          keepPedalSinkEl = null;
+          keepPedalFocusUntil = 0;
           return;
         }
         if (
           target.closest(
             'button, a, [role="button"], [role="radio"], [role="tab"], [role="listitem"], ' +
-              '.hanon-note-group, .iv-fb-hit, .popover-overlay, .iv-modal-backdrop'
+              '.hanon-note-group, .hanon-bar-card, .hanon-fb-svg, .iv-fb-hit, .popover-overlay, .iv-modal-backdrop'
           ) ||
           target.closest('#fretboard-stage svg, #iv-fretboard-svg-host svg')
         ) {
+          keepPedalSinkEl = active;
+          keepPedalFocusUntil = performance.now() + 650;
           e.preventDefault();
         }
       };
@@ -7168,6 +7203,7 @@
 
       // 同時於 window 與 document 的 capture 階段監聽 keydown 與 keyup，避免被 iPadOS 獨立 PWA 預設行為吞掉
       document.addEventListener('pointerdown', handlePedalKeepFocusPointerDown, true);
+      document.addEventListener('mousedown', handlePedalKeepFocusPointerDown, true);
       window.addEventListener('keydown', handleKeyDown, true);
       document.addEventListener('keydown', handleKeyDown, true);
       window.addEventListener('keyup', handleKeyUp, true);
@@ -7194,6 +7230,7 @@
             inputEl.removeEventListener('blur', handlePedalSinkBlur);
           });
           document.removeEventListener('pointerdown', handlePedalKeepFocusPointerDown, true);
+          document.removeEventListener('mousedown', handlePedalKeepFocusPointerDown, true);
           window.removeEventListener('keydown', handleKeyDown, true);
           document.removeEventListener('keydown', handleKeyDown, true);
           window.removeEventListener('keyup', handleKeyUp, true);
