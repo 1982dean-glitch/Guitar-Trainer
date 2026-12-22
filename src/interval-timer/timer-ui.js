@@ -254,47 +254,68 @@ export class IntervalTimerUI {
 
   _renderShell() {
     this._container.innerHTML = `
-      <div class="it-root it-dock-layout">
-        <!-- 左側：放大霓虹綠倒數環 -->
-        <div class="it-left-zone">
-          <div class="it-ring-wrap" data-it-action="toggle-pause" role="button" tabindex="0" aria-label="點擊開始或暫停計時">
-            <svg class="it-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="it-ring-bg" cx="60" cy="60" r="50"></circle>
-              <circle class="it-ring-progress" data-it-role="ring-progress" cx="60" cy="60" r="50"></circle>
-            </svg>
-            <div class="it-ring-center">
-              <div class="it-time-display" data-it-role="time-display">00:00</div>
-            </div>
-          </div>
+      <div class="it-root it-dock-layout it-dock-v3">
+        <!-- 頂部細長進度條（貼齊 Dock 上緣） -->
+        <div class="it-dock-progress-track" aria-hidden="true">
+          <div class="it-dock-progress-fill" data-it-role="progress-bar"></div>
         </div>
 
-        <!-- 中央：橫向流程卡片 (Timeline) -->
-        <div class="it-center-zone">
-          <div class="it-timeline-track" data-it-role="timeline-track" aria-label="間隔流程時間軸"></div>
-        </div>
-
-        <!-- 右側中欄：課表快切與編輯按鈕 -->
-        <div class="it-preset-zone">
-          <select class="it-select it-preset-select-sm" data-it-role="preset-select" aria-label="選擇間隔計時器課表"></select>
-          <div class="it-preset-actions">
-            <button type="button" class="it-btn it-btn-icon" data-it-action="edit-preset" title="編輯目前計時器設定" aria-label="編輯目前計時器設定">⚙</button>
-            <button type="button" class="it-btn it-btn-icon" data-it-action="new-preset" title="新增間隔計時器" aria-label="新增間隔計時器">＋</button>
-            <button type="button" class="it-btn it-btn-icon" data-it-action="open-audio" title="自訂提示音效 (IndexedDB)" aria-label="自訂提示音效">🎵</button>
-          </div>
-        </div>
-
-        <!-- 最右側：大面積觸控控制按鈕 -->
-        <div class="it-right-zone">
-          <button type="button" class="it-btn it-btn-primary it-ctrl-main" data-it-action="toggle-pause" data-it-role="btn-toggle">
-            ▶ 開始
+        <!-- 左側：倒數時間＋當前輪次／階段＋下一段預告 -->
+        <div class="it-dock-info">
+          <button type="button" class="it-time-btn" data-it-action="toggle-pause" aria-label="點擊開始或暫停計時">
+            <span class="it-time-display" data-it-role="time-display">00:00</span>
           </button>
-          <div class="it-ctrl-sub-row">
-            <button type="button" class="it-btn it-btn-secondary it-ctrl-sub" data-it-action="next-interval" data-it-role="btn-next">
-              ⏭ Next
-            </button>
-            <button type="button" class="it-btn it-btn-ghost it-ctrl-sub" data-it-action="reset">
-              ↺ Reset
-            </button>
+
+          <div class="it-stage-current">
+            <div class="it-stage-meta" data-it-role="repeat-meta">第 1 輪 / 4</div>
+            <div class="it-stage-name" data-it-role="interval-name">--</div>
+          </div>
+
+          <div class="it-stage-divider" aria-hidden="true"></div>
+
+          <div class="it-stage-next" data-it-role="next-stage-wrap">
+            <div class="it-stage-meta" data-it-role="next-meta">下一段</div>
+            <div class="it-stage-next-name" data-it-role="next-name">--</div>
+          </div>
+        </div>
+
+        <!-- 右側：單列緊湊控制鈕（暫停/開始、下一段、重設、課表與編輯彈窗） -->
+        <div class="it-dock-controls">
+          <button type="button" class="it-btn it-btn-toggle-v3" data-it-action="toggle-pause" data-it-role="btn-toggle">
+            ▶ 開始計時
+          </button>
+          <button type="button" class="it-btn it-btn-next-v3" data-it-action="next-interval" data-it-role="btn-next">
+            下一段 ›
+          </button>
+          <button type="button" class="it-btn it-btn-reset-v3" data-it-action="reset">
+            重設
+          </button>
+          <button type="button" class="it-btn it-btn-more-v3" data-it-action="open-plan" title="檢視完整計時課表、切換計畫與編輯設定" aria-label="開啟計時器課表與設定">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 完整計時計畫／流程佇列／編輯入口彈窗 -->
+        <div class="it-modal-backdrop it-hidden" data-it-role="plan-backdrop">
+          <div class="it-modal it-plan-modal" role="dialog" aria-modal="true" aria-label="間隔計時計畫與階段清單">
+            <div class="it-modal-header">
+              <h3 class="it-modal-title">間隔計時計畫</h3>
+              <button type="button" class="it-btn it-btn-icon" data-it-action="close-plan" aria-label="關閉">✕</button>
+            </div>
+            <div class="it-modal-body it-plan-body">
+              <div class="it-plan-bar">
+                <select class="it-select it-preset-select-sm" data-it-role="preset-select" aria-label="選擇間隔計時器課表"></select>
+                <div class="it-preset-actions">
+                  <button type="button" class="it-btn it-btn-secondary" data-it-action="edit-preset" title="編輯目前計時器設定">編輯計畫</button>
+                  <button type="button" class="it-btn it-btn-secondary" data-it-action="new-preset" title="新增間隔計時器">＋ 新增</button>
+                  <button type="button" class="it-btn it-btn-secondary" data-it-action="open-audio" title="自訂提示音效 (IndexedDB)">音效</button>
+                </div>
+              </div>
+              <div class="it-plan-hint" data-it-role="autopause-hint"></div>
+              <div class="it-timeline-track it-timeline-track-modal" data-it-role="timeline-track" aria-label="間隔流程時間軸"></div>
+            </div>
           </div>
         </div>
 
@@ -307,23 +328,22 @@ export class IntervalTimerUI {
       root: this._container.querySelector('.it-root'),
       presetSelect: this._container.querySelector('[data-it-role="preset-select"]'),
       statusBadge: null,
-      repeatMeta: null,
-      ringProgress: this._container.querySelector('[data-it-role="ring-progress"]'),
-      intervalName: null,
+      repeatMeta: this._container.querySelector('[data-it-role="repeat-meta"]'),
+      progressBar: this._container.querySelector('[data-it-role="progress-bar"]'),
+      intervalName: this._container.querySelector('[data-it-role="interval-name"]'),
+      nextStageWrap: this._container.querySelector('[data-it-role="next-stage-wrap"]'),
+      nextMeta: this._container.querySelector('[data-it-role="next-meta"]'),
+      nextName: this._container.querySelector('[data-it-role="next-name"]'),
       timeDisplay: this._container.querySelector('[data-it-role="time-display"]'),
       btnToggle: this._container.querySelector('[data-it-role="btn-toggle"]'),
       btnNext: this._container.querySelector('[data-it-role="btn-next"]'),
       timelineTrack: this._container.querySelector('[data-it-role="timeline-track"]'),
-      autopauseHint: null,
+      autopauseHint: this._container.querySelector('[data-it-role="autopause-hint"]'),
       soundQuickSelect: null,
+      planBackdrop: this._container.querySelector('[data-it-role="plan-backdrop"]'),
       editorBackdrop: this._container.querySelector('[data-it-role="editor-backdrop"]'),
       audioBackdrop: this._container.querySelector('[data-it-role="audio-backdrop"]'),
     };
-
-    const radius = 50;
-    this._circumference = 2 * Math.PI * radius;
-    this._els.ringProgress.style.strokeDasharray = `${this._circumference}`;
-    this._els.ringProgress.style.strokeDashoffset = '0';
   }
 
   _renderPresetSelect() {
@@ -379,22 +399,22 @@ export class IntervalTimerUI {
     );
 
     let statusText = '準備就緒:';
-    let toggleText = '▶ 開始';
+    let toggleText = '▶ 開始計時';
 
     switch (state) {
       case TIMER_STATES.RUNNING:
         this._els.root.classList.add('it-state-running');
         statusText = '進行中:';
-        toggleText = '⏸ 暫停';
+        toggleText = '⏸ 暫停計時';
         break;
       case TIMER_STATES.PAUSED:
         this._els.root.classList.add('it-state-paused');
         statusText = '已暫停:';
-        toggleText = '▶ 繼續';
+        toggleText = '▶ 繼續計時';
         break;
       case TIMER_STATES.WAITING_NEXT:
         this._els.root.classList.add('it-state-waiting');
-        statusText = '等待中 (自動暫停):';
+        statusText = '等待中:';
         toggleText = '▶ 繼續下一段';
         break;
       case TIMER_STATES.COMPLETED:
@@ -406,7 +426,7 @@ export class IntervalTimerUI {
       default:
         this._els.root.classList.add('it-state-idle');
         statusText = '準備就緒:';
-        toggleText = '▶ 開始';
+        toggleText = '▶ 開始計時';
         break;
     }
 
@@ -415,14 +435,13 @@ export class IntervalTimerUI {
     }
     this._els.btnToggle.textContent = toggleText;
 
-    // 輪次與總剩餘時間
+    // 輪次資訊
     if (this._els.repeatMeta) {
-      const totalRemSec = calcTotalRemainingSec(snapshot);
       if (repeatCount === 0) {
-        this._els.repeatMeta.textContent = `第 ${repeatIndex} 輪 | 無限循環`;
+        this._els.repeatMeta.textContent = `第 ${repeatIndex} 輪 · 無限循環`;
       } else {
         const displayRound = Math.min(repeatIndex, repeatCount);
-        this._els.repeatMeta.textContent = `${displayRound}/${repeatCount} 輪 | 總剩餘 ${formatSec(totalRemSec)}`;
+        this._els.repeatMeta.textContent = `第 ${displayRound} 輪 / ${repeatCount}`;
       }
     }
 
@@ -438,18 +457,32 @@ export class IntervalTimerUI {
             : '--';
     }
 
-    // 進度環顏色與發光光暈配合目前卡片設定的代表色（完成時顯示青藍）
-    const cardColor = currentInterval?.color || '#22c55e';
-    const ringColor = state === TIMER_STATES.COMPLETED ? '#38bdf8' : cardColor;
+    // 下一段預告資訊
+    const cards = buildTimelineCards(snapshot);
+    const nextCard = cards.length > 1 ? cards[1] : null;
+    if (this._els.nextMeta && this._els.nextName) {
+      if (state === TIMER_STATES.COMPLETED) {
+        this._els.nextMeta.textContent = '已完成';
+        this._els.nextName.textContent = preset?.name || '計時計畫';
+      } else if (nextCard) {
+        const nextDur = nextCard.item.durationSec ?? nextCard.item.duration ?? 0;
+        this._els.nextMeta.textContent = `下一段 ${formatSec(nextDur)}`;
+        this._els.nextName.textContent = nextCard.item.label ?? nextCard.item.name ?? '--';
+      } else {
+        this._els.nextMeta.textContent = '最後一段';
+        this._els.nextName.textContent = '結束後完成';
+      }
+    }
 
-    this._els.ringProgress.style.stroke = ringColor;
-    this._els.ringProgress.style.filter = `drop-shadow(0 0 7px ${ringColor}aa)`;
-    this._els.root.style.setProperty('--it-active-ring-color', ringColor);
-    const offset =
-      state === TIMER_STATES.COMPLETED
-        ? this._circumference
-        : this._circumference * progress;
-    this._els.ringProgress.style.strokeDashoffset = `${offset}`;
+    // 頂部進度條（以剩餘比例或已進行比例呈現，對齊 A+ 薄荷主色）
+    const cardColor = currentInterval?.color || '#68dfc5';
+    const barColor = state === TIMER_STATES.COMPLETED ? '#68dfc5' : (state === TIMER_STATES.WAITING_NEXT ? '#f3b365' : '#68dfc5');
+    this._els.root.style.setProperty('--it-active-ring-color', cardColor);
+    if (this._els.progressBar) {
+      const pct = state === TIMER_STATES.COMPLETED ? 100 : Math.max(0, Math.min(100, (1 - progress) * 100));
+      this._els.progressBar.style.width = `${pct}%`;
+      this._els.progressBar.style.backgroundColor = barColor;
+    }
 
     // 自動暫停提示字
     if (preset && this._els.autopauseHint) {
@@ -626,15 +659,30 @@ export class IntervalTimerUI {
         case 'reset':
           this.reset();
           break;
+        case 'open-plan':
+          this._els.planBackdrop?.classList.remove('it-hidden');
+          break;
+        case 'close-plan':
+          this._els.planBackdrop?.classList.add('it-hidden');
+          break;
         case 'new-preset':
+          this._els.planBackdrop?.classList.add('it-hidden');
           this._openEditor(true);
           break;
         case 'edit-preset':
+          this._els.planBackdrop?.classList.add('it-hidden');
           this._openEditor(false);
           break;
         case 'open-audio':
+          this._els.planBackdrop?.classList.add('it-hidden');
           this._openAudioModal();
           break;
+      }
+    });
+
+    this._els.planBackdrop?.addEventListener('click', (e) => {
+      if (e.target === this._els.planBackdrop) {
+        this._els.planBackdrop.classList.add('it-hidden');
       }
     });
   }

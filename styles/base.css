@@ -1,60 +1,67 @@
-/* Guitar Trainer — 全站基礎樣式、深色主題配色變數（:root）、頂部導覽列與通用元件 */
-
-/* 吉他三和弦練習器（Guitar Triad Trainer）— iPad 深色模式橫向最佳化樣式 */
+/* Guitar Trainer V3.0 — 全站基礎樣式、A+ 石墨錄音室配色變數（:root）、頂部導覽列與通用側欄框架 */
 
 :root {
-  /* 深色低眩光底色系統 */
-  --bg-page: #0f172a;
-  --bg-header: #0b1220;
-  --bg-surface: #162033;
-  --bg-surface-elevated: #1e293b;
-  --bg-control: #0f172a;
-  --border-subtle: #273549;
-  --border-strong: #3b4c66;
+  /* A 方案石墨錄音室深色底色系統 */
+  --bg-page: #0d141e;
+  --bg-header: #0a1018;
+  --bg-surface: #141f2c;
+  --bg-panel: #141f2c;
+  --bg-surface-elevated: #202e3e;
+  --bg-control: #192635;
+  --border-subtle: #293746;
+  --border-strong: #475d71;
 
   /* 文字對比系統 */
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #e6edf4;
+  --text-secondary: #c2cfdb;
+  --text-muted: #96aabd;
 
-  /* 介面互動主色 */
-  --accent: #38bdf8;
-  --accent-strong: #0284c7;
-  --accent-soft: rgba(56, 189, 248, 0.16);
-  --voicing-accent: #a78bfa;
-  --voicing-soft: rgba(167, 139, 250, 0.18);
+  /* 介面互動主色（薄荷青綠） */
+  --accent: #68dfc5;
+  --accent-strong: #126653;
+  --accent-soft: rgba(104, 223, 197, 0.12);
+  --voicing-accent: #bba6ff;
+  --voicing-soft: rgba(187, 166, 255, 0.12);
 
-  /* 三和弦組成音高對比色碼（根音 / 三音 / 五音） */
-  --tone-root: #ef4444;
-  --tone-root-ring: #fca5a5;
-  --tone-root-bg: rgba(239, 68, 68, 0.18);
+  /* 三和弦與指板組成音高對比色碼（根音紅 / 三音藍 / 五音黃） */
+  --tone-root: #ff7977;
+  --tone-root-ring: #ffc2b9;
+  --tone-root-bg: rgba(255, 121, 119, 0.12);
 
-  --tone-third: #0ea5e9;
-  --tone-third-ring: #7dd3fc;
-  --tone-third-bg: rgba(14, 165, 233, 0.18);
+  --tone-third: #67bfff;
+  --tone-third-ring: #b2dfff;
+  --tone-third-bg: rgba(103, 191, 255, 0.12);
 
-  --tone-fifth: #f59e0b;
-  --tone-fifth-ring: #fde68a;
-  --tone-fifth-bg: rgba(245, 158, 11, 0.18);
+  --tone-fifth: #ffc452;
+  --tone-fifth-ring: #ffe2a5;
+  --tone-fifth-bg: rgba(255, 196, 82, 0.12);
+
+  /* 實色音點與亮主色按鈕文字色 */
+  --on-tone: #10151c;
+  --on-accent: #09221e;
 
   /* 狀態燈號 */
-  --online-dot: #22c55e;
-  --online-bg: rgba(34, 197, 94, 0.16);
-  --online-border: rgba(74, 222, 128, 0.36);
-  --online-text: #bbf7d0;
+  --online-dot: #60dd98;
+  --online-bg: rgba(96, 221, 152, 0.12);
+  --online-border: rgba(96, 221, 152, 0.40);
+  --online-text: #b2efce;
 
-  --offline-dot: #f59e0b;
-  --offline-bg: rgba(245, 158, 11, 0.18);
-  --offline-border: rgba(251, 191, 36, 0.42);
-  --offline-text: #fde68a;
+  --offline-dot: #f3b365;
+  --offline-bg: rgba(243, 179, 101, 0.12);
+  --offline-border: rgba(243, 179, 101, 0.40);
+  --offline-text: #ffdbab;
 
-  --danger-bg: rgba(239, 68, 68, 0.16);
-  --danger-border: rgba(248, 113, 113, 0.4);
-  --danger-text: #fca5a5;
+  --danger-bg: rgba(255, 169, 163, 0.12);
+  --danger-border: rgba(255, 169, 163, 0.40);
+  --danger-text: #ffa9a3;
 
-  --radius-sm: 10px;
+  /* 尺寸與圓角 */
+  --radius-sm: 8px;
   --radius-md: 14px;
   --touch-min: 44px;
+  --header-h: 54px;
+  --sidebar-w: clamp(192px, 16vw, 224px);
+  --dock-h: 68px;
 }
 
 *,
@@ -110,59 +117,81 @@ canvas {
   width: 100%;
 }
 
-/* 頂部精簡工具欄（預留安全上邊距，避免 iPadOS 狀態列遮擋） */
+/* 頂部統一導覽列（52–56px，A+ 石墨錄音室極簡三欄配置，預留安全上邊距） */
 .app-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  padding-top: calc(max(env(safe-area-inset-top), 6px) + 4px);
-  padding-right: calc(14px + env(safe-area-inset-right));
-  padding-bottom: 6px;
-  padding-left: calc(14px + env(safe-area-inset-left));
+  min-height: calc(var(--header-h) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  padding-right: calc(16px + env(safe-area-inset-right));
+  padding-bottom: 0;
+  padding-left: calc(16px + env(safe-area-inset-left));
   background-color: var(--bg-header);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
   z-index: 20;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.brand-icon {
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
 .app-header-slim {
-  padding-top: calc(max(env(safe-area-inset-top), 4px) + 2px);
-  padding-bottom: 5px;
-  gap: 8px;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: 0;
 }
 
 .header-left {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
+  min-width: 0;
+  justify-self: start;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+  min-width: 0;
   flex-shrink: 0;
 }
 
 .brand-slim {
-  gap: 0;
+  gap: 8px;
+}
+
+.brand-logo-svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-version {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  opacity: 0.85;
 }
 
 .header-settings-btn {
   min-height: var(--touch-min);
   padding: 0 12px;
   gap: 5px;
-  border-radius: 10px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-control);
-  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -171,129 +200,171 @@ canvas {
   cursor: pointer;
 }
 
+.header-settings-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
 .header-settings-btn.is-active {
   background-color: var(--accent-soft);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #e0f2fe;
+  border-color: rgba(104, 223, 197, 0.35);
+  color: var(--accent);
 }
 
-.header-pedal-sink {
-  width: 96px;
-  min-width: 88px;
-  min-height: var(--touch-min);
-  padding: 0 8px;
-  border-radius: 10px;
-  border: 1px solid rgba(245, 158, 11, 0.42);
-  background: rgba(245, 158, 11, 0.12);
-  color: #fde68a;
-  font-size: 16px;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.header-pedal-sink::placeholder {
-  color: #fde68a;
-  opacity: 0.95;
-  font-size: 13.5px;
-}
-
-.header-pedal-sink:focus {
-  outline: none;
-  border-color: #38bdf8;
-  background: rgba(56, 189, 248, 0.2);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-/* 頂部主分頁切換（由原底部導覽列移入） */
+/* 頂部主分頁切換（置中、底線薄荷高亮、去框線） */
 .header-nav {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px;
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  align-items: stretch;
+  gap: 2px;
+  height: var(--header-h);
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  justify-self: center;
 }
 
 .header-nav .tab-btn {
+  position: relative;
   flex: 0 0 auto;
+  min-width: 68px;
   min-height: var(--touch-min);
-  padding: 0 13px;
+  height: 100%;
+  padding: 0 18px;
   gap: 6px;
   background-color: transparent;
   color: var(--text-muted);
-  border-radius: 8px;
-  font-size: 14px;
+  border: none;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .header-nav .tab-btn:hover {
   color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
 .header-nav .tab-btn.is-active {
-  background-color: var(--accent-soft);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #e0f2fe;
+  background-color: rgba(104, 223, 197, 0.08);
+  color: var(--accent);
+  font-weight: 700;
 }
 
-/* 右上角連線／離線純圓點狀態燈號（無文字敘述，維持 44×44 觸控區） */
-.status-dot-btn {
-  min-width: var(--touch-min);
-  min-height: var(--touch-min);
-  padding: 0;
-  border-radius: 999px;
+.header-nav .tab-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background-color: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+.header-actions {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
+  gap: 6px;
+  flex-shrink: 0;
+  justify-self: end;
 }
 
-.status-dot-btn.status-online {
+/* 整合式連線狀態＋踏板接收入口 */
+.header-status-pedal-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: 0 4px 0 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.header-status-pedal-pill:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.header-status-pedal-pill:focus-within {
   background-color: var(--online-bg);
   border-color: var(--online-border);
 }
 
-.status-dot-btn.status-syncing {
-  background-color: var(--accent-soft);
-  border-color: rgba(56, 189, 248, 0.55);
+.status-dot-btn {
+  min-width: 34px;
+  min-height: var(--touch-min);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
 }
 
-.status-dot-btn.status-offline {
-  background-color: var(--offline-bg);
-  border-color: var(--offline-border);
+.status-dot-btn:hover {
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .status-dot {
-  width: 12px;
-  height: 12px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
 .status-online .status-dot {
   background-color: var(--online-dot);
-  box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+  box-shadow: 0 0 8px rgba(96, 221, 152, 0.75);
 }
 
 .status-syncing .status-dot {
   background-color: var(--accent);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+  box-shadow: 0 0 8px rgba(104, 223, 197, 0.85);
   animation: pulse-sync 1s ease-in-out infinite;
 }
 
 .status-offline .status-dot {
   background-color: var(--offline-dot);
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
+  box-shadow: 0 0 8px rgba(243, 179, 101, 0.8);
+}
+
+.header-pedal-sink {
+  width: 82px;
+  min-width: 74px;
+  min-height: var(--touch-min);
+  height: var(--touch-min);
+  padding: 0 6px 0 2px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.header-pedal-sink::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.95;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.header-pedal-sink:focus {
+  outline: none;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.header-pedal-sink:focus::placeholder {
+  color: var(--online-text);
 }
 
 @keyframes pulse-sync {
@@ -301,25 +372,125 @@ canvas {
   50% { opacity: 0.45; transform: scale(0.84); }
 }
 
-/* 主內容滾動區 */
+/* 主內容工作台（Grid / minmax(0,1fr) 滿版 100dvh 不整頁捲動） */
 .app-main {
   flex: 1 1 auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-top: 8px;
-  padding-right: calc(14px + env(safe-area-inset-right));
-  padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  padding-left: calc(14px + env(safe-area-inset-left));
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
 }
 
 .tab-view {
-  max-width: 1460px;
-  margin: 0 auto;
+  width: 100%;
   height: 100%;
+  min-height: 0;
+  margin: 0;
 }
 
 .tab-view[hidden] {
   display: none;
+}
+
+/* 設定頁仍允許獨立捲動 */
+#view-settings {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 18px calc(20px + env(safe-area-inset-bottom));
+}
+
+/* ==========================================================================
+ * V3.0 全站共用雙態工作區（A+ 窄右欄 ↔ B 滿寬布局）
+ * ========================================================================== */
+.gt-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gt-workspace.is-sidebar-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gt-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  padding: 10px 18px 10px;
+}
+
+.gt-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 12px;
+  background-color: var(--bg-header);
+  border-left: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gt-workspace.is-sidebar-collapsed .gt-sidebar {
+  display: none;
+  pointer-events: none;
+}
+
+.gt-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gt-sidebar-section + .gt-sidebar-section {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.gt-sidebar-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gt-sidebar-toggle-btn {
+  min-height: var(--touch-min);
+  padding: 0 10px;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gt-sidebar-toggle-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-control);
+}
+
+.gt-icon-svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 #view-fretboard {
@@ -387,13 +558,14 @@ button:focus-visible {
 }
 
 .btn-primary {
-  background-color: var(--accent-strong);
-  border-color: rgba(125, 211, 252, 0.35);
-  color: #ffffff;
+  background-color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-weight: 700;
 }
 
 .btn-primary:hover {
-  background-color: #0369a1;
+  background-color: #7ee8d1;
 }
 
 .btn-secondary {
@@ -461,66 +633,63 @@ button:focus-visible {
 /* ---------- 藍牙腳踏板快捷鍵對照卡片（M-VAVE Chocolate Plus） ---------- */
 .btn-pedal-layer-badge {
   min-height: var(--touch-min);
-  padding: 0 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 800;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 700;
   white-space: nowrap;
-  gap: 5px;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  background-color: var(--accent-soft);
-  color: #bae6fd;
+  gap: 4px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-pedal-layer-badge:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
 }
 
 .btn-pedal-layer-badge.is-layer-2 {
   background-color: var(--voicing-soft);
-  border-color: rgba(167, 139, 250, 0.55);
-  color: #ddd6fe;
+  border-color: rgba(187, 166, 255, 0.38);
+  color: var(--voicing-accent);
 }
 
 .btn-pedal-layer-badge.is-layer-3 {
-  background-color: rgba(245, 158, 11, 0.18);
-  border-color: rgba(251, 191, 36, 0.55);
-  color: #fde68a;
-}
-
-.pedal-capture-input {
-  width: 148px;
-  min-height: var(--touch-min);
-  height: var(--touch-min);
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-surface-elevated);
-  color: transparent;
-  caret-color: transparent;
-  font-size: 16px;
-  font-weight: 700;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.pedal-capture-input::placeholder {
-  color: var(--text-primary);
-  opacity: 0.92;
-}
-
-.pedal-capture-input:focus {
-  outline: none;
-  background-color: rgba(16, 185, 129, 0.24);
-  border-color: #34d399;
-  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35);
-}
-
-.pedal-capture-input:focus::placeholder {
-  color: #a7f3d0;
+  background-color: var(--offline-bg);
+  border-color: var(--offline-border);
+  color: var(--offline-text);
 }
 
 .pedal-capture-input-wide {
   width: 100%;
   max-width: 520px;
+  min-height: var(--touch-min);
+  height: var(--touch-min);
   border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-control);
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  font-weight: 700;
   text-align: left;
   padding: 0 14px;
+  cursor: pointer;
+}
+
+.pedal-capture-input-wide::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.92;
+}
+
+.pedal-capture-input-wide:focus {
+  outline: none;
+  background-color: var(--online-bg);
+  border-color: var(--online-dot);
+  box-shadow: 0 0 0 2px rgba(96, 221, 152, 0.25);
+}
+
+.pedal-capture-input-wide:focus::placeholder {
+  color: var(--online-text);
 }
