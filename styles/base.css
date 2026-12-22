@@ -593,13 +593,13 @@ button:focus-visible {
   line-height: 1;
 }
 
-/* 浮動提示條 */
+/* 浮動提示條（底部計時器展開時自動抬升避免遮擋） */
 .toast {
   position: fixed;
   left: 50%;
   bottom: calc(20px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  background-color: #1e293b;
+  background-color: var(--bg-surface-elevated);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   padding: 10px 20px;
@@ -610,6 +610,11 @@ button:focus-visible {
   z-index: 60;
   max-width: calc(100vw - 32px);
   text-align: center;
+  transition: bottom 0.18s ease;
+}
+
+body.it-dock-open .toast {
+  bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
 .toast[hidden] {
