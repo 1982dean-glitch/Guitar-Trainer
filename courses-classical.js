@@ -1,5 +1,5 @@
 // Guitar Trainer - Classical 課程資料庫（純前端靜態載入）
-// 由 Antigravity 依 COURSE_CONVERTER.md 規範審核匯入；最後更新：2026-12-22（共 268 堂）
+// 由 Antigravity 依 COURSE_CONVERTER.md 規範審核匯入；最後更新：2026-12-22（共 321 堂）
 window.CLASSICAL_COURSES = {
   "cl-dp-01": {
     "id": "cl-dp-01",
@@ -241429,6 +241429,51368 @@ window.CLASSICAL_COURSES = {
       "依使用者確認，原譜第 1–8 小節反覆一次，再接第 9–16 小節。原印 Fine 位於第 8 小節末。",
       "第 1、2、7、13 小節的連音弧線在此記錄。保留相連音的原譜音高和時值。",
       "原譜共用音頭依不同聲部記錄，弦位相同時合併發聲。"
+    ]
+  },
+  "cl-dp-283": {
+    "id": "cl-dp-283",
+    "code": "DP-283",
+    "order": 283,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "E♭ 大調",
+    "title": "The E Flat Major Scale",
+    "timeSignature": "4/4",
+    "tonicPc": 3,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4",
+        "circledString": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "依原印圈弦及虛線範圍演奏。高音自 G4 起沿第一弦換把。"
+    ]
+  },
+  "cl-dp-284": {
+    "id": "cl-dp-284",
+    "code": "DP-284",
+    "order": 284,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第三把位",
+    "title": "The Third Position",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#2",
+        "string": 6,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 3,
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，每弦四個四分音符，以 4/4 等距呈現。第 3 至 6 格依序用左手 1 至 4 指。"
+    ]
+  },
+  "cl-dp-285": {
+    "id": "cl-dp-285",
+    "code": "DP-285",
+    "order": 285,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "E♭ 大調",
+    "title": "Third Position Etude One",
+    "timeSignature": "2/2",
+    "tonicPc": 3,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 17,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 17,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 18,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 19,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 21,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 22,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 23,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 25,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 26,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 27,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 28,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 28,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 29,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 29,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 30,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 31,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "第三把位。第 1–16 小節後回到開頭，再奏第 1–15 小節及第二結尾。"
+    ]
+  },
+  "cl-dp-287": {
+    "id": "cl-dp-287",
+    "code": "DP-287",
+    "order": 287,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "E♭ 大調",
+    "title": "The Harmonized Scale",
+    "timeSignature": "4/4",
+    "tonicPc": 3,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "chord": "A♭",
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "chord": "B♭7",
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "chord": "E♭",
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      }
+    ],
+    "lessonNotes": [
+      "依上方 E♭、A♭、B♭7 和弦表選取同音配置。上行八組後倒序下行。"
+    ]
+  },
+  "cl-dp-288": {
+    "id": "cl-dp-288",
+    "code": "DP-288",
+    "order": 288,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "拍號與節拍",
+    "title": "COMMON TIME",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      }
+    ],
+    "lessonNotes": [
+      "四分音符為一拍，依序數 1、2、3、4。"
+    ]
+  },
+  "cl-dp-289": {
+    "id": "cl-dp-289",
+    "code": "DP-289",
+    "order": 289,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "拍號與節拍",
+    "title": "ALLA-BREVE",
+    "timeSignature": "2/2",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      }
+    ],
+    "lessonNotes": [
+      "二分音符為一拍，每兩個四分音符數一拍。"
+    ]
+  },
+  "cl-dp-291": {
+    "id": "cl-dp-291",
+    "code": "DP-291",
+    "order": 291,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C 小調",
+    "title": "The C Minor Scales — Harmonic",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "依原印第三把位與高音換把。上下行還原 B。"
+    ]
+  },
+  "cl-dp-292": {
+    "id": "cl-dp-292",
+    "code": "DP-292",
+    "order": 292,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C 小調",
+    "title": "The C Minor Scales — Melodic",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1",
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "依原印第三把位與高音換把。上行還原 A、B，下行恢復降號。原印 1–1、2–2 為換把提示。"
+    ]
+  },
+  "cl-dp-293": {
+    "id": "cl-dp-293",
+    "code": "DP-293",
+    "order": 293,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C 小調",
+    "title": "Etude in C Minor (Third Position)",
+    "timeSignature": "2/2",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q1"
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q1"
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q1"
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q2"
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q2"
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q2"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q1"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q1"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q1"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q2"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q2"
+        }
+      },
+      {
+        "bar": 2,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q2"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q1"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q1"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q1"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q2"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q2"
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q2"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q1"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q1"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q1"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q2"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q2"
+        }
+      },
+      {
+        "bar": 4,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q2"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q1"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q1"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q1"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q2"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q2"
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q2"
+        }
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q1"
+        }
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q1"
+        }
+      },
+      {
+        "bar": 6,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q1"
+        }
+      },
+      {
+        "bar": 6,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q2"
+        }
+      },
+      {
+        "bar": 6,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q2"
+        }
+      },
+      {
+        "bar": 6,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "2",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q2"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "4",
+        "circledString": 2,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q1"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q1"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q1"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q2"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q2"
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q2"
+        }
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 36,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q1"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q1"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q1"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q2"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q2"
+        }
+      },
+      {
+        "bar": 9,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q2"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q1"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q1"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q1"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q2"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q2"
+        }
+      },
+      {
+        "bar": 10,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q2"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q1"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q1"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q1"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q2"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q2"
+        }
+      },
+      {
+        "bar": 11,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q2"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q1"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q1"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q1"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q2"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q2"
+        }
+      },
+      {
+        "bar": 12,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q2"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q1"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q1"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q1"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q2"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q2"
+        }
+      },
+      {
+        "bar": 13,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q2"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q1"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q1"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q1"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q2"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q2"
+        }
+      },
+      {
+        "bar": 14,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q2"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q1"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q1"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q1"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q2"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q2"
+        }
+      },
+      {
+        "bar": 15,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q2"
+        }
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 24,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 24,
+        "duration": 24,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b17-q1"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b17-q1"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b17-q1"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b17-q2"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b17-q2"
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b17-q2"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b18-q1"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b18-q1"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b18-q1"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b18-q2"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b18-q2"
+        }
+      },
+      {
+        "bar": 18,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b18-q2"
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 3,
+        "fret": 0,
+        "lh": "0",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b19-q1"
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b19-q1"
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b19-q1"
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b19-q2"
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b19-q2"
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b19-q2"
+        }
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b20-q1"
+        }
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b20-q1"
+        }
+      },
+      {
+        "bar": 20,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b20-q1"
+        }
+      },
+      {
+        "bar": 20,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b20-q2"
+        }
+      },
+      {
+        "bar": 20,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b20-q2"
+        }
+      },
+      {
+        "bar": 20,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b20-q2"
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b21-q1"
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b21-q1"
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b21-q1"
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b21-q2"
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b21-q2"
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b21-q2"
+        }
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b22-q1"
+        }
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b22-q1"
+        }
+      },
+      {
+        "bar": 22,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b22-q1"
+        }
+      },
+      {
+        "bar": 22,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b22-q2"
+        }
+      },
+      {
+        "bar": 22,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b22-q2"
+        }
+      },
+      {
+        "bar": 22,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b22-q2"
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b23-q1"
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b23-q1"
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b23-q1"
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b23-q2"
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b23-q2"
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b23-q2"
+        }
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 36,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 24,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b25-q1"
+        }
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b25-q1"
+        }
+      },
+      {
+        "bar": 25,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b25-q1"
+        }
+      },
+      {
+        "bar": 25,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b25-q2"
+        }
+      },
+      {
+        "bar": 25,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b25-q2"
+        }
+      },
+      {
+        "bar": 25,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b25-q2"
+        }
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b26-q1"
+        }
+      },
+      {
+        "bar": 26,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b26-q1"
+        }
+      },
+      {
+        "bar": 26,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b26-q1"
+        }
+      },
+      {
+        "bar": 26,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b26-q2"
+        }
+      },
+      {
+        "bar": 26,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b26-q2"
+        }
+      },
+      {
+        "bar": 26,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b26-q2"
+        }
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b27-q1"
+        }
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b27-q1"
+        }
+      },
+      {
+        "bar": 27,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b27-q1"
+        }
+      },
+      {
+        "bar": 27,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b27-q2"
+        }
+      },
+      {
+        "bar": 27,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b27-q2"
+        }
+      },
+      {
+        "bar": 27,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b27-q2"
+        }
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b28-q1"
+        }
+      },
+      {
+        "bar": 28,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b28-q1"
+        }
+      },
+      {
+        "bar": 28,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b28-q1"
+        }
+      },
+      {
+        "bar": 28,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b28-q2"
+        }
+      },
+      {
+        "bar": 28,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b28-q2"
+        }
+      },
+      {
+        "bar": 28,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b28-q2"
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b29-q1"
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b29-q1"
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b29-q1"
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b29-q2"
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b29-q2"
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b29-q2"
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b30-q1"
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b30-q1"
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b30-q1"
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b30-q2"
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b30-q2"
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b30-q2"
+        }
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b31-q1"
+        }
+      },
+      {
+        "bar": 31,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b31-q1"
+        }
+      },
+      {
+        "bar": 31,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b31-q1"
+        }
+      },
+      {
+        "bar": 31,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b31-q2"
+        }
+      },
+      {
+        "bar": 31,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b31-q2"
+        }
+      },
+      {
+        "bar": 31,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b31-q2"
+        }
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 36,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 32,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b33-q1"
+        }
+      },
+      {
+        "bar": 33,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b33-q1"
+        }
+      },
+      {
+        "bar": 33,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b33-q1"
+        }
+      },
+      {
+        "bar": 33,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b33-q2"
+        }
+      },
+      {
+        "bar": 33,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b33-q2"
+        }
+      },
+      {
+        "bar": 33,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b33-q2"
+        }
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b34-q1"
+        }
+      },
+      {
+        "bar": 34,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b34-q1"
+        }
+      },
+      {
+        "bar": 34,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b34-q1"
+        }
+      },
+      {
+        "bar": 34,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b34-q2"
+        }
+      },
+      {
+        "bar": 34,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b34-q2"
+        }
+      },
+      {
+        "bar": 34,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b34-q2"
+        }
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b35-q1"
+        }
+      },
+      {
+        "bar": 35,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b35-q1"
+        }
+      },
+      {
+        "bar": 35,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b35-q1"
+        }
+      },
+      {
+        "bar": 35,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b35-q2"
+        }
+      },
+      {
+        "bar": 35,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b35-q2"
+        }
+      },
+      {
+        "bar": 35,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b35-q2"
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b36-q1"
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b36-q1"
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b36-q1"
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b36-q2"
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b36-q2"
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b36-q2"
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b37-q1"
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b37-q1"
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b37-q1"
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b37-q2"
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b37-q2"
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b37-q2"
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b38-q1"
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b38-q1"
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b38-q1"
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b38-q2"
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b38-q2"
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "2",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b38-q2"
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "4",
+        "circledString": 2,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b39-q1"
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b39-q1"
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b39-q1"
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b39-q2"
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b39-q2"
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b39-q2"
+        }
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 36,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 40,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b41-q1"
+        }
+      },
+      {
+        "bar": 41,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b41-q1"
+        }
+      },
+      {
+        "bar": 41,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b41-q1"
+        }
+      },
+      {
+        "bar": 41,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b41-q2"
+        }
+      },
+      {
+        "bar": 41,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b41-q2"
+        }
+      },
+      {
+        "bar": 41,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b41-q2"
+        }
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b42-q1"
+        }
+      },
+      {
+        "bar": 42,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b42-q1"
+        }
+      },
+      {
+        "bar": 42,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b42-q1"
+        }
+      },
+      {
+        "bar": 42,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b42-q2"
+        }
+      },
+      {
+        "bar": 42,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b42-q2"
+        }
+      },
+      {
+        "bar": 42,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b42-q2"
+        }
+      },
+      {
+        "bar": 43,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b43-q1"
+        }
+      },
+      {
+        "bar": 43,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b43-q1"
+        }
+      },
+      {
+        "bar": 43,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b43-q1"
+        }
+      },
+      {
+        "bar": 43,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b43-q2"
+        }
+      },
+      {
+        "bar": 43,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b43-q2"
+        }
+      },
+      {
+        "bar": 43,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b43-q2"
+        }
+      },
+      {
+        "bar": 44,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b44-q1"
+        }
+      },
+      {
+        "bar": 44,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b44-q1"
+        }
+      },
+      {
+        "bar": 44,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b44-q1"
+        }
+      },
+      {
+        "bar": 44,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b44-q2"
+        }
+      },
+      {
+        "bar": 44,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b44-q2"
+        }
+      },
+      {
+        "bar": 44,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b44-q2"
+        }
+      },
+      {
+        "bar": 45,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b45-q1"
+        }
+      },
+      {
+        "bar": 45,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b45-q1"
+        }
+      },
+      {
+        "bar": 45,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b45-q1"
+        }
+      },
+      {
+        "bar": 45,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b45-q2"
+        }
+      },
+      {
+        "bar": 45,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b45-q2"
+        }
+      },
+      {
+        "bar": 45,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b45-q2"
+        }
+      },
+      {
+        "bar": 46,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b46-q1"
+        }
+      },
+      {
+        "bar": 46,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b46-q1"
+        }
+      },
+      {
+        "bar": 46,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b46-q1"
+        }
+      },
+      {
+        "bar": 46,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b46-q2"
+        }
+      },
+      {
+        "bar": 46,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b46-q2"
+        }
+      },
+      {
+        "bar": 46,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b46-q2"
+        }
+      },
+      {
+        "bar": 47,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b47-q1"
+        }
+      },
+      {
+        "bar": 47,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b47-q1"
+        }
+      },
+      {
+        "bar": 47,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b47-q1"
+        }
+      },
+      {
+        "bar": 47,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b47-q2"
+        }
+      },
+      {
+        "bar": 47,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b47-q2"
+        }
+      },
+      {
+        "bar": 47,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b47-q2"
+        }
+      },
+      {
+        "bar": 48,
+        "tick": 0,
+        "duration": 24,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 48,
+        "tick": 24,
+        "duration": 24,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 49,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b49-q1"
+        }
+      },
+      {
+        "bar": 49,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b49-q1"
+        }
+      },
+      {
+        "bar": 49,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b49-q1"
+        }
+      },
+      {
+        "bar": 49,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b49-q2"
+        }
+      },
+      {
+        "bar": 49,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b49-q2"
+        }
+      },
+      {
+        "bar": 49,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b49-q2"
+        }
+      },
+      {
+        "bar": 50,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b50-q1"
+        }
+      },
+      {
+        "bar": 50,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b50-q1"
+        }
+      },
+      {
+        "bar": 50,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b50-q1"
+        }
+      },
+      {
+        "bar": 50,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b50-q2"
+        }
+      },
+      {
+        "bar": 50,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b50-q2"
+        }
+      },
+      {
+        "bar": 50,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b50-q2"
+        }
+      },
+      {
+        "bar": 51,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 3,
+        "fret": 0,
+        "lh": "0",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b51-q1"
+        }
+      },
+      {
+        "bar": 51,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b51-q1"
+        }
+      },
+      {
+        "bar": 51,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b51-q1"
+        }
+      },
+      {
+        "bar": 51,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b51-q2"
+        }
+      },
+      {
+        "bar": 51,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b51-q2"
+        }
+      },
+      {
+        "bar": 51,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b51-q2"
+        }
+      },
+      {
+        "bar": 52,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b52-q1"
+        }
+      },
+      {
+        "bar": 52,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b52-q1"
+        }
+      },
+      {
+        "bar": 52,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b52-q1"
+        }
+      },
+      {
+        "bar": 52,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b52-q2"
+        }
+      },
+      {
+        "bar": 52,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b52-q2"
+        }
+      },
+      {
+        "bar": 52,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b52-q2"
+        }
+      },
+      {
+        "bar": 53,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b53-q1"
+        }
+      },
+      {
+        "bar": 53,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b53-q1"
+        }
+      },
+      {
+        "bar": 53,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b53-q1"
+        }
+      },
+      {
+        "bar": 53,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b53-q2"
+        }
+      },
+      {
+        "bar": 53,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b53-q2"
+        }
+      },
+      {
+        "bar": 53,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b53-q2"
+        }
+      },
+      {
+        "bar": 54,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b54-q1"
+        }
+      },
+      {
+        "bar": 54,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b54-q1"
+        }
+      },
+      {
+        "bar": 54,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b54-q1"
+        }
+      },
+      {
+        "bar": 54,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b54-q2"
+        }
+      },
+      {
+        "bar": 54,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b54-q2"
+        }
+      },
+      {
+        "bar": 54,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b54-q2"
+        }
+      },
+      {
+        "bar": 55,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b55-q1"
+        }
+      },
+      {
+        "bar": 55,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b55-q1"
+        }
+      },
+      {
+        "bar": 55,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b55-q1"
+        }
+      },
+      {
+        "bar": 55,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b55-q2"
+        }
+      },
+      {
+        "bar": 55,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b55-q2"
+        }
+      },
+      {
+        "bar": 55,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b55-q2"
+        }
+      },
+      {
+        "bar": 56,
+        "tick": 0,
+        "duration": 36,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 56,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 57,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b57-q1"
+        }
+      },
+      {
+        "bar": 57,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b57-q1"
+        }
+      },
+      {
+        "bar": 57,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b57-q1"
+        }
+      },
+      {
+        "bar": 57,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "4",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b57-q2"
+        }
+      },
+      {
+        "bar": 57,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b57-q2"
+        }
+      },
+      {
+        "bar": 57,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b57-q2"
+        }
+      },
+      {
+        "bar": 58,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b58-q1"
+        }
+      },
+      {
+        "bar": 58,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b58-q1"
+        }
+      },
+      {
+        "bar": 58,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b58-q1"
+        }
+      },
+      {
+        "bar": 58,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b58-q2"
+        }
+      },
+      {
+        "bar": 58,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b58-q2"
+        }
+      },
+      {
+        "bar": 58,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b58-q2"
+        }
+      },
+      {
+        "bar": 59,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b59-q1"
+        }
+      },
+      {
+        "bar": 59,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b59-q1"
+        }
+      },
+      {
+        "bar": 59,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b59-q1"
+        }
+      },
+      {
+        "bar": 59,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b59-q2"
+        }
+      },
+      {
+        "bar": 59,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b59-q2"
+        }
+      },
+      {
+        "bar": 59,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b59-q2"
+        }
+      },
+      {
+        "bar": 60,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b60-q1"
+        }
+      },
+      {
+        "bar": 60,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b60-q1"
+        }
+      },
+      {
+        "bar": 60,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b60-q1"
+        }
+      },
+      {
+        "bar": 60,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b60-q2"
+        }
+      },
+      {
+        "bar": 60,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b60-q2"
+        }
+      },
+      {
+        "bar": 60,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b60-q2"
+        }
+      },
+      {
+        "bar": 61,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b61-q1"
+        }
+      },
+      {
+        "bar": 61,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "accidental": "♭",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b61-q1"
+        }
+      },
+      {
+        "bar": 61,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b61-q1"
+        }
+      },
+      {
+        "bar": 61,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b61-q2"
+        }
+      },
+      {
+        "bar": 61,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b61-q2"
+        }
+      },
+      {
+        "bar": 61,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b61-q2"
+        }
+      },
+      {
+        "bar": 62,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b62-q1"
+        }
+      },
+      {
+        "bar": 62,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b62-q1"
+        }
+      },
+      {
+        "bar": 62,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b62-q1"
+        }
+      },
+      {
+        "bar": 62,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b62-q2"
+        }
+      },
+      {
+        "bar": 62,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b62-q2"
+        }
+      },
+      {
+        "bar": 62,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b62-q2"
+        }
+      },
+      {
+        "bar": 63,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b63-q1"
+        }
+      },
+      {
+        "bar": 63,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b63-q1"
+        }
+      },
+      {
+        "bar": 63,
+        "tick": 16,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b63-q1"
+        }
+      },
+      {
+        "bar": 63,
+        "tick": 24,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b63-q2"
+        }
+      },
+      {
+        "bar": 63,
+        "tick": 32,
+        "duration": 8,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b63-q2"
+        }
+      },
+      {
+        "bar": 63,
+        "tick": 40,
+        "duration": 8,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "accidental": "♮",
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b63-q2"
+        }
+      },
+      {
+        "bar": 64,
+        "tick": 0,
+        "duration": 36,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 64,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      }
+    ],
+    "ticksPerQuarter": 12,
+    "lessonNotes": [
+      "依 P.106、108，每大拍三個四分三連音，占兩個普通四分音符的時間。第 17 小節轉旋律小調，末尾反覆回開頭。短線標示同指換把。"
+    ]
+  },
+  "cl-dp-295": {
+    "id": "cl-dp-295",
+    "code": "DP-295",
+    "order": 295,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C 小調",
+    "title": "C Minor Etude in the Third Position",
+    "timeSignature": "2/2",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮"
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "lh": "1",
+        "accidental": "♮"
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "以第三把位為主，結尾 C3、B♮2、C3 依原印同指換把，回到第三把位。"
+    ]
+  },
+  "cl-dp-296": {
+    "id": "cl-dp-296",
+    "code": "DP-296",
+    "order": 296,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C 小調",
+    "title": "Prelude in C Minor",
+    "timeSignature": "3/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 3,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 5,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "4",
+        "accidental": "♮"
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 7,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "每拍首音由兩聲部共用，低音持續一拍。末小節低音與上方三音齊奏，接四分休止。"
+    ]
+  },
+  "cl-dp-297": {
+    "id": "cl-dp-297",
+    "code": "DP-297",
+    "order": 297,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "A♭ 大調",
+    "title": "The Key of A-Flat",
+    "timeSignature": "4/4",
+    "tonicPc": 8,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1,
+        "circledString": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "circledString": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "circledString": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "circledString": 4
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "circledString": 1
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "circledString": 2
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "circledString": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "circledString": 5
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "circledString": 3
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "circledString": 6
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "circledString": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "circledString": 4
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "circledString": 1
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "circledString": 2
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "circledString": 5
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "circledString": 2
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "circledString": 3
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，依雙線劃分 B♭、E♭、A♭、D♭ 四組，依序各 6、5、5、4 個二分音符。以 4/4 等距排版，or 為替代弦位。"
+    ]
+  },
+  "cl-dp-298": {
+    "id": "cl-dp-298",
+    "code": "DP-298",
+    "order": 298,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "A♭ 大調",
+    "title": "The A-Flat Scale in the Third Position",
+    "timeSignature": "4/4",
+    "tonicPc": 8,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "2",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2",
+        "circledString": 2
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "依圈弦及原指法。第 2 小節 D♭3 使用第五弦第 4 格，保留印出的第 3 指。"
+    ]
+  },
+  "cl-dp-299": {
+    "id": "cl-dp-299",
+    "code": "DP-299",
+    "order": 299,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "A♭ 大調",
+    "title": "A Daily Scale Study in A-Flat",
+    "timeSignature": "2/2",
+    "tonicPc": 8,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4",
+        "circledString": 3
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 18,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 19,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 20,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 21,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 25,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 26,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 27,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 28,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 28,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 29,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 30,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 31,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 31,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 31,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 32,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 33,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 33,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 33,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 33,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 33,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 33,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 34,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 34,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 34,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 34,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 34,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 34,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 34,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 35,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 35,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 35,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 35,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 35,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 35,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 36,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 36,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 36,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 36,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 36,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 36,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 36,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 37,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 37,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 37,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 37,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 37,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 37,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 38,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 38,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 38,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 38,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 38,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 38,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 38,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 39,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 39,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 39,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 39,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 39,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 39,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4",
+        "circledString": 3
+      },
+      {
+        "bar": 40,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 40,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 40,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 40,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 40,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 41,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 41,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 41,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 41,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 41,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 41,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 42,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 42,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 42,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 42,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 42,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 42,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 42,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 43,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 43,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 43,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 43,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 43,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 43,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 43,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 44,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 44,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 44,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 44,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 44,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 44,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 44,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 44,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 45,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 45,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 45,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 45,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 45,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 45,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 45,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 46,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 46,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 46,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 46,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 46,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 46,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 46,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 46,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 47,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 47,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 47,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 47,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 47,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 47,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 47,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 48,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 48,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 49,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 49,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 49,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 49,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 49,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 49,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 49,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 50,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 50,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 50,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 50,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 50,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 50,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 50,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 50,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 51,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 51,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 51,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 51,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 51,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 51,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 51,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 52,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 52,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 52,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 52,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 52,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 52,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 52,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 52,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 53,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 53,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 53,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 53,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 53,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 53,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 53,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 54,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 54,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 54,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 54,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 54,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 54,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 54,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 54,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 55,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 55,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 55,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 55,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 55,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 55,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 55,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 56,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 56,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 56,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 56,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 56,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 56,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 56,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 56,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 57,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 57,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 57,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 57,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 57,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 57,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 57,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 58,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 58,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 58,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 58,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 58,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 58,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 58,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 58,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 59,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 59,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 59,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 59,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 59,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 59,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 59,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 60,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 60,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 60,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 60,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 60,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 60,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 60,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 60,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 61,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 61,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 61,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 61,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 61,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 61,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 61,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 62,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 62,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 62,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 62,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 62,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 62,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 62,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 62,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 63,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 63,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 63,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 63,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 63,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 63,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 63,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 64,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 64,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "tempoHint": "Allegro",
+    "lessonNotes": [
+      "Allegro，全曲使用第三把位。每組上行後接下行，末尾回到開頭反覆。"
+    ]
+  },
+  "cl-dp-300": {
+    "id": "cl-dp-300",
+    "code": "DP-300",
+    "order": 300,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "A♭ 大調",
+    "title": "The Chords in the Key of A Flat",
+    "timeSignature": "4/4",
+    "tonicPc": 8,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1",
+        "chord": "A♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "chord": "D♭"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3",
+        "circledString": 2
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F5",
+        "string": 1,
+        "fret": 13
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 2,
+        "fret": 14
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 3,
+        "fret": 13
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2",
+        "chord": "E♭7"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 3,
+        "fret": 12
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      }
+    ],
+    "endingTicks": 12,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 23 組。A♭ 第 5、6 組為 I、III。D♭ 第 4、7、8 組為 III、V、I。E♭7 末四組為 III₇、V₇、VII₇、I₇。"
+    ]
+  },
+  "cl-dp-302": {
+    "id": "cl-dp-302",
+    "code": "DP-302",
+    "order": 302,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "A♭ 大調",
+    "title": "Triplet Etude in A-Flat (Third Position)",
+    "timeSignature": "4/4",
+    "tonicPc": 8,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q1"
+        },
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q1"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q1"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q2"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q2"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q2"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q3"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q3"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q3"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q4"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q4"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b1-q4"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q1"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q1"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q1"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q2"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q2"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q2"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q3"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q3"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q3"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q4"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q4"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b2-q4"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q1"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q1"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q1"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q2"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q2"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q2"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q3"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q3"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q3"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q4"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q4"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b3-q4"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q1"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q1"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q1"
+        },
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q2"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q2"
+        },
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b4-q2"
+        },
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 24,
+        "duration": 12,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q1"
+        },
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q1"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q1"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q2"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q2"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q2"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q3"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q3"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q3"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q4"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q4"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b5-q4"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q1"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q1"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q1"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q2"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q2"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q2"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q3"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q3"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q3"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q4"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q4"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b6-q4"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q1"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q1"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q1"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q2"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q2"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q2"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q3"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q3"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q3"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q4"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q4"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b7-q4"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b8-q1"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b8-q1"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b8-q1"
+        },
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b8-q2"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b8-q2"
+        },
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b8-q2"
+        },
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 24,
+        "duration": 12,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q1"
+        },
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q1"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q1"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q2"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q2"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q2"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q3"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 9,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q3"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q3"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q4"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q4"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b9-q4"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q1"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q1"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q1"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q2"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q2"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q2"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q3"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q3"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q3"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q4"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q4"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 10,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b10-q4"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q1"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q1"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q1"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q2"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q2"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q2"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q3"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q3"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q3"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q4"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q4"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b11-q4"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q1"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q1"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q1"
+        },
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q2"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q2"
+        },
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b12-q2"
+        },
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 24,
+        "duration": 12,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q1"
+        },
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q1"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q1"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q2"
+        },
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 13,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q2"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q2"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q3"
+        },
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q3"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q3"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q4"
+        },
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q4"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b13-q4"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q1"
+        },
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q1"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q1"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q2"
+        },
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q2"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q2"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q3"
+        },
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 14,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q3"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q3"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q4"
+        },
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q4"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b14-q4"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q1"
+        },
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q1"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q1"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q2"
+        },
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q2"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q2"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 24,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q3"
+        },
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 28,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q3"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 32,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q3"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 36,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q4"
+        },
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 40,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q4"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 15,
+        "tick": 44,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b15-q4"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b16-q1"
+        },
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b16-q1"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b16-q1"
+        },
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b16-q2"
+        },
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 16,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b16-q2"
+        },
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 20,
+        "duration": 4,
+        "tuplet": {
+          "actual": 3,
+          "normal": 2,
+          "groupId": "b16-q2"
+        },
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 16,
+        "tick": 24,
+        "duration": 12,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 36,
+        "duration": 12,
+        "isRest": true
+      }
+    ],
+    "tempoHint": "Allegro",
+    "ticksPerQuarter": 12,
+    "lessonNotes": [
+      "Allegro，原譜未另印拍號，每小節四組八分三連音，以 4/4 演奏。第三把位，末尾回到起點反覆。"
+    ]
+  },
+  "cl-dp-304": {
+    "id": "cl-dp-304",
+    "code": "DP-304",
+    "order": 304,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "F 小調",
+    "title": "The F Minor Scales — Harmonic",
+    "timeSignature": "4/4",
+    "tonicPc": 5,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F2",
+        "string": 6,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "accidental": "♮"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 3,
+        "fret": 0
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 3,
+        "fret": 0
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F2",
+        "string": 6,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "F 小調，四個降號。上行與下行各八度均還原 E。"
+    ]
+  },
+  "cl-dp-306": {
+    "id": "cl-dp-306",
+    "code": "DP-306",
+    "order": 306,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "F 小調",
+    "title": "The Chords in the Key of F Minor",
+    "timeSignature": "4/4",
+    "tonicPc": 5,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "chord": "Fm"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F5",
+        "string": 1,
+        "fret": 13
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 2,
+        "fret": 13
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 3,
+        "fret": 13
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "chord": "B♭m"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "4",
+        "circledString": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F5",
+        "string": 1,
+        "fret": 13,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "chord": "C7"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G2",
+        "string": 6,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "circledString": 6
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "3",
+        "circledString": 2
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "1",
+        "circledString": 6
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "lh": "2",
+        "circledString": 2
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 3,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12,
+        "lh": "3",
+        "circledString": 6
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "2"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 3,
+        "fret": 12
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G5",
+        "string": 1,
+        "fret": 15
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 2,
+        "fret": 13
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 3,
+        "fret": 15
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 4,
+        "fret": 14
+      }
+    ],
+    "endingTicks": 12,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 27 組。Fm 第 4–6 組 Iₘ、IIIₘ、Vₘ。B♭m 第 4–6 組 Vₘ、Iₘ、IIIₘ。C7 將 E 還原，第 10、12、13 組 I₇、III₇、V₇。"
+    ]
+  },
+  "cl-dp-307": {
+    "id": "cl-dp-307",
+    "code": "DP-307",
+    "order": 307,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "F 小調",
+    "title": "Prelude in F Minor",
+    "timeSignature": "4/4",
+    "tonicPc": 5,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3,
+        "lh": "4",
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "B2",
+        "string": 5,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D4",
+        "string": 2,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 3,
+        "fret": 0
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G3",
+        "string": 3,
+        "fret": 0
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 1,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "每兩拍起音由旋律與低音共用。低音二分音符持續，旋律每音八分音符。第 9、10 小節換至較高把位保留原印指法。"
+    ]
+  },
+  "cl-dp-310": {
+    "id": "cl-dp-310",
+    "code": "DP-310",
+    "order": 310,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第四把位",
+    "title": "The Fourth Position",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 6,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A#2",
+        "string": 6,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 4,
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 2,
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 1,
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A#4",
+        "string": 1,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "4"
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距展示。第 6 至第 1 弦依序彈第 4 至 7 格，左手 1 至 4 指。"
+    ]
+  },
+  "cl-dp-311": {
+    "id": "cl-dp-311",
+    "code": "DP-311",
+    "order": 311,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第四把位",
+    "title": "Fourth Position Exercise",
+    "timeSignature": "4/4",
+    "tonicPc": 4,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "isRest": true
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 8,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "E 大調，全曲維持第四把位。第 7、8 小節的和弦由低至高為 ⑤7、④6、③4、②5。末尾反覆一次。"
+    ]
+  },
+  "cl-dp-313": {
+    "id": "cl-dp-313",
+    "code": "DP-313",
+    "order": 313,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第四把位",
+    "title": "Major Chords",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2",
+        "chord": "A♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3",
+        "chord": "D♭"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1",
+        "chord": "E"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯",
+        "chord": "B"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯",
+        "chord": "D"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯",
+        "chord": "F♯"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A#2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A#2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭",
+        "chord": "G♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "2",
+        "chord": "G"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "3"
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 16 組。D♭ 第二組下印 V，E 第三組下印 III。各組以原和弦名和第四把位核對臨時記號。"
+    ]
+  },
+  "cl-dp-316": {
+    "id": "cl-dp-316",
+    "code": "DP-316",
+    "order": 316,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第四把位",
+    "title": "Diminished",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "accidental": "♯"
+      }
+    ],
+    "endingTicks": 4,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 5 組。原譜未標和弦名。各指型按由低至高的聲部與原指法排列。"
+    ]
+  },
+  "cl-dp-318": {
+    "id": "cl-dp-318",
+    "code": "DP-318",
+    "order": 318,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第四把位",
+    "title": "Fourth Position Etude Number One",
+    "timeSignature": "2/2",
+    "tonicPc": 4,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 17,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 31,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 32,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "E 大調，第四把位。第一遍第 1–16 小節，第二遍第 1–15 小節接第 17 小節。"
+    ]
+  },
+  "cl-dp-319": {
+    "id": "cl-dp-319",
+    "code": "DP-319",
+    "order": 319,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C♯ 小調",
+    "title": "The C Sharp Minor Scales — Harmonic",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "lh": "2",
+        "circledString": 3,
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "第四把位。上下行 B♯ 皆按原印升號，保留 B♯ 音名。"
+    ]
+  },
+  "cl-dp-320": {
+    "id": "cl-dp-320",
+    "code": "DP-320",
+    "order": 320,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C♯ 小調",
+    "title": "The C Sharp Minor Scales — Melodic",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A#3",
+        "string": 3,
+        "fret": 3,
+        "lh": "1",
+        "circledString": 3,
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A#4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "accidental": "♮"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "第四把位。上行 A♯、B♯，下行 A、B 還原。G♯4 至 A♯4 的 1–1 為換把提示。"
+    ]
+  },
+  "cl-dp-322": {
+    "id": "cl-dp-322",
+    "code": "DP-322",
+    "order": 322,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "C♯ 小調",
+    "title": "The Harmonized Scale",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "lh": "0",
+        "chord": "C♯m"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 1,
+        "fret": 2,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "accidental": "♯",
+        "chord": "G♯7"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "accidental": "♯",
+        "chord": "G♯7"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 1,
+        "fret": 2,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "lh": "0",
+        "chord": "C♯m"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "lh": "0",
+        "chord": "C♯m"
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "lh": "3"
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 1,
+        "fret": 2,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "accidental": "♯",
+        "chord": "G♯7"
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B#4",
+        "string": 1,
+        "fret": 8,
+        "accidental": "♯",
+        "chord": "G♯7"
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#4",
+        "string": 1,
+        "fret": 2,
+        "chord": "F♯m"
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "A3",
+        "string": 3,
+        "fret": 2
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E4",
+        "string": 1,
+        "fret": 0,
+        "lh": "0",
+        "chord": "C♯m"
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "lh": "3"
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "D#4",
+        "string": 2,
+        "fret": 4,
+        "chord": "G♯7"
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "B#3",
+        "string": 3,
+        "fret": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C#4",
+        "string": 2,
+        "fret": 2,
+        "chord": "C♯m"
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "G#3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "E3",
+        "string": 4,
+        "fret": 2
+      }
+    ],
+    "lessonNotes": [
+      "依同頁和弦表選弦。每兩個二分和弦為一小節，四小節上行後逆序下行，再反覆一次。"
+    ]
+  },
+  "cl-dp-325": {
+    "id": "cl-dp-325",
+    "code": "DP-325",
+    "order": 325,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第四把位",
+    "title": "Fourth Position Etude Number Three (Key of A Major)",
+    "timeSignature": "4/4",
+    "tonicPc": 9,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4",
+        "circledString": 3
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 18,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 19,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 21,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 25,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 26,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 27,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 28,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 29,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 30,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 31,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 31,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 33,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 33,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 33,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 33,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 33,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 33,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 34,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 34,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 34,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 34,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 34,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 35,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 35,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 35,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 35,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 36,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 36,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 36,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 36,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 36,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 37,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 37,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 37,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 37,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 38,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 38,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 38,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 38,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 38,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 38,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 38,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 39,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 39,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 39,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 39,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 39,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 39,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4",
+        "circledString": 3
+      },
+      {
+        "bar": 40,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 40,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 40,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 40,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 40,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 41,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 41,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 41,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 41,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 41,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 41,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 42,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 42,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 42,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 42,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 42,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 42,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 42,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 43,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 43,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 43,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 43,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 43,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 43,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 43,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 44,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 44,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 44,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 44,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 44,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 44,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 44,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 44,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 45,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 45,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 45,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 45,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 45,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 45,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 45,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 46,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 46,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 46,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 46,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 46,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 46,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 46,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 46,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 47,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 47,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 47,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 47,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 47,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 47,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 47,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 48,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 48,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 49,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 49,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 49,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 49,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 49,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 49,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 49,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 50,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 50,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 50,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 50,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 50,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 50,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 50,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 50,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 51,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 51,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 51,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 51,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 51,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 51,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 51,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 52,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 52,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 52,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 52,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 52,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 52,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 52,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 52,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 53,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 53,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 53,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 53,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 53,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 53,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 53,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 54,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 54,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 54,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 54,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 54,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 54,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 54,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 54,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 55,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 55,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 55,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 55,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 55,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 55,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 55,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 56,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 56,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 56,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 56,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 56,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 56,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 56,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 56,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 57,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 57,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 57,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 57,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 57,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 57,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 57,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 58,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 58,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 58,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 58,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 58,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 58,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 58,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 58,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 59,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 59,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 59,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 59,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 59,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 59,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 59,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 60,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 60,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 60,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 60,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 60,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 60,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 60,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 60,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 61,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 61,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 61,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 61,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 61,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 61,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 61,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 62,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 62,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 62,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 62,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 62,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 62,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 62,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 62,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 3,
+        "fret": 4
+      },
+      {
+        "bar": 63,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 63,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 63,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 63,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 63,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 63,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 63,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 64,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 64,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "tempoHint": "Allegro",
+    "lessonNotes": [
+      "Allegro，A 大調，第四把位。第 8 小節 D4 用③7。全曲反覆一次。"
+    ]
+  },
+  "cl-dp-326": {
+    "id": "cl-dp-326",
+    "code": "DP-326",
+    "order": 326,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "The Fifth Position",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      }
+    ],
+    "lessonNotes": [
+      "每弦四個四分音符，由第六弦至第一弦，左手 1–4 對應第 5–8 格。原譜未印拍號，採 4/4 等距展示。"
+    ]
+  },
+  "cl-dp-327": {
+    "id": "cl-dp-327",
+    "code": "DP-327",
+    "order": 327,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "Fifth Position Exercise",
+    "timeSignature": "4/4",
+    "tonicPc": 5,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 17,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 20,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "F 大調。各小節第 1 拍及最後一小節第 3 拍有重音。第 3 小節首音上方有點。全曲反覆一次。"
+    ]
+  },
+  "cl-dp-329": {
+    "id": "cl-dp-329",
+    "code": "DP-329",
+    "order": 329,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "The Major Chords",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯",
+        "chord": "A"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "♯",
+        "chord": "D"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3",
+        "circledString": 3,
+        "chord": "G"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "2",
+        "circledString": 6
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1",
+        "chord": "C"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1",
+        "chord": "F"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 4,
+        "chord": "E♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2",
+        "chord": "A♭"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      }
+    ],
+    "endingTicks": 12,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 15 組。第五把位。D 第二組下印 V，F 第三組下印 III。"
+    ]
+  },
+  "cl-dp-330": {
+    "id": "cl-dp-330",
+    "code": "DP-330",
+    "order": 330,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "The Minor Chords",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1",
+        "chord": "Am"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "2",
+        "chord": "Dm"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 4,
+        "chord": "Gm"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3",
+        "circledString": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4",
+        "circledString": 2
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1",
+        "chord": "Fm"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Fb4",
+        "string": 2,
+        "fret": 5,
+        "lh": "2",
+        "accidental": "♭",
+        "chord": "D♭m"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1",
+        "chord": "Cm"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♯",
+        "chord": "F♯m"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♭",
+        "chord": "G♭m"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bbb3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3",
+        "accidental": "𝄫"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bbb2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1",
+        "accidental": "𝄫"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bbb4",
+        "string": 1,
+        "fret": 5,
+        "accidental": "𝄫"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bbb3",
+        "string": 4,
+        "fret": 7
+      }
+    ],
+    "endingTicks": 8,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 18 組。Am 第三組 Iₘ，F♯m 與 G♭m 第二組 IIIₘ。G♭m 依原印保留 B 重降。"
+    ]
+  },
+  "cl-dp-331": {
+    "id": "cl-dp-331",
+    "code": "DP-331",
+    "order": 331,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "The Seventh Chords",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1",
+        "circledString": 3,
+        "chord": "C7"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "4",
+        "chord": "F7"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4",
+        "accidental": "♭",
+        "chord": "E♭7"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1",
+        "chord": "E7"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯",
+        "chord": "A7"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "accidental": "♯",
+        "chord": "D7"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "3",
+        "chord": "G7"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 20 組。C7 末組 VII₇，E7 末組 V₇，G7 末組 III₇。"
+    ]
+  },
+  "cl-dp-333": {
+    "id": "cl-dp-333",
+    "code": "DP-333",
+    "order": 333,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "Augmented Chords",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 5,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 4,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 3,
+        "fret": 6,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "4"
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 4 組。原印無和弦名稱，照錄四組與臨時升記號。"
+    ]
+  },
+  "cl-dp-334": {
+    "id": "cl-dp-334",
+    "code": "DP-334",
+    "order": 334,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "Fifth Position Etude One",
+    "timeSignature": "3/4",
+    "tonicPc": 5,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 1,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 11,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 11,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 13,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 14,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 17,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 20,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 20,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 21,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 9,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 11,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "F 大調，從每組起音的八分音符進入十六分音符。末小節 F4 後兩個四分休止，回到起點反覆。"
+    ]
+  },
+  "cl-dp-336": {
+    "id": "cl-dp-336",
+    "code": "DP-336",
+    "order": 336,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第五把位",
+    "title": "Fifth Position Etude Number Two",
+    "timeSignature": "2/4",
+    "tonicPc": 5,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 1,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 2,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 3,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 4,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 4,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 6,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 7,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 9,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 10,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 11,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 11,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 12,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 13,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 14,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 15,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 16,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 16,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 17,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 17,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 17,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 18,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 19,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 19,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "isRest": true
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "isRest": true
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 21,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 22,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 23,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 24,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 24,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 25,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 25,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 25,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 26,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 26,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5,
+        "lh": "1"
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 26,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 26,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 27,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 27,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 28,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 28,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 29,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 29,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 29,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 30,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 30,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 31,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 31,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 32,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 32,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 33,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 33,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 33,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 33,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 33,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 33,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 33,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 34,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 34,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 34,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 34,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 34,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 35,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 35,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 35,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 35,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 35,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 36,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 36,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 36,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 36,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 36,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A2",
+        "string": 6,
+        "fret": 5
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6
+      },
+      {
+        "bar": 37,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 37,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 5,
+        "fret": 5
+      },
+      {
+        "bar": 37,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8
+      },
+      {
+        "bar": 37,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 4,
+        "fret": 5
+      },
+      {
+        "bar": 37,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 38,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 38,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 38,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 38,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 38,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 38,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 38,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 39,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 1,
+        "fret": 5
+      },
+      {
+        "bar": 39,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 39,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 39,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 39,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 39,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 39,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 2,
+        "fret": 5
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 2,
+        "duration": 2,
+        "isRest": true
+      },
+      {
+        "bar": 40,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 40,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 40,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 40,
+        "tick": 6,
+        "duration": 2,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "第五把位。第 5–6 小節第一弦 4–4 換到第 10 格，再以 2–2 返回。末尾反覆一次。"
+    ]
+  },
+  "cl-dp-337": {
+    "id": "cl-dp-337",
+    "code": "DP-337",
+    "order": 337,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第七把位",
+    "title": "The Seventh Position",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7,
+        "lh": "1",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "2",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "3",
+        "accidental": "♮"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "1",
+        "circledString": 2,
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "4"
+      }
+    ],
+    "lessonNotes": [
+      "每弦四個四分音符，由第六弦至第一弦，左手 1–4 對應第 7–10 格。保留原印普通拍號。"
+    ]
+  },
+  "cl-dp-343": {
+    "id": "cl-dp-343",
+    "code": "DP-343",
+    "order": 343,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第七把位",
+    "title": "Diminished",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "2",
+        "accidental": "♮"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "lh": "4",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7,
+        "lh": "1"
+      }
+    ],
+    "endingTicks": 4,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 5 組。"
+    ]
+  },
+  "cl-dp-344": {
+    "id": "cl-dp-344",
+    "code": "DP-344",
+    "order": 344,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第七把位",
+    "title": "Augmented",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 6,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A#3",
+        "string": 4,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10,
+        "accidental": "♮"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A#3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 4 組。首組 321 指對應⑥11、⑤10、④9，依原印伸展。"
+    ]
+  },
+  "cl-dp-345": {
+    "id": "cl-dp-345",
+    "code": "DP-345",
+    "order": 345,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第七把位",
+    "title": "Seventh Position Etude Number Two",
+    "timeSignature": "2/4",
+    "tonicPc": 7,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 1,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 2,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 6,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 7,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 7,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 8,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 8,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 9,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 9,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 10,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 12,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 12,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 12,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 13,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 14,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 15,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 17,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 17,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 17,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 18,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 18,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 18,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 19,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 19,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 19,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 21,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 21,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 22,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 22,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 22,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 23,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 23,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 23,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 24,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 24,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 25,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 25,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 26,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 26,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 26,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D#4",
+        "string": 3,
+        "fret": 8,
+        "accidental": "♯"
+      },
+      {
+        "bar": 27,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 27,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 28,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 28,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 28,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 29,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 29,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 30,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 31,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 32,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 32,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 32,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 32,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 32,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 33,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 33,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 33,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 33,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 33,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 33,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 33,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 34,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "B4",
+        "string": 1,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 34,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 34,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 34,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 34,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "G4",
+        "string": 2,
+        "fret": 8
+      },
+      {
+        "bar": 35,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 35,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "F#4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 35,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 36,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 36,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 36,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 36,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D4",
+        "string": 3,
+        "fret": 7
+      },
+      {
+        "bar": 36,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 36,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 37,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 37,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 37,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 37,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 37,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 38,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "A3",
+        "string": 4,
+        "fret": 7
+      },
+      {
+        "bar": 38,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 38,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 38,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 38,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 38,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 38,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 39,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 39,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "B2",
+        "string": 6,
+        "fret": 7
+      },
+      {
+        "bar": 39,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 39,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8
+      },
+      {
+        "bar": 39,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 39,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "E3",
+        "string": 5,
+        "fret": 7
+      },
+      {
+        "bar": 39,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 40,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "十六分音符，末小節四分音符接四分休止，反覆一次。"
+    ]
+  },
+  "cl-dp-346": {
+    "id": "cl-dp-346",
+    "code": "DP-346",
+    "order": 346,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第九把位",
+    "title": "The Ninth Position",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 6,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 6,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 5,
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "G4",
+        "string": 3,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 2,
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A#4",
+        "string": 2,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 1,
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#5",
+        "string": 1,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "lh": "4"
+      }
+    ],
+    "lessonNotes": [
+      "每弦四個四分音符，由第六弦至第一弦，左手 1–4 對應第 9–12 格。原譜未印拍號，採 4/4 等距展示。"
+    ]
+  },
+  "cl-dp-347": {
+    "id": "cl-dp-347",
+    "code": "DP-347",
+    "order": 347,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第九把位",
+    "title": "Ninth Position Etude",
+    "timeSignature": "4/4",
+    "tonicPc": 9,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "A 大調，第九把位。第 8 小節第 3 拍為三音，反覆一次。"
+    ]
+  },
+  "cl-dp-348": {
+    "id": "cl-dp-348",
+    "code": "DP-348",
+    "order": 348,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第九把位",
+    "title": "Matamoras (Ninth Position)",
+    "timeSignature": "6/8",
+    "tonicPc": 9,
+    "events": [
+      {
+        "bar": 0,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 0,
+        "tick": 0,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 0,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 0,
+        "tick": 2,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "B4",
+              "string": 2,
+              "fret": 12
+            }
+          ]
+        }
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "D5",
+              "string": 1,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "B4",
+              "string": 2,
+              "fret": 12
+            }
+          ]
+        }
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "D5",
+              "string": 1,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "tieToNext": true
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0,
+        "tieToNext": true
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12,
+        "tieToNext": true
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "tieToNext": true
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "tieToNext": true,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 17,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "B4",
+              "string": 2,
+              "fret": 12
+            }
+          ]
+        }
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "D5",
+              "string": 1,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 19,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 21,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "B4",
+              "string": 2,
+              "fret": 12
+            }
+          ]
+        }
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "D5",
+              "string": 1,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 23,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 25,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "B4",
+              "string": 2,
+              "fret": 12
+            }
+          ]
+        }
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A#4",
+        "string": 2,
+        "fret": 11,
+        "accidental": "♯"
+      },
+      {
+        "bar": 27,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 29,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "D5",
+              "string": 1,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 29,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "A4",
+              "string": 2,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 30,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 32,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 32,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "B4",
+              "string": 2,
+              "fret": 12
+            }
+          ]
+        }
+      },
+      {
+        "bar": 32,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 32,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 33,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 33,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 33,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 33,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 33,
+        "tick": 6,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 33,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 33,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 34,
+        "tick": 0,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 34,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 34,
+        "tick": 2,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 34,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 34,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 34,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 34,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 34,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A#4",
+        "string": 2,
+        "fret": 11,
+        "accidental": "♯"
+      },
+      {
+        "bar": 34,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 35,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 35,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 6,
+        "duration": 4,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 35,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 35,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 36,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 36,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 36,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 36,
+        "tick": 4,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 36,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "D5",
+              "string": 1,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 36,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 36,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 36,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 37,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 37,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 37,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 37,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "A4",
+              "string": 2,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 37,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 37,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 37,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 38,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 38,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 38,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 38,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "A4",
+              "string": 2,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 38,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 38,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 38,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 39,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 39,
+        "tick": 2,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 39,
+        "tick": 4,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 39,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "ornament": {
+          "type": "grace",
+          "style": "slur",
+          "notes": [
+            {
+              "pitch": "A4",
+              "string": 2,
+              "fret": 10
+            }
+          ]
+        }
+      },
+      {
+        "bar": 39,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "E2",
+        "string": 6,
+        "fret": 0
+      },
+      {
+        "bar": 39,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 39,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10,
+        "tieToNext": true
+      },
+      {
+        "bar": 40,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0,
+        "tieToNext": true
+      },
+      {
+        "bar": 40,
+        "tick": 6,
+        "duration": 2,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 40,
+        "tick": 6,
+        "duration": 2,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 40,
+        "tick": 8,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 40,
+        "tick": 8,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 40,
+        "tick": 10,
+        "duration": 2,
+        "voice": 1,
+        "isRest": true
+      },
+      {
+        "bar": 40,
+        "tick": 10,
+        "duration": 2,
+        "voice": 3,
+        "isRest": true
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 41,
+        "tick": 0,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 41,
+        "tick": 6,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 41,
+        "tick": 6,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 41,
+        "tick": 6,
+        "duration": 6,
+        "voice": 1,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 41,
+        "tick": 6,
+        "duration": 6,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 12,
+        "voice": 1,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 12,
+        "voice": 1,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 12,
+        "voice": 1,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 42,
+        "tick": 0,
+        "duration": 12,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      }
+    ],
+    "tempoHint": "Allegretto",
+    "pickupTicks": 4,
+    "lessonNotes": [
+      "Allegretto。弱起兩個八分音符，E2、A2 空弦，D3 於⑥10。倚音依弦位採同弦圓滑奏或跨弦分撥，連結音不重撥。"
+    ]
+  },
+  "cl-dp-349": {
+    "id": "cl-dp-349",
+    "code": "DP-349",
+    "order": 349,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第九把位",
+    "title": "Major",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1",
+        "chord": "A"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♯",
+        "chord": "E"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯",
+        "chord": "B"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 6,
+        "fret": 11,
+        "lh": "2",
+        "accidental": "♯"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 6,
+        "fret": 11,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A#4",
+        "string": 2,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯",
+        "chord": "F♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "accidental": "♯"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "A#4",
+        "string": 2,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♭",
+        "chord": "G♭"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 5,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "accidental": "♭"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "2",
+        "chord": "D♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11,
+        "lh": "4",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 5,
+        "fret": 11,
+        "lh": "3",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "1",
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "accidental": "♭"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9,
+        "lh": "2",
+        "chord": "G"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9,
+        "lh": "2",
+        "chord": "C"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10,
+        "lh": "3"
+      }
+    ],
+    "endingTicks": 8,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 18 組。F♯、G♭ 第二組 V，D♭ 第三組 I。"
+    ]
+  },
+  "cl-dp-353": {
+    "id": "cl-dp-353",
+    "code": "DP-353",
+    "order": 353,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第九把位",
+    "title": "Augmented",
+    "timeSignature": "4/4",
+    "tonicPc": 0,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "G3",
+        "string": 5,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "D#3",
+        "string": 6,
+        "fret": 11,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "E#4",
+        "string": 3,
+        "fret": 10,
+        "accidental": "♯"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11,
+        "accidental": "♯"
+      }
+    ],
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 4 組。"
+    ]
+  },
+  "cl-dp-354": {
+    "id": "cl-dp-354",
+    "code": "DP-354",
+    "order": 354,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "第九把位",
+    "title": "Ninth Position Etude Number Two",
+    "timeSignature": "2/2",
+    "tonicPc": 9,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 1,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 2,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 3,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 4,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 5,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#5",
+        "string": 1,
+        "fret": 14,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 7,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 8,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 9,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 9,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 9,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 10,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 10,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 10,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 10,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 10,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 11,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 11,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 11,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 11,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 12,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 12,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 12,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 12,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 12,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 12,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 12,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 13,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 13,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 13,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 13,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 14,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 14,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 14,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 14,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 14,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 14,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 15,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 15,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 15,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 15,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 15,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 15,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 15,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 16,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 16,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 16,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 17,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 17,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 17,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 17,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 17,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 17,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 18,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 18,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 18,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 18,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 18,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 18,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 18,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 19,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 19,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 19,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 19,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 19,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 19,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 19,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 19,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 20,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 20,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 20,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 20,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 20,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 21,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 21,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 21,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 21,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 21,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 21,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "lh": "4"
+      },
+      {
+        "bar": 22,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#5",
+        "string": 1,
+        "fret": 14,
+        "lh": "4"
+      },
+      {
+        "bar": 22,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12,
+        "lh": "2"
+      },
+      {
+        "bar": 22,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 22,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 22,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 22,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 22,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 22,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 23,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 23,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 23,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 23,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 23,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 23,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 23,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 23,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 24,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 24,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 24,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 24,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 24,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 24,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 25,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 25,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 25,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 25,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 25,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 25,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 26,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 26,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E5",
+        "string": 1,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D5",
+        "string": 1,
+        "fret": 10
+      },
+      {
+        "bar": 26,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 26,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "C#5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 26,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 26,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 27,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 27,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 27,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 27,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 27,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 28,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 28,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 28,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 28,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 28,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 28,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 28,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 29,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 29,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 29,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "C#3",
+        "string": 6,
+        "fret": 9
+      },
+      {
+        "bar": 29,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "D3",
+        "string": 6,
+        "fret": 10
+      },
+      {
+        "bar": 29,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "E3",
+        "string": 6,
+        "fret": 12
+      },
+      {
+        "bar": 29,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "F#3",
+        "string": 5,
+        "fret": 9
+      },
+      {
+        "bar": 29,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "G#3",
+        "string": 5,
+        "fret": 11
+      },
+      {
+        "bar": 30,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 30,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 30,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 30,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 30,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 30,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 0,
+        "duration": 2,
+        "pitch": "B4",
+        "string": 2,
+        "fret": 12
+      },
+      {
+        "bar": 31,
+        "tick": 2,
+        "duration": 2,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 31,
+        "tick": 4,
+        "duration": 2,
+        "pitch": "G#4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 31,
+        "tick": 6,
+        "duration": 2,
+        "pitch": "F#4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 31,
+        "tick": 8,
+        "duration": 2,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 31,
+        "tick": 10,
+        "duration": 2,
+        "pitch": "D4",
+        "string": 4,
+        "fret": 12
+      },
+      {
+        "bar": 31,
+        "tick": 12,
+        "duration": 2,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 31,
+        "tick": 14,
+        "duration": 2,
+        "pitch": "B3",
+        "string": 4,
+        "fret": 9
+      },
+      {
+        "bar": 32,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "A3",
+        "string": 5,
+        "fret": 12
+      },
+      {
+        "bar": 32,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "A4",
+        "string": 2,
+        "fret": 10
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "E4",
+        "string": 3,
+        "fret": 9
+      },
+      {
+        "bar": 32,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C#4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 32,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "A 大調，第 5–6 小節 4–4 移至①14，2–2 返回。反覆一次。"
+    ]
+  },
+  "cl-dp-355": {
+    "id": "cl-dp-355",
+    "code": "DP-355",
+    "order": 355,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "The Key of D-Flat",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Gb5",
+        "string": 1,
+        "fret": 14
+      }
+    ],
+    "lessonNotes": [
+      "五個降號 B♭、E♭、A♭、D♭、G♭。原譜無拍號，照雙線分組，各三個八度，末組四個，4/4 等距排版，最高音①14。"
+    ]
+  },
+  "cl-dp-356": {
+    "id": "cl-dp-356",
+    "code": "DP-356",
+    "order": 356,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "The D-Flat Major Scale",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "兩個八度上行，末音附點二分音符接四分休止。依原印指法從第一把位起，B♭4 改用第一指換把。"
+    ]
+  },
+  "cl-dp-357": {
+    "id": "cl-dp-357",
+    "code": "DP-357",
+    "order": 357,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "Etude in the First Position",
+    "timeSignature": "2/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F2",
+        "string": 6,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2
+      },
+      {
+        "bar": 1,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 2,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 5,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2
+      },
+      {
+        "bar": 6,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 7,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 1,
+        "duration": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 3,
+        "duration": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 5,
+        "duration": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 7,
+        "duration": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "tieToNext": true,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 10,
+        "tick": 4,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "第一把位，末兩小節 D♭3 同弦延音至末拍休止。"
+    ]
+  },
+  "cl-dp-358": {
+    "id": "cl-dp-358",
+    "code": "DP-358",
+    "order": 358,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "The Chords in the Key of D-Flat",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1",
+        "chord": "D♭"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "3",
+        "circledString": 5
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9,
+        "lh": "4",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "3",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 4,
+        "chord": "G♭"
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 3,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "3",
+        "circledString": 6
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "2"
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3",
+        "circledString": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 5,
+        "fret": 9,
+        "lh": "4",
+        "circledString": 5
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 4,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "2",
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3",
+        "circledString": 4
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb2",
+        "string": 6,
+        "fret": 6,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "lh": "3",
+        "circledString": 2
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 6,
+        "fret": 14,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1",
+        "chord": "A♭7"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2",
+        "circledString": 3
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 5,
+        "fret": 3,
+        "lh": "2"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "3",
+        "circledString": 2
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 1,
+        "fret": 2
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "4",
+        "circledString": 2
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "2",
+        "circledString": 3
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "3",
+        "circledString": 5
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "1",
+        "circledString": 6
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "2",
+        "circledString": 2
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C3",
+        "string": 6,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "pitch": "Eb3",
+        "string": 6,
+        "fret": 11,
+        "lh": "3"
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 4,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Eb5",
+        "string": 1,
+        "fret": 11
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11
+      },
+      {
+        "bar": 9,
+        "tick": 4,
+        "duration": 4,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10
+      }
+    ],
+    "endingTicks": 8,
+    "lessonNotes": [
+      "原譜無拍號，以 4/4 等距排列，每個指型一個四分音符，共 34 組。保留兩組 or 替代指型及圈弦。D♭ 第 6、9、11 組 III、V、I。G♭ 第 5、8、11 組 I、III、V。A♭7 第 6、9、11、12 組 VII₇、I₇、III₇、V₇。"
+    ]
+  },
+  "cl-dp-359": {
+    "id": "cl-dp-359",
+    "code": "DP-359",
+    "order": 359,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "The D-Flat Scale in the Sixth Position",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9,
+        "lh": "4",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 5,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Gb3",
+        "string": 5,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 4,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 3,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 2,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 2
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Gb4",
+        "string": 2,
+        "fret": 7,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 1,
+        "fret": 6,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "兩個八度上行，末音附點二分音符接四分休止。原印圈弦起點及同弦延續。"
+    ]
+  },
+  "cl-dp-361": {
+    "id": "cl-dp-361",
+    "code": "DP-361",
+    "order": 361,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "The D-Flat Scale in the Eighth Position",
+    "timeSignature": "4/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db3",
+        "string": 6,
+        "fret": 9,
+        "lh": "2",
+        "circledString": 6
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Eb3",
+        "string": 6,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F3",
+        "string": 5,
+        "fret": 8,
+        "lh": "1",
+        "circledString": 5
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Gb3",
+        "string": 5,
+        "fret": 9,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab3",
+        "string": 5,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Bb3",
+        "string": 4,
+        "fret": 8,
+        "lh": "1",
+        "circledString": 4
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "C4",
+        "string": 4,
+        "fret": 10,
+        "lh": "3"
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Db4",
+        "string": 4,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Eb4",
+        "string": 3,
+        "fret": 8,
+        "lh": "1",
+        "circledString": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Gb4",
+        "string": 3,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "2",
+        "circledString": 2
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Bb4",
+        "string": 2,
+        "fret": 11,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 8,
+        "pitch": "C5",
+        "string": 1,
+        "fret": 8,
+        "lh": "1",
+        "circledString": 1
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 12,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "lh": "2"
+      },
+      {
+        "bar": 8,
+        "tick": 12,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "兩個八度上行，末音附點二分音符接四分休止。原印圈弦起點及同弦延續。"
+    ]
+  },
+  "cl-dp-363": {
+    "id": "cl-dp-363",
+    "code": "DP-363",
+    "order": 363,
+    "book": "classical",
+    "chapter": "DP",
+    "unit": "D♭ 大調",
+    "title": "Prelude",
+    "timeSignature": "3/4",
+    "tonicPc": 1,
+    "events": [
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 1,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 1,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 1,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 1,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 1,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 1,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 1,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 2,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 2,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "4"
+      },
+      {
+        "bar": 2,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 2,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 2,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 2,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2,
+        "lh": "1"
+      },
+      {
+        "bar": 3,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 3,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "2"
+      },
+      {
+        "bar": 3,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 3,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2
+      },
+      {
+        "bar": 3,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4
+      },
+      {
+        "bar": 3,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 3,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 4,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 4,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 4,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 4,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0,
+        "accidental": "♮"
+      },
+      {
+        "bar": 5,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 5,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "1"
+      },
+      {
+        "bar": 5,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5,
+        "lh": "3"
+      },
+      {
+        "bar": 5,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "2"
+      },
+      {
+        "bar": 5,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 5,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "A2",
+        "string": 5,
+        "fret": 0
+      },
+      {
+        "bar": 5,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 5,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 3,
+        "fret": 5
+      },
+      {
+        "bar": 5,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Bb2",
+        "string": 5,
+        "fret": 1
+      },
+      {
+        "bar": 6,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "4"
+      },
+      {
+        "bar": 6,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2,
+        "lh": "1"
+      },
+      {
+        "bar": 6,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Gb2",
+        "string": 6,
+        "fret": 2
+      },
+      {
+        "bar": 6,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Gb3",
+        "string": 4,
+        "fret": 4,
+        "lh": "3"
+      },
+      {
+        "bar": 6,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Bb3",
+        "string": 3,
+        "fret": 3,
+        "lh": "2"
+      },
+      {
+        "bar": 6,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb4",
+        "string": 2,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 7,
+        "tick": 0,
+        "duration": 8,
+        "voice": 3,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 7,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Ab2",
+        "string": 6,
+        "fret": 4
+      },
+      {
+        "bar": 7,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Eb3",
+        "string": 4,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 7,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "C4",
+        "string": 2,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 8,
+        "tick": 0,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 1,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3,
+        "lh": "3"
+      },
+      {
+        "bar": 8,
+        "tick": 2,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 3,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 4,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "Db3",
+        "string": 5,
+        "fret": 4
+      },
+      {
+        "bar": 8,
+        "tick": 5,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 6,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 8,
+        "tick": 7,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F4",
+        "string": 1,
+        "fret": 1,
+        "lh": "1"
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 8,
+        "duration": 4,
+        "voice": 3,
+        "pitch": "F3",
+        "string": 4,
+        "fret": 3
+      },
+      {
+        "bar": 8,
+        "tick": 9,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab3",
+        "string": 3,
+        "fret": 1
+      },
+      {
+        "bar": 8,
+        "tick": 10,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Db4",
+        "string": 2,
+        "fret": 2
+      },
+      {
+        "bar": 8,
+        "tick": 11,
+        "duration": 1,
+        "voice": 1,
+        "pitch": "Ab4",
+        "string": 1,
+        "fret": 4,
+        "lh": "4"
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Db5",
+        "string": 1,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "Ab4",
+        "string": 2,
+        "fret": 9,
+        "lh": "1"
+      },
+      {
+        "bar": 9,
+        "tick": 0,
+        "duration": 8,
+        "pitch": "F4",
+        "string": 3,
+        "fret": 10,
+        "lh": "2"
+      },
+      {
+        "bar": 9,
+        "tick": 8,
+        "duration": 4,
+        "isRest": true
+      }
+    ],
+    "lessonNotes": [
+      "低聲部與上聲部共用起音。第 5 小節 A♮2 空弦、C4 依第 3 指選③5。末和弦 F4、A♭4、D♭5 依 2、1、1 指改用③②①。"
     ]
   }
 };
