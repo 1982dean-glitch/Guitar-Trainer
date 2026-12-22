@@ -80,86 +80,22 @@
   box-shadow: 0 0 6px var(--offline-dot, #f3b365);
 }
 
-/* ==================== 和弦頁：五度圈與控制側欄移至右側 ==================== */
-body:not(.is-rail-collapsed) .bc-workspace {
-  grid-template-columns: minmax(0, 1fr) 236px;
-}
-
-.bc-workspace .stage-main {
-  order: 1;
-}
-
-.bc-workspace .left-rail {
-  order: 2;
-}
-
-.left-rail .rail-tool-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.left-rail .rail-tool-btn {
-  padding: 0 4px;
-  font-size: 13px;
-}
-
-@media (max-width: 980px) {
-  body:not(.is-rail-collapsed) .bc-workspace {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==================== 底部計時器展開時之版面防重疊自適應 ==================== */
+/* ==================== V3.0 和弦頁右側欄與 Dock 共存（寬度統一由 styles/fretboard.css 控管） ==================== */
 body.it-dock-open .app-main {
   min-height: 0;
   overflow: hidden;
-  padding-bottom: 6px;
+  padding-bottom: 0;
 }
 
 body.it-dock-open #view-fretboard {
   height: 100%;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 body.it-dock-open .bc-workspace {
   height: 100%;
   min-height: 0;
-}
-
-body.it-dock-open .left-rail {
-  max-height: 100%;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 10px;
-  gap: 6px;
-  justify-content: flex-start;
-}
-
-body.it-dock-open .left-rail::-webkit-scrollbar {
-  width: 4px;
-}
-
-body.it-dock-open .rail-sec {
-  gap: 5px;
-}
-
-body.it-dock-open .rail-cof-slot {
-  min-height: 118px;
-}
-
-body.it-dock-open .rail-cof-slot .mini-cof-svg {
-  width: 118px;
-  height: 118px;
-}
-
-body.it-dock-open .rail-metro-card {
-  padding: 7px 8px;
-  gap: 5px;
-}
-
-body.it-dock-open .rail-tool-grid {
-  margin-top: auto;
-  gap: 5px;
 }
 
 body.it-dock-open .stage-main {

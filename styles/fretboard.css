@@ -2464,3 +2464,498 @@ body.is-fretboard-tab.has-bottom-drawer.it-dock-open .prog-cell {
 body.is-fretboard-tab.has-bottom-drawer.it-dock-open .prog-cell-chord {
   font-size: 16px;
 }
+
+
+/* ==========================================================================
+ * V3.0 A+ 和弦頁全面視覺與配置升級（石墨錄音室配色＋192px 窄右欄＋202px 向左突出五度圈）
+ * ========================================================================== */
+#view-fretboard {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.bc-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+body.is-rail-collapsed .bc-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bc-workspace .stage-main {
+  order: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 10px 28px 8px 18px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+body.is-rail-collapsed .bc-workspace .stage-main {
+  padding: 10px 18px 8px 18px;
+}
+
+.bc-workspace .left-rail {
+  order: 2;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 10px;
+  gap: 6px;
+  background-color: var(--bg-header);
+  border: none;
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  justify-content: flex-start;
+}
+
+body.is-rail-collapsed .bc-workspace .left-rail {
+  display: none;
+  pointer-events: none;
+}
+
+.left-rail .rail-sec {
+  gap: 5px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.rail-auto-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 5px;
+}
+
+.rail-auto-toggle-btn,
+.rail-next-pill {
+  min-height: var(--touch-min);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-control);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rail-auto-toggle-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.45);
+  color: var(--accent);
+}
+
+/* 202px 可見外徑五度圈，向左突出約 22px（預留 stage-main 右側 28px 間距不遮擋） */
+.rail-cof-slot {
+  position: relative;
+  z-index: 15;
+  min-height: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+
+.rail-cof-slot .mini-cof-svg {
+  width: 202px;
+  height: 202px;
+  margin-left: -22px;
+  flex-shrink: 0;
+  touch-action: none;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.42));
+}
+
+.rail-auto-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rail-auto-dir-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.rail-auto-dir-seg .seg-btn {
+  min-height: var(--touch-min);
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-control);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rail-auto-dir-seg .seg-btn.is-active,
+.rail-auto-dir-seg .seg-btn[aria-checked="true"] {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
+}
+
+.rail-auto-bars-stepper {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.rail-auto-nudge {
+  min-width: 44px;
+  min-height: var(--touch-min);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.rail-auto-bars-val {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rail-type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.rail-type-btn {
+  min-height: var(--touch-min);
+  padding: 0 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-control);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rail-type-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.45);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+.rail-audition-btn {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.rail-audition-btn:hover {
+  background-color: var(--bg-control);
+  color: var(--text-primary);
+}
+
+.rail-audition-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
+}
+
+/* 右側節拍器卡片（極簡無重框） */
+.rail-metro-card {
+  padding: 8px 0 0;
+  margin-top: 2px;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+}
+
+.rail-metro-play-btn {
+  order: 3;
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.rail-metro-play-btn:hover {
+  background-color: #7ee8d1;
+}
+
+.rail-metro-play-btn.is-playing {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 2px rgba(104, 223, 197, 0.25);
+}
+
+.rail-bpm-row {
+  order: 1;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+}
+
+.rail-bpm-step {
+  min-width: 44px;
+  min-height: var(--touch-min);
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+.rail-bpm-num {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.rail-bpm-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.rail-metro-dots {
+  order: 2;
+  gap: 5px;
+}
+
+.rail-metro-dot {
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+}
+
+.rail-metro-dot.is-lit {
+  background-color: var(--accent);
+  box-shadow: 0 0 8px rgba(104, 223, 197, 0.7);
+}
+
+.rail-metro-more-btn {
+  order: 4;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rail-metro-more-btn:hover {
+  background-color: var(--bg-control);
+  color: var(--text-primary);
+}
+
+.left-rail .rail-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.left-rail .rail-tool-btn {
+  min-height: var(--touch-min);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.left-rail .rail-tool-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
+}
+
+/* 高度吃緊（如 1024×768 開啟底部計時 Dock）時進一步壓緊右側欄垂直間距，維持零捲動零裁切 */
+@media (max-height: 800px) {
+  body.it-dock-open .bc-workspace .left-rail {
+    padding: 4px 8px;
+    gap: 3px;
+  }
+  body.it-dock-open .rail-cof-slot {
+    min-height: 168px;
+    height: 168px;
+  }
+  body.it-dock-open .rail-cof-slot .mini-cof-svg {
+    width: 184px;
+    height: 184px;
+    margin-left: -18px;
+  }
+  body.it-dock-open .rail-metro-card {
+    padding-top: 4px;
+    margin-top: 0;
+    gap: 3px;
+  }
+  body.it-dock-open .left-rail .rail-sec {
+    gap: 3px;
+  }
+  body.it-dock-open .rail-auto-controls {
+    gap: 3px;
+  }
+  body.it-dock-open .left-rail .rail-tool-grid {
+    padding-top: 4px;
+  }
+}
+
+/* 舞台頂部、組成音大卡、收合態大型節拍燈與進行抽屜（對齊 A.css） */
+.stage-main .chord-title {
+  color: var(--text-primary);
+}
+
+.stage-main .chord-formula {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
+
+.prog-next-pill {
+  background: var(--voicing-soft);
+  border-color: rgba(187, 166, 255, 0.35);
+  color: var(--voicing-accent);
+}
+
+.tone-hero-card.tone-root {
+  background: linear-gradient(135deg, rgba(255, 121, 119, 0.14), rgba(20, 31, 44, 0.92));
+  border-color: rgba(255, 121, 119, 0.36);
+}
+
+.tone-hero-card.tone-root .tone-hero-note {
+  color: var(--tone-root);
+}
+
+.tone-hero-card.tone-third {
+  background: linear-gradient(135deg, rgba(103, 191, 255, 0.14), rgba(20, 31, 44, 0.92));
+  border-color: rgba(103, 191, 255, 0.36);
+}
+
+.tone-hero-card.tone-third .tone-hero-note {
+  color: var(--tone-third);
+}
+
+.tone-hero-card.tone-fifth {
+  background: linear-gradient(135deg, rgba(255, 196, 82, 0.14), rgba(20, 31, 44, 0.92));
+  border-color: rgba(255, 196, 82, 0.36);
+}
+
+.tone-hero-card.tone-fifth .tone-hero-note {
+  color: var(--tone-fifth);
+}
+
+/* 收合態大型節拍燈（A+ 石墨＋薄荷青綠） */
+.hud-metro-bar {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.hud-beat-pad.is-beat-now {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  box-shadow: 0 0 12px rgba(104, 223, 197, 0.55) !important;
+}
+
+/* 進行抽屜對齊 A.css */
+.progression-bar {
+  background-color: var(--bg-header);
+  border-color: var(--border-subtle);
+}
+
+.prog-cell {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.prog-cell.is-active,
+.prog-cell.is-current {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  box-shadow: none !important;
+}
+
+.prog-cell.is-active .prog-cell-roman,
+.prog-cell.is-active .prog-cell-chord,
+.prog-cell.is-active .prog-cell-bars,
+.prog-cell.is-current .prog-cell-roman,
+.prog-cell.is-current .prog-cell-chord,
+.prog-cell.is-current .prog-cell-bars {
+  color: var(--on-accent) !important;
+}
+
+.prog-cell.is-next {
+  background-color: var(--bg-surface);
+  border-color: var(--voicing-accent);
+}
+
+/* 底部收合 Dock 與操作按鈕（全數 >= 44px） */
+.floating-dock {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.dock-btn {
+  min-height: var(--touch-min);
+  background-color: var(--bg-control);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.dock-btn-primary {
+  background-color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+}
+
+.dock-btn-metro.is-playing,
+.dock-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.45);
+  color: var(--accent);
+}

@@ -3608,15 +3608,15 @@
 
       svg.appendChild(translateLayer);
 
-      // 12 點鐘正上方固定指針（清楚標示目前主音永遠對準 12 點鐘頂點）
+      // 12 點鐘正上方固定指針（A+ 薄荷青綠標示 12 點鐘主音）
       const pointerHalfW = isCompact ? 5.5 : 7.5;
       const pointerTopY = isCompact ? 1.5 : 3;
       const pointerTipY = isCompact ? 11 : 16;
       svg.appendChild(
         createEl('polygon', {
           points: `${cx - pointerHalfW},${pointerTopY} ${cx + pointerHalfW},${pointerTopY} ${cx},${pointerTipY}`,
-          fill: '#ef4444',
-          stroke: '#fecaca',
+          fill: '#68dfc5',
+          stroke: '#09221e',
           'stroke-width': isCompact ? 1 : 1.2,
           'pointer-events': 'none'
         })
@@ -3628,8 +3628,8 @@
         cx,
         cy,
         r: innerR - (isCompact ? 2 : 3),
-        fill: '#0f172a',
-        stroke: '#334155',
+        fill: '#0d141e',
+        stroke: '#293746',
         'stroke-width': 1.5
       });
       centerGroup.appendChild(centerCircle);
@@ -3638,7 +3638,7 @@
         x: cx,
         y: isCompact ? cy + 2 : cy - 3,
         'text-anchor': 'middle',
-        fill: '#f8fafc',
+        fill: '#e6edf4',
         'font-weight': 800,
         'pointer-events': 'none'
       });
@@ -3648,7 +3648,7 @@
         x: cx,
         y: isCompact ? cy + 16 : cy + 15,
         'text-anchor': 'middle',
-        fill: '#94a3b8',
+        fill: '#96aabd',
         'font-size': isCompact ? 9.5 : 10.5,
         'font-weight': 700,
         'pointer-events': 'none'
@@ -3713,11 +3713,6 @@
         totalDragDeg = 0;
         view.isDragging = false;
         view.suppressNextClick = false;
-        try {
-          wheelEl.setPointerCapture(e.pointerId);
-        } catch (_err) {
-          // 忽略不支援 pointer capture 的情境
-        }
       });
 
       wheelEl.addEventListener('pointermove', (e) => {
@@ -3731,6 +3726,11 @@
           view.isDragging = true;
           view.suppressNextClick = true;
           svg.classList.add('is-dragging');
+          try {
+            wheelEl.setPointerCapture(e.pointerId);
+          } catch (_err) {
+            // 忽略不支援 pointer capture 的情境
+          }
         }
 
         if (view.isDragging) {
@@ -3868,16 +3868,16 @@
           (idx === (activeIdx + 1) % 12 || idx === (activeIdx + 11) % 12);
 
         wedgeGroup.setAttribute('aria-pressed', String(isActive));
-        outerPath.setAttribute('fill', isActive ? '#ef4444' : isNeighbor ? '#1e324a' : '#1b263b');
-        outerPath.setAttribute('stroke', isActive ? '#fecaca' : isNeighbor ? '#38bdf8' : '#0f172a');
-        outerPath.setAttribute('stroke-width', String(isActive ? (isCompact ? 2 : 2.2) : isCompact ? 1.4 : 1.5));
-        outerText.setAttribute('fill', isActive ? '#ffffff' : isNeighbor ? '#e0f2fe' : '#e2e8f0');
+        outerPath.setAttribute('fill', isActive ? '#68dfc5' : isNeighbor ? '#1e3044' : '#141f2c');
+        outerPath.setAttribute('stroke', isActive ? '#b2efce' : isNeighbor ? '#475d71' : '#0a1018');
+        outerPath.setAttribute('stroke-width', String(isActive ? (isCompact ? 1.8 : 2) : isCompact ? 1.2 : 1.4));
+        outerText.setAttribute('fill', isActive ? '#09221e' : isNeighbor ? '#e6edf4' : '#c2cfdb');
 
         if (innerPath) {
-          innerPath.setAttribute('fill', isActive ? 'rgba(239, 68, 68, 0.22)' : '#111a2c');
+          innerPath.setAttribute('fill', isActive ? 'rgba(104, 223, 197, 0.18)' : '#0d141e');
         }
         if (innerText) {
-          innerText.setAttribute('fill', isActive ? '#fecaca' : '#94a3b8');
+          innerText.setAttribute('fill', isActive ? '#68dfc5' : '#96aabd');
           innerText.setAttribute('font-weight', isActive ? '700' : '500');
         }
       });
@@ -3885,7 +3885,7 @@
       const autoEnabled = Boolean(options.autoEnabled);
       const autoStatusText = options.autoStatusText || '';
 
-      view.centerCircle.setAttribute('stroke', autoEnabled ? '#34d399' : '#334155');
+      view.centerCircle.setAttribute('stroke', autoEnabled ? '#68dfc5' : '#293746');
       view.centerCircle.setAttribute('stroke-width', autoEnabled ? '2.2' : '1.5');
       view.centerChord.textContent = triad.shortSymbol;
       view.centerChord.setAttribute(
@@ -3903,14 +3903,14 @@
         if (autoStatusText) {
           view.centerChord.setAttribute('y', String(94 - 2));
           view.centerSub.textContent = autoStatusText;
-          view.centerSub.setAttribute('fill', '#6ee7b7');
+          view.centerSub.setAttribute('fill', '#68dfc5');
         } else {
           view.centerChord.setAttribute('y', String(94 + 5));
           view.centerSub.textContent = '';
         }
       } else {
         view.centerSub.textContent = autoStatusText || triad.type.nameZh;
-        view.centerSub.setAttribute('fill', autoEnabled ? '#6ee7b7' : '#94a3b8');
+        view.centerSub.setAttribute('fill', autoEnabled ? '#68dfc5' : '#96aabd');
       }
     }
 
@@ -3937,16 +3937,18 @@
     const ACCENT_FRET_NUMBERS = new Set([0, 3, 5, 7, 9, 12, 15, 17, 19, 21]);
     const DIMMED_OPACITY = 0.12;
 
+    // A.css 石墨錄音室色碼：根音紅、三音藍、五音黃，實色音點文字用 --on-tone (#10151c)
     const ROLE_STYLES = {
-      root: { fill: '#ef4444', stroke: '#fecaca', text: '#ffffff' },
-      third: { fill: '#0ea5e9', stroke: '#bae6fd', text: '#ffffff' },
-      fifth: { fill: '#f59e0b', stroke: '#fef08a', text: '#0f172a' }
+      root: { fill: '#ff7977', stroke: '#ffc2b9', text: '#10151c' },
+      third: { fill: '#67bfff', stroke: '#b2dfff', text: '#10151c' },
+      fifth: { fill: '#ffc452', stroke: '#ffe2a5', text: '#10151c' }
     };
 
+    // 轉位連線統一採淡紫色 (--voicing-accent #bba6ff)
     const INVERSION_LINE_COLORS = {
-      root: '#fca5a5',
-      first: '#7dd3fc',
-      second: '#fde68a'
+      root: '#bba6ff',
+      first: '#bba6ff',
+      second: '#bba6ff'
     };
 
     function createEl(tag, attrs = {}) {
@@ -4484,11 +4486,26 @@
               createEl('circle', {
                 cx,
                 cy,
-                r: 19.5,
+                r: 20,
                 fill: 'none',
-                stroke: isSelected ? '#ffffff' : '#c4b5fd',
+                stroke: isSelected ? '#e6edf4' : '#bba6ff',
                 'stroke-width': isSelected ? 2.2 : 1.9,
                 opacity: 0.92
+              })
+            );
+          }
+
+          // 根音雙環標記（對齊 A.css 規範：根音紅＋雙環）
+          if (tone.role === 'root' && !isOpenString) {
+            group.appendChild(
+              createEl('circle', {
+                cx,
+                cy,
+                r: 18.2,
+                fill: 'none',
+                stroke: '#ffc2b9',
+                'stroke-width': 1.4,
+                opacity: 0.78
               })
             );
           }
@@ -4497,10 +4514,10 @@
             createEl('circle', {
               cx,
               cy,
-              r: 15.5,
-              fill: isOpenString ? '#0f172a' : style.fill,
+              r: 15.2,
+              fill: isOpenString ? '#0d141e' : style.fill,
               stroke: isOpenString ? style.fill : style.stroke,
-              'stroke-width': isOpenString ? 3.2 : 2,
+              'stroke-width': isOpenString ? 3 : 1.8,
               class: 'note-circle'
             })
           );
