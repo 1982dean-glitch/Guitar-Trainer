@@ -3608,15 +3608,15 @@
 
       svg.appendChild(translateLayer);
 
-      // 12 點鐘正上方固定指針（清楚標示目前主音永遠對準 12 點鐘頂點）
+      // 12 點鐘正上方固定指針（A+ 薄荷青綠標示 12 點鐘主音）
       const pointerHalfW = isCompact ? 5.5 : 7.5;
       const pointerTopY = isCompact ? 1.5 : 3;
       const pointerTipY = isCompact ? 11 : 16;
       svg.appendChild(
         createEl('polygon', {
           points: `${cx - pointerHalfW},${pointerTopY} ${cx + pointerHalfW},${pointerTopY} ${cx},${pointerTipY}`,
-          fill: '#ef4444',
-          stroke: '#fecaca',
+          fill: '#68dfc5',
+          stroke: '#09221e',
           'stroke-width': isCompact ? 1 : 1.2,
           'pointer-events': 'none'
         })
@@ -3628,8 +3628,8 @@
         cx,
         cy,
         r: innerR - (isCompact ? 2 : 3),
-        fill: '#0f172a',
-        stroke: '#334155',
+        fill: '#0d141e',
+        stroke: '#293746',
         'stroke-width': 1.5
       });
       centerGroup.appendChild(centerCircle);
@@ -3638,7 +3638,7 @@
         x: cx,
         y: isCompact ? cy + 2 : cy - 3,
         'text-anchor': 'middle',
-        fill: '#f8fafc',
+        fill: '#e6edf4',
         'font-weight': 800,
         'pointer-events': 'none'
       });
@@ -3648,7 +3648,7 @@
         x: cx,
         y: isCompact ? cy + 16 : cy + 15,
         'text-anchor': 'middle',
-        fill: '#94a3b8',
+        fill: '#96aabd',
         'font-size': isCompact ? 9.5 : 10.5,
         'font-weight': 700,
         'pointer-events': 'none'
@@ -3713,11 +3713,6 @@
         totalDragDeg = 0;
         view.isDragging = false;
         view.suppressNextClick = false;
-        try {
-          wheelEl.setPointerCapture(e.pointerId);
-        } catch (_err) {
-          // 忽略不支援 pointer capture 的情境
-        }
       });
 
       wheelEl.addEventListener('pointermove', (e) => {
@@ -3731,6 +3726,11 @@
           view.isDragging = true;
           view.suppressNextClick = true;
           svg.classList.add('is-dragging');
+          try {
+            wheelEl.setPointerCapture(e.pointerId);
+          } catch (_err) {
+            // 忽略不支援 pointer capture 的情境
+          }
         }
 
         if (view.isDragging) {
@@ -3868,16 +3868,16 @@
           (idx === (activeIdx + 1) % 12 || idx === (activeIdx + 11) % 12);
 
         wedgeGroup.setAttribute('aria-pressed', String(isActive));
-        outerPath.setAttribute('fill', isActive ? '#ef4444' : isNeighbor ? '#1e324a' : '#1b263b');
-        outerPath.setAttribute('stroke', isActive ? '#fecaca' : isNeighbor ? '#38bdf8' : '#0f172a');
-        outerPath.setAttribute('stroke-width', String(isActive ? (isCompact ? 2 : 2.2) : isCompact ? 1.4 : 1.5));
-        outerText.setAttribute('fill', isActive ? '#ffffff' : isNeighbor ? '#e0f2fe' : '#e2e8f0');
+        outerPath.setAttribute('fill', isActive ? '#68dfc5' : isNeighbor ? '#1e3044' : '#141f2c');
+        outerPath.setAttribute('stroke', isActive ? '#b2efce' : isNeighbor ? '#475d71' : '#0a1018');
+        outerPath.setAttribute('stroke-width', String(isActive ? (isCompact ? 1.8 : 2) : isCompact ? 1.2 : 1.4));
+        outerText.setAttribute('fill', isActive ? '#09221e' : isNeighbor ? '#e6edf4' : '#c2cfdb');
 
         if (innerPath) {
-          innerPath.setAttribute('fill', isActive ? 'rgba(239, 68, 68, 0.22)' : '#111a2c');
+          innerPath.setAttribute('fill', isActive ? 'rgba(104, 223, 197, 0.18)' : '#0d141e');
         }
         if (innerText) {
-          innerText.setAttribute('fill', isActive ? '#fecaca' : '#94a3b8');
+          innerText.setAttribute('fill', isActive ? '#68dfc5' : '#96aabd');
           innerText.setAttribute('font-weight', isActive ? '700' : '500');
         }
       });
@@ -3885,7 +3885,7 @@
       const autoEnabled = Boolean(options.autoEnabled);
       const autoStatusText = options.autoStatusText || '';
 
-      view.centerCircle.setAttribute('stroke', autoEnabled ? '#34d399' : '#334155');
+      view.centerCircle.setAttribute('stroke', autoEnabled ? '#68dfc5' : '#293746');
       view.centerCircle.setAttribute('stroke-width', autoEnabled ? '2.2' : '1.5');
       view.centerChord.textContent = triad.shortSymbol;
       view.centerChord.setAttribute(
@@ -3903,14 +3903,14 @@
         if (autoStatusText) {
           view.centerChord.setAttribute('y', String(94 - 2));
           view.centerSub.textContent = autoStatusText;
-          view.centerSub.setAttribute('fill', '#6ee7b7');
+          view.centerSub.setAttribute('fill', '#68dfc5');
         } else {
           view.centerChord.setAttribute('y', String(94 + 5));
           view.centerSub.textContent = '';
         }
       } else {
         view.centerSub.textContent = autoStatusText || triad.type.nameZh;
-        view.centerSub.setAttribute('fill', autoEnabled ? '#6ee7b7' : '#94a3b8');
+        view.centerSub.setAttribute('fill', autoEnabled ? '#68dfc5' : '#96aabd');
       }
     }
 
@@ -3937,16 +3937,18 @@
     const ACCENT_FRET_NUMBERS = new Set([0, 3, 5, 7, 9, 12, 15, 17, 19, 21]);
     const DIMMED_OPACITY = 0.12;
 
+    // A.css 石墨錄音室色碼：根音紅、三音藍、五音黃，實色音點文字用 --on-tone (#10151c)
     const ROLE_STYLES = {
-      root: { fill: '#ef4444', stroke: '#fecaca', text: '#ffffff' },
-      third: { fill: '#0ea5e9', stroke: '#bae6fd', text: '#ffffff' },
-      fifth: { fill: '#f59e0b', stroke: '#fef08a', text: '#0f172a' }
+      root: { fill: '#ff7977', stroke: '#ffc2b9', text: '#10151c' },
+      third: { fill: '#67bfff', stroke: '#b2dfff', text: '#10151c' },
+      fifth: { fill: '#ffc452', stroke: '#ffe2a5', text: '#10151c' }
     };
 
+    // 轉位連線統一採淡紫色 (--voicing-accent #bba6ff)
     const INVERSION_LINE_COLORS = {
-      root: '#fca5a5',
-      first: '#7dd3fc',
-      second: '#fde68a'
+      root: '#bba6ff',
+      first: '#bba6ff',
+      second: '#bba6ff'
     };
 
     function createEl(tag, attrs = {}) {
@@ -4484,11 +4486,26 @@
               createEl('circle', {
                 cx,
                 cy,
-                r: 19.5,
+                r: 20,
                 fill: 'none',
-                stroke: isSelected ? '#ffffff' : '#c4b5fd',
+                stroke: isSelected ? '#e6edf4' : '#bba6ff',
                 'stroke-width': isSelected ? 2.2 : 1.9,
                 opacity: 0.92
+              })
+            );
+          }
+
+          // 根音雙環標記（對齊 A.css 規範：根音紅＋雙環）
+          if (tone.role === 'root' && !isOpenString) {
+            group.appendChild(
+              createEl('circle', {
+                cx,
+                cy,
+                r: 18.2,
+                fill: 'none',
+                stroke: '#ffc2b9',
+                'stroke-width': 1.4,
+                opacity: 0.78
               })
             );
           }
@@ -4497,10 +4514,10 @@
             createEl('circle', {
               cx,
               cy,
-              r: 15.5,
-              fill: isOpenString ? '#0f172a' : style.fill,
+              r: 15.2,
+              fill: isOpenString ? '#0d141e' : style.fill,
               stroke: isOpenString ? style.fill : style.stroke,
-              'stroke-width': isOpenString ? 3.2 : 2,
+              'stroke-width': isOpenString ? 3 : 1.8,
               class: 'note-circle'
             })
           );
@@ -7127,8 +7144,8 @@
         }
         inputEl.placeholder =
           inputEl.id === 'pedal-key-sink-settings'
-            ? '✅ 踏板接收中（請直接踩踏板測試）'
-            : '✅ 踏板接收中';
+            ? '踏板接收中（請直接踩踏板測試）'
+            : '踏板接收中';
         if (isRestoringPedalFocus) {
           isRestoringPedalFocus = false;
           return;
@@ -7459,30 +7476,30 @@
       'dark-hc': {
         id: 'dark-hc',
         shortLabel: '深黑',
-        name: '深黑高對比',
-        barNumber: '#38bdf8',
-        chord: '#fbbf24',
-        staffLine: '#94a3b8',
-        ledgerLine: '#94a3b8',
-        barLine: '#cbd5e1',
-        clef: '#f8fafc',
-        meter: '#e2e8f0',
-        tabLabel: '#cbd5e1',
-        tabLine: '#64748b',
-        beam: '#f1f5f9',
-        stem: '#f1f5f9',
-        picking: '#e2e8f0',
-        accidental: '#f8fafc',
-        noteNormal: '#fde047',
-        noteTonic: '#ff5c8a',
-        hollowFill: '#090f1d',
-        tabBg: '#090f1d',
-        tabTextNormal: '#fef08a',
-        tabTextTonic: '#ff85a6',
-        fingering: '#e2e8f0',
-        circledFill: '#090f1d',
-        circledStroke: '#cbd5e1',
-        circledText: '#f8fafc'
+        name: '石墨錄音室高對比',
+        barNumber: '#96aabd',
+        chord: '#68dfc5',
+        staffLine: '#475d71',
+        ledgerLine: '#5c748a',
+        barLine: '#6e8499',
+        clef: '#e6edf4',
+        meter: '#e6edf4',
+        tabLabel: '#c2cfdb',
+        tabLine: '#384b5e',
+        beam: '#e6edf4',
+        stem: '#c2cfdb',
+        picking: '#c2cfdb',
+        accidental: '#e6edf4',
+        noteNormal: '#ffc452',
+        noteTonic: '#ff7977',
+        hollowFill: '#0d141e',
+        tabBg: '#0d141e',
+        tabTextNormal: '#ffc452',
+        tabTextTonic: '#ff7977',
+        fingering: '#c2cfdb',
+        circledFill: '#0d141e',
+        circledStroke: '#96aabd',
+        circledText: '#e6edf4'
       },
       paper: {
         id: 'paper',
@@ -7628,6 +7645,86 @@
     const elFbStage = document.getElementById('hanon-fb-stage');
     const bpmButtons = Array.from(document.querySelectorAll('.hanon-bpm-btn'));
     const bprButtons = Array.from(document.querySelectorAll('.hanon-bpr-btn'));
+
+    // V3.0 A+ 雙態側欄與快控 DOM 參照
+    const elHanonWorkspace = document.getElementById('hanon-workspace');
+    const elBtnSidebarToggle = document.getElementById('btn-hanon-sidebar-toggle');
+    const elSidebarToggleLabel = document.getElementById('hanon-sidebar-toggle-label');
+    const elSidebarToggleArrow = document.getElementById('hanon-sidebar-toggle-arrow');
+    const elCourseCodeBadge = document.getElementById('hanon-course-code-badge');
+    const elCourseTitleText = document.getElementById('hanon-course-title-text');
+    const elBtnPlayCollapsed = document.getElementById('btn-hanon-play-collapsed');
+    const elPlayIconCollapsed = document.getElementById('hanon-play-icon-collapsed');
+    const elPlayTextCollapsed = document.getElementById('hanon-play-text-collapsed');
+    const elBtnCollapsedMetro = document.getElementById('btn-hanon-collapsed-metro');
+    const elCollapsedBpm = document.getElementById('hanon-collapsed-bpm');
+    const elCollapsedSig = document.getElementById('hanon-collapsed-sig');
+    const elBtnSidebarMetro = document.getElementById('btn-hanon-sidebar-metro');
+    const elSidebarMetroLabel = document.getElementById('hanon-sidebar-metro-label');
+    const elLoopToggleText = document.getElementById('hanon-loop-toggle-text');
+    const elBtnSidebarTab = document.getElementById('btn-hanon-sidebar-tab');
+    const elBtnSidebarFingering = document.getElementById('btn-hanon-sidebar-fingering');
+    const elBtnSidebarFb = document.getElementById('btn-hanon-sidebar-fb');
+    const elSidebarFbText = document.getElementById('hanon-sidebar-fb-text');
+    const elBtnQuickLoop = document.getElementById('btn-hanon-quick-loop');
+    const elQuickLoopLabel = document.getElementById('hanon-quick-loop-label');
+    const elBtnQuickNotes = document.getElementById('btn-hanon-quick-notes');
+    const elBtnQuickTab = document.getElementById('btn-hanon-quick-tab');
+    const elQuickTabLabel = document.getElementById('hanon-quick-tab-label');
+    const elBtnQuickFb = document.getElementById('btn-hanon-quick-fb');
+    const elQuickFbLabel = document.getElementById('hanon-quick-fb-label');
+    const elBtnQuickToolbox = document.getElementById('btn-hanon-quick-toolbox');
+    const elFbContext = document.getElementById('hanon-fb-context');
+    const elFbRangeLabel = document.getElementById('hanon-fb-range-label');
+
+    // 全站共用各頁獨立側欄收合記憶（V3.0）
+    const SIDEBAR_STORAGE_KEY = 'gt_sidebar_state_v1';
+    const SidebarStateStore = {
+      load() {
+        try {
+          const raw = localStorage.getItem(SIDEBAR_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      },
+      isCollapsed(pageKey) {
+        return Boolean(this.load()[pageKey]);
+      },
+      setCollapsed(pageKey, collapsed) {
+        const next = this.load();
+        next[pageKey] = Boolean(collapsed);
+        try {
+          localStorage.setItem(SIDEBAR_STORAGE_KEY, JSON.stringify(next));
+        } catch (_) {}
+      }
+    };
+    window.TriadTrainer.SidebarStateStore = SidebarStateStore;
+
+    function applyHanonSidebarState(collapsed, { persist = true } = {}) {
+      const isCollapsed = Boolean(collapsed);
+      if (elHanonWorkspace) {
+        elHanonWorkspace.classList.toggle('is-sidebar-collapsed', isCollapsed);
+      }
+      if (elBtnSidebarToggle) {
+        elBtnSidebarToggle.setAttribute('aria-expanded', String(!isCollapsed));
+        elBtnSidebarToggle.title = isCollapsed ? '展開右側控制欄' : '收合右側控制欄';
+      }
+      if (elSidebarToggleLabel) {
+        elSidebarToggleLabel.textContent = isCollapsed ? '展開側欄' : '收合側欄';
+      }
+      if (elSidebarToggleArrow) {
+        elSidebarToggleArrow.textContent = isCollapsed ? '‹' : '›';
+      }
+      if (persist) {
+        SidebarStateStore.setCollapsed('hanon', isCollapsed);
+      }
+      // 收合／展開後觸發重排，確保 SVG 譜面、指板與捲動位置自動重算，且不中斷播放狀態
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
 
     let activeNoteIndex = -1;
     let activeNoteIndices = new Set();
@@ -8459,6 +8556,18 @@
         elBtnLoopToggle.classList.toggle('is-active', loopEnabled);
         elBtnLoopToggle.setAttribute('aria-pressed', String(loopEnabled));
       }
+      if (elLoopToggleText) {
+        elLoopToggleText.textContent = loopEnabled ? '↻ 循環開啟' : '↻ 循環關閉';
+      }
+      if (elBtnQuickLoop) {
+        elBtnQuickLoop.classList.toggle('is-active', loopEnabled);
+        elBtnQuickLoop.setAttribute('aria-pressed', String(loopEnabled));
+      }
+      if (elQuickLoopLabel) {
+        elQuickLoopLabel.textContent = loopEnabled
+          ? `↻ 循環 ${startBar}–${endBar} 小節`
+          : '↻ 循環 關';
+      }
 
       if (elSelectLoopStart && elSelectLoopEnd) {
         if (lastRenderedLoopCount !== safeTotal) {
@@ -8468,7 +8577,7 @@
             for (let i = 1; i <= safeTotal; i++) {
               const opt = document.createElement('option');
               opt.value = String(i);
-              opt.textContent = String(i);
+              opt.textContent = `${i} 節`;
               sel.appendChild(opt);
             }
           };
@@ -9722,6 +9831,17 @@
 
       const getFretX = (f) => (f === 0 ? leftPad + openW / 2 : leftPad + openW + (f - 0.5) * fretW);
 
+      if (elFbContext) {
+        const chordText = activeBar?.chord || '';
+        const barNum = (data.activeBarIndex ?? 0) + 1;
+        elFbContext.textContent = chordText
+          ? `${chordText} · 第 ${barNum} 小節把位（${minFret}–${maxFret} 格）`
+          : `第 ${barNum} 小節把位（${minFret}–${maxFret} 格）`;
+      }
+      if (elFbRangeLabel) {
+        elFbRangeLabel.textContent = `標準調弦 · 0–${totalFrets} 格`;
+      }
+
       const fbBaseSignature = `${data.book}|${data.id}|${data.activeBarIndex}|${minFret}|${maxFret}|${tonicPc}|${totalFrets}`;
       let activeLayer = elFbStage.querySelector('.hanon-fb-active-layer');
 
@@ -9735,13 +9855,32 @@
           'aria-label': '把位 6 弦指板圖'
         });
 
-        // 把位高亮框
+        // 把位高亮框（A+ 薄荷青綠低眩光）
         const boxLeft = minFret === 0 ? leftPad : leftPad + openW + (minFret - 1) * fretW;
         const boxRight = leftPad + openW + maxFret * fretW;
         svg.appendChild(createSvg('rect', {
           x: boxLeft, y: topY - 4, width: Math.max(24, boxRight - boxLeft), height: 5 * strGap + 8,
-          rx: 6, fill: 'rgba(56, 189, 248, 0.1)', stroke: '#38bdf8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+          rx: 6, fill: 'rgba(104, 223, 197, 0.08)', stroke: 'rgba(104, 223, 197, 0.36)', 'stroke-width': 1.2
         }));
+
+        // 上弦枕（第 0 格與第 1 格分界白線）
+        const nutX = leftPad + openW;
+        svg.appendChild(createSvg('line', {
+          x1: nutX, y1: topY - 2, x2: nutX, y2: topY + 5 * strGap + 2,
+          stroke: '#e6edf4', 'stroke-width': 3.2, 'stroke-linecap': 'round'
+        }));
+
+        // 品記圓點（3, 5, 7, 9, 12 雙點, 15, 17, 19, 21）
+        const inlayFrets = [3, 5, 7, 9, 12, 15, 17, 19, 21].filter((f) => f <= totalFrets);
+        inlayFrets.forEach((f) => {
+          const ix = getFretX(f);
+          if (f === 12) {
+            svg.appendChild(createSvg('circle', { cx: ix, cy: topY + 1.5 * strGap, r: 3, fill: '#475d71' }));
+            svg.appendChild(createSvg('circle', { cx: ix, cy: topY + 3.5 * strGap, r: 3, fill: '#475d71' }));
+          } else {
+            svg.appendChild(createSvg('circle', { cx: ix, cy: topY + 2.5 * strGap, r: 3, fill: '#475d71' }));
+          }
+        });
 
         // 琴衍與格數
         for (let f = 0; f <= totalFrets; f++) {
@@ -9749,14 +9888,14 @@
             const lx = leftPad + openW + f * fretW;
             svg.appendChild(createSvg('line', {
               x1: lx, y1: topY, x2: lx, y2: topY + 5 * strGap,
-              stroke: f === 12 ? '#94a3b8' : '#475569', 'stroke-width': f === 12 ? 2.4 : 1.4
+              stroke: f === 12 ? '#6e8499' : '#293746', 'stroke-width': f === 12 ? 2 : 1.3
             }));
           }
           const nt = createSvg('text', {
             x: getFretX(f), y: topY + 5 * strGap + 22,
             'text-anchor': 'middle',
-            fill: f >= minFret && f <= maxFret ? '#7dd3fc' : '#64748b',
-            'font-size': 12.5, 'font-weight': 700, 'font-family': 'monospace'
+            fill: f >= minFret && f <= maxFret ? '#68dfc5' : '#96aabd',
+            'font-size': 12, 'font-weight': 700, 'font-family': 'monospace'
           });
           nt.textContent = String(f);
           svg.appendChild(nt);
@@ -9767,18 +9906,18 @@
           const y = topY + (strInfo.stringNumber - 1) * strGap;
           const lbl = createSvg('text', {
             x: leftPad - 10, y: y + 4.5,
-            'text-anchor': 'end', fill: '#94a3b8', 'font-size': 12.5, 'font-weight': 700
+            'text-anchor': 'end', fill: '#96aabd', 'font-size': 12, 'font-weight': 700
           });
           lbl.textContent = `${strInfo.stringNumber} ${strInfo.label}`;
           svg.appendChild(lbl);
 
           svg.appendChild(createSvg('line', {
             x1: leftPad, y1: y, x2: w - 20, y2: y,
-            stroke: '#94a3b8', 'stroke-width': strInfo.gauge * 0.65, opacity: 0.72
+            stroke: '#6e8499', 'stroke-width': strInfo.gauge * 0.62, opacity: 0.72
           }));
         });
 
-        // 把位音點（高對比：調性主音珊瑚紅、其餘音亮金黃；雙字元音名自動縮小字級；自動跳過休止符）
+        // 把位音點（A.css：主音 --tone-root #ff7977 雙環、其餘音 --tone-fifth #ffc452、實色音點文字 --on-tone #10151c）
         const seen = new Set();
         fbNotes.forEach((nt) => {
           if (nt.isRest || nt.s === null || nt.f === null) return;
@@ -9789,16 +9928,21 @@
           const cy = topY + (nt.s - 1) * strGap;
           const isTonic = nt.pc === tonicPc;
           const isMultiChar = nt.noteName.length >= 2;
+          if (isTonic) {
+            svg.appendChild(createSvg('circle', {
+              cx, cy, r: 10.5, fill: 'none', stroke: '#ffc2b9', 'stroke-width': 1.2, opacity: 0.75
+            }));
+          }
           svg.appendChild(createSvg('circle', {
             cx, cy, r: 8.5,
-            fill: isTonic ? '#be123c' : '#1e293b',
-            stroke: isTonic ? '#fda4af' : '#fde047',
-            'stroke-width': 1.5
+            fill: isTonic ? '#ff7977' : '#ffc452',
+            stroke: isTonic ? '#ffc2b9' : '#ffe2a5',
+            'stroke-width': 1.4
           }));
           const tx = createSvg('text', {
-            x: cx, y: cy + (isMultiChar ? 3.2 : 4), 'text-anchor': 'middle',
-            fill: isTonic ? '#ffffff' : '#fef08a',
-            'font-size': isMultiChar ? 9 : 11, 'font-weight': 800
+            x: cx, y: cy + (isMultiChar ? 3.2 : 3.8), 'text-anchor': 'middle',
+            fill: '#10151c',
+            'font-size': isMultiChar ? 8.8 : 10.5, 'font-weight': 800
           });
           tx.textContent = nt.noteName;
           svg.appendChild(tx);
@@ -10268,6 +10412,10 @@
         elBtnLessonNotes.classList.toggle('is-active', hasNotes && lessonNotesOpen);
         elBtnLessonNotes.setAttribute('aria-expanded', String(hasNotes && lessonNotesOpen));
       }
+      if (elBtnQuickNotes) {
+        elBtnQuickNotes.hidden = !hasNotes;
+        elBtnQuickNotes.classList.toggle('is-active', hasNotes && lessonNotesOpen);
+      }
 
       if (elLessonNotesCard) {
         elLessonNotesCard.hidden = !(hasNotes && lessonNotesOpen);
@@ -10309,32 +10457,70 @@
       if (elSubtitle) {
         elSubtitle.textContent = `${courseLabel}（${barCount} 小節）`;
       }
+      if (elCourseCodeBadge) {
+        elCourseCodeBadge.textContent = data.code;
+      }
+      if (elCourseTitleText) {
+        elCourseTitleText.textContent = data.title || data.code;
+        elCourseTitleText.title = courseLabel;
+      }
       if (elCourseBtnLabel) {
         const elCode = elCourseBtnLabel.querySelector('.hanon-course-code');
         const elFull = elCourseBtnLabel.querySelector('.hanon-course-full');
         if (elCode && elFull) {
           elCode.textContent = data.code;
           elFull.textContent = data.title ? ` · ${data.title}` : '';
-        } else {
-          elCourseBtnLabel.textContent = `${courseLabel} ▾`;
         }
       }
       if (elBtnCourses) {
         elBtnCourses.title = `目前課程：${courseLabel}（${data.timeSignature} · ${barCount} 小節）· 點擊切換課程`;
       }
 
+      const tabOn = Boolean(h.showTab);
       if (elBtnToggleTab) {
-        elBtnToggleTab.classList.toggle('is-active', Boolean(h.showTab));
-        elBtnToggleTab.setAttribute('aria-pressed', String(Boolean(h.showTab)));
+        elBtnToggleTab.classList.toggle('is-active', tabOn);
+        elBtnToggleTab.setAttribute('aria-pressed', String(tabOn));
       }
+      if (elBtnSidebarTab) {
+        elBtnSidebarTab.classList.toggle('is-active', tabOn);
+        elBtnSidebarTab.setAttribute('aria-pressed', String(tabOn));
+      }
+      if (elBtnQuickTab) {
+        elBtnQuickTab.classList.toggle('is-active', tabOn);
+        elBtnQuickTab.setAttribute('aria-pressed', String(tabOn));
+      }
+      if (elQuickTabLabel) {
+        elQuickTabLabel.textContent = tabOn ? '五線譜 + TAB' : '僅五線譜';
+      }
+
+      const fgOn = h.showFingering !== false;
       if (elBtnToggleFingering) {
-        const fgOn = h.showFingering !== false;
         elBtnToggleFingering.classList.toggle('is-active', fgOn);
         elBtnToggleFingering.setAttribute('aria-pressed', String(fgOn));
       }
+      if (elBtnSidebarFingering) {
+        elBtnSidebarFingering.classList.toggle('is-active', fgOn);
+        elBtnSidebarFingering.setAttribute('aria-pressed', String(fgOn));
+      }
+
+      const fbOn = Boolean(h.showFretboard);
       if (elBtnToggleFb) {
-        elBtnToggleFb.classList.toggle('is-active', Boolean(h.showFretboard));
-        elBtnToggleFb.setAttribute('aria-pressed', String(Boolean(h.showFretboard)));
+        elBtnToggleFb.classList.toggle('is-active', fbOn);
+        elBtnToggleFb.setAttribute('aria-pressed', String(fbOn));
+      }
+      if (elBtnSidebarFb) {
+        elBtnSidebarFb.classList.toggle('is-active', fbOn);
+        elBtnSidebarFb.setAttribute('aria-pressed', String(fbOn));
+      }
+      if (elSidebarFbText) {
+        elSidebarFbText.textContent = fbOn ? '指板 開' : '指板 關';
+      }
+      if (elBtnQuickFb) {
+        elBtnQuickFb.classList.toggle('is-active', fbOn);
+        elBtnQuickFb.setAttribute('aria-pressed', String(fbOn));
+      }
+      if (elQuickFbLabel) {
+        elQuickFbLabel.textContent = fbOn ? '指板 開' : '指板 關';
       }
       const blankBarOn = Boolean(h.insertBlankBar);
       if (elBtnToggleBlankBar) {
@@ -10373,8 +10559,21 @@
         elScoreStage.dataset.hanonBlankBeat = '0';
       }
 
+      const bpmStr = String(state.metronome.bpm);
       if (elBpmValue) {
-        elBpmValue.textContent = String(state.metronome.bpm);
+        elBpmValue.textContent = bpmStr;
+      }
+      if (elCollapsedBpm) {
+        elCollapsedBpm.textContent = bpmStr;
+      }
+      const sigStr = data.timeSignature || state.metronome.timeSignature || '4/4';
+      if (elCollapsedSig) {
+        elCollapsedSig.textContent = sigStr;
+      }
+      if (elSidebarMetroLabel) {
+        const syncMap = { straight: '直拍', offbeat: '反拍', dotted: '附點', swing: 'Swing', shuffle: 'Shuffle' };
+        const syncLabel = syncMap[state.metronome.syncopation] || '直拍';
+        elSidebarMetroLabel.textContent = `${sigStr} · ${syncLabel}`;
       }
 
       ensureBeatDotsCount(data.beatsPerBar);
@@ -10431,7 +10630,13 @@
         elBtnPlay.setAttribute('aria-pressed', 'false');
       }
       if (elPlayIcon) elPlayIcon.textContent = '▶';
-      if (elPlayText) elPlayText.textContent = '開始';
+      if (elPlayText) elPlayText.textContent = '開始練習';
+      if (elBtnPlayCollapsed) {
+        elBtnPlayCollapsed.classList.remove('is-playing');
+        elBtnPlayCollapsed.setAttribute('aria-pressed', 'false');
+      }
+      if (elPlayIconCollapsed) elPlayIconCollapsed.textContent = '▶';
+      if (elPlayTextCollapsed) elPlayTextCollapsed.textContent = '開始';
       updateBeatDots(-1, false);
       updateBlankBanner(0, 4);
       if (elScoreStage) {
@@ -10480,8 +10685,14 @@
         elBtnPlay.classList.add('is-playing');
         elBtnPlay.setAttribute('aria-pressed', 'true');
       }
-      if (elPlayIcon) elPlayIcon.textContent = '⏹';
-      if (elPlayText) elPlayText.textContent = '停止';
+      if (elPlayIcon) elPlayIcon.textContent = '⏸';
+      if (elPlayText) elPlayText.textContent = '暫停練習';
+      if (elBtnPlayCollapsed) {
+        elBtnPlayCollapsed.classList.add('is-playing');
+        elBtnPlayCollapsed.setAttribute('aria-pressed', 'true');
+      }
+      if (elPlayIconCollapsed) elPlayIconCollapsed.textContent = '⏸';
+      if (elPlayTextCollapsed) elPlayTextCollapsed.textContent = '暫停';
 
       const initTpq = initData.ticksPerQuarter || SUBDIVS_PER_BEAT;
       const initTpb = initData.ticksPerBeat || initTpq;
@@ -10898,6 +11109,48 @@
         if (isHanonPlaying) stopPlay();
         else startPlay();
       });
+
+      elBtnPlayCollapsed?.addEventListener('click', () => {
+        if (isHanonPlaying) stopPlay();
+        else startPlay();
+      });
+
+      elBtnSidebarToggle?.addEventListener('click', () => {
+        const nextCollapsed = !elHanonWorkspace?.classList.contains('is-sidebar-collapsed');
+        applyHanonSidebarState(nextCollapsed, { persist: true });
+      });
+
+      elBtnSidebarMetro?.addEventListener('click', () => openPopover('metro'));
+      elBtnCollapsedMetro?.addEventListener('click', () => openPopover('metro'));
+
+      elBtnSidebarTab?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_TAB');
+      });
+      elBtnQuickTab?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_TAB');
+      });
+
+      elBtnSidebarFingering?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_FINGERING');
+      });
+
+      elBtnSidebarFb?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_FRETBOARD');
+      });
+      elBtnQuickFb?.addEventListener('click', () => {
+        inputModule.dispatchAction('TOGGLE_HANON_FRETBOARD');
+      });
+
+      elBtnQuickLoop?.addEventListener('click', () => {
+        elBtnLoopToggle?.click();
+      });
+      elBtnQuickNotes?.addEventListener('click', () => {
+        elBtnLessonNotes?.click();
+      });
+      elBtnQuickToolbox?.addEventListener('click', () => openPopover('hanonToolbox'));
+
+      // 初始化套用視譜頁上次記憶的側欄收合狀態
+      applyHanonSidebarState(SidebarStateStore.isCollapsed('hanon'), { persist: false });
 
       bpmButtons.forEach((btn) => {
         btn.addEventListener('click', () => {

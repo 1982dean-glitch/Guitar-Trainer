@@ -601,112 +601,92 @@ export class IntervalTrainerUI {
     return `${strText} · ${fretText} · ${scaleText} · ${this.config.selectedIntervals.length} 音程`;
   }
 
-  /* ==================== 建立 DOM 骨架 ==================== */
+  /* ==================== 建立 DOM 骨架（V3.0 A+ 窄側欄 ↔ B 滿寬雙態） ==================== */
   buildShell() {
     this.mountEl.innerHTML = `
-      <div class="iv-shell">
-        <div class="iv-toolbar">
-          <div class="iv-mode-seg" role="radiogroup" aria-label="音程練習模式">
-            ${INTERVAL_MODES.map(
-              (m) => `
-              <button type="button" class="iv-mode-btn" data-iv-mode="${m.id}" role="radio" aria-checked="false">
-                <span class="iv-mode-full">${m.label}</span>
-                <span class="iv-mode-short">${m.shortLabel}</span>
-              </button>`
-            ).join('')}
+      <div id="iv-workspace" class="gt-workspace iv-workspace">
+        <!-- 左側主舞台 -->
+        <div class="gt-stage iv-stage-main">
+          <!-- 頂部模式與範圍列 -->
+          <div class="iv-toolbar">
+            <div class="iv-mode-seg" role="radiogroup" aria-label="音程練習模式">
+              ${INTERVAL_MODES.map(
+                (m) => `
+                <button type="button" class="iv-mode-btn" data-iv-mode="${m.id}" role="radio" aria-checked="false">
+                  <span class="iv-mode-full">${m.label}</span>
+                  <span class="iv-mode-short">${m.shortLabel}</span>
+                </button>`
+              ).join('')}
+            </div>
+
+            <div class="iv-toolbar-right">
+              <button type="button" id="iv-btn-note-names" class="btn iv-chip-toggle" aria-pressed="true" title="顯示或隱藏音名提示">
+                <span id="iv-note-names-label">音名 開</span>
+              </button>
+
+              <button type="button" id="iv-btn-settings" class="btn iv-settings-trigger" aria-expanded="false" title="開啟音程出題範圍與題庫設定">
+                <span id="iv-range-summary">全 6 弦 · 0–4 格</span>
+                <svg class="gt-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+
+              <button type="button" id="iv-btn-sidebar-toggle" class="btn gt-sidebar-toggle-btn" aria-expanded="true" aria-controls="iv-sidebar" title="收合或展開右側控制欄">
+                <span id="iv-sidebar-toggle-label">收合側欄</span>
+                <span id="iv-sidebar-toggle-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
           </div>
 
-          <div class="iv-toolbar-right">
-            <button type="button" id="iv-btn-note-names" class="btn iv-chip-toggle" aria-pressed="true" title="顯示或隱藏音名提示">
-              <span aria-hidden="true">🔤</span>
-              <span id="iv-note-names-label">音名：開</span>
-            </button>
-
-            <button type="button" id="iv-btn-settings" class="btn iv-settings-trigger" aria-expanded="false">
-              <span aria-hidden="true">⚙</span>
-              <span id="iv-range-summary">全 6 弦 · 0–4 格</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="iv-stage">
-          <section class="iv-hero-grid" aria-live="polite">
-            <div class="iv-hero-card iv-hero-left">
-              <div class="iv-phase-row">
-                <span id="iv-phase-badge" class="iv-phase-badge">模唱與彈奏</span>
-                <div id="iv-beat-dots" class="iv-beat-dots" hidden>
-                  <span class="iv-beat-dot" data-beat="0"></span>
-                  <span class="iv-beat-dot" data-beat="1"></span>
-                  <span class="iv-beat-dot" data-beat="2"></span>
-                  <span class="iv-beat-dot" data-beat="3"></span>
-                </div>
-                <span id="iv-meta-pill" class="iv-meta-pill">↑ 上行 · 0–4 格</span>
+          <!-- 題目焦點橫幅（極簡去外框，呼應 Preview A+） -->
+          <section class="iv-prompt-banner" aria-live="polite">
+            <div class="iv-prompt-banner-left">
+              <div class="iv-prompt-equation">
+                <span id="iv-hero-root" class="iv-hero-root">C</span>
+                <span id="iv-prompt-arrow" class="iv-prompt-arrow">↗</span>
+                <strong id="iv-prompt-code" class="iv-prompt-code">M3</strong>
               </div>
 
-              <div class="iv-prompt-row">
-                <div class="iv-prompt-main">
-                  <span id="iv-prompt-arrow" class="iv-prompt-arrow">↑</span>
-                  <strong id="iv-prompt-code" class="iv-prompt-code">M3</strong>
+              <div class="iv-prompt-copy">
+                <div class="iv-prompt-title-row">
                   <span id="iv-prompt-full" class="iv-prompt-full">Major 3rd</span>
+                  <div id="iv-note-row" class="iv-note-row">
+                    <span id="iv-note-text" class="iv-note-text">Root: C</span>
+                  </div>
                 </div>
+                <span id="iv-phase-badge" class="iv-phase-badge">先唱出音程，再於吉他彈奏</span>
+              </div>
+            </div>
 
-                <div id="iv-note-row" class="iv-note-row">
-                  <span id="iv-note-text" class="iv-note-text">Root: C</span>
-                </div>
+            <div class="iv-prompt-banner-right">
+              <div id="iv-beat-dots" class="iv-beat-dots" hidden>
+                <span class="iv-beat-dot" data-beat="0"></span>
+                <span class="iv-beat-dot" data-beat="1"></span>
+                <span class="iv-beat-dot" data-beat="2"></span>
+                <span class="iv-beat-dot" data-beat="3"></span>
               </div>
 
               <div id="iv-auto-bpm-box" class="iv-auto-bpm-box" hidden>
-                <span class="iv-auto-bpm-label">節拍速度</span>
                 <button type="button" id="iv-bpm-dec" class="btn iv-mini-btn" aria-label="降低 BPM">−</button>
                 <span id="iv-bpm-value" class="iv-bpm-value">72 BPM</span>
                 <button type="button" id="iv-bpm-inc" class="btn iv-mini-btn" aria-label="提高 BPM">+</button>
               </div>
 
-              <div id="iv-error-banner" class="iv-error-banner" hidden></div>
-            </div>
-
-            <!-- 方案 2：右側 2×2 藍牙踏板對應大鍵（A / B / C / D） -->
-            <div class="iv-pedal-pad" aria-label="音程操作與踏板對應鍵">
-              <button type="button" id="iv-btn-primary" class="btn iv-pad-btn iv-pad-primary">
-                <span class="iv-pad-main">
-                  <span id="iv-primary-icon" aria-hidden="true">👁</span>
-                  <span id="iv-primary-label">揭曉答案</span>
-                </span>
-                <kbd class="iv-pad-key">A</kbd>
-              </button>
-
-              <button type="button" id="iv-btn-replay" class="btn iv-pad-btn iv-pad-secondary">
-                <span class="iv-pad-main">
-                  <span aria-hidden="true">🔊</span>
-                  <span>重播</span>
-                </span>
-                <kbd class="iv-pad-key">B</kbd>
-              </button>
-
-              <button type="button" id="iv-btn-skip" class="btn iv-pad-btn iv-pad-secondary">
-                <span class="iv-pad-main">
-                  <span aria-hidden="true">⏭</span>
-                  <span>換題</span>
-                </span>
-                <kbd class="iv-pad-key">C</kbd>
-              </button>
-
-              <button type="button" id="iv-btn-cycle-mode" class="btn iv-pad-btn iv-pad-secondary">
-                <span class="iv-pad-main">
-                  <span aria-hidden="true">🔄</span>
-                  <span>切模式</span>
-                </span>
-                <kbd class="iv-pad-key">D</kbd>
-              </button>
+              <span id="iv-meta-pill" class="iv-meta-pill">上行 · 自然音</span>
             </div>
           </section>
 
+          <div id="iv-error-banner" class="iv-error-banner" hidden></div>
+
+          <!-- 互動式 6 弦指板主舞台 -->
           <section class="iv-fretboard-card" aria-label="互動式 6 弦指板">
             <div class="iv-fretboard-head">
               <span id="iv-fb-caption" class="iv-fb-caption">點擊指板任意格可試聽音高；高亮區為目前練習把位</span>
-              <div class="iv-legend">
-                <span class="iv-legend-item"><i class="iv-dot-sample is-root"></i>Root</span>
-                <span class="iv-legend-item"><i class="iv-dot-sample is-target"></i>Target</span>
+              <div class="iv-fb-head-right">
+                <div class="iv-legend">
+                  <span class="iv-legend-item"><i class="iv-dot-sample is-root"></i>根音</span>
+                  <span class="iv-legend-item"><i class="iv-dot-sample is-target"></i>目標音</span>
+                </div>
               </div>
             </div>
             <div id="iv-fretboard-scroll" class="iv-fretboard-scroll">
@@ -714,27 +694,119 @@ export class IntervalTrainerUI {
             </div>
           </section>
 
+          <!-- 模式 3 專屬：聽音作答音程鍵盤 -->
           <section id="iv-ear-pad" class="iv-ear-pad" aria-label="聽音作答音程鍵盤" hidden>
             <div class="iv-ear-pad-head">
-              <span class="iv-ear-pad-title">🎧 聽音辨認：直接彈奏/點指板，或點下方音程作答</span>
+              <span class="iv-ear-pad-title">聽音辨認：直接彈奏／點指板，或點下方音程作答</span>
               <div class="iv-ear-head-actions">
-                <span id="iv-mic-status" class="iv-mic-status" hidden>🎤 等待彈奏…</span>
+                <span id="iv-mic-status" class="iv-mic-status" hidden>等待彈奏…</span>
                 <button type="button" id="iv-btn-mic-ear" class="btn iv-mic-btn" aria-pressed="false" title="開啟麥克風：用吉他彈出或哼唱目標音自動對答案（離線可用）">
-                  🎤 彈音對答案
+                  彈音對答案
                 </button>
                 <span id="iv-ear-score" class="iv-ear-score"></span>
               </div>
             </div>
             <div id="iv-ear-buttons" class="iv-ear-buttons"></div>
           </section>
+
+          <!-- 收合側欄專屬：底部踏板快控列（參考 B 滿寬布局，採用 A+ 配色） -->
+          <div class="iv-collapsed-only iv-quick-bar" aria-label="音程收合態快速控制列">
+            <div class="iv-quick-bar-left">
+              <button type="button" id="iv-btn-primary-quick" class="btn iv-pad-btn iv-pad-primary iv-quick-primary">
+                <span class="iv-pad-main">
+                  <span id="iv-primary-label-quick">揭曉答案</span>
+                </span>
+                <kbd class="iv-pad-key">A</kbd>
+              </button>
+            </div>
+            <div class="iv-quick-bar-right">
+              <button type="button" id="iv-btn-replay-quick" class="btn iv-pad-btn iv-pad-secondary iv-quick-pad">
+                <span class="iv-pad-main"><span>重播</span></span>
+                <kbd class="iv-pad-key">B</kbd>
+              </button>
+              <button type="button" id="iv-btn-skip-quick" class="btn iv-pad-btn iv-pad-secondary iv-quick-pad">
+                <span class="iv-pad-main"><span>換題</span></span>
+                <kbd class="iv-pad-key">C</kbd>
+              </button>
+              <button type="button" id="iv-btn-cycle-mode-quick" class="btn iv-pad-btn iv-pad-secondary iv-quick-pad">
+                <span class="iv-pad-main"><span>切換模式</span></span>
+                <kbd class="iv-pad-key">D</kbd>
+              </button>
+            </div>
+          </div>
         </div>
+
+        <!-- 右側 A+ 窄側欄（踏板操作 L1 ＋ 出題設定） -->
+        <aside id="iv-sidebar" class="gt-sidebar iv-sidebar" aria-label="音程踏板與出題控制側欄">
+          <div class="gt-sidebar-section">
+            <div class="gt-sidebar-heading">
+              <span>踏板操作 · L1</span>
+            </div>
+            <div class="iv-pedal-stack" aria-label="音程操作與踏板對應鍵">
+              <button type="button" id="iv-btn-primary" class="btn iv-pad-btn iv-pad-primary">
+                <span class="iv-pad-main">
+                  <span id="iv-primary-icon" class="sr-only" aria-hidden="true">👁</span>
+                  <span id="iv-primary-label">揭曉答案</span>
+                </span>
+                <kbd class="iv-pad-key">A</kbd>
+              </button>
+
+              <button type="button" id="iv-btn-replay" class="btn iv-pad-btn iv-pad-secondary">
+                <span class="iv-pad-main">
+                  <span>重播</span>
+                </span>
+                <kbd class="iv-pad-key">B</kbd>
+              </button>
+
+              <button type="button" id="iv-btn-skip" class="btn iv-pad-btn iv-pad-secondary">
+                <span class="iv-pad-main">
+                  <span>換題</span>
+                </span>
+                <kbd class="iv-pad-key">C</kbd>
+              </button>
+
+              <button type="button" id="iv-btn-cycle-mode" class="btn iv-pad-btn iv-pad-secondary">
+                <span class="iv-pad-main">
+                  <span>切換模式</span>
+                </span>
+                <kbd class="iv-pad-key">D</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="gt-sidebar-section">
+            <div class="gt-sidebar-heading">
+              <span>出題設定</span>
+            </div>
+            <div class="iv-side-settings-stack">
+              <button type="button" id="iv-side-dir" class="btn iv-side-setting-btn" title="點擊循環切換上行／下行／雙向">
+                <span id="iv-side-dir-label">方向 上行</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+
+              <button type="button" id="iv-side-scale" class="btn iv-side-setting-btn" title="開啟題庫與音階篩選設定">
+                <span id="iv-side-scale-label">自然音 · 7 種</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+
+              <button type="button" id="iv-side-playstyle" class="btn iv-side-setting-btn" title="點擊循環切換揭曉播音方式">
+                <span id="iv-side-playstyle-label">播音 先旋律</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+
+              <button type="button" id="iv-side-open-settings" class="btn iv-side-setting-btn" title="開啟完整弦組、把位與音程題庫設定">
+                <span>完整設定 ›</span>
+              </button>
+            </div>
+          </div>
+        </aside>
 
         <!-- 設定彈窗 -->
         <div id="iv-settings-backdrop" class="iv-modal-backdrop" hidden>
           <div class="iv-modal-sheet" role="dialog" aria-modal="true" aria-label="音程練習範圍與題庫設定">
             <div class="iv-modal-head">
               <div>
-                <h2 class="iv-modal-title">🎵 音程練習設定</h2>
+                <h2 class="iv-modal-title">音程練習設定</h2>
                 <span class="iv-modal-sub">自訂 6 弦範圍、把位格數、題庫與播音方式（自動儲存並同步）</span>
               </div>
               <button type="button" id="iv-btn-close-settings" class="btn iv-close-btn" aria-label="關閉設定">✕</button>
@@ -824,14 +896,6 @@ export class IntervalTrainerUI {
                   </div>
                 </div>
               </div>
-
-              <div class="iv-future-mic-box">
-                <span aria-hidden="true">🎙️</span>
-                <div>
-                  <strong>麥克風即時音準條（已預留架構掛鉤）</strong>
-                  <p>目前以系統播放標準音讓耳朵核對模唱音準，第二階段將無痛掛載即時人聲／吉他音高偵測。</p>
-                </div>
-              </div>
             </div>
 
             <div class="iv-modal-foot">
@@ -844,6 +908,10 @@ export class IntervalTrainerUI {
 
     // 快取常用 DOM 參照
     this.els = {
+      workspace: this.mountEl.querySelector('#iv-workspace'),
+      btnSidebarToggle: this.mountEl.querySelector('#iv-btn-sidebar-toggle'),
+      sidebarToggleLabel: this.mountEl.querySelector('#iv-sidebar-toggle-label'),
+      sidebarToggleArrow: this.mountEl.querySelector('#iv-sidebar-toggle-arrow'),
       modeBtns: Array.from(this.mountEl.querySelectorAll('[data-iv-mode]')),
       btnNoteNames: this.mountEl.querySelector('#iv-btn-note-names'),
       noteNamesLabel: this.mountEl.querySelector('#iv-note-names-label'),
@@ -853,6 +921,7 @@ export class IntervalTrainerUI {
       beatDotsWrap: this.mountEl.querySelector('#iv-beat-dots'),
       beatDots: Array.from(this.mountEl.querySelectorAll('.iv-beat-dot')),
       metaPill: this.mountEl.querySelector('#iv-meta-pill'),
+      heroRoot: this.mountEl.querySelector('#iv-hero-root'),
       promptArrow: this.mountEl.querySelector('#iv-prompt-arrow'),
       promptCode: this.mountEl.querySelector('#iv-prompt-code'),
       promptFull: this.mountEl.querySelector('#iv-prompt-full'),
@@ -869,6 +938,18 @@ export class IntervalTrainerUI {
       primaryLabel: this.mountEl.querySelector('#iv-primary-label'),
       btnSkip: this.mountEl.querySelector('#iv-btn-skip'),
       btnCycleMode: this.mountEl.querySelector('#iv-btn-cycle-mode'),
+      btnPrimaryQuick: this.mountEl.querySelector('#iv-btn-primary-quick'),
+      primaryLabelQuick: this.mountEl.querySelector('#iv-primary-label-quick'),
+      btnReplayQuick: this.mountEl.querySelector('#iv-btn-replay-quick'),
+      btnSkipQuick: this.mountEl.querySelector('#iv-btn-skip-quick'),
+      btnCycleModeQuick: this.mountEl.querySelector('#iv-btn-cycle-mode-quick'),
+      btnSideDir: this.mountEl.querySelector('#iv-side-dir'),
+      sideDirLabel: this.mountEl.querySelector('#iv-side-dir-label'),
+      btnSideScale: this.mountEl.querySelector('#iv-side-scale'),
+      sideScaleLabel: this.mountEl.querySelector('#iv-side-scale-label'),
+      btnSidePlayStyle: this.mountEl.querySelector('#iv-side-playstyle'),
+      sidePlayStyleLabel: this.mountEl.querySelector('#iv-side-playstyle-label'),
+      btnSideOpenSettings: this.mountEl.querySelector('#iv-side-open-settings'),
       fbCaption: this.mountEl.querySelector('#iv-fb-caption'),
       fbHost: this.mountEl.querySelector('#iv-fretboard-svg-host'),
       earPad: this.mountEl.querySelector('#iv-ear-pad'),
@@ -944,18 +1025,58 @@ export class IntervalTrainerUI {
     this.els.btnReplay.addEventListener('click', () => {
       this.replayAudio(true);
     });
+    this.els.btnReplayQuick?.addEventListener('click', () => {
+      this.replayAudio(true);
+    });
 
     this.els.btnPrimary.addEventListener('click', () => {
+      this.handlePedal('A', 1);
+    });
+    this.els.btnPrimaryQuick?.addEventListener('click', () => {
       this.handlePedal('A', 1);
     });
 
     this.els.btnSkip.addEventListener('click', () => {
       this.handlePedal('C', 1);
     });
+    this.els.btnSkipQuick?.addEventListener('click', () => {
+      this.handlePedal('C', 1);
+    });
 
     this.els.btnCycleMode.addEventListener('click', () => {
       this.handlePedal('D', 1);
     });
+    this.els.btnCycleModeQuick?.addEventListener('click', () => {
+      this.handlePedal('D', 1);
+    });
+
+    // 右側出題設定快速切換與側欄收合記憶
+    this.els.btnSideDir?.addEventListener('click', () => {
+      const order = ['up', 'down', 'both'];
+      const next = order[(order.indexOf(this.config.direction) + 1) % order.length];
+      this.updateConfig((c) => {
+        c.direction = next;
+      }, { regenerate: true, persist: true });
+    });
+
+    this.els.btnSideScale?.addEventListener('click', () => this.openSettings());
+    this.els.btnSideOpenSettings?.addEventListener('click', () => this.openSettings());
+
+    this.els.btnSidePlayStyle?.addEventListener('click', () => {
+      const order = ['melodic', 'harmonic', 'melodic-harmonic'];
+      const next = order[(order.indexOf(this.config.revealPlayStyle) + 1) % order.length];
+      this.updateConfig((c) => {
+        c.revealPlayStyle = next;
+      }, { regenerate: false, persist: true });
+    });
+
+    this.els.btnSidebarToggle?.addEventListener('click', () => {
+      const nextCollapsed = !this.els.workspace?.classList.contains('is-sidebar-collapsed');
+      this.applySidebarState(nextCollapsed, { persist: true });
+    });
+
+    const savedCollapsed = window.TriadTrainer?.SidebarStateStore?.isCollapsed?.('intervals') || false;
+    this.applySidebarState(savedCollapsed, { persist: false });
 
     this.els.bpmDec.addEventListener('click', () => {
       this.updateConfig((c) => {
@@ -1091,6 +1212,29 @@ export class IntervalTrainerUI {
     });
   }
 
+  applySidebarState(collapsed, { persist = true } = {}) {
+    const isCollapsed = Boolean(collapsed);
+    if (this.els.workspace) {
+      this.els.workspace.classList.toggle('is-sidebar-collapsed', isCollapsed);
+    }
+    if (this.els.btnSidebarToggle) {
+      this.els.btnSidebarToggle.setAttribute('aria-expanded', String(!isCollapsed));
+      this.els.btnSidebarToggle.title = isCollapsed ? '展開右側控制欄' : '收合右側控制欄';
+    }
+    if (this.els.sidebarToggleLabel) {
+      this.els.sidebarToggleLabel.textContent = isCollapsed ? '展開側欄' : '收合側欄';
+    }
+    if (this.els.sidebarToggleArrow) {
+      this.els.sidebarToggleArrow.textContent = isCollapsed ? '‹' : '›';
+    }
+    if (persist) {
+      window.TriadTrainer?.SidebarStateStore?.setCollapsed?.('intervals', isCollapsed);
+    }
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+  }
+
   openSettings() {
     this.settingsOpen = true;
     this.els.backdrop.hidden = false;
@@ -1115,8 +1259,24 @@ export class IntervalTrainerUI {
 
     this.els.btnNoteNames.classList.toggle('is-active', this.config.showNoteNames);
     this.els.btnNoteNames.setAttribute('aria-pressed', String(this.config.showNoteNames));
-    this.els.noteNamesLabel.textContent = this.config.showNoteNames ? '音名：開' : '音名：關';
-    this.els.rangeSummary.textContent = this.formatRangeSummary();
+    this.els.noteNamesLabel.textContent = this.config.showNoteNames ? '音名 開' : '音名 關';
+    const strCount = this.config.strings.length;
+    const strText = strCount === 6 ? '全 6 弦' : `${strCount} 弦`;
+    this.els.rangeSummary.textContent = `${strText} · ${this.config.minFret}–${this.config.maxFret} 格`;
+
+    // 側欄出題設定摘要同步
+    const dirWord = this.config.direction === 'down' ? '下行' : this.config.direction === 'both' ? '雙向' : '上行';
+    const scaleWord = this.config.naturalOnly ? '自然音' : '12 半音';
+    const playStyleMap = { melodic: '旋律', harmonic: '和聲', 'melodic-harmonic': '先旋律' };
+    if (this.els.sideDirLabel) {
+      this.els.sideDirLabel.textContent = `方向 ${dirWord}`;
+    }
+    if (this.els.sideScaleLabel) {
+      this.els.sideScaleLabel.textContent = `${scaleWord} · ${this.config.selectedIntervals.length} 種`;
+    }
+    if (this.els.sidePlayStyleLabel) {
+      this.els.sidePlayStyleLabel.textContent = `播音 ${playStyleMap[this.config.revealPlayStyle] || '先旋律'}`;
+    }
 
     // 2. Hero 題目卡
     const q = this.question;
@@ -1132,45 +1292,48 @@ export class IntervalTrainerUI {
     this.els.beatDotsWrap.hidden = mode !== 'auto';
 
     if (this.els.metaPill) {
-      const dirLabel =
-        this.config.direction === 'down'
-          ? '↓ 下行'
-          : this.config.direction === 'both'
-            ? '⇅ 雙向'
-            : '↑ 上行';
-      this.els.metaPill.textContent = `${dirLabel} · ${this.config.minFret}–${this.config.maxFret} 格`;
+      this.els.metaPill.textContent = `${dirWord} · ${scaleWord}`;
     }
 
+    let primaryText = '揭曉答案';
     if (mode === 'auto') {
       this.els.beatDots.forEach((dot, idx) => {
         dot.classList.toggle('is-lit', this.autoRunning && idx === this.autoBeatInBar);
         dot.classList.toggle('is-accent', idx === 0);
       });
       this.els.primaryIcon.textContent = this.autoRunning ? '⏸' : '▶';
-      this.els.primaryLabel.textContent = this.autoRunning ? '暫停循環' : '開始循環';
+      primaryText = this.autoRunning ? '暫停循環' : '開始循環';
     } else {
       if (q && q.revealed) {
         this.els.primaryIcon.textContent = '⏭';
-        this.els.primaryLabel.textContent = '下一題';
+        primaryText = '下一題';
       } else {
         this.els.primaryIcon.textContent = '👁';
-        this.els.primaryLabel.textContent = '揭曉答案';
+        primaryText = '揭曉答案';
       }
+    }
+    this.els.primaryLabel.textContent = primaryText;
+    if (this.els.primaryLabelQuick) {
+      this.els.primaryLabelQuick.textContent = primaryText;
     }
 
     // 階段徽章與主音程標題
     if (!q) {
       this.els.phaseBadge.textContent = '請調整範圍';
       this.els.phaseBadge.dataset.phase = 'idle';
+      if (this.els.heroRoot) this.els.heroRoot.textContent = '—';
       this.els.promptArrow.textContent = '';
       this.els.promptCode.textContent = '—';
       this.els.promptFull.textContent = '';
       this.els.noteRow.hidden = true;
     } else {
       const hideIntervalName = mode === 'ear' && !q.revealed;
-      this.els.promptArrow.textContent = this.formatDirectionArrow(q.direction);
+      if (this.els.heroRoot) {
+        this.els.heroRoot.textContent = this.config.showNoteNames ? q.rootPos.noteName : 'R';
+      }
+      this.els.promptArrow.textContent = q.direction === 'down' ? '↘' : '↗';
       this.els.promptCode.textContent = hideIntervalName ? '?' : q.interval.shortName;
-      this.els.promptFull.textContent = hideIntervalName ? 'Listen & Find' : q.interval.fullName;
+      this.els.promptFull.textContent = hideIntervalName ? '聽音找音' : q.interval.fullName;
 
       if (mode === 'auto') {
         if (!this.autoRunning) {
@@ -1318,19 +1481,19 @@ export class IntervalTrainerUI {
       return el;
     };
 
-    // 指板木質深色底
+    // 指板石墨深色底（對齊 A.css）
     addEl('rect', {
       x: padLeft,
       y: padTop - 10,
       width: boardWidth,
       height: boardHeight + 20,
       rx: 8,
-      fill: '#131d31',
-      stroke: '#2b3c56',
-      'stroke-width': 1.5
+      fill: '#0d141e',
+      stroke: '#293746',
+      'stroke-width': 1.2
     });
 
-    // 把位範圍高亮底區
+    // 把位範圍高亮底區（A+ 薄荷低眩光）
     const hlStartX = this.config.minFret === 0 ? padLeft - 24 : padLeft + (this.config.minFret - 1) * fretWidth;
     const hlEndX = padLeft + this.config.maxFret * fretWidth;
     addEl('rect', {
@@ -1339,9 +1502,9 @@ export class IntervalTrainerUI {
       width: Math.max(24, hlEndX - hlStartX),
       height: boardHeight + 20,
       rx: 6,
-      fill: 'rgba(56, 189, 248, 0.11)',
-      stroke: 'rgba(56, 189, 248, 0.42)',
-      'stroke-width': 1.5
+      fill: 'rgba(104, 223, 197, 0.08)',
+      stroke: 'rgba(104, 223, 197, 0.32)',
+      'stroke-width': 1.2
     });
 
     // 琴枕（0 格線）與琴衍線
@@ -1350,8 +1513,8 @@ export class IntervalTrainerUI {
       y1: padTop - 10,
       x2: padLeft,
       y2: padTop + boardHeight + 10,
-      stroke: '#e2e8f0',
-      'stroke-width': 5,
+      stroke: '#e6edf4',
+      'stroke-width': 4.5,
       'stroke-linecap': 'round'
     });
 
@@ -1362,17 +1525,17 @@ export class IntervalTrainerUI {
         y1: padTop - 10,
         x2: x,
         y2: padTop + boardHeight + 10,
-        stroke: '#334155',
-        'stroke-width': 2
+        stroke: '#293746',
+        'stroke-width': 1.8
       });
 
       const cx = padLeft + (f - 0.5) * fretWidth;
       if (FRET_MARKERS.has(f)) {
         if (DOUBLE_MARKERS.has(f)) {
-          addEl('circle', { cx, cy: padTop + stringGap * 1.5, r: 5, fill: '#334155' });
-          addEl('circle', { cx, cy: padTop + stringGap * 3.5, r: 5, fill: '#334155' });
+          addEl('circle', { cx, cy: padTop + stringGap * 1.5, r: 4.5, fill: '#475d71' });
+          addEl('circle', { cx, cy: padTop + stringGap * 3.5, r: 4.5, fill: '#475d71' });
         } else {
-          addEl('circle', { cx, cy: padTop + boardHeight / 2, r: 5.5, fill: '#334155' });
+          addEl('circle', { cx, cy: padTop + boardHeight / 2, r: 5, fill: '#475d71' });
         }
       }
 
@@ -1382,7 +1545,7 @@ export class IntervalTrainerUI {
         x: cx,
         y: padTop + boardHeight + 26,
         'text-anchor': 'middle',
-        fill: inRange ? '#38bdf8' : '#64748b',
+        fill: inRange ? '#68dfc5' : '#96aabd',
         'font-size': inRange ? '13' : '12',
         'font-weight': inRange ? '700' : '500'
       });
@@ -1394,7 +1557,7 @@ export class IntervalTrainerUI {
       x: padLeft - 18,
       y: padTop + boardHeight + 26,
       'text-anchor': 'middle',
-      fill: this.config.minFret === 0 ? '#38bdf8' : '#64748b',
+      fill: this.config.minFret === 0 ? '#68dfc5' : '#96aabd',
       'font-size': '12',
       'font-weight': this.config.minFret === 0 ? '700' : '500'
     });
@@ -1412,16 +1575,16 @@ export class IntervalTrainerUI {
         y1: y,
         x2: padLeft + boardWidth,
         y2: y,
-        stroke: enabled ? '#94a3b8' : '#334155',
-        'stroke-width': str.gauge * 0.72,
-        opacity: enabled ? '0.92' : '0.45'
+        stroke: enabled ? '#6e8499' : '#293746',
+        'stroke-width': str.gauge * 0.7,
+        opacity: enabled ? '0.88' : '0.45'
       });
 
       const label = addEl('text', {
         x: 16,
         y: y + 5,
         'text-anchor': 'middle',
-        fill: enabled ? '#cbd5e1' : '#475569',
+        fill: enabled ? '#96aabd' : '#475d71',
         'font-size': '13',
         'font-weight': '700'
       });
@@ -1474,44 +1637,53 @@ export class IntervalTrainerUI {
           wt.textContent = '✕';
         }
 
-        // 基準音點（Root）
+        // 基準音點（Root：A.css 珊瑚紅雙環＋--on-tone 深字）
         if (cellKey === rootKey) {
           addEl('circle', {
             cx,
             cy: y,
-            r: 15,
-            fill: '#ef4444',
-            stroke: '#fecaca',
-            'stroke-width': 2.5
+            r: 17.5,
+            fill: 'none',
+            stroke: '#ffc2b9',
+            'stroke-width': 1.5,
+            opacity: '0.8'
+          });
+          addEl('circle', {
+            cx,
+            cy: y,
+            r: 14.5,
+            fill: '#ff7977',
+            stroke: '#ffc2b9',
+            'stroke-width': 1.8
           });
           const rt = addEl('text', {
             x: cx,
             y: y + 5,
             'text-anchor': 'middle',
-            fill: '#ffffff',
-            'font-size': '12',
+            fill: '#10151c',
+            'font-size': '13',
             'font-weight': '800',
             'pointer-events': 'none'
           });
           rt.textContent = this.config.showNoteNames ? q.rootPos.noteName : 'R';
         }
 
-        // 目標音點（揭曉後顯示）
+        // 目標音點（揭曉後顯示：A.css 薄荷青綠＋--on-accent 深字）
         if (targetKeySet.has(cellKey)) {
           addEl('circle', {
             cx,
             cy: y,
-            r: 15,
-            fill: '#10b981',
-            stroke: '#a7f3d0',
-            'stroke-width': 2.5
+            r: 14.5,
+            fill: '#68dfc5',
+            stroke: '#b2efce',
+            'stroke-width': 2
           });
           const tt = addEl('text', {
             x: cx,
             y: y + 5,
             'text-anchor': 'middle',
-            fill: '#042f2e',
-            'font-size': '11.5',
+            fill: '#09221e',
+            'font-size': '12',
             'font-weight': '800',
             'pointer-events': 'none'
           });

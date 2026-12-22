@@ -81,11 +81,11 @@ function mountIntervalTimer() {
       const labelEl = btn.querySelector('.it-top-toggle-label');
       if (labelEl) {
         if (isWaiting) {
-          labelEl.textContent = isPanelOpen ? `計時器 · 等待` : `⏸ ${timeLabel}`;
+          labelEl.textContent = isPanelOpen ? '計時 · 等待' : `⏸ ${timeLabel}`;
         } else if (isRunning) {
-          labelEl.textContent = isPanelOpen ? '計時器' : timeLabel;
+          labelEl.textContent = isPanelOpen ? '計時' : timeLabel;
         } else {
-          labelEl.textContent = isPanelOpen ? '隱藏計時' : '計時器';
+          labelEl.textContent = '計時';
         }
       }
     });

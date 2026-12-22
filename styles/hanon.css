@@ -1,117 +1,322 @@
 /* Guitar Trainer — 視譜練習頁、五線譜／六線譜舞台、工具箱與雙欄課程目錄樣式 */
 
 /* ==========================================================================
- * 吉他哈農視譜主畫面（iPad 橫向寬螢幕最佳化，共用頂部超薄導覽列）
+ * V3.0 視譜練習雙態主畫面（A+ 窄側欄 ↔ B 滿寬布局，iPad 橫向 100dvh 單頁適配）
  * ========================================================================== */
-.hanon-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.hanon-workspace {
   height: 100%;
   min-height: 0;
-  padding: 6px 8px;
 }
 
-.hanon-toolbar {
-  display: flex;
-  flex-direction: column;
+.hanon-stage {
   gap: 8px;
-  padding: 8px 12px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  padding: 10px 18px 10px;
+}
+
+.hanon-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--touch-min);
   flex-shrink: 0;
 }
 
-.hanon-toolbar-compact {
-  padding: 6px 10px;
-}
-
-.hanon-row-single {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-}
-
-.hanon-single-left,
-.hanon-single-pedal,
-.hanon-single-transport,
-.hanon-single-actions {
+.hanon-head-left {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
-.hanon-single-left {
-  flex: 1 1 0%;
-  min-width: 140px;
+.hanon-head-code {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hanon-head-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
-.hanon-single-left .hanon-course-btn {
-  flex: 0 1 auto;
-  min-width: 86px;
-}
-
-.hanon-single-left .hanon-lesson-notes-btn {
-  flex: 0 0 auto;
+.hanon-course-picker-btn {
+  min-height: var(--touch-min);
   padding: 0 10px;
+  gap: 4px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.hanon-single-pedal,
-.hanon-single-transport,
-.hanon-single-actions {
-  flex: 0 0 auto;
+.hanon-course-picker-btn:hover {
+  background-color: var(--bg-control);
+  color: var(--text-primary);
 }
 
-.hanon-toolbox-trigger {
+.hanon-head-right {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 展開／收合專屬元素顯隱 */
+.hanon-workspace:not(.is-sidebar-collapsed) .hanon-collapsed-only {
+  display: none !important;
+}
+
+.hanon-head-quick-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hanon-quick-pill {
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-@media (max-width: 1180px) {
-  .hanon-row-single {
-    gap: 5px;
-  }
-  .hanon-row-single .hanon-bpm-stepper {
-    gap: 2px;
-    padding: 2px 3px;
-  }
-  .hanon-row-single .hanon-bpm-btn {
-    min-width: 30px;
-    padding: 0 4px;
-  }
-  .hanon-row-single .hanon-bpm-val {
-    min-width: 32px;
-  }
-  .hanon-row-single .hanon-loop-group {
-    gap: 3px;
-    padding: 2px 5px;
-  }
-  .hanon-row-single .hanon-loop-select {
-    min-width: 40px;
-    padding: 0 4px;
-  }
+.hanon-play-btn-compact {
+  min-height: var(--touch-min);
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-size: 14.5px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-@media (max-width: 940px) {
-  .hanon-row-single {
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .hanon-single-left {
-    flex: 1 1 100%;
-    min-width: 0;
-  }
-  .hanon-toolbox-trigger-text {
-    display: none;
-  }
+.hanon-play-btn-compact.is-playing {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 右側 A+ 窄側欄專屬元件（寬度約 192–224px） */
+.hanon-sidebar-bpm {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.hanon-sidebar-bpm .hanon-bpm-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hanon-sidebar-bpm-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.hanon-sidebar-bpm-readout .hanon-bpm-val {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hanon-bpm-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.hanon-sidebar-play-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  border: 1px solid transparent;
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.hanon-sidebar-play-btn:hover {
+  background-color: #7ee8d1;
+}
+
+.hanon-sidebar-play-btn.is-playing {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 2px rgba(104, 223, 197, 0.25);
+}
+
+.hanon-sidebar-btn {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 700;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.hanon-sidebar-btn:hover {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+.hanon-sidebar-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
+}
+
+.hanon-sidebar-loop-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+}
+
+.hanon-sidebar-loop-range .hanon-loop-select {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-min);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-control);
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hanon-sidebar-2up {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hanon-sidebar-chip {
+  min-height: var(--touch-min);
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.hanon-sidebar-chip.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
+}
+
+/* 收合側欄底部快控列（參考 B 方案滿寬布局） */
+.hanon-quick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.hanon-quick-bar-left,
+.hanon-quick-bar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hanon-quick-btn {
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hanon-quick-btn:hover {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+.hanon-quick-btn.is-active {
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
+}
+
+.hanon-fb-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px 4px;
+  font-size: 13px;
+}
+
+.hanon-fb-context {
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hanon-fb-range {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hanon-courses-book-bar {
@@ -167,9 +372,9 @@
 }
 
 .hanon-toggle-btn.is-active {
-  background-color: rgba(14, 165, 233, 0.2);
-  border-color: #38bdf8;
-  color: #e0f2fe;
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.5);
+  color: var(--accent);
 }
 
 .hanon-play-btn {
@@ -236,54 +441,40 @@
   }
 }
 
+/* A+ 條狀水平節拍燈（呼應 Preview 4 格薄荷綠指示燈） */
 .hanon-beat-dots {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px;
-  min-height: var(--touch-min);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-control);
-  border: 1px solid var(--border-subtle);
+  padding: 0;
+  min-height: 24px;
+  border-radius: 0;
+  background-color: transparent;
+  border: none;
 }
 
 .hanon-beat-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  font-size: 15.5px;
-  font-weight: 800;
-  color: #94a3b8;
-  background-color: rgba(15, 23, 42, 0.85);
-  border: 1.5px solid rgba(148, 163, 184, 0.45);
-  transition: transform 0.08s ease, background-color 0.08s ease, color 0.08s ease, box-shadow 0.08s ease;
-}
-
-@media (min-width: 1120px) {
-  .hanon-beat-dot {
-    width: 38px;
-    height: 38px;
-    font-size: 16px;
-  }
+  display: inline-block;
+  width: 34px;
+  height: 8px;
+  border-radius: 999px;
+  font-size: 0;
+  color: transparent;
+  background-color: var(--border-strong);
+  border: none;
+  transition: background-color 0.08s ease, box-shadow 0.08s ease, transform 0.08s ease;
 }
 
 .hanon-beat-dot.is-beat-now {
-  background-color: #0ea5e9;
-  border-color: #bae6fd;
-  color: #ffffff;
-  transform: scale(1.1);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+  background-color: var(--accent);
+  transform: scaleY(1.18);
+  box-shadow: 0 0 10px rgba(104, 223, 197, 0.65);
 }
 
 .hanon-beat-dot.is-blank-beat {
-  background-color: #f59e0b;
-  border-color: #fef3c7;
-  color: #0f172a;
-  transform: scale(1.12);
-  box-shadow: 0 0 16px rgba(245, 158, 11, 0.9);
+  background-color: var(--offline-dot);
+  transform: scaleY(1.22);
+  box-shadow: 0 0 12px rgba(243, 179, 101, 0.75);
 }
 
 .hanon-subdiv-group {
@@ -314,14 +505,14 @@
 
 .hanon-score-card {
   position: relative;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px 10px;
-  background-color: #020617;
-  border: 1px solid #334155;
+  gap: 4px;
+  padding: 6px 8px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
@@ -366,27 +557,27 @@
 }
 
 .hanon-bar-card {
-  background-color: #090f1d;
-  border: 1px solid rgba(100, 116, 139, 0.55);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   padding: 4px 4px 2px;
   transition: border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
 
 .hanon-bar-card.is-current-bar {
-  border-color: #38bdf8;
-  background-color: #0c1f38;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55);
+  border-color: rgba(104, 223, 197, 0.65);
+  background-color: rgba(104, 223, 197, 0.06);
+  box-shadow: 0 0 0 1px rgba(104, 223, 197, 0.25);
 }
 
 .hanon-bar-card.is-next-bar {
-  border-color: rgba(245, 158, 11, 0.9);
+  border-color: rgba(243, 179, 101, 0.85);
   border-style: dashed;
-  background-color: rgba(245, 158, 11, 0.12);
+  background-color: var(--offline-bg);
 }
 
 .hanon-bar-card.is-loop-active {
-  border-color: rgba(56, 189, 248, 0.72);
+  border-color: rgba(104, 223, 197, 0.55);
 }
 
 .hanon-bar-card.is-loop-dimmed {
@@ -455,30 +646,31 @@
 }
 
 .hanon-loop-btn {
-  min-height: 38px;
+  min-height: var(--touch-min);
   padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background-color: rgba(15, 23, 42, 0.72);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-control);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .hanon-loop-btn.is-active {
-  background-color: rgba(14, 165, 233, 0.24);
-  border-color: #38bdf8;
-  color: #e0f2fe;
+  background-color: var(--accent-soft);
+  border-color: rgba(104, 223, 197, 0.42);
+  color: var(--accent);
 }
 
 .hanon-loop-select {
-  min-height: 38px;
-  min-width: 48px;
+  min-height: var(--touch-min);
+  height: var(--touch-min);
+  min-width: 0;
   padding: 0 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background-color: #0f172a;
+  background-color: var(--bg-control);
   color: var(--text-primary);
   font-size: 16px;
   font-weight: 700;
@@ -564,36 +756,36 @@
   height: auto;
 }
 
-/* 音符高效能高亮（透過 class 切換，避免播放中重繪整個 SVG 打斷自動捲動） */
+/* 音符高效能高亮（V3.0 薄荷青綠高對比） */
 .hanon-note-group.is-now .hanon-hit-bg {
-  fill: rgba(56, 189, 248, 0.16);
+  fill: rgba(104, 223, 197, 0.16);
 }
 .hanon-note-group.is-now .hanon-stem {
-  stroke: #38bdf8;
+  stroke: var(--accent);
 }
 .hanon-note-group.is-now .hanon-notehead-solid {
-  fill: #38bdf8;
+  fill: var(--accent);
 }
 .hanon-note-group.is-now .hanon-notehead-hollow {
-  stroke: #38bdf8;
+  stroke: var(--accent);
 }
 .hanon-note-group.is-now .hanon-acc {
-  fill: #38bdf8;
+  fill: var(--accent);
 }
 .hanon-note-group.is-now .hanon-tab-bg {
-  fill: #0ea5e9;
+  fill: var(--accent);
 }
 .hanon-note-group.is-now .hanon-tab-text {
-  fill: #ffffff;
+  fill: var(--on-accent);
 }
 .hanon-note-group.is-now .hanon-fg-text {
-  fill: #38bdf8;
+  fill: var(--accent);
 }
 .hanon-note-group.is-now .hanon-cs-circle {
-  stroke: #38bdf8;
+  stroke: var(--accent);
 }
 .hanon-note-group.is-now .hanon-cs-text {
-  fill: #38bdf8;
+  fill: var(--accent);
 }
 
 .hanon-score-card[data-score-theme="paper"] .hanon-note-group.is-now .hanon-hit-bg,
@@ -639,10 +831,11 @@
 
 .hanon-fb-card {
   flex: 0 0 auto;
-  padding: 6px 12px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  padding: 6px 10px 4px;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
 }
 
 .hanon-fb-scroll {
@@ -654,13 +847,18 @@
 
 .hanon-fb-stage {
   width: 100%;
-  min-width: 720px;
+  min-width: 640px;
 }
 
 .hanon-fb-svg {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 152px;
+}
+
+body.it-dock-open .hanon-fb-svg {
+  max-height: 126px;
 }
 
 /* ==========================================================================
@@ -783,18 +981,18 @@
 }
 
 .hanon-bar-region.is-anchor-bar {
-  fill: rgba(56, 189, 248, 0.08);
-  stroke: rgba(56, 189, 248, 0.72);
+  fill: rgba(104, 223, 197, 0.06);
+  stroke: rgba(104, 223, 197, 0.48);
 }
 
 .hanon-bar-region.is-current-bar {
-  fill: rgba(14, 165, 233, 0.14);
-  stroke: rgba(56, 189, 248, 0.85);
+  fill: rgba(104, 223, 197, 0.10);
+  stroke: rgba(104, 223, 197, 0.65);
 }
 
 .hanon-bar-region.is-next-bar {
-  fill: rgba(245, 158, 11, 0.12);
-  stroke: rgba(245, 158, 11, 0.9);
+  fill: var(--offline-bg);
+  stroke: var(--offline-dot);
   stroke-dasharray: 5 4;
 }
 
